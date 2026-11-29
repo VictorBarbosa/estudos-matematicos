@@ -101,3 +101,26 @@ export const linhasDeEuler = (t: Traduzir): readonly LinhaPseudo[] =>
     ['eulerAvanca', 1],
     ['eulerDevolve'],
   ]);
+
+/** Ler um objeto grande demais para a tela, um corte de cada vez. */
+export const linhasDasFatias = (t: Traduzir): readonly LinhaPseudo[] =>
+  montar(t, [['fatiasPara'], ['fatiasCorta', 1], ['fatiasObserva', 1], ['fatiasFim']]);
+
+/** Por partes repetida: o método tabular, com o sinal alternando. */
+export const linhasDaTabela = (t: Traduzir): readonly LinhaPseudo[] =>
+  montar(t, [
+    ['tabelaInicia'],
+    ['tabelaEnquanto'],
+    ['tabelaDeriva', 1],
+    ['tabelaAcumula', 1],
+    ['tabelaDevolve'],
+  ]);
+
+/** O contorno de Green: um lado de cada vez, somando o que o campo faz. */
+export const linhasDoContorno = (t: Traduzir): readonly LinhaPseudo[] =>
+  montar(t, [
+    ['contornoZera'],
+    ['contornoPara'],
+    ['contornoAcumula', 1],
+    ['contornoCompara'],
+  ]);

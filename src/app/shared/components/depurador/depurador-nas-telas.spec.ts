@@ -19,13 +19,17 @@ import { IntegraisImproprias } from '@features/calculo-2/integrais-improprias/in
 import { IntegralDefinida } from '@features/calculo-2/integral-definida/integral-definida';
 import { IntegralIndefinida } from '@features/calculo-2/integral-indefinida/integral-indefinida';
 import { SomaDeRiemann } from '@features/calculo-2/soma-de-riemann/soma-de-riemann';
+import { TecnicasDeIntegracao } from '@features/calculo-2/tecnicas-de-integracao/tecnicas-de-integracao';
 import { SequenciasESeries } from '@features/calculo-2/sequencias-e-series/sequencias-e-series';
 import { SeriesDeTaylor } from '@features/calculo-2/series-de-taylor/series-de-taylor';
 import { TeoremaFundamental } from '@features/calculo-2/teorema-fundamental/teorema-fundamental';
 import { DerivadasParciais } from '@features/calculo-3/derivadas-parciais/derivadas-parciais';
 import { GradienteEDirecional } from '@features/calculo-3/gradiente-e-direcional/gradiente-e-direcional';
 import { IntegraisDeLinha } from '@features/calculo-3/integrais-de-linha/integrais-de-linha';
+import { CoordenadasNoEspaco } from '@features/calculo-3/coordenadas-no-espaco/coordenadas-no-espaco';
+import { FuncoesDeVariasVariaveis } from '@features/calculo-3/funcoes-de-varias-variaveis/funcoes-de-varias-variaveis';
 import { IntegraisMultiplas } from '@features/calculo-3/integrais-multiplas/integrais-multiplas';
+import { TeoremasIntegrais } from '@features/calculo-3/teoremas-integrais/teoremas-integrais';
 import { AplicacoesDeEdo } from '@features/calculo-4/aplicacoes-de-edo/aplicacoes-de-edo';
 import { EdoPrimeiraOrdem } from '@features/calculo-4/edo-primeira-ordem/edo-primeira-ordem';
 import { EdoSegundaOrdem } from '@features/calculo-4/edo-segunda-ordem/edo-segunda-ordem';
@@ -134,7 +138,18 @@ describe('o depurador na definição de derivada', () => {
  * quando alguém abre a página. Rodar o laço inteiro em cada tela também pega
  * construtor que devolve quadro apontando para linha inexistente.
  */
-const TELAS: readonly (readonly [string, Type<unknown>])[] = [
+/**
+ * Em técnicas de integração o depurador só existe na aba «por partes»: a
+ * substituição é uma reescrita só, e fingir um laço ali seria enfeite. O teste
+ * clica no seletor que a própria tela oferece.
+ */
+function porPartes(fixture: ComponentFixture<unknown>): void {
+  const botoes = [...fixture.nativeElement.querySelectorAll('.seletor-pills button')];
+  (botoes[1] as HTMLButtonElement).click();
+  fixture.detectChanges();
+}
+
+const TELAS: readonly (readonly [string, Type<unknown>, ((f: ComponentFixture<unknown>) => void)?])[] = [
   ['soma-de-riemann', SomaDeRiemann],
   ['integral-definida', IntegralDefinida],
   ['teorema-fundamental', TeoremaFundamental],
@@ -163,12 +178,17 @@ const TELAS: readonly (readonly [string, Type<unknown>])[] = [
   ['edo-primeira-ordem', EdoPrimeiraOrdem],
   ['edo-segunda-ordem', EdoSegundaOrdem],
   ['aplicacoes-de-edo', AplicacoesDeEdo],
+  ['funcoes-de-varias-variaveis', FuncoesDeVariasVariaveis],
+  ['coordenadas-no-espaco', CoordenadasNoEspaco],
+  ['teoremas-integrais', TeoremasIntegrais],
+  ['tecnicas-de-integracao', TecnicasDeIntegracao, porPartes],
 ];
 
 describe('o depurador em cada tela', () => {
-  for (const [nome, componente] of TELAS) {
+  for (const [nome, componente, preparar] of TELAS) {
     it(`${nome}: o laço anda do começo ao fim sem buraco`, async () => {
       const fixture = await montar(componente);
+      preparar?.(fixture);
       const painel = fixture.nativeElement.querySelector('.depurador');
       expect(painel, 'nenhum depurador na tela').not.toBeNull();
 
@@ -189,4 +209,22 @@ describe('o depurador em cada tela', () => {
       expect(painel.querySelector('.posicao')!.textContent).toContain(`${total}`);
     });
   }
+});
+
+/**
+ * O número que o laço devolve tem de ser o número que a tela já mostrava.
+ *
+ * É o guarda contra a divergência silenciosa: dois caminhos para a mesma
+ * grandeza, os dois plausíveis, e ninguém percebe quando param de bater.
+ */
+describe('o laço fecha com o indicador da própria tela', () => {
+  it('Green: a volta completa dá a mesma circulação do painel', async () => {
+    const fixture = await montar(TeoremasIntegrais);
+    const painel = teclar(fixture, 'End');
+
+    const doLaco = textos(painel, '.variavel').find((v) => v.startsWith('A'))!.slice(1);
+    const daTela = (fixture.componentInstance as unknown as { circulacao: () => number }).circulacao();
+
+    expect(Number(doLaco.replace(',', '.'))).toBeCloseTo(daTela, 1);
+  });
 });

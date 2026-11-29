@@ -50,3 +50,14 @@ describe('quadrosDaVarredura', () => {
     expect(limites.length).toBe(6);
   });
 });
+
+describe('o acumulador próprio da varredura', () => {
+  it('substitui a integral numérica sem mexer no resto do laço', () => {
+    // Um acumulador que simplesmente conta: serve para medir o que não é área.
+    const quadros = quadrosDaVarredura(f, 0, [1, 2, 3, 4], fmt, (_f, _de, ate) => ate * 10);
+    const areas = quadros.map((quadro) => quadro.estado.area);
+
+    expect(areas[areas.length - 1]).toBe(40);
+    expect(new Set(areas)).toEqual(new Set([0, 10, 20, 30, 40]));
+  });
+});

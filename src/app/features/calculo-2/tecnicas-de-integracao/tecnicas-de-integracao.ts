@@ -13,13 +13,20 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-2/tecnicas-de-integracao/tecnicas-de-integracao.i18n.json';
 import { geradorTecnicas } from '@features/calculo-2/tecnicas-de-integracao/tecnicas-de-integracao.gerador';
 import { TEORIA_TECNICAS } from '@features/calculo-2/tecnicas-de-integracao/tecnicas-de-integracao.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDaTabela } from '@shared/components/depurador/construtores/linhas';
+import {
+  LinhaDaTabela,
+  quadrosDaTabela,
+} from '@shared/components/depurador/construtores/tabela-quadros';
 
 type Tecnica = 'substituicao' | 'por-partes';
 
 @Component({
   selector: 'app-tecnicas-de-integracao',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './tecnicas-de-integracao.html',
   styleUrl: './tecnicas-de-integracao.scss',
 })
@@ -116,6 +123,41 @@ export class TecnicasDeIntegracao {
   protected readonly descricaoGrafico = computed(() =>
     this.texto('descricaoGrafico', { ate: this.ate(), valor: this.formatar(this.valor()) }),
   );
+
+  /**
+   * O passo a passo da integração por partes — a única técnica com laço.
+   *
+   * Substituição é uma reescrita: faz-se uma vez e acabou. Por partes pode
+   * pedir partes outra vez, até a derivada de `u` zerar — tem condição de
+   * parada, tem acumulador e tem corpo. O método tabular é esse laço escrito
+   * como tabela, e o sinal alternando, que é onde quase todo erro acontece,
+   * vira uma linha do pseudo-código em vez de uma regra decorada.
+   */
+  protected readonly passo = signal(0);
+
+  /** Para `x·e^(x/2)`: `u = x` zera em duas derivadas. */
+  private readonly linhasDoMetodo = computed<readonly LinhaDaTabela[]>(() => [
+    { uTex: 'x', vTex: '2e^{x/2}' },
+    { uTex: '1', vTex: '4e^{x/2}' },
+  ]);
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDaTabela(this.linhasDoMetodo(), (valor) => this.formatar(valor)),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDaTabela((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoTabela', {
+      feitas: this.estadoDoPasso()?.feitas ?? 0,
+      total: this.linhasDoMetodo().length,
+    }),
+  );
+
 
   constructor() {
     inject(TeoriaService).registrar(TEORIA_TECNICAS);

@@ -12,6 +12,10 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-3/teoremas-integrais/teoremas-integrais.i18n.json';
 import { geradorTeoremasIntegrais } from '@features/calculo-3/teoremas-integrais/teoremas-integrais.gerador';
 import { TEORIA_TEOREMAS_INTEGRAIS } from '@features/calculo-3/teoremas-integrais/teoremas-integrais.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDoContorno } from '@shared/components/depurador/construtores/linhas';
+import { quadrosDaVarredura } from '@shared/components/depurador/construtores/varredura-quadros';
 
 /** `cx` sem «1x» nem «−1x»: 1 some, −1 vira só o sinal. */
 const termo = (c: number, v: string): string =>
@@ -30,7 +34,7 @@ const PASSOS = 400;
 @Component({
   selector: 'app-teoremas-integrais',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './teoremas-integrais.html',
   styleUrl: './teoremas-integrais.scss',
 })
@@ -126,8 +130,96 @@ export class TeoremasIntegrais {
     }),
   );
 
+  /**
+   * O passo a passo do contorno: um lado de cada vez.
+   *
+   * O teorema de Green diz que dar a volta no contorno dá o mesmo que varrer o
+   * interior. O lado esquerdo dessa igualdade é literalmente um laço de quatro
+   * voltas, e separá-las é o que torna visível de onde vem cada parcela — e por
+   * que o topo e a esquerda entram com o sinal trocado.
+   *
+   * O acumulador é próprio, e não a integral numérica: cada lado tem o seu
+   * integrando, e passar Simpson pelos cantos divergiria do número que a
+   * própria tela mostra.
+   */
+  protected readonly passo = signal(0);
+
+  /** A circulação acumulada depois de percorrer `lados` lados. */
+  private readonly circulacaoAte = computed<(lados: number) => number>(() => {
+    const [L, M] = [this.largura(), this.altura()];
+    const parcelas = [
+      () => this.somaNoLado((t) => this.P(t * L, 0) * L),
+      () => this.somaNoLado((t) => this.Q(L, t * M) * M),
+      () => this.somaNoLado((t) => -this.P(L - t * L, M) * L),
+      () => this.somaNoLado((t) => -this.Q(0, M - t * M) * M),
+    ];
+
+    return (lados) =>
+      parcelas.slice(0, Math.round(lados)).reduce((total, parcela) => total + parcela(), 0);
+  });
+
+  protected readonly quadrosDoLaco = computed(() => {
+    const ate = this.circulacaoAte();
+
+    return quadrosDaVarredura(
+      () => 0,
+      0,
+      [1, 2, 3, 4],
+      (valor) => this.formatar(valor),
+      (_f, _de, lados) => ate(lados),
+    );
+  });
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDoContorno((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  /** Só os lados já percorridos aparecem, com a seta no sentido do percurso. */
+  protected readonly segmentosDoPasso = computed<readonly SegmentoPlot[]>(() => {
+    const [L, M] = [this.largura(), this.altura()];
+    const cantos: readonly (readonly [number, number])[] = [
+      [0, 0],
+      [L, 0],
+      [L, M],
+      [0, M],
+      [0, 0],
+    ];
+    const feitos = Math.round(this.estadoDoPasso()?.ate ?? 0);
+
+    return cantos.slice(0, feitos).map((canto, indice) => ({
+      x1: canto[0],
+      y1: canto[1],
+      x2: cantos[indice + 1]![0],
+      y2: cantos[indice + 1]![1],
+      seta: true,
+    }));
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoContorno', {
+      ate: Math.round(this.estadoDoPasso()?.ate ?? 0),
+      area: this.formatar(this.estadoDoPasso()?.area ?? 0),
+    }),
+  );
+
+  /** A soma do ponto médio num lado, com o mesmo refino do resto da tela. */
+  private somaNoLado(integrando: (t: number) => number): number {
+    let soma = 0;
+    for (let n = 0; n < PASSOS; n++) {
+      soma += integrando((n + 0.5) / PASSOS) / PASSOS;
+    }
+    return soma;
+  }
+
   constructor() {
     inject(TeoriaService).registrar(TEORIA_TEOREMAS_INTEGRAIS);
+  }
+
+  /** Número para ler na tela — o `f` abaixo é para o TeX, com a vírgula escapada. */
+  protected formatar(valor: number): string {
+    return Number(valor.toFixed(2)).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
   }
 
   private f(valor: number): string {

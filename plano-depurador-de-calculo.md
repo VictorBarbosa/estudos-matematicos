@@ -1,7 +1,7 @@
 # O depurador de cálculo — ver o laço rodando
 
-> Entregue em 29 de novembro de 2026. Vale para os 28 tópicos de cálculo que
-> têm um laço de verdade para mostrar.
+> Entregue em 29 de novembro de 2026. Vale para os **32 tópicos de cálculo** —
+> todos eles, cada um com o laço que o tópico de fato executa.
 
 ## O problema
 
@@ -43,7 +43,7 @@ O depurador recebe uma lista de quadros prontos, anda nela e avisa onde está;
 quem desenha é a página, lendo o mesmo índice. Ele nunca soube o que é um
 retângulo.
 
-## Os oito laços
+## Os onze laços
 
 Nenhum deles foi inventado para caber no formato: cada um é o que o tópico
 realmente faz.
@@ -58,6 +58,9 @@ realmente faz.
 | `camadas-quadros` | de fora para dentro | regra da cadeia, derivação implícita |
 | `soma-parcial-quadros` | um termo da série por vez | sequências e séries, Taylor |
 | `euler-quadros` | um passo `h` atrás da inclinação | métodos numéricos, EDO 1ª, EDO 2ª, aplicações |
+| `fatias-quadros` | um corte por vez, sem acumular nada | funções de várias variáveis, coordenadas no espaço |
+| `varredura` + contorno | um lado do contorno por vez | teoremas integrais (Green) |
+| `tabela-quadros` | uma linha da tabela por vez, sinal alternando | técnicas de integração (por partes) |
 
 ## As decisões que custaram pensamento
 
@@ -92,10 +95,20 @@ idêntica ao português.
   limite, e a sequência `h, h/2, h/4…` é escolha nossa. O fecho diz `m → f′(x)`,
   e não «devolve m»; um teste exige que a distância até a derivada exata caia a
   cada volta.
-- **Ficaram de fora:** `coordenadas-no-espaco`, `funcoes-de-varias-variaveis` e
-  `teoremas-integrais` não têm laço algum — seria enfeite.
-  `tecnicas-de-integracao` tem um laço falso: substituição e partes são uma
-  sequência nomeada de passos, que o `passo-a-passo` já mostra melhor.
+- **Nem todo laço acumula.** `fatias-quadros` percorre e só: uma superfície de
+  duas variáveis não cabe num gráfico plano, e o que se faz é prender o `y` e
+  olhar a curva que sobra. Fingir um acumulador ali seria mentira, então o
+  painel mostra o valor do corte corrente, nunca um total.
+- **A substituição não tem laço, e o depurador não aparece nela.** É uma
+  reescrita só, feita uma vez — o `passo-a-passo` já a mostra melhor. Quem
+  repete é a integração por partes, até a derivada de `u` zerar: tem condição de
+  parada, acumulador e corpo. O método tabular é esse laço escrito como tabela,
+  e o sinal alternando — onde quase todo erro acontece — vira uma linha do
+  pseudo-código em vez de uma regra decorada. Na aba da substituição, a tela
+  **diz** por que não há laço, em vez de inventar um.
+- **Em Green, o acumulador é próprio.** Cada lado do contorno tem o seu
+  integrando; passar Simpson pelos cantos divergiria do número que a própria
+  tela mostra. Um teste exige que a volta completa feche com esse número.
 
 **Começa parado.** `prefers-reduced-motion` desliga o auto-play de vez (por
 `matchMedia` em TypeScript — a regra CSS global não para `setInterval` nenhum);
@@ -138,7 +151,7 @@ Na tela: entra parado; ▶ acende um pedaço de cada vez com o acumulador cresce
 no painel; ⏭ salta ao fim; o gráfico **não muda de escala** durante a execução; e
 trocar para a aba Treinar com o depurador tocando **para** o relógio.
 
-Dois testes valem pelos outros: `depurador-nas-telas.spec.ts` monta as 28 telas
+Dois testes valem pelos outros: `depurador-nas-telas.spec.ts` monta as 32 telas
 e percorre cada laço quadro a quadro, conferindo que sempre há exatamente uma
 linha ativa e que nenhuma chave de tradução vazou crua; e
 `depurador-nos-idiomas.spec.ts` confere que as palavras mudam de língua e que os

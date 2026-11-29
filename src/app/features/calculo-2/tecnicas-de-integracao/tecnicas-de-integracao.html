@@ -88,6 +88,28 @@
       <p class="observacao">{{ texto('procureDentroDoIntegrando') }}</p>
     </section>
 
+    <section class="passo-ao-vivo">
+      @if (tecnica() === 'por-partes') {
+        <app-depurador
+          [quadros]="quadrosDoLaco()"
+          [linhas]="linhasDoLaco()"
+          [rotulo]="i18n.t('depurador.tituloTabela')"
+          [(indice)]="passo"
+        >
+          <app-math-plot
+            palco
+            [dominio]="dominio()"
+            [curvas]="curvas()"
+            [areas]="areas()"
+            [descricao]="descricaoDoPasso()"
+            [altura]="320"
+          />
+        </app-depurador>
+      } @else {
+        <p class="observacao">{{ i18n.t('depurador.substituicaoNaoTemLaco') }}</p>
+      }
+    </section>
+
     <app-conceitos-topico [conceitos]="conceitos" />
   </div>
 

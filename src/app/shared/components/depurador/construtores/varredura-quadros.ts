@@ -37,6 +37,16 @@ export function quadrosDaVarredura(
   de: number,
   limites: readonly number[],
   fmt: (valor: number) => string,
+  /**
+   * Como medir o acumulado de `de` até cada limite.
+   *
+   * O padrão é a integral numérica, que é o que quase toda tela quer. O teorema
+   * de Green quer outra coisa: o que o campo faz ao longo de cada LADO do
+   * contorno, que não é uma integral da mesma função — e calculá-la por
+   * Simpson através dos cantos erraria no terceiro decimal, divergindo do
+   * número que a própria tela já mostra.
+   */
+  acumular: (f: (x: number) => number, de: number, ate: number) => number = integralNumerica,
 ): readonly Quadro<EstadoVarredura>[] {
   const quadros: Quadro<EstadoVarredura>[] = [
     {
@@ -53,7 +63,7 @@ export function quadrosDaVarredura(
   let area = 0;
 
   for (const ate of limites) {
-    area = integralNumerica(f, de, ate);
+    area = acumular(f, de, ate);
     const altura = f(ate);
 
     quadros.push({

@@ -13,11 +13,18 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-3/funcoes-de-varias-variaveis/funcoes-de-varias-variaveis.i18n.json';
 import { geradorFuncoesVariasVariaveis } from '@features/calculo-3/funcoes-de-varias-variaveis/funcoes-de-varias-variaveis.gerador';
 import { TEORIA_MULTIVAR } from '@features/calculo-3/funcoes-de-varias-variaveis/funcoes-de-varias-variaveis.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDasFatias } from '@shared/components/depurador/construtores/linhas';
+import {
+  cortesEntre,
+  quadrosDasFatias,
+} from '@shared/components/depurador/construtores/fatias-quadros';
 
 @Component({
   selector: 'app-funcoes-de-varias-variaveis',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './funcoes-de-varias-variaveis.html',
   styleUrl: './funcoes-de-varias-variaveis.scss',
 })
@@ -72,6 +79,47 @@ export class FuncoesDeVariasVariaveis {
   protected readonly dominio = computed(() => ({ xMin: -4, xMax: 4 }));
 
   protected readonly descricaoGrafico = computed(() => this.texto('descricaoGrafico'));
+
+  /**
+   * O passo a passo da superfície: um corte de cada vez.
+   *
+   * Este laço não acumula nada, e é de propósito. Uma função de duas variáveis
+   * não cabe num gráfico plano; o que se faz é prender o y e olhar a curva que
+   * sobra. A superfície é a pilha desses cortes, e o laço é exatamente o gesto
+   * de empilhá-los na cabeça.
+   */
+  protected readonly passo = signal(0);
+
+  protected readonly quadrosDoLaco = computed(() => {
+    const q = this.funcao();
+    return quadrosDasFatias(
+      (y) => avaliarQuadrica(q, 0, y),
+      cortesEntre(-3, 3, 9),
+      'y',
+      (valor) => this.formatar(valor),
+    );
+  });
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDasFatias((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  /** A curva do corte corrente, e as já vistas apagadas atrás dela. */
+  protected readonly curvasDoPasso = computed<readonly CurvaPlot[]>(() => {
+    const q = this.funcao();
+    const corte = this.estadoDoPasso()?.corte ?? 0;
+
+    return [{ fn: (x: number) => avaliarQuadrica(q, x, corte), cor: 'acento' as const }];
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoFatias', {
+      corte: this.formatar(this.estadoDoPasso()?.corte ?? 0),
+      valor: this.formatar(this.estadoDoPasso()?.valor ?? 0),
+    }),
+  );
 
   constructor() {
     inject(TeoriaService).registrar(TEORIA_MULTIVAR);

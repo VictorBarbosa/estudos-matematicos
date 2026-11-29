@@ -27,10 +27,16 @@ async function linhasEm(componente: Type<unknown>, idioma: Idioma): Promise<stri
 
   // O francês e o inglês não vêm no pacote inicial: são baixados quando
   // escolhidos, e até chegarem a tela segue em português de propósito.
-  for (let tentativa = 0; tentativa < 50 && !i18n.carregado(); tentativa++) {
-    await new Promise((pronto) => setTimeout(pronto, 0));
+  //
+  // A espera é generosa de propósito. No caso comum o módulo já está em cache e
+  // a primeira volta resolve; sob carga — a suíte roda em paralelo — a
+  // importação dinâmica pode levar bem mais que um tique, e contar tiques
+  // transformaria este teste num que falha uma rodada sim, outra não.
+  const limite = Date.now() + 10_000;
+  while (!i18n.carregado() && Date.now() < limite) {
+    await new Promise((pronto) => setTimeout(pronto, 10));
   }
-  expect(i18n.carregado(), `dicionário ${idioma} não chegou`).toBe(true);
+  expect(i18n.carregado(), `dicionário ${idioma} não chegou em 10 s`).toBe(true);
 
   const fixture = TestBed.createComponent(componente);
   fixture.detectChanges();
