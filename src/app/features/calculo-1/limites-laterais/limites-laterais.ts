@@ -12,11 +12,15 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-1/limites-laterais/limites-laterais.i18n.json';
 import { geradorLaterais } from '@features/calculo-1/limites-laterais/limites-laterais.gerador';
 import { TEORIA_LATERAIS } from '@features/calculo-1/limites-laterais/limites-laterais.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDaAproximacao } from '@shared/components/depurador/construtores/linhas';
+import { quadrosDaAproximacao } from '@shared/components/depurador/construtores/aproximacao-quadros';
 
 @Component({
   selector: 'app-limites-laterais',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './limites-laterais.html',
   styleUrl: './limites-laterais.scss',
 })
@@ -99,6 +103,49 @@ export class LimitesLaterais {
     this.limiteExiste()
       ? this.texto('descricaoEmenda')
       : this.texto('descricaoSalto', { valor: Math.abs(this.salto()) }),
+  );
+
+  /** O passo a passo do limite: a distância ao ponto caindo de dez em dez. */
+  protected readonly passo = signal(0);
+
+  /**
+   * De que lado o laço chega.
+   *
+   * Aqui é o tópico inteiro: o limite pela esquerda e o pela direita são DOIS
+   * laços, e é a diferença entre eles que decide se o limite existe. Então o
+   * lado é escolha do aluno, e trocar de lado recomeça a execução.
+   */
+  protected readonly pelaEsquerda = signal(true);
+
+  private readonly fnDoLaco = computed<(x: number) => number>(() => {
+    const [p, a, b, c, d] = [this.ponto(), this.a(), this.b(), this.c(), this.d()];
+    return (x) => (x < p ? a * x + b : c * x + d);
+  });
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDaAproximacao(this.fnDoLaco(), this.ponto(), this.pelaEsquerda(), 5, (valor) => this.formatar(valor)),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDaAproximacao((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  /** O ponto que caminha para a borda, e nunca a alcança. */
+  protected readonly pontosDoPasso = computed<readonly PontoPlot[]>(() => {
+    const estado = this.estadoDoPasso();
+    return estado === undefined
+      ? []
+      : [{ x: estado.x, y: estado.fx, rotulo: 'x', cor: 'acento' as const }];
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoAproximacao', {
+      x: this.formatar(this.estadoDoPasso()?.x ?? 0),
+      y: this.formatar(this.estadoDoPasso()?.fx ?? 0),
+      d: this.formatar(this.estadoDoPasso()?.distancia ?? 0),
+    }),
   );
 
   constructor() {

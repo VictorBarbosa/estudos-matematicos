@@ -60,3 +60,24 @@ export const linhasDeTermos = (t: Traduzir): readonly LinhaPseudo[] =>
     ['termosAcumula', 1],
     ['termosDevolve'],
   ]);
+
+/** Chegar perto de um ponto: uma casa decimal de cada vez. */
+export const linhasDaAproximacao = (t: Traduzir): readonly LinhaPseudo[] =>
+  montar(t, [
+    ['aproxInicia'],
+    ['aproxEnquanto'],
+    ['aproxPonto', 1],
+    ['aproxValor', 1],
+    ['aproxEncolhe', 1],
+    ['aproxTende'],
+  ]);
+
+/** A regra da cadeia: uma camada de cada vez, de fora para dentro. */
+export const linhasDeCamadas = (t: Traduzir): readonly LinhaPseudo[] =>
+  montar(t, [
+    ['camadasInicia'],
+    ['camadasPara'],
+    ['camadasDeriva', 1],
+    ['camadasMultiplica', 1],
+    ['camadasDevolve'],
+  ]);

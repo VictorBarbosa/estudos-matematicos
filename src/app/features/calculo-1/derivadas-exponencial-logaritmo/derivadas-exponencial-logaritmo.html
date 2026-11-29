@@ -92,6 +92,24 @@
       <p class="observacao">{{ texto('mexaNoMultiplo') }}</p>
     </section>
 
+    <section class="passo-ao-vivo">
+      <app-depurador
+        [quadros]="quadrosDoLaco()"
+        [linhas]="linhasDoLaco()"
+        [rotulo]="i18n.t('depurador.tituloSecante')"
+        [(indice)]="passo"
+      >
+        <app-math-plot
+          palco
+          [dominio]="dominioExponencial()"
+          [curvas]="curvasDoPasso()"
+          [pontos]="pontosDoPasso()"
+          [descricao]="descricaoDoPasso()"
+          [altura]="320"
+        />
+      </app-depurador>
+    </section>
+
     <app-conceitos-topico [conceitos]="conceitos" />
   </div>
 

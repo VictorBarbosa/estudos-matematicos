@@ -2,8 +2,24 @@ import { Type, provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Polinomio, somaDeRiemann } from '@core/math';
+import { AplicacoesDaDerivada } from '@features/calculo-1/aplicacoes-da-derivada/aplicacoes-da-derivada';
+import { Continuidade } from '@features/calculo-1/continuidade/continuidade';
 import { DefinicaoDeDerivada } from '@features/calculo-1/definicao-de-derivada/definicao-de-derivada';
+import { DerivacaoImplicita } from '@features/calculo-1/derivacao-implicita/derivacao-implicita';
+import { DerivadasExponencialLogaritmo } from '@features/calculo-1/derivadas-exponencial-logaritmo/derivadas-exponencial-logaritmo';
+import { DerivadasTrigonometricas } from '@features/calculo-1/derivadas-trigonometricas/derivadas-trigonometricas';
+import { Limites } from '@features/calculo-1/limites/limites';
+import { LimitesLaterais } from '@features/calculo-1/limites-laterais/limites-laterais';
+import { RegraDaCadeia } from '@features/calculo-1/regra-da-cadeia/regra-da-cadeia';
+import { RegrasDeDerivacao } from '@features/calculo-1/regras-de-derivacao/regras-de-derivacao';
+import { TaxaDeVariacao } from '@features/calculo-1/taxa-de-variacao/taxa-de-variacao';
+import { AplicacoesDaIntegral } from '@features/calculo-2/aplicacoes-da-integral/aplicacoes-da-integral';
+import { FisicaComCalculo } from '@features/calculo-2/fisica-com-calculo/fisica-com-calculo';
+import { IntegraisImproprias } from '@features/calculo-2/integrais-improprias/integrais-improprias';
+import { IntegralDefinida } from '@features/calculo-2/integral-definida/integral-definida';
+import { IntegralIndefinida } from '@features/calculo-2/integral-indefinida/integral-indefinida';
 import { SomaDeRiemann } from '@features/calculo-2/soma-de-riemann/soma-de-riemann';
+import { TeoremaFundamental } from '@features/calculo-2/teorema-fundamental/teorema-fundamental';
 
 /**
  * A ligação entre o depurador e as telas.
@@ -98,4 +114,59 @@ describe('o depurador na definição de derivada', () => {
 
     expect(Number(inclinacao.slice(1).replace(',', '.'))).toBeCloseTo(2, 1);
   });
+});
+
+/**
+ * Toda tela que recebeu o depurador, percorrida de ponta a ponta.
+ *
+ * É o teste mais barato que existe contra o erro mais provável deste trabalho:
+ * uma ligação errada no template, que o compilador aceita e que só aparece
+ * quando alguém abre a página. Rodar o laço inteiro em cada tela também pega
+ * construtor que devolve quadro apontando para linha inexistente.
+ */
+const TELAS: readonly (readonly [string, Type<unknown>])[] = [
+  ['soma-de-riemann', SomaDeRiemann],
+  ['integral-definida', IntegralDefinida],
+  ['teorema-fundamental', TeoremaFundamental],
+  ['integral-indefinida', IntegralIndefinida],
+  ['aplicacoes-da-integral', AplicacoesDaIntegral],
+  ['integrais-improprias', IntegraisImproprias],
+  ['fisica-com-calculo', FisicaComCalculo],
+  ['definicao-de-derivada', DefinicaoDeDerivada],
+  ['regras-de-derivacao', RegrasDeDerivacao],
+  ['aplicacoes-da-derivada', AplicacoesDaDerivada],
+  ['taxa-de-variacao', TaxaDeVariacao],
+  ['regra-da-cadeia', RegraDaCadeia],
+  ['derivacao-implicita', DerivacaoImplicita],
+  ['derivadas-trigonometricas', DerivadasTrigonometricas],
+  ['derivadas-exponencial-logaritmo', DerivadasExponencialLogaritmo],
+  ['limites', Limites],
+  ['limites-laterais', LimitesLaterais],
+  ['continuidade', Continuidade],
+];
+
+describe('o depurador em cada tela', () => {
+  for (const [nome, componente] of TELAS) {
+    it(`${nome}: o laço anda do começo ao fim sem buraco`, async () => {
+      const fixture = await montar(componente);
+      const painel = fixture.nativeElement.querySelector('.depurador');
+      expect(painel, 'nenhum depurador na tela').not.toBeNull();
+
+      const linhas = textos(painel, '.linha');
+      expect(linhas.length).toBeGreaterThan(2);
+      // Chave de tradução crua na tela aparece como `depurador.algumaCoisa`.
+      expect(linhas.filter((linha) => linha.includes('depurador.'))).toEqual([]);
+
+      const total = Number(painel.querySelector('.posicao')!.textContent!.match(/\d+\s*$/)![0]);
+      expect(total).toBeGreaterThan(3);
+
+      for (let i = 1; i < total; i++) {
+        teclar(fixture, 'ArrowRight');
+        const ativa = painel.querySelectorAll('[aria-current="step"]');
+        expect(ativa.length, `quadro ${i} sem linha ativa`).toBe(1);
+      }
+
+      expect(painel.querySelector('.posicao')!.textContent).toContain(`${total}`);
+    });
+  }
 });

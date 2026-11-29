@@ -91,6 +91,23 @@
       <p class="observacao">{{ texto('comPerimetroFixo') }}</p>
     </section>
 
+    <section class="passo-ao-vivo">
+      <app-depurador
+        [quadros]="quadrosDoLaco()"
+        [linhas]="linhasDoLaco()"
+        [rotulo]="i18n.t('depurador.tituloTermos')"
+        [(indice)]="passo"
+      >
+        <app-math-plot
+          palco
+          [dominio]="dominio()"
+          [curvas]="curvasDoPasso()"
+          [descricao]="descricaoDoPasso()"
+          [altura]="320"
+        />
+      </app-depurador>
+    </section>
+
     <app-conceitos-topico [conceitos]="conceitos" />
   </div>
 

@@ -12,6 +12,10 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-1/continuidade/continuidade.i18n.json';
 import { geradorContinuidade } from '@features/calculo-1/continuidade/continuidade.gerador';
 import { TEORIA_CONTINUIDADE } from '@features/calculo-1/continuidade/continuidade.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDaAproximacao } from '@shared/components/depurador/construtores/linhas';
+import { quadrosDaAproximacao } from '@shared/components/depurador/construtores/aproximacao-quadros';
 
 interface Caso {
   /** Também é a chave do rótulo, do tipo e da explicação no dicionário. */
@@ -51,7 +55,7 @@ const CASOS: readonly Caso[] = [
 @Component({
   selector: 'app-continuidade',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './continuidade.html',
   styleUrl: './continuidade.scss',
 })
@@ -129,6 +133,35 @@ export class Continuidade {
     this.texto('descricaoGrafico', {
       tipo: this.texto(`${this.caso().id}.tipo`).toLowerCase(),
       ponto: this.caso().ponto,
+    }),
+  );
+
+  /** O passo a passo do limite: a distância ao ponto caindo de dez em dez. */
+  protected readonly passo = signal(0);
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDaAproximacao(this.caso().fn, this.caso().ponto, true, 5, (valor) => this.formatar(valor)),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDaAproximacao((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  /** O ponto que caminha para a borda, e nunca a alcança. */
+  protected readonly pontosDoPasso = computed<readonly PontoPlot[]>(() => {
+    const estado = this.estadoDoPasso();
+    return estado === undefined
+      ? []
+      : [{ x: estado.x, y: estado.fx, rotulo: 'x', cor: 'acento' as const }];
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoAproximacao', {
+      x: this.formatar(this.estadoDoPasso()?.x ?? 0),
+      y: this.formatar(this.estadoDoPasso()?.fx ?? 0),
+      d: this.formatar(this.estadoDoPasso()?.distancia ?? 0),
     }),
   );
 

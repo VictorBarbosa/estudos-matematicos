@@ -22,11 +22,18 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-1/derivacao-implicita/derivacao-implicita.i18n.json';
 import { geradorDerivacaoImplicita } from '@features/calculo-1/derivacao-implicita/derivacao-implicita.gerador';
 import { TEORIA_DERIVACAO_IMPLICITA } from '@features/calculo-1/derivacao-implicita/derivacao-implicita.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDeCamadas } from '@shared/components/depurador/construtores/linhas';
+import {
+  Camada,
+  quadrosDeCamadas,
+} from '@shared/components/depurador/construtores/camadas-quadros';
 
 @Component({
   selector: 'app-derivacao-implicita',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './derivacao-implicita.html',
   styleUrl: './derivacao-implicita.scss',
 })
@@ -114,6 +121,43 @@ export class DerivacaoImplicita {
   });
 
   protected readonly descricaoGrafico = computed(() => this.texto('descricaoGrafico'));
+
+  /** O passo a passo da derivação implícita: cada termo da equação, um por vez. */
+  protected readonly passo = signal(0);
+
+  private readonly camadas = computed<readonly Camada[]>(() => {
+    const [p, q] = [this.p(), this.q()];
+
+    return [
+      {
+        tex: `${p === 1 ? '' : p}x^{2}`,
+        derivadaTex: `${2 * p}x`,
+        rotulo: this.i18n.t('depurador.termoEmX'),
+      },
+      {
+        tex: `${q === 1 ? '' : q}y^{2}`,
+        derivadaTex: `${2 * q}y\\,\\frac{dy}{dx}`,
+        rotulo: this.i18n.t('depurador.termoEmY'),
+      },
+    ];
+  });
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDeCamadas(this.camadas(), (valor) => this.formatar(valor)),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDeCamadas((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoCamadas', {
+      feitas: this.estadoDoPasso()?.feitas ?? 0,
+      total: this.camadas().length,
+    }),
+  );
 
   constructor() {
     inject(TeoriaService).registrar(TEORIA_DERIVACAO_IMPLICITA);

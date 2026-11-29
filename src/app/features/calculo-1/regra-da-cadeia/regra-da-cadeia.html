@@ -56,6 +56,23 @@
       <p class="observacao">{{ texto('seYMuda') }}</p>
     </section>
 
+    <section class="passo-ao-vivo">
+      <app-depurador
+        [quadros]="quadrosDoLaco()"
+        [linhas]="linhasDoLaco()"
+        [rotulo]="i18n.t('depurador.tituloCamadas')"
+        [(indice)]="passo"
+      >
+        <app-math-plot
+          palco
+          [dominio]="dominio()"
+          [curvas]="curvas()"
+          [descricao]="descricaoDoPasso()"
+          [altura]="320"
+        />
+      </app-depurador>
+    </section>
+
     <app-conceitos-topico [conceitos]="conceitos" />
   </div>
 

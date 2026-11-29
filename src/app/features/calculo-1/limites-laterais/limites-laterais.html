@@ -82,6 +82,43 @@
       <p class="observacao">{{ texto('oLimiteComum') }}</p>
     </section>
 
+    <section class="passo-ao-vivo">
+      <div class="seletor-pills" role="group" [attr.aria-label]="i18n.t('depurador.deQueLado')">
+        <button
+          type="button"
+          [class.ativo]="pelaEsquerda()"
+          [attr.aria-pressed]="pelaEsquerda()"
+          (click)="pelaEsquerda.set(true)"
+        >
+          {{ i18n.t('depurador.pelaEsquerda') }}
+        </button>
+        <button
+          type="button"
+          [class.ativo]="!pelaEsquerda()"
+          [attr.aria-pressed]="!pelaEsquerda()"
+          (click)="pelaEsquerda.set(false)"
+        >
+          {{ i18n.t('depurador.pelaDireita') }}
+        </button>
+      </div>
+
+      <app-depurador
+        [quadros]="quadrosDoLaco()"
+        [linhas]="linhasDoLaco()"
+        [rotulo]="i18n.t('depurador.tituloAproximacao')"
+        [(indice)]="passo"
+      >
+        <app-math-plot
+          palco
+          [dominio]="dominio()"
+          [curvas]="curvas()"
+          [pontos]="pontosDoPasso()"
+          [descricao]="descricaoDoPasso()"
+          [altura]="320"
+        />
+      </app-depurador>
+    </section>
+
     <app-conceitos-topico [conceitos]="conceitos" />
   </div>
 

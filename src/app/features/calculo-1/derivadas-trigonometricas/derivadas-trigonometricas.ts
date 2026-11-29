@@ -24,6 +24,10 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-1/derivadas-trigonometricas/derivadas-trigonometricas.i18n.json';
 import { geradorDerivadasTrig } from '@features/calculo-1/derivadas-trigonometricas/derivadas-trigonometricas.gerador';
 import { TEORIA_DERIVADAS_TRIG } from '@features/calculo-1/derivadas-trigonometricas/derivadas-trigonometricas.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDaSecante } from '@shared/components/depurador/construtores/linhas';
+import { quadrosDaSecante } from '@shared/components/depurador/construtores/secante-quadros';
 
 /** A observação de cada linha da tabela vira uma chave do dicionário deste tópico. */
 const OBSERVACOES_DA_TABELA = ['obsSen', 'obsCos', 'obsTan'] as const;
@@ -31,7 +35,7 @@ const OBSERVACOES_DA_TABELA = ['obsSen', 'obsCos', 'obsTan'] as const;
 @Component({
   selector: 'app-derivadas-trigonometricas',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './derivadas-trigonometricas.html',
   styleUrl: './derivadas-trigonometricas.scss',
 })
@@ -112,6 +116,60 @@ export class DerivadasTrigonometricas {
 
   protected readonly descricaoGrafico = computed(() =>
     this.texto('descricaoGrafico', { a: this.a(), funcao: this.nomeDaFuncao() }),
+  );
+
+  /**
+   * O passo a passo da derivada do seno: a secante encolhendo até virar cosseno.
+   *
+   * O laço não tem acumulador nem última volta: `h → 0` é um limite. O fecho
+   * diz `m → f′(x)`, e o que se vê é a tendência — a secante deitando sobre a
+   * tangente que já estava desenhada.
+   */
+  protected readonly passo = signal(0);
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDaSecante(this.fn(), arcoValor(this.arco()), 1, 8, (valor) => this.formatar(valor)),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDaSecante((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  protected readonly curvasDoPasso = computed<readonly CurvaPlot[]>(() => {
+    const estado = this.estadoDoPasso();
+    const f = this.fn();
+    const x0 = arcoValor(this.arco());
+    const y0 = f(x0);
+    const m = estado?.m ?? 0;
+    const exata = derivadaNumerica(this.fn(), arcoValor(this.arco()));
+
+    return [
+      { fn: f, cor: 'serie-1' as const, rotulo: 'f(x)' },
+      { fn: (x: number) => y0 + m * (x - x0), cor: 'serie-2' as const },
+      { fn: (x: number) => y0 + exata * (x - x0), cor: 'acento' as const, tracejada: true },
+    ];
+  });
+
+  protected readonly pontosDoPasso = computed<readonly PontoPlot[]>(() => {
+    const estado = this.estadoDoPasso();
+    const f = this.fn();
+    const x0 = arcoValor(this.arco());
+
+    return estado === undefined
+      ? []
+      : [
+          { x: x0, y: f(x0), rotulo: 'x', cor: 'acento' as const },
+          { x: x0 + estado.h, y: f(x0 + estado.h), rotulo: 'x + h', cor: 'serie-2' as const },
+        ];
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoSecante', {
+      h: this.formatar(this.estadoDoPasso()?.h ?? 0),
+      m: this.formatar(this.estadoDoPasso()?.m ?? 0),
+    }),
   );
 
   constructor() {

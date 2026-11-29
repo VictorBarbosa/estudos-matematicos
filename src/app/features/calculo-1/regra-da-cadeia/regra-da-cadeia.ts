@@ -13,11 +13,18 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-1/regra-da-cadeia/regra-da-cadeia.i18n.json';
 import { geradorCadeia } from '@features/calculo-1/regra-da-cadeia/regra-da-cadeia.gerador';
 import { TEORIA_CADEIA } from '@features/calculo-1/regra-da-cadeia/regra-da-cadeia.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDeCamadas } from '@shared/components/depurador/construtores/linhas';
+import {
+  Camada,
+  quadrosDeCamadas,
+} from '@shared/components/depurador/construtores/camadas-quadros';
 
 @Component({
   selector: 'app-regra-da-cadeia',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './regra-da-cadeia.html',
   styleUrl: './regra-da-cadeia.scss',
 })
@@ -86,6 +93,40 @@ export class RegraDaCadeia {
 
   protected readonly descricaoGrafico = computed(() =>
     this.texto('descricaoGrafico', { a: this.a() }),
+  );
+
+  /** O passo a passo da cadeia: uma camada de cada vez, de fora para dentro. */
+  protected readonly passo = signal(0);
+
+  private readonly camadas = computed<readonly Camada[]>(() => {
+    const [a, b, n] = [this.a(), this.b(), this.n()];
+    const dentro = `${a === 1 ? '' : a}x ${b >= 0 ? '+' : '-'} ${Math.abs(b)}`;
+
+    return [
+      {
+        tex: `u^{${n}}`,
+        derivadaTex: `${n}u^{${n - 1}}`,
+        rotulo: this.i18n.t('depurador.camadaDeFora'),
+      },
+      { tex: dentro, derivadaTex: `${a}`, rotulo: this.i18n.t('depurador.camadaDeDentro') },
+    ];
+  });
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDeCamadas(this.camadas(), (valor) => this.formatar(valor)),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDeCamadas((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoCamadas', {
+      feitas: this.estadoDoPasso()?.feitas ?? 0,
+      total: this.camadas().length,
+    }),
   );
 
   constructor() {

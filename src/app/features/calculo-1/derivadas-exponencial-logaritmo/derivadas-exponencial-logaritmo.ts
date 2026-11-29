@@ -12,12 +12,16 @@ import { ConceitosTopico } from '@shared/components/conceitos-topico/conceitos-t
 import { ControleParametro } from '@shared/components/controle-parametro/controle-parametro';
 import { Formula } from '@shared/components/formula/formula';
 import { MathPlot } from '@shared/components/math-plot/math-plot';
-import { CurvaPlot } from '@shared/components/math-plot/models/math-plot.model';
+import { CurvaPlot, PontoPlot } from '@shared/components/math-plot/models/math-plot.model';
 import { I18nService } from '@core/i18n/services/i18n.service';
 import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-1/derivadas-exponencial-logaritmo/derivadas-exponencial-logaritmo.i18n.json';
 import { geradorDerivadasExpLog } from '@features/calculo-1/derivadas-exponencial-logaritmo/derivadas-exponencial-logaritmo.gerador';
 import { TEORIA_DERIVADAS_EXP_LOG } from '@features/calculo-1/derivadas-exponencial-logaritmo/derivadas-exponencial-logaritmo.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDaSecante } from '@shared/components/depurador/construtores/linhas';
+import { quadrosDaSecante } from '@shared/components/depurador/construtores/secante-quadros';
 
 /** A observação de cada linha da tabela vira uma chave do dicionário deste tópico. */
 const OBSERVACOES_DA_TABELA = [
@@ -32,7 +36,7 @@ const OBSERVACOES_DA_TABELA = [
 @Component({
   selector: 'app-derivadas-exponencial-logaritmo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './derivadas-exponencial-logaritmo.html',
   styleUrl: './derivadas-exponencial-logaritmo.scss',
 })
@@ -112,6 +116,66 @@ export class DerivadasExponencialLogaritmo {
   );
 
   protected readonly descricaoLogaritmo = computed(() => this.texto('descricaoLogaritmo'));
+
+  /**
+   * O passo a passo da derivada da exponencial: a secante encolhendo sobre e^kx.
+   *
+   * O laço não tem acumulador nem última volta: `h → 0` é um limite. O fecho
+   * diz `m → f′(x)`, e o que se vê é a tendência — a secante deitando sobre a
+   * tangente que já estava desenhada.
+   */
+  protected readonly passo = signal(0);
+
+  /** A exponencial como função, que é o que o laço precisa avaliar. */
+  private readonly exponencial = computed<(x: number) => number>(() => {
+    const [a, k] = [this.a(), this.k()];
+    return (x) => a * Math.exp(k * x);
+  });
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDaSecante(this.exponencial(), this.ponto(), 1, 8, (valor) => this.formatar(valor)),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDaSecante((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  protected readonly curvasDoPasso = computed<readonly CurvaPlot[]>(() => {
+    const estado = this.estadoDoPasso();
+    const f = this.exponencial();
+    const x0 = this.ponto();
+    const y0 = f(x0);
+    const m = estado?.m ?? 0;
+    const exata = this.derivadaDaExponencial();
+
+    return [
+      { fn: f, cor: 'serie-1' as const, rotulo: 'f(x)' },
+      { fn: (x: number) => y0 + m * (x - x0), cor: 'serie-2' as const },
+      { fn: (x: number) => y0 + exata * (x - x0), cor: 'acento' as const, tracejada: true },
+    ];
+  });
+
+  protected readonly pontosDoPasso = computed<readonly PontoPlot[]>(() => {
+    const estado = this.estadoDoPasso();
+    const f = this.exponencial();
+    const x0 = this.ponto();
+
+    return estado === undefined
+      ? []
+      : [
+          { x: x0, y: f(x0), rotulo: 'x', cor: 'acento' as const },
+          { x: x0 + estado.h, y: f(x0 + estado.h), rotulo: 'x + h', cor: 'serie-2' as const },
+        ];
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoSecante', {
+      h: this.formatar(this.estadoDoPasso()?.h ?? 0),
+      m: this.formatar(this.estadoDoPasso()?.m ?? 0),
+    }),
+  );
 
   constructor() {
     inject(TeoriaService).registrar(TEORIA_DERIVADAS_EXP_LOG);

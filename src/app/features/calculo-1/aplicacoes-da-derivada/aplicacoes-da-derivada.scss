@@ -53,3 +53,9 @@
 section > .observacao {
   margin-top: var(--esp-2);
 }
+
+.passo-ao-vivo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}

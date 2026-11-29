@@ -23,6 +23,10 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-1/taxa-de-variacao/taxa-de-variacao.i18n.json';
 import { geradorTaxa } from '@features/calculo-1/taxa-de-variacao/taxa-de-variacao.gerador';
 import { TEORIA_TAXA } from '@features/calculo-1/taxa-de-variacao/taxa-de-variacao.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDeTermos } from '@shared/components/depurador/construtores/linhas';
+import { quadrosDeTermos } from '@shared/components/depurador/construtores/termos-quadros';
 
 @Component({
   selector: 'app-taxa-de-variacao',
@@ -31,6 +35,7 @@ import { TEORIA_TAXA } from '@features/calculo-1/taxa-de-variacao/taxa-de-variac
     AreaTreino,
     ConceitosTopico,
     ControleParametro,
+    Depurador,
     Formula,
     MathPlot,
     PassoAPasso,
@@ -163,6 +168,38 @@ export class TaxaDeVariacao {
     this.texto('descricaoGrafico', {
       delta: this.formatar(this.delta()),
       t: this.formatar(this.instante()),
+    }),
+  );
+
+  /** O passo a passo da derivada: um termo da função de cada vez. */
+  protected readonly passo = signal(0);
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDeTermos(this.posicao(), 'derivar', (valor) => this.formatar(valor)),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDeTermos((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  /** A função e a derivada montada até aqui, lado a lado. */
+  protected readonly curvasDoPasso = computed<readonly CurvaPlot[]>(() => {
+    const parcial = this.estadoDoPasso()?.parcial;
+    const funcao = this.posicao();
+
+    return [
+      { fn: (x: number) => funcao.avaliar(x), cor: 'serie-1' as const, rotulo: 'f(x)' },
+      ...(parcial === undefined || parcial.ehNulo
+        ? []
+        : [{ fn: (x: number) => parcial.avaliar(x), cor: 'acento' as const, rotulo: "f'(x)" }]),
+    ];
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoTermos', {
+      parcial: this.estadoDoPasso()?.parcial.toString() ?? '0',
     }),
   );
 
