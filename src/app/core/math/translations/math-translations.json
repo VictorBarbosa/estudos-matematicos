@@ -492,11 +492,11 @@
     "en": "The height is b·SINE of C (the leg opposite the angle), not b·cosine."
   },
   "A altura é o cateto OPOSTO ao ângulo e a distância no chão é o ADJACENTE: a razão é a tangente.": {
-    "fr": "La hauteur est la cathète OPPOSÉE à l’angle et la distance au sol est l’ADJACENTE : le rapport est la tangente.",
+    "fr": "La hauteur est le côté OPPOSÉ à l’angle et la distance au sol est l’ADJACENT : le rapport est la tangente.",
     "en": "The height is the leg OPPOSITE the angle and the ground distance is the ADJACENT one: the ratio is the tangent."
   },
   "A altura é o cateto oposto e a sombra, o adjacente: altura = #·tg #°.": {
-    "fr": "La hauteur est la cathète opposée et l’ombre, l’adjacente : hauteur = #·tan #°.",
+    "fr": "La hauteur est le côté opposé et l’ombre, l’adjacent : hauteur = #·tan #°.",
     "en": "The height is the opposite leg and the shadow, the adjacent one: height = #·tan #°."
   },
   "A amplitude NÃO entra no período nem na frequência. Puxar mais a mola faz o corpo percorrer mais distância, mas também ir mais rápido — os efeitos se cancelam.": {
@@ -1244,7 +1244,7 @@
     "en": "The focal distance comes from c² = (major)² − (minor)²."
   },
   "A distância não é a soma dos catetos: é a hipotenusa, √(x² + y²).": {
-    "fr": "La distance n’est pas la somme des cathètes : c’est l’hypoténuse, √(x² + y²).",
+    "fr": "La distance n’est pas la somme des côtés de l’angle droit : c’est l’hypoténuse, √(x² + y²).",
     "en": "The distance is not the sum of the legs: it is the hypotenuse, √(x² + y²)."
   },
   "A distância vai em metros.": {
@@ -1824,7 +1824,7 @@
     "en": "The hypotenuse # matches the #: the unit is #."
   },
   "A hipotenusa ao quadrado é a soma dos catetos ao quadrado: #² + #² = # + #. Depois tire a raiz.": {
-    "fr": "L’hypoténuse au carré est la somme des cathètes au carré : #² + #² = # + #. Prenez ensuite la racine.",
+    "fr": "L’hypoténuse au carré est la somme des carrés des côtés de l’angle droit : #² + #² = # + #. Prenez ensuite la racine.",
     "en": "The hypotenuse squared is the sum of the legs squared: #² + #² = # + #. Then take the root."
   },
   "A hipotenusa é a raiz dessa soma — e só a raiz positiva tem sentido aqui.": {
@@ -1836,7 +1836,7 @@
     "en": "The hypotenuse is the # in the ratio, not the #: the unit is # ÷ # = #."
   },
   "A hipotenusa é o lado MAIOR: o cateto é ela dividida por √#, não multiplicada.": {
-    "fr": "L’hypoténuse est le PLUS GRAND côté : la cathète en est le quotient par √#, et non le produit.",
+    "fr": "L’hypoténuse est le PLUS GRAND côté : le côté de l’angle droit en est le quotient par √#, et non le produit.",
     "en": "The hypotenuse is the LONGEST side: the leg is it divided by √#, not multiplied."
   },
   "A hipérbole tem um sinal de MENOS entre os termos.": {
@@ -2352,7 +2352,7 @@
     "en": "The operation is upside down. Write the ratio with the unknown in its place and isolate it: when it sits in the denominator, the computation is a DIVISION."
   },
   "A operação ficou invertida: para achar o cateto, MULTIPLICAMOS a hipotenusa pela razão. Dividir seria o caminho para encontrar a hipotenusa a partir do cateto.": {
-    "fr": "L’opération est inversée : pour trouver la cathète, on MULTIPLIE l’hypoténuse par le rapport. Diviser serait le chemin pour trouver l’hypoténuse à partir de la cathète.",
+    "fr": "L’opération est inversée : pour trouver le côté, on MULTIPLIE l’hypoténuse par le rapport. Diviser serait le chemin pour trouver l’hypoténuse à partir du côté.",
     "en": "The operation is backwards: to find the leg, you MULTIPLY the hypotenuse by the ratio. Dividing would be the way to find the hypotenuse from the leg."
   },
   "A operação troca a L₂ por ela mesma mais # vezes a L₁ — a L₁ não muda.": {
@@ -3040,7 +3040,7 @@
     "en": "The ratio between the intensity and the reference one."
   },
   "A razão entre as velocidades é um SENO, não uma tangente: a velocidade do barco é a hipotenusa do triângulo, e a correnteza é o cateto a ser anulado.": {
-    "fr": "Le rapport entre les vitesses est un SINUS, et non une tangente : la vitesse du bateau est l’hypoténuse du triangle, et le courant la cathète à annuler.",
+    "fr": "Le rapport entre les vitesses est un SINUS, et non une tangente : la vitesse du bateau est l’hypoténuse du triangle, et le courant le côté à annuler.",
     "en": "The ratio of the speeds is a SINE, not a tangent: the boat’s speed is the hypotenuse of the triangle, and the current the leg to be cancelled."
   },
   "A razão entre dois números é o quociente entre eles.": {
@@ -3536,7 +3536,7 @@
     "en": "The tangent passes through P: we substitute and isolate q."
   },
   "A tangente relaciona os dois CATETOS entre si, sem envolver a hipotenusa. Quando a hipotenusa aparece no problema, a razão é seno ou cosseno.": {
-    "fr": "La tangente relie les deux CATHÈTES entre elles, sans faire intervenir l’hypoténuse. Quand l’hypoténuse apparaît dans le problème, le rapport est le sinus ou le cosinus.",
+    "fr": "La tangente relie les deux CÔTÉS DE L’ANGLE DROIT entre eux, sans faire intervenir l’hypoténuse. Quand l’hypoténuse apparaît dans le problème, le rapport est le sinus ou le cosinus.",
     "en": "The tangent relates the two LEGS to each other, without involving the hypotenuse. When the hypotenuse appears in the problem, the ratio is sine or cosine."
   },
   "A tangente se repete a cada #°.": {
@@ -3744,7 +3744,7 @@
     "en": "Velocity is the rate of change of position: we differentiate once."
   },
   "A vertical é o cateto oposto.": {
-    "fr": "La verticale est le cathète opposé.",
+    "fr": "La verticale est le côté opposé.",
     "en": "The vertical is the opposite leg."
   },
   "A volta completa tem #°, não #°. Dividir por # dobra o arco.": {
@@ -3940,11 +3940,11 @@
     "en": "Find the function whose gradient is the field, and subtract its values at the endpoints."
   },
   "Ache a hipotenusa primeiro, por Pitágoras. Depois use que o cateto ao quadrado, #², é igual à hipotenusa vezes a projeção dele.": {
-    "fr": "Trouvez d’abord l’hypoténuse, par Pythagore. Utilisez ensuite que la cathète au carré, #², vaut l’hypoténuse fois sa projection.",
+    "fr": "Trouvez d’abord l’hypoténuse, par Pythagore. Utilisez ensuite que le côté au carré, #², vaut l’hypoténuse fois sa projection.",
     "en": "Find the hypotenuse first, by Pythagoras. Then use that the leg squared, #², equals the hypotenuse times its projection."
   },
   "Ache a hipotenusa primeiro, por Pitágoras. Depois use que o produto dos catetos, # · #, é igual à hipotenusa vezes essa altura.": {
-    "fr": "Trouvez d’abord l’hypoténuse, par Pythagore. Utilisez ensuite que le produit des cathètes, # · #, vaut l’hypoténuse fois cette hauteur.",
+    "fr": "Trouvez d’abord l’hypoténuse, par Pythagore. Utilisez ensuite que le produit des côtés de l’angle droit, # · #, vaut l’hypoténuse fois cette hauteur.",
     "en": "Find the hypotenuse first, by Pythagoras. Then use that the product of the legs, # · #, equals the hypotenuse times that altitude."
   },
   "Ache a média, some os QUADRADOS dos desvios em relação a ela e divida por n − # = #; depois tire a raiz.": {
@@ -4168,7 +4168,7 @@
     "en": "Along the incline: the component of the weight, g·sin #°, pulls down; friction, μ·g·cos #°, holds back. The mass cancels out."
   },
   "Ao menor ângulo (#°) se opõe o menor lado. O oposto a #° é o maior cateto, √# vezes o outro.": {
-    "fr": "Au plus petit angle (#°) s’oppose le plus petit côté. L’opposé à #° est la plus grande cathète, √# fois l’autre.",
+    "fr": "Au plus petit angle (#°) s’oppose le plus petit côté. L’opposé à #° est le plus grand côté de l’angle droit, √# fois l’autre.",
     "en": "The smallest angle (#°) faces the shortest side. The one opposite #° is the longer leg, √# times the other."
   },
   "Ao passar o # para o outro lado, o sinal dele troca. Isole cos x com cuidado antes de procurar os ângulos.": {
@@ -4364,7 +4364,7 @@
     "en": "Here the radius enters ONCE: the lateral surface is a rectangle, not a circle."
   },
   "Aqui os quadrados se SUBTRAEM: a hipotenusa já é o maior lado, então o cateto que falta tem de ser menor que ela.": {
-    "fr": "Ici les carrés se SOUSTRAIENT : l’hypoténuse est déjà le plus grand côté, donc la cathète manquante doit être plus petite qu’elle.",
+    "fr": "Ici les carrés se SOUSTRAIENT : l’hypoténuse est déjà le plus grand côté, donc le côté manquant doit être plus petit qu’elle.",
     "en": "Here the squares are SUBTRACTED: the hypotenuse is already the longest side, so the missing leg has to be shorter than it."
   },
   "Aqui os quadrados se subtraem, não se somam.": {
@@ -4440,7 +4440,7 @@
     "en": "The components were crossed in the dot product."
   },
   "As componentes foram somadas em módulo, como se o corpo andasse pelos catetos. O deslocamento é a hipotenusa: vale Pitágoras, não soma simples.": {
-    "fr": "Les composantes ont été additionnées en valeur absolue, comme si le corps marchait le long des cathètes. Le déplacement est l’hypoténuse : c’est Pythagore, et non une simple somme.",
+    "fr": "Les composantes ont été additionnées en valeur absolue, comme si le corps marchait le long des côtés de l’angle droit. Le déplacement est l’hypoténuse : c’est Pythagore, et non une simple somme.",
     "en": "The components were added in magnitude, as if the body walked along the legs. The displacement is the hypotenuse: Pythagoras applies, not a plain sum."
   },
   "As componentes foram somadas. O módulo de um vetor sai por Pitágoras, não por soma simples.": {
@@ -4492,7 +4492,7 @@
     "en": "The coordinate differences are the legs of a right triangle."
   },
   "As diferenças de coordenadas são os catetos.": {
-    "fr": "Les différences de coordonnées sont les cathètes.",
+    "fr": "Les différences de coordonnées sont les côtés de l’angle droit.",
     "en": "The coordinate differences are the legs."
   },
   "As distâncias só seriam iguais se as forças também fossem. Com forças diferentes, os braços têm de compensar.": {
@@ -4956,7 +4956,7 @@
     "en": "Each decimal place is a division by ten: tenths, hundredths, thousandths."
   },
   "Cada cateto é média geométrica entre a hipotenusa e a sua projeção.": {
-    "fr": "Chaque cathète est la moyenne géométrique entre l’hypoténuse et sa projection.",
+    "fr": "Chaque côté de l’angle droit est la moyenne géométrique entre l’hypoténuse et sa projection.",
     "en": "Each leg is the geometric mean of the hypotenuse and its projection."
   },
   "Cada centímetro do mapa vale a escala em centímetros reais.": {
@@ -8000,7 +8000,7 @@
     "en": "And the comparison power we already know how to decide."
   },
   "E a projeção sai da relação do cateto.": {
-    "fr": "Et la projection sort de la relation de la cathète.",
+    "fr": "Et la projection sort de la relation du côté.",
     "en": "And the projection comes from the leg relation."
   },
   "E a soma.": {
@@ -9576,7 +9576,7 @@
     "en": "That is fringe number #. Number # lies # times farther: y = m·λ·L/d."
   },
   "Essa é a ALTURA relativa à hipotenusa, não a projeção do cateto.": {
-    "fr": "C’est la HAUTEUR relative à l’hypoténuse, et non la projection de la cathète.",
+    "fr": "C’est la HAUTEUR relative à l’hypoténuse, et non la projection du côté.",
     "en": "That is the ALTITUDE to the hypotenuse, not the projection of the leg."
   },
   "Essa é a COMBINAÇÃO, que ignora a ordem. Numa fila, trocar duas pessoas de lugar produz uma fila diferente — então a ordem conta.": {
@@ -9640,7 +9640,7 @@
     "en": "That is the POSITION (displacement), measured in metres. The speed is in m/s and uses the equation linear in t."
   },
   "Essa é a PROJEÇÃO de um cateto sobre a hipotenusa, não a altura.": {
-    "fr": "C’est la PROJECTION d’une cathète sur l’hypoténuse, et non la hauteur.",
+    "fr": "C’est la PROJECTION d’un côté de l’angle droit sur l’hypoténuse, et non la hauteur.",
     "en": "That is the PROJECTION of a leg onto the hypotenuse, not the altitude."
   },
   "Essa é a SEGUNDA quantidade, a que o enunciado cita depois. A pergunta é pela primeira — as duas somam o total, e é fácil trocá-las no fim da conta.": {
@@ -10064,7 +10064,7 @@
     "en": "That is the probability of the FIRST draw only. The event asked for requires both."
   },
   "Essa é a projeção do OUTRO cateto. Cada projeção usa o seu próprio.": {
-    "fr": "C’est la projection de l’AUTRE cathète. Chaque projection utilise la sienne.",
+    "fr": "C’est la projection de l’AUTRE côté. Chaque projection utilise la sienne.",
     "en": "That is the projection of the OTHER leg. Each projection uses its own."
   },
   "Essa é a proporção ACIMA do valor. A tabela dá a área à esquerda; para a direita, subtrai-se de #.": {
@@ -10444,7 +10444,7 @@
     "en": "That is the OTHER eigenvalue, the smaller one. Both roots are right; the question asks for the larger."
   },
   "Esse é o OUTRO ângulo agudo: a razão ficou invertida. A tangente é oposto sobre adjacente, vistos a partir do ângulo pedido.": {
-    "fr": "C’est l’AUTRE angle aigu : le rapport est inversé. La tangente, c’est l’opposée sur l’adjacente, vues depuis l’angle demandé.",
+    "fr": "C’est l’AUTRE angle aigu : le rapport est inversé. La tangente, c’est l’opposé sur l’adjacent, vus depuis l’angle demandé.",
     "en": "That is the OTHER acute angle: the ratio came out upside down. The tangent is opposite over adjacent, seen from the angle asked about."
   },
   "Esse é o PERÍMETRO (soma dos lados), não a área. Área se mede em unidades quadradas.": {
@@ -12812,7 +12812,7 @@
     "en": "We isolate cos x, as in a degree # equation."
   },
   "Isolamos o cateto multiplicando pela hipotenusa.": {
-    "fr": "Nous isolons la cathète en multipliant par l’hypoténuse.",
+    "fr": "Nous isolons le côté en multipliant par l’hypoténuse.",
     "en": "We isolate the leg by multiplying by the hypotenuse."
   },
   "Isolamos o cosseno ao quadrado.": {
@@ -13756,7 +13756,7 @@
     "en": "We multiply numerator and denominator by the conjugate."
   },
   "Multiplicamos o cateto por √#.": {
-    "fr": "Nous multiplions la cathète par √#.",
+    "fr": "Nous multiplions le côté par √#.",
     "en": "We multiply the leg by √#."
   },
   "Multiplicamos o volume original por esse fator.": {
@@ -14560,7 +14560,7 @@
     "en": "Neutral Ni has # electrons, as many as protons."
   },
   "No ### o cateto oposto a #° é metade da hipotenusa (# ÷ #), e o oposto a #° é esse valor vezes √#.": {
-    "fr": "Dans le ###, la cathète opposée à #° vaut la moitié de l’hypoténuse (# ÷ #), et celle opposée à #° vaut cette valeur fois √#.",
+    "fr": "Dans le ###, le côté opposé à #° vaut la moitié de l’hypoténuse (# ÷ #), et celui opposé à #° vaut cette valeur fois √#.",
     "en": "In the ###, the leg opposite #° is half the hypotenuse (# ÷ #), and the one opposite #° is that value times √#."
   },
   "No ###, os lados estão na proporção # : √# : # (oposto a #°, oposto a #°, hipotenusa).": {
@@ -14792,15 +14792,15 @@
     "en": "In triangle ABC, the three angles add to #°."
   },
   "No triângulo de #° a hipotenusa é o cateto vezes √#. Aqui ela é #√#.": {
-    "fr": "Dans le triangle de #°, l’hypoténuse est la cathète fois √#. Ici elle vaut #√#.",
+    "fr": "Dans le triangle de #°, l’hypoténuse est le côté fois √#. Ici elle vaut #√#.",
     "en": "In the #° triangle the hypotenuse is the leg times √#. Here it is #√#."
   },
   "No triângulo de #° a hipotenusa é o cateto vezes √#: # vezes √#.": {
-    "fr": "Dans le triangle de #°, l’hypoténuse est la cathète fois √# : # fois √#.",
+    "fr": "Dans le triangle de #°, l’hypoténuse est le côté fois √# : # fois √#.",
     "en": "In the #° triangle the hypotenuse is the leg times √#: # times √#."
   },
   "No triângulo de #° os dois catetos são iguais, mas a hipotenusa é maior: cateto vezes √#.": {
-    "fr": "Dans le triangle de #°, les deux cathètes sont égales, mais l’hypoténuse est plus grande : la cathète fois √#.",
+    "fr": "Dans le triangle de #°, les deux côtés de l’angle droit sont égaux, mais l’hypoténuse est plus grande : le côté fois √#.",
     "en": "In the #° triangle both legs are equal, but the hypotenuse is larger: leg times √#."
   },
   "No triângulo de #°, os lados estão na proporção # : # : √#.": {
@@ -14808,7 +14808,7 @@
     "en": "In the #° triangle, the sides are in the ratio # : # : √#."
   },
   "No triângulo retângulo, os quadrados dos catetos somam o da hipotenusa.": {
-    "fr": "Dans le triangle rectangle, les carrés des cathètes somment celui de l'hypoténuse.",
+    "fr": "Dans le triangle rectangle, les carrés des côtés de l’angle droit somment celui de l’hypoténuse.",
     "en": "In the right triangle, the squares of the legs sum to that of the hypotenuse."
   },
   "No volume pedido há essa quantidade de AgNO₃.": {
@@ -15564,27 +15564,27 @@
     "en": "The cart weighs something too, and it is a weight of its own, not per box."
   },
   "O cateto adjacente se relaciona com a hipotenusa pelo cosseno.": {
-    "fr": "La cathète adjacente se relie à l’hypoténuse par le cosinus.",
+    "fr": "Le côté adjacent se relie à l’hypoténuse par le cosinus.",
     "en": "The adjacent leg relates to the hypotenuse through the cosine."
   },
   "O cateto ao quadrado é a hipotenusa ao quadrado menos o outro cateto ao quadrado: #² − #². Depois tire a raiz.": {
-    "fr": "La cathète au carré est l’hypoténuse au carré moins l’autre cathète au carré : #² − #². Prenez ensuite la racine.",
+    "fr": "Le côté au carré est l’hypoténuse au carré moins l’autre côté au carré : #² − #². Prenez ensuite la racine.",
     "en": "The leg squared is the hypotenuse squared minus the other leg squared: #² − #². Then take the root."
   },
   "O cateto está à frente do ângulo ou encostado nele?": {
-    "fr": "La cathète est-elle face à l’angle ou adjacente à lui ?",
+    "fr": "Le côté est-il face à l’angle ou adjacent à lui ?",
     "en": "Is the leg across from the angle or next to it?"
   },
   "O cateto oposto a #° é a unidade vezes √#.": {
-    "fr": "La cathète opposée à #° est l’unité fois √#.",
+    "fr": "Le côté opposé à #° est l’unité fois √#.",
     "en": "The leg opposite #° is the unit times √#."
   },
   "O cateto oposto a #° é a unidade.": {
-    "fr": "La cathète opposée à #° est l’unité.",
+    "fr": "Le côté opposé à #° est l’unité.",
     "en": "The leg opposite #° is the unit."
   },
   "O cateto oposto se relaciona com a hipotenusa pelo seno.": {
-    "fr": "La cathète opposée se relie à l’hypoténuse par le sinus.",
+    "fr": "Le côté opposé se relie à l’hypoténuse par le sinus.",
     "en": "The opposite leg relates to the hypotenuse through the sine."
   },
   "O centro de massa fica sempre mais perto do corpo mais pesado.": {
@@ -17484,7 +17484,7 @@
     "en": "The function takes the same value at x and at #° − x."
   },
   "O seno usaria a hipotenusa (a linha de visada), que não foi dada. Com a distância no chão, que é o cateto adjacente, a razão é a tangente.": {
-    "fr": "Le sinus utiliserait l’hypoténuse (la ligne de visée), qui n’est pas donnée. Avec la distance au sol, qui est la cathète adjacente, le rapport est la tangente.",
+    "fr": "Le sinus utiliserait l’hypoténuse (la ligne de visée), qui n’est pas donnée. Avec la distance au sol, qui est le côté adjacent, le rapport est la tangente.",
     "en": "The sine would use the hypotenuse (the line of sight), which was not given. With the ground distance, which is the adjacent leg, the ratio is the tangent."
   },
   "O seno vale no máximo #.": {
@@ -18596,7 +18596,7 @@
     "en": "Look at the last row: # = # leaves a free variable; # equal to a nonzero number is a contradiction."
   },
   "Oposto e adjacente juntos dão a tangente do ângulo.": {
-    "fr": "L’opposée et l’adjacente ensemble donnent la tangente de l’angle.",
+    "fr": "Le côté opposé et le côté adjacent ensemble donnent la tangente de l’angle.",
     "en": "Opposite and adjacent together give the tangent of the angle."
   },
   "Oposto sobre adjacente é a tangente.": {
@@ -18636,7 +18636,7 @@
     "en": "The possible cases are all the choices of parts, without order."
   },
   "Os catetos não se somam diretamente: são os QUADRADOS que somam. Se somassem, o caminho reto teria o mesmo comprimento do caminho em L.": {
-    "fr": "Les cathètes ne s’additionnent pas directement : ce sont les CARRÉS qui s’additionnent. Sinon, le chemin droit aurait la même longueur que le chemin en L.",
+    "fr": "Les côtés de l’angle droit ne s’additionnent pas directement : ce sont les CARRÉS qui s’additionnent. Sinon, le chemin droit aurait la même longueur que le chemin en L.",
     "en": "The legs do not add directly: it is the SQUARES that add. If they did, the straight path would be as long as the L-shaped one."
   },
   "Os coeficientes # ficaram de fora. Eles não se escrevem na equação, mas existem: uma molécula de cada substância é uma, não zero.": {
@@ -19576,7 +19576,7 @@
     "en": "We start from the position as a function of time."
   },
   "Partimos da relação de Pitágoras e isolamos o cateto desconhecido.": {
-    "fr": "Nous partons de la relation de Pythagore et nous isolons le cathète inconnu.",
+    "fr": "Nous partons de la relation de Pythagore et nous isolons le côté inconnu.",
     "en": "We start from the Pythagorean relation and isolate the unknown leg."
   },
   "Partimos da relação que vale em qualquer instante.": {
@@ -21712,7 +21712,7 @@
     "en": "We substitute the two counts."
   },
   "Substituímos as medidas dos catetos.": {
-    "fr": "Nous substituons les mesures des cathètes.",
+    "fr": "Nous substituons les mesures des côtés de l’angle droit.",
     "en": "We substitute the measures of the legs."
   },
   "Substituímos as medidas.": {
@@ -21748,7 +21748,7 @@
     "en": "We substitute that x into the second equation."
   },
   "Substituímos hipotenusa e cateto conhecido.": {
-    "fr": "Nous substituons l'hypoténuse et le cathète connu.",
+    "fr": "Nous substituons l’hypoténuse et le côté connu.",
     "en": "We substitute the hypotenuse and the known leg."
   },
   "Substituímos na regra.": {
@@ -23364,7 +23364,7 @@
     "en": "You subtracted the charge. A negative charge is an EXTRA electron: it enters by addition."
   },
   "Você subtraiu os quadrados. Isso serve para achar um CATETO quando a hipotenusa é conhecida — aqui os quadrados somam.": {
-    "fr": "Vous avez soustrait les carrés. Cela sert à trouver une CATHÈTE quand l’hypoténuse est connue — ici les carrés s’additionnent.",
+    "fr": "Vous avez soustrait les carrés. Cela sert à trouver un CÔTÉ quand l’hypoténuse est connue — ici les carrés s’additionnent.",
     "en": "You subtracted the squares. That is for finding a LEG when the hypotenuse is known — here the squares add."
   },
   "Você supôs que há tantos nêutrons quanto prótons. Isso vale em alguns elementos leves e falha no resto — o enunciado dá o número de nêutrons.": {
@@ -23440,7 +23440,7 @@
     "en": "You used cosine. The VERTICAL component is the leg opposite the angle, and therefore uses sine."
   },
   "Você usou o cosseno. O cateto OPOSTO ao ângulo se relaciona pelo seno; o cosseno trata do cateto adjacente.": {
-    "fr": "Vous avez utilisé le cosinus. La cathète OPPOSÉE à l’angle se relie par le sinus ; le cosinus concerne la cathète adjacente.",
+    "fr": "Vous avez utilisé le cosinus. Le côté OPPOSÉ à l’angle se relie par le sinus ; le cosinus concerne le côté adjacent.",
     "en": "You used the cosine. The leg OPPOSITE the angle relates through the sine; the cosine deals with the adjacent leg."
   },
   "Você usou o diâmetro no lugar do raio. Com o diâmetro, a fórmula seria πd²/#.": {
@@ -23464,7 +23464,7 @@
     "en": "You used sine. The HORIZONTAL component is the leg adjacent to the angle, and therefore uses cosine."
   },
   "Você usou o seno. O cateto ADJACENTE ao ângulo se relaciona pelo cosseno; o seno trata do oposto.": {
-    "fr": "Vous avez utilisé le sinus. La cathète ADJACENTE à l’angle se relie par le cosinus ; le sinus concerne l’opposée.",
+    "fr": "Vous avez utilisé le sinus. Le côté ADJACENT à l’angle se relie par le cosinus ; le sinus concerne l’opposé.",
     "en": "You used the sine. The leg ADJACENT to the angle relates through the cosine; the sine deals with the opposite one."
   },
   "Você usou só a base maior. O trapézio usa a média das duas bases.": {
@@ -24216,7 +24216,7 @@
     "en": "r = √(x² + y²): add #² and #², then take the root."
   },
   "r é a hipotenusa do triângulo de catetos |x| e |y|.": {
-    "fr": "r est l’hypoténuse du triangle de cathètes |x| et |y|.",
+    "fr": "r est l’hypoténuse du triangle de côtés |x| et |y|.",
     "en": "r is the hypotenuse of the triangle with legs |x| and |y|."
   },
   "s = s₀ + v₀t + at²/# — o tempo entra AO QUADRADO no termo da aceleração.": {
@@ -24978,5 +24978,9 @@
   "⊂ liga um conjunto a outro; # é um elemento, não um conjunto. Para elemento o símbolo é ∈.": {
     "fr": "⊂ relie un ensemble à un autre ; # est un élément, pas un ensemble. Pour un élément, le symbole est ∈.",
     "en": "⊂ links a set to another set; # is an element, not a set. For an element the symbol is ∈."
+  },
+  "Com o ângulo no topo, o lado deitado é o OPOSTO e o que sobe é o ADJACENTE: a razão entre eles é a tangente.": {
+    "fr": "Avec l’angle en haut, le côté couché est l’OPPOSÉ et celui qui monte est l’ADJACENT : le rapport entre eux est la tangente.",
+    "en": "With the angle at the top, the lying side is the OPPOSITE one and the rising side is the ADJACENT one: the ratio between them is the tangent."
   }
 }

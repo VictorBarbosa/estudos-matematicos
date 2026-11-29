@@ -492,8 +492,21 @@ function ondeCadaLadoEsta(procurado: Papel, conhecido: Papel): string {
  * não do ângulo que serviu para construí-los.
  */
 function exercicioDoAngulo(nivel: Nivel, rng: Rng, cena: Cena): Exercicio<number> | null {
+  /*
+   * Quando o ângulo está no topo, os dois catetos trocam de papel.
+   *
+   * Medido do chão, o lado vertical está de frente para o ângulo e o
+   * horizontal encostado nele. Medido da parede — a escada bem junto dela, o
+   * cabo contra o mastro —, é o contrário: quem se opõe ao ângulo é o
+   * horizontal. A conta é a mesma tangente; o que muda é quem entra em cima e
+   * quem entra embaixo, e errar isso devolve o ângulo COMPLEMENTAR, que parece
+   * plausível e está errado.
+   */
+  const noTopo = anguloNoTopo(cena.referencia);
+  const ladoAdjacente: Lado = noTopo ? 'vertical' : 'horizontal';
+
   const anguloBase = anguloDaCena(rng, nivel === 'facil', cena.limites.angulo);
-  const intervalo = intervaloDoLado('horizontal', anguloBase, cena.limites);
+  const intervalo = intervaloDoLado(ladoAdjacente, anguloBase, cena.limites, noTopo);
   if (intervalo === null) {
     return null;
   }
@@ -506,6 +519,11 @@ function exercicioDoAngulo(nivel: Nivel, rng: Rng, cena: Cena): Exercicio<number
 
   const gabarito = (Math.atan(oposto / adjacente) * 180) / Math.PI;
 
+  // O enunciado nomeia os lados pela GEOMETRIA — o que sobe e o que deita —,
+  // não pelo papel que fazem na razão; o papel é o que o aluno tem de deduzir.
+  const medidaVertical = noTopo ? adjacente : oposto;
+  const medidaHorizontal = noTopo ? oposto : adjacente;
+
   const pessoa = pessoaDaCena(rng, cena);
   const referencia = cena.referenciaEscrita ?? REFERENCIA_ESCRITA[cena.referencia];
 
@@ -515,9 +533,9 @@ function exercicioDoAngulo(nivel: Nivel, rng: Rng, cena: Cena): Exercicio<number
       objeto: cena.inclinado.pt,
       referencia: referencia.pt,
       conhecido: comMaiuscula(cena.vertical.pt),
-      valor: oposto,
+      valor: medidaVertical,
       conhecido2: cena.horizontal.pt,
-      valor2: adjacente,
+      valor2: medidaHorizontal,
       unidade: cena.unidade.pt,
     },
     fr: {
@@ -525,9 +543,9 @@ function exercicioDoAngulo(nivel: Nivel, rng: Rng, cena: Cena): Exercicio<number
       objeto: cena.inclinado.fr,
       referencia: referencia.fr,
       conhecido: comMaiuscula(cena.vertical.fr),
-      valor: oposto,
+      valor: medidaVertical,
       conhecido2: cena.horizontal.fr,
-      valor2: adjacente,
+      valor2: medidaHorizontal,
       unidade: cena.unidade.fr,
     },
     en: {
@@ -535,9 +553,9 @@ function exercicioDoAngulo(nivel: Nivel, rng: Rng, cena: Cena): Exercicio<number
       objeto: cena.inclinado.en,
       referencia: referencia.en,
       conhecido: comMaiuscula(cena.vertical.en),
-      valor: oposto,
+      valor: medidaVertical,
       conhecido2: cena.horizontal.en,
-      valor2: adjacente,
+      valor2: medidaHorizontal,
       unidade: cena.unidade.en,
     },
   };
@@ -554,7 +572,7 @@ function exercicioDoAngulo(nivel: Nivel, rng: Rng, cena: Cena): Exercicio<number
   const razao = oposto / adjacente;
 
   return {
-    id: `cena-${cena.id}-angulo-${oposto}-${adjacente}-${rng.inteiro(0, 9999)}`,
+    id: `cena-${cena.id}-angulo-${medidaVertical}-${medidaHorizontal}-${rng.inteiro(0, 9999)}`,
     nivel,
     enunciado: texto.enunciado,
     traducoes: texto.traducoes,
@@ -565,7 +583,9 @@ function exercicioDoAngulo(nivel: Nivel, rng: Rng, cena: Cena): Exercicio<number
       resultado: gabarito,
       passos: [
         {
-          descricao: 'Oposto e adjacente juntos dão a tangente do ângulo.',
+          descricao: noTopo
+            ? 'Com o ângulo no topo, o lado deitado é o OPOSTO e o que sobe é o ADJACENTE: a razão entre eles é a tangente.'
+            : 'Oposto e adjacente juntos dão a tangente do ângulo.',
           tex: `\\tan \\theta = \\frac{${tex(oposto, 1)}}{${tex(adjacente, 1)}} = ${tex(razao, 4)}`,
         },
         {

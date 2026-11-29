@@ -92,20 +92,39 @@ describe('as cenas', () => {
   });
 
   /**
-   * A pergunta do ângulo ainda não sabe contar do topo.
+   * A pergunta do ângulo, contada do topo.
    *
-   * `exercicioDoAngulo` calcula `arctg(oposto/adjacente)` tomando o vertical
-   * como oposto — o que vale quando o ângulo está no chão. Numa cena medida
-   * pela parede a resposta sairia complementar, e nada acusaria: o enunciado
-   * estaria perfeito nas três línguas e o número, errado. Até a inversa saber
-   * do topo, as duas coisas não se misturam.
+   * Era uma proibição: `exercicioDoAngulo` tomava o vertical como oposto, o que
+   * só vale com o ângulo no chão, e numa cena medida pela parede a resposta
+   * sairia COMPLEMENTAR — enunciado perfeito nas três línguas e número errado.
+   * Hoje o motor troca os papéis, e o que o teste guarda é a troca: o gabarito
+   * tem de ser o arco-tangente do lado deitado sobre o que sobe.
    */
-  it('cena com o ângulo no topo não oferece a pergunta do ângulo', () => {
-    const erradas = CENAS.filter(
-      (cena) => anguloNoTopo(cena.referencia) && cena.formas.includes('angulo'),
-    ).map((cena) => cena.id);
+  it('nas cenas medidas pelo topo, o ângulo sai do deitado sobre o que sobe', () => {
+    const rng = criarRng(4242);
+    const doTopo = CENAS.filter((cena) => anguloNoTopo(cena.referencia));
+    expect(doTopo.length).toBeGreaterThan(0);
 
-    expect(erradas).toEqual([]);
+    const conferidos: string[] = [];
+
+    for (const cena of doTopo) {
+      for (let i = 0; i < 120; i++) {
+        const exercicio = exercicioDeCena('extremo', rng, [cena]);
+        if (exercicio === null || !exercicio.id.includes('-angulo-')) {
+          continue;
+        }
+
+        const [, vertical, horizontal] = /-angulo-([\d.]+)-([\d.]+)-/.exec(exercicio.id)!;
+        const esperado = (Math.atan(Number(horizontal) / Number(vertical)) * 180) / Math.PI;
+
+        expect(exercicio.gabarito, cena.id).toBeCloseTo(esperado, 9);
+        conferidos.push(cena.id);
+      }
+    }
+
+    // Se o motor parar de oferecer a pergunta nessas cenas, o teste acima
+    // passaria vazio — e é justamente o buraco que ele existe para fechar.
+    expect(new Set(conferidos).size).toBe(doTopo.length);
   });
 
   it('o ângulo sorteado fica sempre dentro da faixa da cena', () => {

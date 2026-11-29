@@ -1026,7 +1026,12 @@ export const CENAS: readonly Cena[] = [
     },
     unidade: { pt: 'metros', fr: 'mètres', en: 'metres' },
     referencia: 'parede',
-    formas: ['vertical-por-inclinado', 'horizontal-por-inclinado', 'horizontal-por-vertical'],
+    formas: [
+      'vertical-por-inclinado',
+      'horizontal-por-inclinado',
+      'horizontal-por-vertical',
+      'angulo',
+    ],
     profissoes: ['pedreiro', 'bombeira', 'eletricista', 'pintora'],
     limites: {
       vertical: [1.5, 9.5],
@@ -1052,7 +1057,12 @@ export const CENAS: readonly Cena[] = [
     unidade: { pt: 'metros', fr: 'mètres', en: 'metres' },
     referencia: 'parede',
     referenciaEscrita: { pt: 'o mastro', fr: 'le mât', en: 'the mast' },
-    formas: ['vertical-por-inclinado', 'horizontal-por-inclinado', 'horizontal-por-vertical'],
+    formas: [
+      'vertical-por-inclinado',
+      'horizontal-por-inclinado',
+      'horizontal-por-vertical',
+      'angulo',
+    ],
     profissoes: ['capita', 'marceneiro', 'estivador'],
     limites: {
       vertical: [4, 18],
