@@ -15,6 +15,7 @@ import { ControleParametro } from '@shared/components/controle-parametro/control
 import { Depurador } from '@shared/components/depurador/depurador';
 import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
 import { quadrosDeRiemann } from '@shared/components/depurador/construtores/riemann-quadros';
+import { linhasDeRiemann } from '@shared/components/depurador/construtores/linhas';
 import { Formula } from '@shared/components/formula/formula';
 import { MathPlot } from '@shared/components/math-plot/math-plot';
 import { CurvaPlot, RetanguloPlot } from '@shared/components/math-plot/models/math-plot.model';
@@ -95,14 +96,9 @@ export class SomaDeRiemann {
     ),
   );
 
-  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() => [
-    { texto: this.texto('pseudoLargura') },
-    { texto: this.texto('pseudoZera') },
-    { texto: this.texto('pseudoPara') },
-    { texto: this.texto('pseudoAmostra'), recuo: 1 },
-    { texto: this.texto('pseudoAcumula'), recuo: 1 },
-    { texto: this.texto('pseudoDevolve') },
-  ]);
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDeRiemann((chave) => this.i18n.t(chave)),
+  );
 
   private readonly estadoDoPasso = computed(() => this.quadros()[this.passo()]?.estado);
 

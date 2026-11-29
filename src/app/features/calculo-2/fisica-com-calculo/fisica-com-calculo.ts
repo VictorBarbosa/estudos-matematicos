@@ -12,11 +12,18 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-2/fisica-com-calculo/fisica-com-calculo.i18n.json';
 import { geradorFisicaComCalculo } from '@features/calculo-2/fisica-com-calculo/fisica-com-calculo.gerador';
 import { TEORIA_FISICA_COM_CALCULO } from '@features/calculo-2/fisica-com-calculo/fisica-com-calculo.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDaVarredura } from '@shared/components/depurador/construtores/linhas';
+import {
+  limitesIguais,
+  quadrosDaVarredura,
+} from '@shared/components/depurador/construtores/varredura-quadros';
 
 @Component({
   selector: 'app-fisica-com-calculo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './fisica-com-calculo.html',
   styleUrl: './fisica-com-calculo.scss',
 })
@@ -88,6 +95,32 @@ export class FisicaComCalculo {
     this.texto('comparacao', {
       ingenuo: this.formatar(this.ingenuo()),
       w: this.formatar(this.trabalho()),
+    }),
+  );
+
+  /** O passo a passo da área: o limite superior andando de a até b. */
+  protected readonly passo = signal(0);
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDaVarredura(this.forca(), this.a(), limitesIguais(this.a(), this.b(), 10), (valor) => this.formatar(valor)),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDaVarredura((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  protected readonly areasDoPasso = computed<readonly AreaPlot[]>(() => {
+    const estado = this.estadoDoPasso();
+    return estado === undefined ? [] : [{ fn: this.forca(), de: this.a(), ate: estado.ate, cor: 'acento' as const }];
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoVarredura', {
+      de: this.formatar(this.a()),
+      ate: this.formatar(this.estadoDoPasso()?.ate ?? this.a()),
+      area: this.formatar(this.estadoDoPasso()?.area ?? 0),
     }),
   );
 

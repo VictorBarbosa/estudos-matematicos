@@ -13,11 +13,18 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-2/integral-definida/integral-definida.i18n.json';
 import { geradorDefinida } from '@features/calculo-2/integral-definida/integral-definida.gerador';
 import { TEORIA_DEFINIDA } from '@features/calculo-2/integral-definida/integral-definida.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDaVarredura } from '@shared/components/depurador/construtores/linhas';
+import {
+  limitesIguais,
+  quadrosDaVarredura,
+} from '@shared/components/depurador/construtores/varredura-quadros';
 
 @Component({
   selector: 'app-integral-definida',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './integral-definida.html',
   styleUrl: './integral-definida.scss',
 })
@@ -89,6 +96,32 @@ export class IntegralDefinida {
       de: this.de(),
       ate: this.ate(),
       valor: this.formatar(this.comSinal()),
+    }),
+  );
+
+  /** O passo a passo da área: o limite superior andando de a até b. */
+  protected readonly passo = signal(0);
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDaVarredura(this.fn(), this.de(), limitesIguais(this.de(), this.ate(), 10), (valor) => this.formatar(valor)),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDaVarredura((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  protected readonly areasDoPasso = computed<readonly AreaPlot[]>(() => {
+    const estado = this.estadoDoPasso();
+    return estado === undefined ? [] : [{ fn: this.fn(), de: this.de(), ate: estado.ate, cor: 'acento' as const }];
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoVarredura', {
+      de: this.formatar(this.de()),
+      ate: this.formatar(this.estadoDoPasso()?.ate ?? this.de()),
+      area: this.formatar(this.estadoDoPasso()?.area ?? 0),
     }),
   );
 

@@ -19,11 +19,18 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-2/integrais-improprias/integrais-improprias.i18n.json';
 import { geradorIntegraisImproprias } from '@features/calculo-2/integrais-improprias/integrais-improprias.gerador';
 import { TEORIA_IMPROPRIAS } from '@features/calculo-2/integrais-improprias/integrais-improprias.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDaVarredura } from '@shared/components/depurador/construtores/linhas';
+import {
+  limitesQueDobram,
+  quadrosDaVarredura,
+} from '@shared/components/depurador/construtores/varredura-quadros';
 
 @Component({
   selector: 'app-integrais-improprias',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './integrais-improprias.html',
   styleUrl: './integrais-improprias.scss',
 })
@@ -112,6 +119,50 @@ export class IntegraisImproprias {
 
   protected readonly descricaoGrafico = computed(() =>
     this.texto('descricaoGrafico', { expoente: this.expoenteEscrito() }),
+  );
+
+  /**
+   * O passo a passo da integral imprópria.
+   *
+   * Aqui o limite superior DOBRA a cada volta, em vez de andar em passos
+   * iguais: é a única forma de ver, em poucas paradas, a diferença entre uma
+   * área que se acomoda num número e outra que não para de crescer.
+   */
+  protected readonly passo = signal(0);
+
+  private readonly fnDoLaco = computed<(x: number) => number>(() => {
+    const p = this.p();
+    return (x) => (x > 0 ? x ** -p : 0);
+  });
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDaVarredura(
+      this.fnDoLaco(),
+      this.borda(),
+      limitesQueDobram(this.borda() * 2, 7),
+      (valor) => this.formatar(valor),
+    ),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDaVarredura((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  protected readonly areasDoPasso = computed<readonly AreaPlot[]>(() => {
+    const estado = this.estadoDoPasso();
+    return estado === undefined
+      ? []
+      : [{ fn: this.fnDoLaco(), de: this.borda(), ate: estado.ate, cor: 'acento' as const }];
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoVarredura', {
+      de: this.formatar(this.borda()),
+      ate: this.formatar(this.estadoDoPasso()?.ate ?? this.borda()),
+      area: this.formatar(this.estadoDoPasso()?.area ?? 0),
+    }),
   );
 
   constructor() {

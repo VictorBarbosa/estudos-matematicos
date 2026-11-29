@@ -17,13 +17,20 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-2/aplicacoes-da-integral/aplicacoes-da-integral.i18n.json';
 import { geradorAplicacoesIntegral } from '@features/calculo-2/aplicacoes-da-integral/aplicacoes-da-integral.gerador';
 import { TEORIA_APLICACOES_INTEGRAL } from '@features/calculo-2/aplicacoes-da-integral/aplicacoes-da-integral.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDaVarredura } from '@shared/components/depurador/construtores/linhas';
+import {
+  limitesIguais,
+  quadrosDaVarredura,
+} from '@shared/components/depurador/construtores/varredura-quadros';
 
 type Aplicacao = 'area' | 'volume' | 'comprimento';
 
 @Component({
   selector: 'app-aplicacoes-da-integral',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './aplicacoes-da-integral.html',
   styleUrl: './aplicacoes-da-integral.scss',
 })
@@ -137,6 +144,54 @@ export class AplicacoesDaIntegral {
     const chave = this.aplicacoes.find((a) => a.valor === this.aplicacao())!.rotulo;
     return this.texto('descricaoGrafico', { aplicacao: this.texto(chave) });
   });
+
+  /**
+   * O passo a passo da aplicação escolhida.
+   *
+   * Na área entre curvas o que se acumula é a DIFERENÇA das duas; no volume e
+   * no comprimento, a própria função. Por isso o laço pergunta o modo antes de
+   * dizer o que está somando.
+   */
+  protected readonly passo = signal(0);
+
+  private readonly fnDoLaco = computed<(x: number) => number>(() => {
+    const reta = this.reta();
+    return this.aplicacao() === 'area' ? (x) => reta(x) - this.parabola(x) : reta;
+  });
+
+  private readonly fimDoLaco = computed(() =>
+    this.aplicacao() === 'area' ? this.intersecao() : this.ate(),
+  );
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDaVarredura(
+      this.fnDoLaco(),
+      0,
+      limitesIguais(0, this.fimDoLaco(), 10),
+      (valor) => this.formatar(valor),
+    ),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDaVarredura((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  protected readonly areasDoPasso = computed<readonly AreaPlot[]>(() => {
+    const estado = this.estadoDoPasso();
+    return estado === undefined
+      ? []
+      : [{ fn: this.fnDoLaco(), de: 0, ate: estado.ate, cor: 'acento' as const }];
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoVarredura', {
+      de: this.formatar(0),
+      ate: this.formatar(this.estadoDoPasso()?.ate ?? 0),
+      area: this.formatar(this.estadoDoPasso()?.area ?? 0),
+    }),
+  );
 
   constructor() {
     inject(TeoriaService).registrar(TEORIA_APLICACOES_INTEGRAL);

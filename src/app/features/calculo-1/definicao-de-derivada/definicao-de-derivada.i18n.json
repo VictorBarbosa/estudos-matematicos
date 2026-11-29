@@ -64,31 +64,6 @@
     "fr": "x + h",
     "en": "x + h"
   },
-  "pseudoEncolhe": {
-    "pt": "h ← h / 2",
-    "fr": "h ← h / 2",
-    "en": "h ← h / 2"
-  },
-  "pseudoEnquanto": {
-    "pt": "enquanto h > 0:",
-    "fr": "tant que h > 0 :",
-    "en": "while h > 0:"
-  },
-  "pseudoInclinacao": {
-    "pt": "m ← (f(x+h) − f(x))/h",
-    "fr": "m ← (f(x+h) − f(x))/h",
-    "en": "m ← (f(x+h) − f(x))/h"
-  },
-  "pseudoInicia": {
-    "pt": "h ← h₀",
-    "fr": "h ← h₀",
-    "en": "h ← h₀"
-  },
-  "pseudoTende": {
-    "pt": "m → f′(x)",
-    "fr": "m → f′(x)",
-    "en": "m → f′(x)"
-  },
   "reduzaOH": {
     "pt": "Reduza o h e observe: os dois pontos se juntam, e a secante gira até coincidir com a tangente tracejada. A derivada é exatamente o valor para o qual essa inclinação converge — nunca o valor em h = 0, que daria 0/0.",
     "fr": "Réduisez h et observez : les deux points se rejoignent, et la sécante pivote jusqu’à coïncider avec la tangente en pointillé. La dérivée est exactement la valeur vers laquelle cette pente converge — jamais la valeur en h = 0, qui donnerait 0/0.",

@@ -8,6 +8,7 @@ import { ControleParametro } from '@shared/components/controle-parametro/control
 import { Depurador } from '@shared/components/depurador/depurador';
 import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
 import { quadrosDaSecante } from '@shared/components/depurador/construtores/secante-quadros';
+import { linhasDaSecante } from '@shared/components/depurador/construtores/linhas';
 import { Formula } from '@shared/components/formula/formula';
 import { MathPlot } from '@shared/components/math-plot/math-plot';
 import { CurvaPlot, PontoPlot } from '@shared/components/math-plot/models/math-plot.model';
@@ -107,13 +108,9 @@ export class DefinicaoDeDerivada {
     quadrosDaSecante(this.fn, this.ponto(), H_INICIAL, VOLTAS, (valor) => this.formatar(valor)),
   );
 
-  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() => [
-    { texto: this.texto('pseudoInicia') },
-    { texto: this.texto('pseudoEnquanto') },
-    { texto: this.texto('pseudoInclinacao'), recuo: 1 },
-    { texto: this.texto('pseudoEncolhe'), recuo: 1 },
-    { texto: this.texto('pseudoTende') },
-  ]);
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDaSecante((chave) => this.i18n.t(chave)),
+  );
 
   private readonly estadoDoPasso = computed(
     () => this.quadros()[this.passo()]?.estado ?? { x0: this.ponto(), h: H_INICIAL, m: 0 },

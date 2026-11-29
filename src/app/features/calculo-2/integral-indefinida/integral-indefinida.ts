@@ -14,6 +14,10 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-2/integral-indefinida/integral-indefinida.i18n.json';
 import { geradorIndefinida } from '@features/calculo-2/integral-indefinida/integral-indefinida.gerador';
 import { TEORIA_INDEFINIDA } from '@features/calculo-2/integral-indefinida/integral-indefinida.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDeTermos } from '@shared/components/depurador/construtores/linhas';
+import { quadrosDeTermos } from '@shared/components/depurador/construtores/termos-quadros';
 
 @Component({
   selector: 'app-integral-indefinida',
@@ -22,6 +26,7 @@ import { TEORIA_INDEFINIDA } from '@features/calculo-2/integral-indefinida/integ
     AreaTreino,
     ConceitosTopico,
     ControleParametro,
+    Depurador,
     Formula,
     MathPlot,
     PassoAPasso,
@@ -105,6 +110,44 @@ export class IntegralIndefinida {
   protected readonly dominio = computed(() => ({ xMin: -3, xMax: 3 }));
 
   protected readonly descricaoGrafico = computed(() => this.texto('descricaoGrafico'));
+
+  /** O passo a passo da primitiva: um termo do integrando de cada vez. */
+  protected readonly passo = signal(0);
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDeTermos(this.integrando(), 'integrar', (valor) => this.formatar(valor)),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDeTermos((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  /** O integrando e a primitiva montada até aqui, lado a lado. */
+  protected readonly curvasDoPasso = computed<readonly CurvaPlot[]>(() => {
+    const parcial = this.estadoDoPasso()?.parcial;
+    const integrando = this.integrando();
+
+    return [
+      { fn: (x: number) => integrando.avaliar(x), cor: 'serie-1', rotulo: 'f(x)' },
+      ...(parcial === undefined || parcial.ehNulo
+        ? []
+        : [
+            {
+              fn: (x: number) => parcial.avaliar(x),
+              cor: 'acento' as const,
+              rotulo: 'F(x)',
+            },
+          ]),
+    ];
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoTermos', {
+      parcial: this.estadoDoPasso()?.parcial.toString() ?? '0',
+    }),
+  );
 
   constructor() {
     inject(TeoriaService).registrar(TEORIA_INDEFINIDA);

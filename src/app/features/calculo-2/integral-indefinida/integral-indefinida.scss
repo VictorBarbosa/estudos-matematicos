@@ -10,3 +10,9 @@ section > .observacao {
   color: var(--acerto);
   font-weight: 500;
 }
+
+.passo-ao-vivo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}

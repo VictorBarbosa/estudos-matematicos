@@ -109,36 +109,6 @@
     "fr": "Pourquoi le choix de la hauteur importe moins qu'il n'y paraît",
     "en": "Why the choice of height matters less than it seems"
   },
-  "pseudoAcumula": {
-    "pt": "S ← S + yᵢ · Δx",
-    "fr": "S ← S + yᵢ · Δx",
-    "en": "S ← S + yᵢ · Δx"
-  },
-  "pseudoAmostra": {
-    "pt": "yᵢ ← f(xᵢ)",
-    "fr": "yᵢ ← f(xᵢ)",
-    "en": "yᵢ ← f(xᵢ)"
-  },
-  "pseudoDevolve": {
-    "pt": "devolve S",
-    "fr": "renvoyer S",
-    "en": "return S"
-  },
-  "pseudoLargura": {
-    "pt": "Δx ← (b − a) / n",
-    "fr": "Δx ← (b − a) / n",
-    "en": "Δx ← (b − a) / n"
-  },
-  "pseudoPara": {
-    "pt": "para i de 1 até n:",
-    "fr": "pour i de 1 à n :",
-    "en": "for i from 1 to n:"
-  },
-  "pseudoZera": {
-    "pt": "S ← 0",
-    "fr": "S ← 0",
-    "en": "S ← 0"
-  },
   "retangulosDoPasso": {
     "pt": "Retângulos no passo a passo",
     "fr": "Rectangles du pas à pas",
