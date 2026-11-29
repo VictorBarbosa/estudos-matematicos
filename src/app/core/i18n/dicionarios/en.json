@@ -780,6 +780,23 @@
       }
     }
   },
+  "depurador": {
+    "anterior": "Previous frame",
+    "executar": "Run",
+    "irAoFim": "Go to the end",
+    "lenta": "Slow",
+    "movimentoReduzido": "Your system asks for less motion: use the step buttons.",
+    "normal": "Normal",
+    "pausar": "Pause",
+    "posicao": "Step {atual} of {total}",
+    "proximo": "Next frame",
+    "pseudocodigo": "The loop, line by line",
+    "rapida": "Fast",
+    "reiniciar": "Back to the start",
+    "teclas": "Space runs or pauses; ← and → move one frame; Home and End jump to the ends.",
+    "variaveis": "Variables right now",
+    "velocidade": "Speed"
+  },
   "etapa": {
     "aSeguir": "Up next: {titulo}",
     "agora": "Now: {acertos}/{alvo} correct",

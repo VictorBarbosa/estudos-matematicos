@@ -47,6 +47,25 @@
       <p class="observacao">{{ texto('reduzaOH') }}</p>
     </section>
 
+    <section class="passo-ao-vivo">
+      <app-depurador
+        [quadros]="quadros()"
+        [linhas]="linhasDoLaco()"
+        [rotulo]="texto('rotuloDepurador')"
+        [(indice)]="passo"
+      >
+        <app-math-plot
+          palco
+          [dominio]="dominio()"
+          [curvas]="curvasDoPasso()"
+          [pontos]="pontosDoPasso()"
+          [descricao]="descricaoDoPasso()"
+          [altura]="320"
+        />
+      </app-depurador>
+      <p class="observacao">{{ texto('lacoSemFim') }}</p>
+    </section>
+
     <section>
       <h2>{{ i18n.t('explorar.passoAPasso') }}</h2>
       <app-passo-a-passo [passos]="analise().passos" />

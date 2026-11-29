@@ -109,6 +109,18 @@ import t_optica from '@features/ondas-e-fisica-moderna/optica/optica.i18n.json';
 import t_nocao_intuitiva_de_limite from '@features/pre-calculo/nocao-intuitiva-de-limite/nocao-intuitiva-de-limite.i18n.json';
 import t_vizinhancas_e_infinito from '@features/pre-calculo/vizinhancas-e-infinito/vizinhancas-e-infinito.i18n.json';
 import t_prova from '@features/prova/prova.i18n.json';
+import t_atomos_isotopos_ions from '@features/quimica/atomos-isotopos-ions/atomos-isotopos-ions.i18n.json';
+import t_composicao_e_formula from '@features/quimica/composicao-e-formula/composicao-e-formula.i18n.json';
+import t_equacoes_e_balanceamento from '@features/quimica/equacoes-e-balanceamento/equacoes-e-balanceamento.i18n.json';
+import t_estequiometria from '@features/quimica/estequiometria/estequiometria.i18n.json';
+import t_estrutura_eletronica from '@features/quimica/estrutura-eletronica/estrutura-eletronica.i18n.json';
+import t_formulas_e_nomenclatura from '@features/quimica/formulas-e-nomenclatura/formulas-e-nomenclatura.i18n.json';
+import t_gases_ideais from '@features/quimica/gases-ideais/gases-ideais.i18n.json';
+import t_limitante_e_rendimento from '@features/quimica/limitante-e-rendimento/limitante-e-rendimento.i18n.json';
+import t_mol_e_massa_molar from '@features/quimica/mol-e-massa-molar/mol-e-massa-molar.i18n.json';
+import t_solucoes_e_concentracao from '@features/quimica/solucoes-e-concentracao/solucoes-e-concentracao.i18n.json';
+import t_tabela_e_ligacao from '@features/quimica/tabela-e-ligacao/tabela-e-ligacao.i18n.json';
+import t_surpresa from '@features/surpresa/surpresa.i18n.json';
 import t_circulo_trigonometrico from '@features/trigonometria/circulo-trigonometrico/circulo-trigonometrico.i18n.json';
 import t_equacoes_trigonometricas from '@features/trigonometria/equacoes-trigonometricas/equacoes-trigonometricas.i18n.json';
 import t_funcoes_trigonometricas from '@features/trigonometria/funcoes-trigonometricas/funcoes-trigonometricas.i18n.json';
@@ -116,6 +128,7 @@ import t_identidades_trigonometricas from '@features/trigonometria/identidades-t
 import t_lei_senos_cossenos from '@features/trigonometria/lei-senos-cossenos/lei-senos-cossenos.i18n.json';
 import t_seno_cosseno_tangente from '@features/trigonometria/seno-cosseno-tangente/seno-cosseno-tangente.i18n.json';
 import t_triangulo_retangulo from '@features/trigonometria/triangulo-retangulo/triangulo-retangulo.i18n.json';
+import t_autovalores_e_autovetores from '@features/vetores-matrizes/autovalores-e-autovetores/autovalores-e-autovetores.i18n.json';
 import t_escalonamento_e_inversa from '@features/vetores-matrizes/escalonamento-e-inversa/escalonamento-e-inversa.i18n.json';
 import t_matrizes_determinantes from '@features/vetores-matrizes/matrizes-determinantes/matrizes-determinantes.i18n.json';
 import t_numeros_complexos from '@features/vetores-matrizes/numeros-complexos/numeros-complexos.i18n.json';
@@ -231,6 +244,18 @@ export const TODOS_OS_TEXTOS: ReadonlyMap<string, TabelaDeTextos> = new Map([
   ['nocao-intuitiva-de-limite', t_nocao_intuitiva_de_limite as TabelaDeTextos],
   ['vizinhancas-e-infinito', t_vizinhancas_e_infinito as TabelaDeTextos],
   ['prova', t_prova as TabelaDeTextos],
+  ['atomos-isotopos-ions', t_atomos_isotopos_ions as TabelaDeTextos],
+  ['composicao-e-formula', t_composicao_e_formula as TabelaDeTextos],
+  ['equacoes-e-balanceamento', t_equacoes_e_balanceamento as TabelaDeTextos],
+  ['estequiometria', t_estequiometria as TabelaDeTextos],
+  ['estrutura-eletronica', t_estrutura_eletronica as TabelaDeTextos],
+  ['formulas-e-nomenclatura', t_formulas_e_nomenclatura as TabelaDeTextos],
+  ['gases-ideais', t_gases_ideais as TabelaDeTextos],
+  ['limitante-e-rendimento', t_limitante_e_rendimento as TabelaDeTextos],
+  ['mol-e-massa-molar', t_mol_e_massa_molar as TabelaDeTextos],
+  ['solucoes-e-concentracao', t_solucoes_e_concentracao as TabelaDeTextos],
+  ['tabela-e-ligacao', t_tabela_e_ligacao as TabelaDeTextos],
+  ['surpresa', t_surpresa as TabelaDeTextos],
   ['circulo-trigonometrico', t_circulo_trigonometrico as TabelaDeTextos],
   ['equacoes-trigonometricas', t_equacoes_trigonometricas as TabelaDeTextos],
   ['funcoes-trigonometricas', t_funcoes_trigonometricas as TabelaDeTextos],
@@ -238,6 +263,7 @@ export const TODOS_OS_TEXTOS: ReadonlyMap<string, TabelaDeTextos> = new Map([
   ['lei-senos-cossenos', t_lei_senos_cossenos as TabelaDeTextos],
   ['seno-cosseno-tangente', t_seno_cosseno_tangente as TabelaDeTextos],
   ['triangulo-retangulo', t_triangulo_retangulo as TabelaDeTextos],
+  ['autovalores-e-autovetores', t_autovalores_e_autovetores as TabelaDeTextos],
   ['escalonamento-e-inversa', t_escalonamento_e_inversa as TabelaDeTextos],
   ['matrizes-determinantes', t_matrizes_determinantes as TabelaDeTextos],
   ['numeros-complexos', t_numeros_complexos as TabelaDeTextos],

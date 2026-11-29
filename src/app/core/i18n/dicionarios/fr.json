@@ -780,6 +780,23 @@
       }
     }
   },
+  "depurador": {
+    "anterior": "Image précédente",
+    "executar": "Exécuter",
+    "irAoFim": "Aller à la fin",
+    "lenta": "Lente",
+    "movimentoReduzido": "Votre système demande moins de mouvement : utilisez les boutons pas à pas.",
+    "normal": "Normale",
+    "pausar": "Pause",
+    "posicao": "Étape {atual} sur {total}",
+    "proximo": "Image suivante",
+    "pseudocodigo": "La boucle, ligne par ligne",
+    "rapida": "Rapide",
+    "reiniciar": "Revenir au début",
+    "teclas": "Espace exécute ou met en pause ; ← et → avancent d'une image ; Home et End vont aux extrémités.",
+    "variaveis": "Variables à cet instant",
+    "velocidade": "Vitesse"
+  },
   "etapa": {
     "aSeguir": "Ensuite : {titulo}",
     "agora": "Maintenant : {acertos}/{alvo} bonnes réponses",

@@ -64,6 +64,58 @@
       <p class="observacao">{{ texto('aumenteONumero') }}</p>
     </section>
 
+    <section class="passo-ao-vivo">
+      <app-controle-parametro
+        [(valor)]="nDoPasso"
+        [rotulo]="texto('retangulosDoPasso')"
+        [min]="2"
+        [max]="maximoNoPasso"
+      />
+
+      <app-depurador
+        [quadros]="quadros()"
+        [linhas]="linhasDoLaco()"
+        [rotulo]="texto('rotuloDepurador')"
+        [(indice)]="passo"
+      >
+        <app-math-plot
+          palco
+          [dominio]="dominio()"
+          [curvas]="curvas()"
+          [retangulos]="retangulosDoPasso()"
+          [descricao]="descricaoDoPasso()"
+          [altura]="320"
+        />
+      </app-depurador>
+
+      @if (tipo() === 'trapezio') {
+        <p class="observacao">{{ texto('notaTrapezio') }}</p>
+      }
+    </section>
+
+    <section class="painel">
+      <h2>{{ texto('convergencia') }}</h2>
+      <table class="convergencia">
+        <thead>
+          <tr>
+            <th scope="col">n</th>
+            <th scope="col">{{ texto('somaAproximada') }}</th>
+            <th scope="col">{{ texto('erro') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (linha of convergencia(); track linha.n) {
+            <tr>
+              <th scope="row">{{ linha.n }}</th>
+              <td>{{ formatar(linha.soma) }}</td>
+              <td>{{ formatar(linha.erro) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <p class="observacao">{{ texto('compareOErro') }}</p>
+    </section>
+
     <section>
       <h2>{{ i18n.t('explorar.passoAPasso') }}</h2>
       <app-passo-a-passo [passos]="analise().passos" />

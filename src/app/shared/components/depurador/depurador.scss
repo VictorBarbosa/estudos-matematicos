@@ -1,0 +1,212 @@
+:host {
+  display: block;
+}
+
+.depurador {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  background: var(--superficie-2);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-lg);
+
+  &:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+  }
+}
+
+.cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  flex-wrap: wrap;
+
+  h3 {
+    margin: 0;
+    font-size: var(--texto-md);
+  }
+}
+
+.posicao {
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.execucao {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) 1fr;
+  gap: var(--esp-4);
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pseudo {
+  list-style: none;
+  margin: 0;
+  padding: var(--esp-3);
+  background: var(--superficie);
+  border-radius: var(--raio-md);
+  font-family: var(--fonte-mono, ui-monospace, monospace);
+  font-size: var(--texto-sm);
+  line-height: 1.9;
+  overflow-x: auto;
+}
+
+.linha {
+  padding: 0 var(--esp-2);
+  border-left: 3px solid transparent;
+  white-space: nowrap;
+  color: var(--texto-suave);
+
+  &[data-recuo='1'] {
+    padding-left: var(--esp-5);
+  }
+
+  &[data-recuo='2'] {
+    padding-left: var(--esp-7);
+  }
+
+  /* O destaque não é só cor: a barra e o peso também mudam. */
+  &.ativa {
+    border-left-color: var(--acento);
+    background: var(--acento-suave);
+    color: var(--texto);
+    font-weight: 700;
+  }
+}
+
+.palco {
+  min-width: 0;
+}
+
+.variaveis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin: 0;
+}
+
+.variavel {
+  display: flex;
+  align-items: baseline;
+  gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-3);
+  background: var(--superficie);
+  border: 1px solid transparent;
+  border-radius: var(--raio-md);
+
+  dt {
+    font-family: var(--fonte-mono, ui-monospace, monospace);
+    font-size: var(--texto-sm);
+    color: var(--texto-suave);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &.mudou {
+    border-color: var(--acento);
+    background: var(--acento-suave);
+
+    dd {
+      color: var(--acento);
+    }
+  }
+}
+
+.acumulador {
+  overflow-x: auto;
+}
+
+.transporte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-3);
+  min-height: 2.5rem;
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-md);
+  cursor: pointer;
+  font-size: var(--texto-sm);
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  &:not(:disabled):hover {
+    border-color: var(--acento);
+  }
+
+  /* Quem pede menos movimento usa o passo a passo: ele vem destacado. */
+  &.destaque {
+    border-color: var(--acento);
+    color: var(--acento);
+    font-weight: 700;
+  }
+
+  &.principal.tocando {
+    background: var(--acento-suave);
+    color: var(--acento);
+  }
+}
+
+.ritmos {
+  display: inline-flex;
+  margin-left: auto;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pill);
+  overflow: hidden;
+}
+
+.ritmo {
+  padding: var(--esp-2) var(--esp-3);
+  background: var(--superficie);
+  color: var(--texto-suave);
+  border: 0;
+  cursor: pointer;
+  font-size: var(--texto-xs);
+
+  &.ativo {
+    background: var(--acento-suave);
+    color: var(--acento);
+    font-weight: 700;
+  }
+}
+
+.aviso,
+.teclas {
+  margin: 0;
+  font-size: var(--texto-xs);
+  color: var(--texto-suave);
+}
+
+/* Lida por leitor de tela; na tela ela repetiria o painel de variáveis. */
+.narracao {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

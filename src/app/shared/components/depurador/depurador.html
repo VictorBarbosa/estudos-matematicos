@@ -1,0 +1,124 @@
+<section
+  class="depurador"
+  role="group"
+  tabindex="0"
+  [attr.aria-label]="rotulo()"
+  aria-keyshortcuts="Space ArrowRight ArrowLeft Home End"
+  (keydown)="aoTeclar($event)"
+>
+  <header class="cabecalho">
+    <h3>{{ rotulo() }}</h3>
+    <p class="posicao">
+      {{ i18n.t('depurador.posicao', { atual: indice() + 1, total: total() }) }}
+    </p>
+  </header>
+
+  <div class="execucao">
+    <ol class="pseudo" [attr.aria-label]="i18n.t('depurador.pseudocodigo')">
+      @for (linha of linhas(); track $index) {
+        <li
+          class="linha"
+          [class.ativa]="$index === quadro()?.linha"
+          [attr.aria-current]="$index === quadro()?.linha ? 'step' : null"
+          [attr.data-recuo]="linha.recuo ?? 0"
+        >
+          {{ linha.texto }}
+        </li>
+      }
+    </ol>
+
+    <div class="palco">
+      <ng-content select="[palco]" />
+    </div>
+  </div>
+
+  @if (quadro(); as atual) {
+    <dl class="variaveis" [attr.aria-label]="i18n.t('depurador.variaveis')">
+      @for (variavel of atual.variaveis; track variavel.nome) {
+        <div class="variavel" [class.mudou]="variavel.mudou">
+          <dt>{{ variavel.nome }}</dt>
+          <dd>{{ variavel.valor }}</dd>
+        </div>
+      }
+    </dl>
+
+    @if (atual.tex; as tex) {
+      <div class="acumulador">
+        <app-formula [tex]="tex" [bloco]="true" />
+      </div>
+    }
+  }
+
+  <div class="transporte">
+    <button
+      type="button"
+      class="botao"
+      [disabled]="indice() === 0"
+      [attr.aria-label]="i18n.t('depurador.reiniciar')"
+      (click)="irPara(0)"
+    >
+      ⏮
+    </button>
+    <button
+      type="button"
+      class="botao"
+      [disabled]="indice() === 0"
+      [attr.aria-label]="i18n.t('depurador.anterior')"
+      (click)="andar(-1)"
+    >
+      ◀
+    </button>
+    <button
+      type="button"
+      class="botao principal"
+      [class.tocando]="rodando()"
+      [attr.aria-label]="rodando() ? i18n.t('depurador.pausar') : i18n.t('depurador.executar')"
+      [attr.aria-pressed]="rodando()"
+      (click)="alternar()"
+    >
+      {{ rodando() ? '❚❚' : '▶' }}
+      <span class="texto">{{
+        rodando() ? i18n.t('depurador.pausar') : i18n.t('depurador.executar')
+      }}</span>
+    </button>
+    <button
+      type="button"
+      class="botao destaque"
+      [disabled]="noFim()"
+      [attr.aria-label]="i18n.t('depurador.proximo')"
+      (click)="andar(1)"
+    >
+      ▶❚
+    </button>
+    <button
+      type="button"
+      class="botao"
+      [disabled]="noFim()"
+      [attr.aria-label]="i18n.t('depurador.irAoFim')"
+      (click)="irPara(total() - 1)"
+    >
+      ⏭
+    </button>
+
+    <div class="ritmos" role="group" [attr.aria-label]="i18n.t('depurador.velocidade')">
+      @for (opcao of ritmos; track opcao) {
+        <button
+          type="button"
+          class="ritmo"
+          [class.ativo]="ritmoAtual() === opcao"
+          [attr.aria-pressed]="ritmoAtual() === opcao"
+          (click)="definirRitmo(opcao)"
+        >
+          {{ i18n.t('depurador.' + opcao) }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (reduzido()) {
+    <p class="aviso">{{ i18n.t('depurador.movimentoReduzido') }}</p>
+  }
+
+  <p class="narracao" aria-live="polite">{{ narracao() }}</p>
+  <p class="teclas">{{ i18n.t('depurador.teclas') }}</p>
+</section>

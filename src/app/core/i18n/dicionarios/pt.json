@@ -780,6 +780,23 @@
       }
     }
   },
+  "depurador": {
+    "anterior": "Quadro anterior",
+    "executar": "Executar",
+    "irAoFim": "Ir ao fim",
+    "lenta": "Lenta",
+    "movimentoReduzido": "Seu sistema pede menos movimento: use os botões de passo.",
+    "normal": "Normal",
+    "pausar": "Pausar",
+    "posicao": "Passo {atual} de {total}",
+    "proximo": "Próximo quadro",
+    "pseudocodigo": "O laço, linha a linha",
+    "rapida": "Rápida",
+    "reiniciar": "Voltar ao início",
+    "teclas": "Espaço executa ou pausa; ← e → andam um quadro; Home e End vão às pontas.",
+    "variaveis": "Variáveis neste instante",
+    "velocidade": "Velocidade"
+  },
   "etapa": {
     "aSeguir": "A seguir: {titulo}",
     "agora": "Agora: {acertos}/{alvo} acertos",
