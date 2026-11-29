@@ -228,3 +228,44 @@ describe('o laço fecha com o indicador da própria tela', () => {
     expect(Number(doLaco.replace(',', '.'))).toBeCloseTo(daTela, 1);
   });
 });
+
+/**
+ * A curva da área acumulada tem de NASCER, e não estar pronta desde o começo.
+ *
+ * É o coração do Teorema Fundamental: a curva de cima não é um dado, é o rastro
+ * que a área de baixo vai deixando. Desenhá-la inteira desde o primeiro quadro
+ * esconde justamente o que ela existe para mostrar — e nada no compilador
+ * notaria a diferença, porque as duas versões desenham uma curva.
+ */
+describe('a integral demonstrada no gráfico', () => {
+  it('a curva da área só existe até onde a varredura chegou', async () => {
+    const fixture = await montar(TeoremaFundamental);
+    const instancia = fixture.componentInstance as unknown as {
+      curvasDoPasso: () => readonly { fn: (x: number) => number }[];
+    };
+
+    const noComeco = instancia.curvasDoPasso()[1]!;
+    expect(Number.isNaN(noComeco.fn(4))).toBe(true);
+
+    teclar(fixture, 'End');
+    const noFim = instancia.curvasDoPasso()[1]!;
+    expect(Number.isNaN(noFim.fn(4))).toBe(false);
+    expect(noFim.fn(4)).toBeGreaterThan(0);
+  });
+
+  it('o ponto que o teorema liga acompanha a varredura', async () => {
+    const fixture = await montar(TeoremaFundamental);
+    const instancia = fixture.componentInstance as unknown as {
+      pontosDoPasso: () => readonly { x: number; y: number }[];
+    };
+
+    const antes = instancia.pontosDoPasso();
+    teclar(fixture, 'End');
+    const depois = instancia.pontosDoPasso();
+
+    // Dois pontos no mesmo x: a altura embaixo, a área em cima.
+    expect(depois.length).toBe(2);
+    expect(depois[0]!.x).toBe(depois[1]!.x);
+    expect(depois[0]!.x).toBeGreaterThan(antes[0]!.x);
+  });
+});

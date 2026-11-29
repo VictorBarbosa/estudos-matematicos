@@ -799,6 +799,7 @@
     "contornoCompara": "comparez C à l’intégrale double",
     "contornoPara": "pour chaque côté du contour :",
     "contornoZera": "C ← 0",
+    "curvaDaArea": "A(x) — l’aire accumulée",
     "deQueLado": "De quel côté arriver",
     "descricaoAproximacao": "Avec x à {x}, la fonction vaut {y} ; la distance au point est {d}.",
     "descricaoCamadas": "Couches déjà dérivées : {feitas} sur {total}.",

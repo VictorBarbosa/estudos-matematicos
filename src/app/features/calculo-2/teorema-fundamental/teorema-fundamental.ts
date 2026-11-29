@@ -117,6 +117,42 @@ export class TeoremaFundamental {
 
   private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
 
+  /**
+   * A curva da área acumulada NASCENDO, em vez de já desenhada.
+   *
+   * É o coração do teorema, e desenhá-la inteira desde o começo o esconde: a
+   * curva de cima não é um dado, é o rastro que a área de baixo vai deixando.
+   * Devolver `NaN` adiante do ponto da varredura faz o `math-plot` cortar o
+   * traço ali — a mesma mecânica que ele já usa para assíntotas.
+   */
+  protected readonly curvasDoPasso = computed<readonly CurvaPlot[]>(() => {
+    const f = this.funcao();
+    const area = this.acumulada();
+    const ate = this.estadoDoPasso()?.ate ?? 0;
+
+    return [
+      { fn: (t: number) => f.avaliar(t), cor: 'serie-1' as const, rotulo: 'f(x)' },
+      {
+        fn: (t: number) => (t <= ate ? area.avaliar(t) : Number.NaN),
+        cor: 'acento' as const,
+        rotulo: this.texto('areaAcumuladaCurva'),
+      },
+    ];
+  });
+
+  /** Os dois pontos que o teorema liga: a altura embaixo e a área em cima. */
+  protected readonly pontosDoPasso = computed<readonly PontoPlot[]>(() => {
+    const estado = this.estadoDoPasso();
+    if (estado === undefined) {
+      return [];
+    }
+
+    return [
+      { x: estado.ate, y: estado.area, rotulo: 'A(x)', cor: 'acento' as const },
+      { x: estado.ate, y: estado.altura, rotulo: 'f(x)', cor: 'serie-1' as const },
+    ];
+  });
+
   protected readonly areasDoPasso = computed<readonly AreaPlot[]>(() => {
     const estado = this.estadoDoPasso();
     return estado === undefined ? [] : [{ fn: (valor: number) => this.funcao().avaliar(valor), de: 0, ate: estado.ate, cor: 'acento' as const }];

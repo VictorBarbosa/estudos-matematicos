@@ -7,7 +7,11 @@ import { ConceitosTopico } from '@shared/components/conceitos-topico/conceitos-t
 import { ControleParametro } from '@shared/components/controle-parametro/controle-parametro';
 import { Formula } from '@shared/components/formula/formula';
 import { MathPlot } from '@shared/components/math-plot/math-plot';
-import { AreaPlot, CurvaPlot } from '@shared/components/math-plot/models/math-plot.model';
+import {
+  AreaPlot,
+  CurvaPlot,
+  PontoPlot,
+} from '@shared/components/math-plot/models/math-plot.model';
 import { I18nService } from '@core/i18n/services/i18n.service';
 import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-2/integral-definida/integral-definida.i18n.json';
@@ -111,6 +115,39 @@ export class IntegralDefinida {
   );
 
   private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  /**
+   * A curva da área acumulada, nascendo junto com a varredura.
+   *
+   * A integral definida é um número, e é por isso que ela é fácil de decorar e
+   * difícil de entender. Desenhar `A(x)` crescendo enquanto a região é pintada
+   * mostra que o número é só o último ponto de uma função — e que, abaixo do
+   * eixo, ela DESCE, que é o assunto da «área com sinal».
+   */
+  protected readonly curvasDoPasso = computed<readonly CurvaPlot[]>(() => {
+    const f = this.fn();
+    const de = this.de();
+    const ate = this.estadoDoPasso()?.ate ?? de;
+
+    return [
+      ...this.curvas(),
+      {
+        fn: (x: number) => (x <= ate ? integralNumerica(f, de, x) : Number.NaN),
+        cor: 'acento' as const,
+        tracejada: true,
+        rotulo: this.i18n.t('depurador.curvaDaArea'),
+      },
+    ];
+  });
+
+  protected readonly pontosDoPasso = computed<readonly PontoPlot[]>(() => {
+    const estado = this.estadoDoPasso();
+    if (estado === undefined) {
+      return [];
+    }
+
+    return [{ x: estado.ate, y: estado.area, rotulo: 'A(x)', cor: 'acento' as const }];
+  });
 
   protected readonly areasDoPasso = computed<readonly AreaPlot[]>(() => {
     const estado = this.estadoDoPasso();

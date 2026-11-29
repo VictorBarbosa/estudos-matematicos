@@ -799,6 +799,7 @@
     "contornoCompara": "compare C com a integral dupla",
     "contornoPara": "para cada lado do contorno:",
     "contornoZera": "C ← 0",
+    "curvaDaArea": "A(x) — a área acumulada",
     "deQueLado": "De que lado chegar",
     "descricaoAproximacao": "Com x em {x}, a função vale {y}; a distância até o ponto é {d}.",
     "descricaoCamadas": "Camadas já derivadas: {feitas} de {total}.",

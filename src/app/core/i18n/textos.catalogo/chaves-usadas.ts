@@ -96,6 +96,7 @@ export const CHAVES_USADAS: readonly (readonly [string, string])[] = [
   ['depurador.anterior', 'shared/components/depurador/depurador.html'],
   ['depurador.camadaDeDentro', 'features/calculo-1/regra-da-cadeia/regra-da-cadeia.ts'],
   ['depurador.camadaDeFora', 'features/calculo-1/regra-da-cadeia/regra-da-cadeia.ts'],
+  ['depurador.curvaDaArea', 'features/calculo-2/integral-definida/integral-definida.ts'],
   ['depurador.deQueLado', 'features/calculo-1/limites-laterais/limites-laterais.html'],
   ['depurador.descricaoAproximacao', 'features/calculo-1/continuidade/continuidade.ts'],
   ['depurador.descricaoCamadas', 'features/calculo-1/derivacao-implicita/derivacao-implicita.ts'],

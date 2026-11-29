@@ -799,6 +799,7 @@
     "contornoCompara": "compare C with the double integral",
     "contornoPara": "for each side of the boundary:",
     "contornoZera": "C ← 0",
+    "curvaDaArea": "A(x) — the accumulated area",
     "deQueLado": "Which side to come from",
     "descricaoAproximacao": "With x at {x}, the function is {y}; the distance to the point is {d}.",
     "descricaoCamadas": "Layers differentiated so far: {feitas} of {total}.",
