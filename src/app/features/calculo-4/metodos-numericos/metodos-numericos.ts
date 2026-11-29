@@ -7,22 +7,28 @@ import { ConceitosTopico } from '@shared/components/conceitos-topico/conceitos-t
 import { ControleParametro } from '@shared/components/controle-parametro/controle-parametro';
 import { Formula } from '@shared/components/formula/formula';
 import { MathPlot } from '@shared/components/math-plot/math-plot';
-import { CurvaPlot, PontoPlot } from '@shared/components/math-plot/models/math-plot.model';
+import { CurvaPlot, PontoPlot, SegmentoPlot } from '@shared/components/math-plot/models/math-plot.model';
 import { geradorMetodosNumericos } from '@features/calculo-4/metodos-numericos/metodos-numericos.gerador';
 import { TEORIA_NUMERICO } from '@features/calculo-4/metodos-numericos/metodos-numericos.teoria';
+import { I18nService } from '@core/i18n/services/i18n.service';
 import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-4/metodos-numericos/metodos-numericos.i18n.json';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDeEuler } from '@shared/components/depurador/construtores/linhas';
+import { quadrosDeEuler } from '@shared/components/depurador/construtores/euler-quadros';
 
 @Component({
   selector: 'app-metodos-numericos',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './metodos-numericos.html',
   styleUrl: './metodos-numericos.scss',
 })
 export class MetodosNumericos {
   protected readonly gerador = geradorMetodosNumericos;
   protected readonly conceitos = TEORIA_NUMERICO.map((teoria) => teoria.id);
+  protected readonly i18n = inject(I18nService);
   protected readonly texto = textoLocal(textos);
 
   /** A taxa e o passo em décimos, que é a granularidade que interessa aqui. */
@@ -97,6 +103,46 @@ export class MetodosNumericos {
   protected readonly dominio = computed(() => ({ xMin: 0, xMax: this.tempo() }));
 
   protected readonly descricaoGrafico = computed(() => this.texto('descricaoGrafico'));
+
+  /** O passo a passo de Euler — e aqui o laço É o método, não uma forma de contá-lo. */
+  protected readonly quadroAtual = signal(0);
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDeEuler(
+      (_t, [y]) => [this.k() * y!],
+      0,
+      [this.y0()],
+      this.passo(),
+      Math.min(this.quantos(), 12),
+      ['y'],
+      (valor) => this.formatar(valor),
+    ),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDeEuler((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.quadroAtual()]?.estado);
+
+  /** A poligonal já percorrida, desenhada segmento a segmento. */
+  protected readonly segmentosDoPasso = computed<readonly SegmentoPlot[]>(() => {
+    const caminho = this.estadoDoPasso()?.caminho ?? [];
+
+    return caminho.slice(1).map((ponto, indice) => ({
+      x1: caminho[indice]![0],
+      y1: caminho[indice]![1],
+      x2: ponto[0],
+      y2: ponto[1],
+    }));
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoEuler', {
+      t: this.formatar(this.estadoDoPasso()?.t ?? 0),
+      y: this.formatar(this.estadoDoPasso()?.valores[0] ?? 0),
+    }),
+  );
 
   constructor() {
     inject(TeoriaService).registrar(TEORIA_NUMERICO);

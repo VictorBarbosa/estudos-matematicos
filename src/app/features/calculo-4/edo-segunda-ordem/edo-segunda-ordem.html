@@ -70,6 +70,24 @@
       <p class="observacao">{{ texto('observacaoDuasCond') }}</p>
     </section>
 
+    <section class="passo-ao-vivo">
+      <app-depurador
+        [quadros]="quadrosDoLaco()"
+        [linhas]="linhasDoLaco()"
+        [rotulo]="i18n.t('depurador.tituloEuler')"
+        [(indice)]="passo"
+      >
+        <app-math-plot
+          palco
+          [dominio]="dominio()"
+          [curvas]="curvas()"
+          [segmentos]="segmentosDoPasso()"
+          [descricao]="descricaoDoPasso()"
+          [altura]="320"
+        />
+      </app-depurador>
+    </section>
+
     <app-conceitos-topico [conceitos]="conceitos" />
   </div>
 

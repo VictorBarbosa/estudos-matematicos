@@ -103,6 +103,23 @@
       <p class="observacao">{{ texto('observacaoQuandoImporta') }}</p>
     </section>
 
+    <section class="passo-ao-vivo">
+      <app-depurador
+        [quadros]="quadrosDoLaco()"
+        [linhas]="linhasDoLaco()"
+        [rotulo]="i18n.t('depurador.tituloVarredura')"
+        [(indice)]="passo"
+      >
+        <app-math-plot
+          palco
+          [dominio]="dominio()"
+          [segmentos]="segmentosDoPasso()"
+          [descricao]="descricaoDoPasso()"
+          [altura]="320"
+        />
+      </app-depurador>
+    </section>
+
     <app-conceitos-topico [conceitos]="conceitos" />
   </div>
 

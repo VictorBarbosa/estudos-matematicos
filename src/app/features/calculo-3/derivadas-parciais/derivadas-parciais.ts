@@ -21,11 +21,15 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-3/derivadas-parciais/derivadas-parciais.i18n.json';
 import { geradorDerivadasParciais } from '@features/calculo-3/derivadas-parciais/derivadas-parciais.gerador';
 import { TEORIA_PARCIAIS } from '@features/calculo-3/derivadas-parciais/derivadas-parciais.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDaSecante } from '@shared/components/depurador/construtores/linhas';
+import { quadrosDaSecante } from '@shared/components/depurador/construtores/secante-quadros';
 
 @Component({
   selector: 'app-derivadas-parciais',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './derivadas-parciais.html',
   styleUrl: './derivadas-parciais.scss',
 })
@@ -102,6 +106,53 @@ export class DerivadasParciais {
   protected readonly dominio = computed(() => ({ xMin: -4, xMax: 4 }));
 
   protected readonly descricaoGrafico = computed(() => this.texto('descricaoGrafico'));
+
+  /**
+   * O passo a passo da derivada parcial.
+   *
+   * «Derivar em x segurando y» é a frase; o laço é o que ela quer dizer. A
+   * função de uma variável só — a fatia da superfície no y escolhido — recebe
+   * o mesmo `h → 0` da derivada comum, e a secante deita sobre a tangente.
+   */
+  protected readonly passo = signal(0);
+
+  /** A fatia: a superfície vista com o y preso. */
+  private readonly fatiaEmX = computed<(x: number) => number>(() => {
+    const q = this.funcao();
+    const y = this.y();
+    return (x) => avaliarQuadrica(q, x, y);
+  });
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDaSecante(this.fatiaEmX(), this.x(), 1, 8, (valor) => this.formatar(valor)),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDaSecante((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  protected readonly curvasDoPasso = computed<readonly CurvaPlot[]>(() => {
+    const f = this.fatiaEmX();
+    const x0 = this.x();
+    const y0 = f(x0);
+    const m = this.estadoDoPasso()?.m ?? 0;
+    const exata = avaliarLinear2(parcialX(this.funcao()), this.x(), this.y());
+
+    return [
+      { fn: f, cor: 'serie-1' as const },
+      { fn: (x: number) => y0 + m * (x - x0), cor: 'serie-2' as const },
+      { fn: (x: number) => y0 + exata * (x - x0), cor: 'acento' as const, tracejada: true },
+    ];
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoSecante', {
+      h: this.formatar(this.estadoDoPasso()?.h ?? 0),
+      m: this.formatar(this.estadoDoPasso()?.m ?? 0),
+    }),
+  );
 
   constructor() {
     inject(TeoriaService).registrar(TEORIA_PARCIAIS);

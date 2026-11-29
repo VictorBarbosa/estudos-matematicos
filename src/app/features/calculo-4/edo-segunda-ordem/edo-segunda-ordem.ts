@@ -7,22 +7,28 @@ import { ConceitosTopico } from '@shared/components/conceitos-topico/conceitos-t
 import { ControleParametro } from '@shared/components/controle-parametro/controle-parametro';
 import { Formula } from '@shared/components/formula/formula';
 import { MathPlot } from '@shared/components/math-plot/math-plot';
-import { CurvaPlot } from '@shared/components/math-plot/models/math-plot.model';
+import { CurvaPlot, SegmentoPlot } from '@shared/components/math-plot/models/math-plot.model';
 import { geradorEdoSegundaOrdem } from '@features/calculo-4/edo-segunda-ordem/edo-segunda-ordem.gerador';
 import { TEORIA_EDO2 } from '@features/calculo-4/edo-segunda-ordem/edo-segunda-ordem.teoria';
+import { I18nService } from '@core/i18n/services/i18n.service';
 import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-4/edo-segunda-ordem/edo-segunda-ordem.i18n.json';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDeEuler } from '@shared/components/depurador/construtores/linhas';
+import { quadrosDeEuler } from '@shared/components/depurador/construtores/euler-quadros';
 
 @Component({
   selector: 'app-edo-segunda-ordem',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './edo-segunda-ordem.html',
   styleUrl: './edo-segunda-ordem.scss',
 })
 export class EdoSegundaOrdem {
   protected readonly gerador = geradorEdoSegundaOrdem;
   protected readonly conceitos = TEORIA_EDO2.map((teoria) => teoria.id);
+  protected readonly i18n = inject(I18nService);
   protected readonly texto = textoLocal(textos);
 
   /** O amortecimento em décimos, para atravessar o caso crítico sem saltos. */
@@ -84,6 +90,46 @@ export class EdoSegundaOrdem {
 
   protected readonly descricaoGrafico = computed(() =>
     this.texto('descricaoGrafico', { regime: this.regime() }),
+  );
+
+  /** O passo a passo de Euler com o par (y, v): na segunda ordem os dois andam juntos. */
+  protected readonly passo = signal(0);
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDeEuler(
+      (_t, [y, v]) => [v!, -this.b() * v! - this.c() * y!],
+      0,
+      [this.y0(), this.v0()],
+      0.1,
+      12,
+      ['y', 'v'],
+      (valor) => this.formatar(valor),
+    ),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDeEuler((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  /** A poligonal já percorrida, desenhada segmento a segmento. */
+  protected readonly segmentosDoPasso = computed<readonly SegmentoPlot[]>(() => {
+    const caminho = this.estadoDoPasso()?.caminho ?? [];
+
+    return caminho.slice(1).map((ponto, indice) => ({
+      x1: caminho[indice]![0],
+      y1: caminho[indice]![1],
+      x2: ponto[0],
+      y2: ponto[1],
+    }));
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoEuler', {
+      t: this.formatar(this.estadoDoPasso()?.t ?? 0),
+      y: this.formatar(this.estadoDoPasso()?.valores[0] ?? 0),
+    }),
   );
 
   constructor() {

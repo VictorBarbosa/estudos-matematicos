@@ -23,6 +23,10 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-3/gradiente-e-direcional/gradiente-e-direcional.i18n.json';
 import { geradorGradiente } from '@features/calculo-3/gradiente-e-direcional/gradiente-e-direcional.gerador';
 import { TEORIA_GRADIENTE } from '@features/calculo-3/gradiente-e-direcional/gradiente-e-direcional.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDaSecante } from '@shared/components/depurador/construtores/linhas';
+import { quadrosDaSecante } from '@shared/components/depurador/construtores/secante-quadros';
 
 /** A natureza do ponto crítico, como o núcleo a nomeia, vira uma chave do dicionário. */
 const NATUREZA_CHAVE: Readonly<Record<string, string>> = {
@@ -35,7 +39,7 @@ const NATUREZA_CHAVE: Readonly<Record<string, string>> = {
 @Component({
   selector: 'app-gradiente-e-direcional',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './gradiente-e-direcional.html',
   styleUrl: './gradiente-e-direcional.scss',
 })
@@ -135,6 +139,54 @@ export class GradienteEDirecional {
   protected readonly dominio = computed(() => ({ xMin: -6, xMax: 6, yMin: -6, yMax: 6 }));
 
   protected readonly descricaoGrafico = computed(() => this.texto('descricaoGrafico'));
+
+  /**
+   * O passo a passo da derivada direcional.
+   *
+   * Andar `s` na direção escolhida e ver quanto a função muda: é a mesma
+   * secante de sempre, só que o caminho não é o eixo x — é a reta que o ângulo
+   * aponta. O limite dela é o produto do gradiente pela direção.
+   */
+  protected readonly passo = signal(0);
+
+  /** A função vista ao longo da direção, parametrizada pela distância andada. */
+  private readonly aoLongoDaDirecao = computed<(s: number) => number>(() => {
+    const q = this.funcao();
+    const [x, y] = [this.x(), this.y()];
+    const radianos = (this.anguloDaDirecao() * Math.PI) / 180;
+
+    return (s) => avaliarQuadrica(q, x + s * Math.cos(radianos), y + s * Math.sin(radianos));
+  });
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDaSecante(this.aoLongoDaDirecao(), 0, 1, 8, (valor) => this.formatar(valor)),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDaSecante((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  protected readonly curvasDoPasso = computed<readonly CurvaPlot[]>(() => {
+    const f = this.aoLongoDaDirecao();
+    const y0 = f(0);
+    const m = this.estadoDoPasso()?.m ?? 0;
+
+    return [
+      { fn: f, cor: 'serie-1' as const },
+      { fn: (s: number) => y0 + m * s, cor: 'serie-2' as const },
+    ];
+  });
+
+  protected readonly dominioDoLaco = computed(() => ({ xMin: -3, xMax: 3 }));
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoSecante', {
+      h: this.formatar(this.estadoDoPasso()?.h ?? 0),
+      m: this.formatar(this.estadoDoPasso()?.m ?? 0),
+    }),
+  );
 
   constructor() {
     inject(TeoriaService).registrar(TEORIA_GRADIENTE);

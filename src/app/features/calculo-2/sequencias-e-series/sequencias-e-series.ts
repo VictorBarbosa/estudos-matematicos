@@ -12,6 +12,10 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-2/sequencias-e-series/sequencias-e-series.i18n.json';
 import { geradorSequencias } from '@features/calculo-2/sequencias-e-series/sequencias-e-series.gerador';
 import { TEORIA_SEQUENCIAS } from '@features/calculo-2/sequencias-e-series/sequencias-e-series.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDaSerie } from '@shared/components/depurador/construtores/linhas';
+import { quadrosDaSomaParcial } from '@shared/components/depurador/construtores/soma-parcial-quadros';
 
 /** As séries do painel: cada uma ilustra um teste, e duas divergem. */
 interface SerieExemplo {
@@ -71,7 +75,7 @@ const SERIES: readonly SerieExemplo[] = [
 @Component({
   selector: 'app-sequencias-e-series',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './sequencias-e-series.html',
   styleUrl: './sequencias-e-series.scss',
 })
@@ -130,6 +134,35 @@ export class SequenciasESeries {
     this.texto('descricaoGrafico', {
       n: String(this.quantidade()),
       s: this.formatar(this.ultima()),
+    }),
+  );
+
+  /** O passo a passo da série: um termo de cada vez, e a parcial se acomodando. */
+  protected readonly passo = signal(0);
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDaSomaParcial(this.escolhida().termo, 1, 20, (valor) => this.formatar(valor)),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDaSerie((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  /** Só as somas parciais já calculadas aparecem no gráfico. */
+  protected readonly pontosDoPasso = computed<readonly PontoPlot[]>(() => {
+    const ate = this.estadoDoPasso()?.n ?? 0;
+    return this.parciais()
+      .slice(0, ate)
+      .map((soma, indice) => ({ x: indice + 1, y: soma, cor: 'serie-1' as const }));
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoSerie', {
+      n: this.estadoDoPasso()?.n ?? 0,
+      termo: this.formatar(this.estadoDoPasso()?.termo ?? 0),
+      soma: this.formatar(this.estadoDoPasso()?.soma ?? 0),
     }),
   );
 

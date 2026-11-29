@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import {
+  coeficienteDeMaclaurin,
   FUNCAO_TEX,
   FuncaoDeSerie,
   SERIES_CONHECIDAS,
@@ -21,6 +22,10 @@ import { textoLocal } from '@core/i18n/textos-locais';
 import textos from '@features/calculo-2/series-de-taylor/series-de-taylor.i18n.json';
 import { geradorSeriesDeTaylor } from '@features/calculo-2/series-de-taylor/series-de-taylor.gerador';
 import { TEORIA_TAYLOR } from '@features/calculo-2/series-de-taylor/series-de-taylor.teoria';
+import { Depurador } from '@shared/components/depurador/depurador';
+import { LinhaPseudo } from '@shared/components/depurador/models/depurador.model';
+import { linhasDaSerie } from '@shared/components/depurador/construtores/linhas';
+import { quadrosDaSomaParcial } from '@shared/components/depurador/construtores/soma-parcial-quadros';
 
 /** A ordem do dropdown numérico, já que o controle só move inteiros. */
 const FUNCOES: readonly FuncaoDeSerie[] = ['exp', 'sen', 'cos', 'ln1x', 'geometrica'];
@@ -37,7 +42,7 @@ const OBSERVACOES: Readonly<Record<FuncaoDeSerie, string>> = {
 @Component({
   selector: 'app-series-de-taylor',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AreaTreino, ConceitosTopico, ControleParametro, Formula, MathPlot, TopicoLayout],
+  imports: [AreaTreino, ConceitosTopico, ControleParametro, Depurador, Formula, MathPlot, TopicoLayout],
   templateUrl: './series-de-taylor.html',
   styleUrl: './series-de-taylor.scss',
 })
@@ -108,6 +113,43 @@ export class SeriesDeTaylor {
 
   protected readonly descricaoGrafico = computed(() =>
     this.texto('descricaoGrafico', { grau: this.grau() }),
+  );
+
+  /** O passo a passo da série: um termo de cada vez, e a parcial se acomodando. */
+  protected readonly passo = signal(0);
+
+  protected readonly quadrosDoLaco = computed(() =>
+    quadrosDaSomaParcial((n) => coeficienteDeMaclaurin(this.funcao(), n - 1) * this.ponto() ** (n - 1), 1, 10, (valor) => this.formatar(valor)),
+  );
+
+  protected readonly linhasDoLaco = computed<readonly LinhaPseudo[]>(() =>
+    linhasDaSerie((chave) => this.i18n.t(chave)),
+  );
+
+  private readonly estadoDoPasso = computed(() => this.quadrosDoLaco()[this.passo()]?.estado);
+
+  /**
+   * A aproximação do grau que o laço alcançou.
+   *
+   * Aqui o `n` do quadro é o GRAU do polinômio: cada termo somado é um grau a
+   * mais, e a curva tracejada vai colando na verdadeira.
+   */
+  protected readonly curvasDoPasso = computed<readonly CurvaPlot[]>(() => {
+    const funcao = this.funcao();
+    const grau = Math.max(0, (this.estadoDoPasso()?.n ?? 1) - 1);
+
+    return [
+      { fn: (x: number) => valorDaFuncaoDeSerie(funcao, x), cor: 'serie-1' as const },
+      { fn: (x: number) => avaliarMaclaurin(funcao, grau, x), cor: 'acento' as const },
+    ];
+  });
+
+  protected readonly descricaoDoPasso = computed(() =>
+    this.i18n.t('depurador.descricaoSerie', {
+      n: this.estadoDoPasso()?.n ?? 0,
+      termo: this.formatar(this.estadoDoPasso()?.termo ?? 0),
+      soma: this.formatar(this.estadoDoPasso()?.soma ?? 0),
+    }),
   );
 
   constructor() {

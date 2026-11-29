@@ -81,3 +81,23 @@ export const linhasDeCamadas = (t: Traduzir): readonly LinhaPseudo[] =>
     ['camadasMultiplica', 1],
     ['camadasDevolve'],
   ]);
+
+/** Uma série: a soma parcial crescendo termo a termo. */
+export const linhasDaSerie = (t: Traduzir): readonly LinhaPseudo[] =>
+  montar(t, [
+    ['serieZera'],
+    ['seriePara'],
+    ['serieTermo', 1],
+    ['serieAcumula', 1],
+    ['serieTende'],
+  ]);
+
+/** Euler: a solução andando `h` por vez atrás da inclinação. */
+export const linhasDeEuler = (t: Traduzir): readonly LinhaPseudo[] =>
+  montar(t, [
+    ['eulerInicia'],
+    ['eulerPara'],
+    ['eulerInclinacao', 1],
+    ['eulerAvanca', 1],
+    ['eulerDevolve'],
+  ]);
