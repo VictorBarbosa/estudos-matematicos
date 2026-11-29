@@ -1,69 +1,17 @@
-import { Type, provideZonelessChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Polinomio, somaDeRiemann } from '@core/math';
-import { AplicacoesDaDerivada } from '@features/calculo-1/aplicacoes-da-derivada/aplicacoes-da-derivada';
-import { Continuidade } from '@features/calculo-1/continuidade/continuidade';
 import { DefinicaoDeDerivada } from '@features/calculo-1/definicao-de-derivada/definicao-de-derivada';
-import { DerivacaoImplicita } from '@features/calculo-1/derivacao-implicita/derivacao-implicita';
-import { DerivadasExponencialLogaritmo } from '@features/calculo-1/derivadas-exponencial-logaritmo/derivadas-exponencial-logaritmo';
-import { DerivadasTrigonometricas } from '@features/calculo-1/derivadas-trigonometricas/derivadas-trigonometricas';
-import { Limites } from '@features/calculo-1/limites/limites';
-import { LimitesLaterais } from '@features/calculo-1/limites-laterais/limites-laterais';
-import { RegraDaCadeia } from '@features/calculo-1/regra-da-cadeia/regra-da-cadeia';
-import { RegrasDeDerivacao } from '@features/calculo-1/regras-de-derivacao/regras-de-derivacao';
-import { TaxaDeVariacao } from '@features/calculo-1/taxa-de-variacao/taxa-de-variacao';
-import { AplicacoesDaIntegral } from '@features/calculo-2/aplicacoes-da-integral/aplicacoes-da-integral';
-import { FisicaComCalculo } from '@features/calculo-2/fisica-com-calculo/fisica-com-calculo';
-import { IntegraisImproprias } from '@features/calculo-2/integrais-improprias/integrais-improprias';
-import { IntegralDefinida } from '@features/calculo-2/integral-definida/integral-definida';
-import { IntegralIndefinida } from '@features/calculo-2/integral-indefinida/integral-indefinida';
 import { SomaDeRiemann } from '@features/calculo-2/soma-de-riemann/soma-de-riemann';
-import { TecnicasDeIntegracao } from '@features/calculo-2/tecnicas-de-integracao/tecnicas-de-integracao';
-import { SequenciasESeries } from '@features/calculo-2/sequencias-e-series/sequencias-e-series';
-import { SeriesDeTaylor } from '@features/calculo-2/series-de-taylor/series-de-taylor';
 import { TeoremaFundamental } from '@features/calculo-2/teorema-fundamental/teorema-fundamental';
-import { DerivadasParciais } from '@features/calculo-3/derivadas-parciais/derivadas-parciais';
-import { GradienteEDirecional } from '@features/calculo-3/gradiente-e-direcional/gradiente-e-direcional';
-import { IntegraisDeLinha } from '@features/calculo-3/integrais-de-linha/integrais-de-linha';
-import { CoordenadasNoEspaco } from '@features/calculo-3/coordenadas-no-espaco/coordenadas-no-espaco';
-import { FuncoesDeVariasVariaveis } from '@features/calculo-3/funcoes-de-varias-variaveis/funcoes-de-varias-variaveis';
-import { IntegraisMultiplas } from '@features/calculo-3/integrais-multiplas/integrais-multiplas';
 import { TeoremasIntegrais } from '@features/calculo-3/teoremas-integrais/teoremas-integrais';
-import { AplicacoesDeEdo } from '@features/calculo-4/aplicacoes-de-edo/aplicacoes-de-edo';
-import { EdoPrimeiraOrdem } from '@features/calculo-4/edo-primeira-ordem/edo-primeira-ordem';
-import { EdoSegundaOrdem } from '@features/calculo-4/edo-segunda-ordem/edo-segunda-ordem';
-import { MetodosNumericos } from '@features/calculo-4/metodos-numericos/metodos-numericos';
+import { montar, teclar, textos } from '@shared/components/depurador/telas.catalogo/telas.catalogo';
 
 /**
- * A ligação entre o depurador e as telas.
+ * O que cada laço diz, nas telas em que ele diz algo próprio.
  *
- * Os construtores de quadro já têm os seus testes, e o componente tem o dele.
- * O que ninguém cobre é a solda: um `[(indice)]` trocado, uma lacuna de texto
- * que não existe no `i18n.json`, um retângulo desenhado pelo signal errado.
- * Nada disso quebra a compilação, e tudo isso aparece na tela.
+ * A conferência de que TODA tela monta e anda está nos três arquivos
+ * `telas-calculo-*.spec.ts`, separados para não fazer de um só o arquivo mais
+ * pesado da suíte. Aqui ficam as afirmações que valem por tela.
  */
-
-async function montar<T>(componente: Type<T>): Promise<ComponentFixture<T>> {
-  await TestBed.configureTestingModule({
-    imports: [componente],
-    providers: [provideZonelessChangeDetection(), provideRouter([])],
-  }).compileComponents();
-
-  const fixture = TestBed.createComponent(componente);
-  fixture.detectChanges();
-  return fixture;
-}
-
-const textos = (raiz: Element, selecao: string): string[] =>
-  [...raiz.querySelectorAll(selecao)].map((e) => e.textContent!.trim().replace(/\s+/g, ' '));
-
-function teclar(fixture: ComponentFixture<unknown>, key: string): Element {
-  const painel = fixture.nativeElement.querySelector('.depurador')!;
-  painel.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
-  fixture.detectChanges();
-  return painel;
-}
 
 describe('o depurador na soma de Riemann', () => {
   it('mostra o laço com símbolos, e nenhuma chave de tradução crua', async () => {
@@ -128,87 +76,6 @@ describe('o depurador na definição de derivada', () => {
 
     expect(Number(inclinacao.slice(1).replace(',', '.'))).toBeCloseTo(2, 1);
   });
-});
-
-/**
- * Toda tela que recebeu o depurador, percorrida de ponta a ponta.
- *
- * É o teste mais barato que existe contra o erro mais provável deste trabalho:
- * uma ligação errada no template, que o compilador aceita e que só aparece
- * quando alguém abre a página. Rodar o laço inteiro em cada tela também pega
- * construtor que devolve quadro apontando para linha inexistente.
- */
-/**
- * Em técnicas de integração o depurador só existe na aba «por partes»: a
- * substituição é uma reescrita só, e fingir um laço ali seria enfeite. O teste
- * clica no seletor que a própria tela oferece.
- */
-function porPartes(fixture: ComponentFixture<unknown>): void {
-  const botoes = [...fixture.nativeElement.querySelectorAll('.seletor-pills button')];
-  (botoes[1] as HTMLButtonElement).click();
-  fixture.detectChanges();
-}
-
-const TELAS: readonly (readonly [string, Type<unknown>, ((f: ComponentFixture<unknown>) => void)?])[] = [
-  ['soma-de-riemann', SomaDeRiemann],
-  ['integral-definida', IntegralDefinida],
-  ['teorema-fundamental', TeoremaFundamental],
-  ['integral-indefinida', IntegralIndefinida],
-  ['aplicacoes-da-integral', AplicacoesDaIntegral],
-  ['integrais-improprias', IntegraisImproprias],
-  ['fisica-com-calculo', FisicaComCalculo],
-  ['definicao-de-derivada', DefinicaoDeDerivada],
-  ['regras-de-derivacao', RegrasDeDerivacao],
-  ['aplicacoes-da-derivada', AplicacoesDaDerivada],
-  ['taxa-de-variacao', TaxaDeVariacao],
-  ['regra-da-cadeia', RegraDaCadeia],
-  ['derivacao-implicita', DerivacaoImplicita],
-  ['derivadas-trigonometricas', DerivadasTrigonometricas],
-  ['derivadas-exponencial-logaritmo', DerivadasExponencialLogaritmo],
-  ['limites', Limites],
-  ['limites-laterais', LimitesLaterais],
-  ['continuidade', Continuidade],
-  ['sequencias-e-series', SequenciasESeries],
-  ['series-de-taylor', SeriesDeTaylor],
-  ['derivadas-parciais', DerivadasParciais],
-  ['gradiente-e-direcional', GradienteEDirecional],
-  ['integrais-multiplas', IntegraisMultiplas],
-  ['integrais-de-linha', IntegraisDeLinha],
-  ['metodos-numericos', MetodosNumericos],
-  ['edo-primeira-ordem', EdoPrimeiraOrdem],
-  ['edo-segunda-ordem', EdoSegundaOrdem],
-  ['aplicacoes-de-edo', AplicacoesDeEdo],
-  ['funcoes-de-varias-variaveis', FuncoesDeVariasVariaveis],
-  ['coordenadas-no-espaco', CoordenadasNoEspaco],
-  ['teoremas-integrais', TeoremasIntegrais],
-  ['tecnicas-de-integracao', TecnicasDeIntegracao, porPartes],
-];
-
-describe('o depurador em cada tela', () => {
-  for (const [nome, componente, preparar] of TELAS) {
-    it(`${nome}: o laço anda do começo ao fim sem buraco`, async () => {
-      const fixture = await montar(componente);
-      preparar?.(fixture);
-      const painel = fixture.nativeElement.querySelector('.depurador');
-      expect(painel, 'nenhum depurador na tela').not.toBeNull();
-
-      const linhas = textos(painel, '.linha');
-      expect(linhas.length).toBeGreaterThan(2);
-      // Chave de tradução crua na tela aparece como `depurador.algumaCoisa`.
-      expect(linhas.filter((linha) => linha.includes('depurador.'))).toEqual([]);
-
-      const total = Number(painel.querySelector('.posicao')!.textContent!.match(/\d+\s*$/)![0]);
-      expect(total).toBeGreaterThan(3);
-
-      for (let i = 1; i < total; i++) {
-        teclar(fixture, 'ArrowRight');
-        const ativa = painel.querySelectorAll('[aria-current="step"]');
-        expect(ativa.length, `quadro ${i} sem linha ativa`).toBe(1);
-      }
-
-      expect(painel.querySelector('.posicao')!.textContent).toContain(`${total}`);
-    });
-  }
 });
 
 /**
