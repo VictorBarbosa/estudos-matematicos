@@ -24982,5 +24982,77 @@
   "Com o ângulo no topo, o lado deitado é o OPOSTO e o que sobe é o ADJACENTE: a razão entre eles é a tangente.": {
     "fr": "Avec l’angle en haut, le côté couché est l’OPPOSÉ et celui qui monte est l’ADJACENT : le rapport entre eux est la tangente.",
     "en": "With the angle at the top, the lying side is the OPPOSITE one and the rising side is the ADJACENT one: the ratio between them is the tangent."
+  },
+  "A equação balanceada é o que dá a proporção.": {
+    "fr": "C’est l’équation équilibrée qui donne la proportion.",
+    "en": "The balanced equation is what gives the proportion."
+  },
+  "A massa de partida vira mols pela massa molar.": {
+    "fr": "La masse de départ devient des moles par la masse molaire.",
+    "en": "The starting mass becomes moles through the molar mass."
+  },
+  "Os coeficientes dizem quantos mols saem por mol que entra.": {
+    "fr": "Les coefficients disent combien de moles sortent par mole qui entre.",
+    "en": "The coefficients say how many moles come out per mole that goes in."
+  },
+  "Os mols formados voltam a ser massa pela massa molar.": {
+    "fr": "Les moles formées redeviennent une masse par la masse molaire.",
+    "en": "The moles formed turn back into mass through the molar mass."
+  },
+  "E esse é o número de mols formados.": {
+    "fr": "Et c’est le nombre de moles formées.",
+    "en": "And that is the number of moles formed."
+  },
+  "Na combustão completa, cada carbono vira um CO₂ e cada dois hidrogênios, uma água.": {
+    "fr": "Dans la combustion complète, chaque carbone devient un CO₂ et chaque deux hydrogènes, une eau.",
+    "en": "In complete combustion, each carbon becomes one CO₂ and every two hydrogens, one water."
+  },
+  "Multiplicamos pelos mols queimados.": {
+    "fr": "Nous multiplions par les moles brûlées.",
+    "en": "We multiply by the moles burned."
+  },
+  "Nas CNTP, cada mol de gás ocupa 22,4 litros.": {
+    "fr": "Dans les CNTP, chaque mole de gaz occupe 22,4 litres.",
+    "en": "At STP, each mole of gas occupies 22.4 litres."
+  },
+  "Primeiro, quanto a reação daria se nada se perdesse.": {
+    "fr": "D’abord, ce que la réaction donnerait si rien ne se perdait.",
+    "en": "First, what the reaction would give if nothing were lost."
+  },
+  "Esse é o rendimento TEÓRICO, em massa.": {
+    "fr": "C’est le rendement THÉORIQUE, en masse.",
+    "en": "That is the THEORETICAL yield, by mass."
+  },
+  "O rendimento é a fração do teórico que de fato se obtém.": {
+    "fr": "Le rendement est la fraction du théorique qu’on obtient vraiment.",
+    "en": "The yield is the fraction of the theoretical amount actually obtained."
+  },
+  "Cada massa vira mols pela sua massa molar.": {
+    "fr": "Chaque masse devient des moles par sa propre masse molaire.",
+    "en": "Each mass becomes moles through its own molar mass."
+  },
+  "Divida cada um pelo seu coeficiente: o MENOR resultado é quem acaba primeiro.": {
+    "fr": "Divisez chacun par son coefficient : le PLUS PETIT résultat est celui qui s’épuise en premier.",
+    "en": "Divide each by its coefficient: the SMALLEST result is the one that runs out first."
+  },
+  "A quantidade formada segue o limitante.": {
+    "fr": "La quantité formée suit le réactif limitant.",
+    "en": "The amount formed follows the limiting reagent."
+  },
+  "Rendimento nunca aumenta a massa: ele só desconta do que a proporção já permitia.": {
+    "fr": "Le rendement n’augmente jamais la masse : il ne fait que retrancher de ce que la proportion permettait déjà.",
+    "en": "Yield never increases the mass: it only takes away from what the proportion already allowed."
+  },
+  "Esse é o reagente limitante; o outro sobra, e usar o que sobra dá um número maior e errado.": {
+    "fr": "C’est le réactif limitant ; l’autre reste en excès, et utiliser ce qui reste donne un nombre plus grand et faux.",
+    "en": "That is the limiting reagent; the other is left over, and using the leftover gives a larger, wrong number."
+  },
+  "É esta razão que distingue estequiometria de regra de três.": {
+    "fr": "C’est ce rapport qui distingue la stœchiométrie d’une règle de trois.",
+    "en": "It is this ratio that tells stoichiometry apart from a simple rule of three."
+  },
+  "A proporção não precisa da equação escrita: ela está na própria fórmula.": {
+    "fr": "La proportion n’a pas besoin de l’équation écrite : elle est dans la formule elle-même.",
+    "en": "The proportion does not need the written equation: it is in the formula itself."
   }
 }

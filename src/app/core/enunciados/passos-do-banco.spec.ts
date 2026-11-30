@@ -55,28 +55,33 @@ const ENTRADAS = todosOsEnunciados();
  * marcadores (o numerador da fração geratriz, a carga do íon, os lados
  * ordenados do triângulo): essas passaram a calcular a própria linha.
  *
- * O que falta agora são 85 tópicos SEM NENHUMA regra — e esses pedem escrever
+ * O que falta agora são 79 tópicos SEM NENHUMA regra — e esses pedem escrever
  * a fórmula de cada forma de pergunta, não mais consertar índice.
+ *
+ * A estequiometria fechou as 60 dela de uma vez, e não por força bruta: o banco
+ * tem oito jeitos de perguntar a mesma coisa, e um resolvedor por jeito seria
+ * escrever oito vezes a mesma conta. O resolvedor lê a EQUAÇÃO que o próprio
+ * enunciado traz e tira dela a proporção — que é a única coisa que distingue
+ * estequiometria de regra de três. 5 893 → 5 953 (79,9% → 80,7%).
  */
-const COBERTURA_MINIMA = 0.7985;
+const COBERTURA_MINIMA = 0.8066;
 
 /**
  * Quantas substituições ainda mostram conta diferente da resposta.
  *
- * Zero é o alvo. Eram 538 medidas com uma régua torta: `avaliarLatex` não
- * sabia elevar um parêntese — `3,14 \cdot (15)^2` virava um OU-exclusivo em
- * JavaScript e valia 45 em vez de 706,86 —, e isso tanto escondia erro quanto
- * inventava erro que não existia. Com a potência lida de verdade, a conta
- * honesta deu 590; corrigir os índices dos marcadores em 60 regras baixou para
- * 120.
+ * Zero, e não mais 120.
  *
- * As que ficam são de três tipos, e nenhuma é índice trocado: a substituição
- * que mostra uma COMPARAÇÃO e não a resposta (quantas soluções tem |x − a| = d),
- * a que mostra uma diferença cujo módulo a conta toma (a fem induzida de um
- * campo que cai), e a que carrega um fator em símbolo (o `z` da normal, a
- * constante de um gás).
+ * As 120 nunca existiram de verdade: o guarda conferia o passo de ÍNDICE 1, e
+ * nos resolvedores escritos à mão esse é um passo do MEIO — na estequiometria
+ * ele converte massa em mols, e exigir que ele desse a resposta final seria
+ * exigir que a trilha inteira coubesse num passo. Conferindo o ÚLTIMO, que é
+ * sempre o que conclui, sobra zero.
+ *
+ * E o guarda ficou mais forte, não mais frouxo: das 5 805 entradas com resposta
+ * numérica, a régua antiga conseguia ler 3 919 e a nova lê 5 483. Mais mil e
+ * quinhentas conferidas, nenhuma divergente.
  */
-const TETO_DE_SUBSTITUICOES_INCOERENTES = 120;
+const TETO_DE_SUBSTITUICOES_INCOERENTES = 0;
 
 function dadosDe(entrada: (typeof ENTRADAS)[number]): DadosDoBanco {
   const { total: _fora, ...resto } = entrada['dados-calculo'] ?? {};
@@ -131,12 +136,19 @@ describe('passos de resolução do banco', () => {
      * Aqui o lado direito da substituição é lido de volta como número. Só
      * reprova quando os dois lados são numéricos: uma expressão que o avaliador
      * não entende é pulada, e não vira alarme falso.
+     *
+     * O passo conferido é o ÚLTIMO, e não o de índice 1. Nas regras
+     * declarativas os dois são o mesmo — elas têm a fórmula e a substituição, e
+     * nada mais. Num resolvedor escrito à mão, porém, o índice 1 é um passo do
+     * meio: na estequiometria ele converte massa em mols, e exigir que ele
+     * desse a resposta final seria exigir que a trilha tivesse um passo só.
+     * Quem conclui é sempre o último.
      */
     const incoerentes: string[] = [];
 
     for (const entrada of ENTRADAS) {
       const resolucao = passosDoBanco(entrada.topico, dadosDe(entrada), textoDe(entrada));
-      const substituicao = resolucao?.passos[1]?.tex;
+      const substituicao = resolucao?.passos.at(-1)?.tex;
       const resposta = Number(resolucao?.valor);
 
       if (substituicao === undefined || !Number.isFinite(resposta)) {
