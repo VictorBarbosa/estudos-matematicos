@@ -9,7 +9,7 @@ import { AplicacoesDeEdo } from '@features/calculo-4/aplicacoes-de-edo/aplicacoe
 import { EdoPrimeiraOrdem } from '@features/calculo-4/edo-primeira-ordem/edo-primeira-ordem';
 import { EdoSegundaOrdem } from '@features/calculo-4/edo-segunda-ordem/edo-segunda-ordem';
 import { MetodosNumericos } from '@features/calculo-4/metodos-numericos/metodos-numericos';
-import { Tela, conferirTela } from '@shared/components/depurador/telas.catalogo/telas.catalogo';
+import { Tela, conferirTela } from '@shared/components/depurador/telas.testes';
 
 const TELAS: readonly Tela[] = [
   ['derivadas-parciais', DerivadasParciais],

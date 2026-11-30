@@ -12,7 +12,7 @@ import {
   Tela,
   conferirTela,
   porPartes,
-} from '@shared/components/depurador/telas.catalogo/telas.catalogo';
+} from '@shared/components/depurador/telas.testes';
 
 const TELAS: readonly Tela[] = [
   ['soma-de-riemann', SomaDeRiemann],

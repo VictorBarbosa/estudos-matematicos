@@ -9,7 +9,7 @@ import { LimitesLaterais } from '@features/calculo-1/limites-laterais/limites-la
 import { RegraDaCadeia } from '@features/calculo-1/regra-da-cadeia/regra-da-cadeia';
 import { RegrasDeDerivacao } from '@features/calculo-1/regras-de-derivacao/regras-de-derivacao';
 import { TaxaDeVariacao } from '@features/calculo-1/taxa-de-variacao/taxa-de-variacao';
-import { Tela, conferirTela } from '@shared/components/depurador/telas.catalogo/telas.catalogo';
+import { Tela, conferirTela } from '@shared/components/depurador/telas.testes';
 
 const TELAS: readonly Tela[] = [
   ['definicao-de-derivada', DefinicaoDeDerivada],

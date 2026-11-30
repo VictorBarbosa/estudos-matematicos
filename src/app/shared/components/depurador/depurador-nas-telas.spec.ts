@@ -3,7 +3,7 @@ import { DefinicaoDeDerivada } from '@features/calculo-1/definicao-de-derivada/d
 import { SomaDeRiemann } from '@features/calculo-2/soma-de-riemann/soma-de-riemann';
 import { TeoremaFundamental } from '@features/calculo-2/teorema-fundamental/teorema-fundamental';
 import { TeoremasIntegrais } from '@features/calculo-3/teoremas-integrais/teoremas-integrais';
-import { montar, teclar, textos } from '@shared/components/depurador/telas.catalogo/telas.catalogo';
+import { montar, teclar, textos } from '@shared/components/depurador/telas.testes';
 
 /**
  * O que cada laço diz, nas telas em que ele diz algo próprio.

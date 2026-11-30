@@ -10,6 +10,16 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
  * trinta e duas num arquivo só fazia dele o mais pesado da suíte, e num runner
  * de duas CPUs isso é como se escreve um teste que estoura o tempo — o mesmo
  * tropeço que o `vitest.config.ts` já conta.
+ *
+ * ## Por que o sufixo `.testes.ts`
+ *
+ * Ele usa `it` e `expect`, que só existem sob o runner. O `tsconfig.app.json`
+ * excluía apenas `*.spec.ts`, então um auxiliar com outro nome ia parar no
+ * build de produção e o derrubava com «Cannot find name 'it'» — os testes
+ * passavam e o deploy caía. Chamar `*.spec.ts` também não serve: o Vitest
+ * carregaria o arquivo como suíte, e quem o importasse rodaria os testes dele
+ * de novo. Daí o sufixo próprio, excluído do build e incluído no tsconfig dos
+ * testes.
  */
 
 /** Uma tela a conferir: o nome do tópico, o componente e um preparo opcional. */
