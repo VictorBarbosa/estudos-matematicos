@@ -13,6 +13,7 @@ import {
   ESTEQUIOMETRIA,
   LIMITANTE_E_RENDIMENTO,
 } from '@core/enunciados/models/resolvedores-estequiometria';
+import { BALANCEAMENTO } from '@core/enunciados/models/resolvedores-balanceamento';
 
 /**
  * Os passos de resolução das perguntas do banco.
@@ -1052,6 +1053,9 @@ const POR_TOPICO: Readonly<Record<string, readonly Resolvedor[]>> = {
     (resolvedor) => (_dados: DadosDoBanco, texto: string) => resolvedor(texto),
   ),
   'estrutura-eletronica': ESTRUTURA_ELETRONICA.map(
+    (resolvedor) => (_dados: DadosDoBanco, texto: string) => resolvedor(texto),
+  ),
+  'equacoes-e-balanceamento': BALANCEAMENTO.map(
     (resolvedor) => (_dados: DadosDoBanco, texto: string) => resolvedor(texto),
   ),
   'limitante-e-rendimento': LIMITANTE_E_RENDIMENTO.map(

@@ -42,7 +42,7 @@ const duas = (valor: number): string => valor.toFixed(2);
 const tex = (valor: number): string => duas(valor).replace('.', '{,}');
 
 /** Um termo da equação: `2KClO₃` vira `{ coeficiente: 2, formula: 'KClO3' }`. */
-interface Termo {
+export interface Termo {
   readonly coeficiente: number;
   readonly formula: string;
 }
@@ -105,10 +105,30 @@ function lerTermo(bruto: string): Termo | null {
     }
   }
 
+  /*
+   * E, se nada serviu, do começo para o fim.
+   *
+   * A prosa também vem DEPOIS da fórmula: «… → Fe + CO₂ tem 4 coeficientes».
+   * O sufixo é tentado primeiro de propósito — em «Na reação H₂» o começo é um
+   * elemento de verdade, o sódio, e aceitá-lo seria um erro calado.
+   */
+  for (let fim = palavras.length; fim > 0; fim--) {
+    const prefixo = palavras.slice(0, fim).join(' ');
+
+    const comNumero = /^(\d+)\s*([A-Z].*)$/.exec(prefixo);
+    if (comNumero !== null && ehFormula(comNumero[2]!)) {
+      return { coeficiente: Number(comNumero[1]), formula: comNumero[2]!.trim() };
+    }
+
+    if (/^[A-Z]/.test(prefixo) && ehFormula(prefixo)) {
+      return { coeficiente: 1, formula: prefixo };
+    }
+  }
+
   return null;
 }
 
-interface Equacao {
+export interface Equacao {
   readonly reagentes: readonly Termo[];
   readonly produtos: readonly Termo[];
   /** A equação como ela aparece no enunciado, para o primeiro passo. */
@@ -122,7 +142,7 @@ interface Equacao {
  * então o corte é feito pela seta e os dois lados param na pontuação. A vírgula
  * conta como parada: sem isso, o lado direito engoliria a pergunta inteira.
  */
-function lerEquacao(texto: string): Equacao | null {
+export function lerEquacao(texto: string): Equacao | null {
   const comSeta = /([^.?!,;:]*)→([^.?!,;:]*)/.exec(texto);
   if (comSeta === null) {
     return null;

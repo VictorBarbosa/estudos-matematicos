@@ -25082,5 +25082,21 @@
   "Quem responde aqui a massa formada acertou o limitante e errou a pergunta.": {
     "fr": "Répondre ici la masse formée, c’est avoir trouvé le limitant et manqué la question.",
     "en": "Answering the mass formed here means getting the limiting reagent right and the question wrong."
+  },
+  "A pergunta quer a soma dos coeficientes dos dois lados.": {
+    "fr": "La question demande la somme des coefficients des deux côtés.",
+    "en": "The question asks for the sum of the coefficients on both sides."
+  },
+  "A pergunta quer um desses coeficientes.": {
+    "fr": "La question demande l’un de ces coefficients.",
+    "en": "The question asks for one of those coefficients."
+  },
+  "Os átomos de um lado são a soma dos coeficientes vezes os índices.": {
+    "fr": "Les atomes d’un côté sont la somme des coefficients multipliés par les indices.",
+    "en": "The atoms on one side are the sum of the coefficients times the subscripts."
+  },
+  "Balanceada, a equação dá esse mesmo número do outro lado.": {
+    "fr": "Équilibrée, l’équation donne ce même nombre de l’autre côté.",
+    "en": "Balanced, the equation gives that same number on the other side."
   }
 }

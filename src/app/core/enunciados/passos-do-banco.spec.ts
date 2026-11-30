@@ -70,8 +70,13 @@ const ENTRADAS = todosOsEnunciados();
  * química não cabem em marcador (`2H₂` tem número dentro) e ficaram com
  * resolvedores de texto. 5 953 → 6 013 (80,7% → 81,5%), e 78 tópicos ainda sem
  * resolvedor.
+ *
+ * «Equações e balanceamento» custou quase nada, e é o melhor tipo de entrega:
+ * o motor que balanceia e a trilha que o explica JÁ existiam no core, escritos
+ * para o gerador do tópico. Faltava ligá-los ao banco e ler o vetor de
+ * coeficientes conforme a pergunta. 6 013 → 6 073 (81,5% → 82,3%).
  */
-const COBERTURA_MINIMA = 0.8147;
+const COBERTURA_MINIMA = 0.8228;
 
 /**
  * Quantas substituições ainda mostram conta diferente da resposta.
