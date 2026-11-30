@@ -233,6 +233,11 @@ número.
 | **2** | Migrar `altura-do-poste` e `altura-do-predio` para o motor, com o conceito de **correção aditiva** (altura dos olhos, altura do cais) | um caminho só para manter |
 | **3** | `referencia: 'parede'` (ângulo no topo) e cenas de depressão com observador alto | — |
 
+**O que já saiu daqui.** A pergunta do ângulo **aprendeu a contar do topo** em 29/11/2026: o motor
+troca os papéis dos catetos quando a referência é a parede, e o teste que PROIBIA aquelas cenas de
+oferecer a inversa virou o seu contrário — hoje ele exige que ofereçam, e que o gabarito seja o
+arco-tangente do lado deitado sobre o que sobe.
+
 **Duas coisas que ficam de fora, com motivo.** `exercicioDuasVisadas` **não migra**: são dois
 triângulos, outro modelo matemático, e continua aplicação própria. E a expansão para outros
 tópicos **não começa por `seno-cosseno-tangente`** — aquele tópico é sobre as relações entre as
@@ -242,8 +247,11 @@ candidatos bons são `semelhanca-e-pitagoras`, `angulos-e-triangulos` e `lei-sen
 ## Vocabulário: o que fica decidido
 
 - **Francês:** o texto novo usa **«côté opposé / côté adjacent»** (o que o aluno francês lê no
-  livro). O dicionário tem hoje 40 entradas com «cathète» e 12 com «côté» — **não serão
-  reescritas** nesta entrega; fica registrado como dívida.
+  livro). A dívida registrada aqui — 42 entradas do dicionário ainda dizendo «cathète» — foi
+  **paga em 29/11/2026**: as 42 foram reescritas uma a uma, porque não era troca de palavra
+  («cathète» é feminino, «côté» é masculino) e porque onde o francês precisa dizer QUE lado é
+  entra «les côtés de l'angle droit». Duas frases que não traziam a palavra mas herdavam a
+  concordância dela («l'opposée sur l'adjacente») foram junto. Hoje: **zero**.
 - **Inglês:** **«leg»**, que já é o termo dominante (4 moldes e 42 entradas do dicionário); só
   `forma-1`/`forma-2` dizem «side», e a fase 0 corrige. «angle of elevation» / «angle of
   depression», não «elevation angle».
