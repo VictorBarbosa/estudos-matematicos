@@ -1,9 +1,10 @@
 # Entregas pendentes
 
-Medido em 19 de novembro de 2026. Última atualização: **frentes 2, 3 e 4
-fechadas** (o dicionário de resolução chegou ao fim da fila) e **frente 7 de
-3 071 para 1 487 entradas** — as 283 formas que mostravam a conta pela metade
-agora mostram a conta inteira, e seis tópicos de química ganharam resolvedor.
+Medido em 29 de novembro de 2026. Última atualização: **frente 7 de 1 487 para
+1 307 entradas** — três tópicos de química inteiros (estequiometria, limitante
+e rendimento, equações e balanceamento), e dezenove respostas do arquivo
+corrigidas no caminho, porque o resolvedor que refaz a conta também acusa
+quando o gabarito está errado.
 
 Cada número aqui saiu de um comando, não de estimativa. A coluna **como medir**
 é o comando que refaz a conta — use-a para conferir o progresso em vez de
@@ -19,9 +20,9 @@ confiar neste arquivo, que envelhece.
 | 4 | ~~Diagnósticos sem tradução~~ | **0** | ✅ |
 | 5 | Texto de exercício ainda em TypeScript | 19 arquivos, 3 832 linhas | **5** |
 | 6 | ~~Palavra em português injetada no molde~~ | **0** | ✅ |
-| 7 | Entrada do banco sem resolução própria | 1 487 entradas, 80 tópicos | **5** |
+| 7 | Entrada do banco sem resolução própria | 1 307 entradas, 77 tópicos | **4** |
 | 8 | ~~Legenda que explica o termo do enunciado~~ | **0** | ✅ |
-| | **Total** | | **10** |
+| | **Total** | | **9** |
 
 Uma «entrega» é uma rodada de trabalho que fecha um pedaço verificável e deixa
 a suíte verde. Pelo ritmo das últimas sessões, cada uma leva de uma a duas
@@ -127,9 +128,9 @@ valor lido de um campo de nome. Roda em `npm run verificar:geradores`.
 
 **Como medir:** `npm run verificar:geradores`.
 
-## 7 · Entrada do banco sem resolução própria — 1 487 entradas, 5 entregas
+## 7 · Entrada do banco sem resolução própria — 1 307 entradas, 4 entregas
 
-5 893 das 7 380 entradas prontas têm passos próprios (79,9 %). As outras caem
+6 073 das 7 380 entradas prontas têm passos próprios (82,3 %). As outras caem
 nas etapas genéricas: o aluno vê a resposta certa e não vê de onde ela sai —
 foi exatamente a queixa da fração geratriz.
 
@@ -162,6 +163,37 @@ Falta: 80 tópicos **sem nenhuma regra**, com destaque para os cinco de química
 que sobraram (estequiometria, limitante e rendimento, equações e
 balanceamento, fórmulas e nomenclatura, tabela e ligação), que pedem o motor de
 equação química, e as variantes de física e geometria com os dados só no texto.
+
+### A rodada de 29 de novembro: três tópicos de química
+
+Cada um por um caminho diferente, e a escolha do caminho é metade do trabalho.
+
+**Estequiometria (60).** O banco pergunta de oito jeitos a mesma coisa, e um
+resolvedor por jeito seria escrever oito vezes a mesma conta. Há uma só, e ela
+vem da EQUAÇÃO que o próprio enunciado traz: a proporção entre os coeficientes
+— a única coisa que distingue estequiometria de regra de três. A leitura foi o
+trabalho: começar o termo pela esquerda leria o «Na» de «Na reação» como SÓDIO.
+
+**Limitante e rendimento (60).** Oito formas são aritmética pura e viraram
+REGRAS declarativas, que não custam código; as três com equação química não
+cabem em marcador (`2H₂` tem número dentro) e ficaram com resolvedores de
+texto.
+
+**Equações e balanceamento (60).** Quase nenhum código novo: o motor que
+balanceia e a trilha que o explica já estavam no core, escritos para o gerador
+do tópico. Faltava ligá-los ao banco.
+
+**Dezenove respostas do arquivo estavam erradas**, e isso é consequência do
+método: um resolvedor que REFAZ a conta acusa o gabarito errado. Dez eram
+balanceamentos calculados com coeficiente fracionário onde o enunciado pede «os
+menores inteiros»; três ignoravam o coeficiente da equação; seis usavam massas
+atômicas inteiras enquanto a tabela do próprio site usa decimais. Todas
+conferidas à mão antes de mexer.
+
+**E o guarda das substituições ficou mais forte.** Ele conferia o passo de
+índice 1, que nas regras declarativas é a conta final mas nos resolvedores
+escritos à mão é um passo do MEIO. Conferindo o último, ele passou a ler 5 483
+entradas em vez de 3 919 — e o teto de incoerências caiu de 120 para **zero**.
 
 **Como medir:** subir `COBERTURA_MINIMA` em
 `src/app/core/enunciados/passos-do-banco.spec.ts` para 1.1 e rodar.
