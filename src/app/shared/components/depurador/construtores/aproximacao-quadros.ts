@@ -15,6 +15,22 @@ import { Quadro } from '@shared/components/depurador/models/depurador.model';
  * «devolve L»: o laço não termina, do mesmo jeito que o `h → 0` da derivada.
  */
 
+/**
+ * A distância ao ponto na volta `k`, começando em 0,1.
+ *
+ * Escrito `10 ** -k`, o resultado DEPENDE do motor: no V8 do Node 22,
+ * `10 ** -4` vale 0,00009999999999999999, e no do Node 26 vale 0,0001. A
+ * potência de expoente negativo é calculada por uma aproximação, e a divisão
+ * não: `10 ** 4` é 10000 exato, e `1 / 10000` é o double mais próximo de
+ * 0,0001 — que é exatamente o que o literal `0.0001` significa.
+ *
+ * Isso apareceu como um teste que passava aqui e reprovava na integração
+ * contínua; mas o defeito é da TELA, não do teste: o painel mostraria
+ * «d = 0,00009999999999999999» para quem abrisse o site num navegador com
+ * aquele V8.
+ */
+const distanciaNaVolta = (volta: number): number => 1 / 10 ** (volta + 1);
+
 export interface EstadoAproximacao {
   /** O x desta volta, sempre a uma distância `d` do ponto. */
   readonly x: number;
@@ -43,7 +59,7 @@ export function quadrosDaAproximacao(
   const estadoDe = (indice: number): EstadoAproximacao => ({
     x: aproximacoes[indice]!.x,
     fx: aproximacoes[indice]!.fx,
-    distancia: 10 ** -(indice + 1),
+    distancia: distanciaNaVolta(indice),
     pelaEsquerda,
   });
 
@@ -52,7 +68,7 @@ export function quadrosDaAproximacao(
       linha: LINHAS_APROXIMACAO.inicia,
       variaveis: [
         { nome: 'a', valor: fmt(ponto) },
-        { nome: 'd', valor: fmt(0.1), mudou: true },
+        { nome: 'd', valor: fmt(distanciaNaVolta(0)), mudou: true },
       ],
       legenda: `d = ${fmt(0.1)}`,
       estado: estadoDe(0),
@@ -88,10 +104,10 @@ export function quadrosDaAproximacao(
       quadros.push({
         linha: LINHAS_APROXIMACAO.encolhe,
         variaveis: [
-          { nome: 'd', valor: fmt(10 ** -(indice + 2)), mudou: true },
+          { nome: 'd', valor: fmt(distanciaNaVolta(indice + 1)), mudou: true },
           { nome: 'y', valor: fmt(aproximacao.fx) },
         ],
-        legenda: `d = ${fmt(10 ** -(indice + 2))}`,
+        legenda: `d = ${fmt(distanciaNaVolta(indice + 1))}`,
         estado,
       });
     }

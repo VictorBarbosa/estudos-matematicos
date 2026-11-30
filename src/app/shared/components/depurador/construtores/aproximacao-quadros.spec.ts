@@ -15,12 +15,29 @@ describe('quadrosDaAproximacao', () => {
     }
   });
 
+  /**
+   * A comparação é pela notação científica, e não pelo número cru.
+   *
+   * `0.0001` escrito como literal e `10 ** -4` calculado pelo motor não são o
+   * mesmo double em toda versão do V8 — foi isto que derrubou a integração
+   * contínua enquanto passava na máquina de quem escreveu. Comparar os
+   * expoentes afirma o que o teste quer dizer, «cai de dez em dez», sem depender
+   * do último bit.
+   */
   it('a distância ao ponto cai de dez em dez, e nunca chega a zero', () => {
     const quadros = quadrosDaAproximacao(f, 2, true, 5, fmt);
     const distancias = [...new Set(quadros.map((quadro) => quadro.estado.distancia))];
 
-    expect(distancias).toEqual([0.1, 0.01, 0.001, 0.0001, 0.00001]);
+    expect(distancias.map((d) => d.toExponential(0))).toEqual([
+      '1e-1',
+      '1e-2',
+      '1e-3',
+      '1e-4',
+      '1e-5',
+    ]);
     expect(Math.min(...distancias)).toBeGreaterThan(0);
+    // E o número que vai à tela é limpo, e não 0,00009999999999999999.
+    expect(distancias.every((d) => String(d).length <= 7)).toBe(true);
   });
 
   it('pela esquerda o x fica abaixo do ponto; pela direita, acima', () => {
