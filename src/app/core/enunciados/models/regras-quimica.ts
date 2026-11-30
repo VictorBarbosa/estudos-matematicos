@@ -102,6 +102,68 @@ export function atomosDaFormula(formula: string): number {
 }
 
 export const REGRAS_QUIMICA: Readonly<Record<string, readonly Regra[]>> = {
+  /*
+   * Rendimento e excesso: contas que não dependem de fórmula química nenhuma.
+   *
+   * O que a tela mostrava era o número e nada mais, e o aluno confunde as duas
+   * direções o tempo todo: o rendimento DESCONTA do teórico quando se quer o
+   * real, e DIVIDE quando se quer saber de quanto partir. São fórmulas
+   * diferentes para a mesma palavra, e escrevê-las lado a lado é metade da
+   * lição.
+   */
+  'limitante-e-rendimento': [
+    [
+      'Uma reação poderia dar # g de produto, e na bancada saíram # g. Qual é o rendimento percentual? (duas casas decimais)',
+      'R = \\frac{m_{real}}{m_{teórica}} \\cdot 100',
+      'R = \\frac{#2}{#1} \\cdot 100',
+      (v) => (v[1]! / v[0]!) * 100,
+    ],
+    [
+      'O rendimento de uma reação foi de #% e o produto teórico era de # g. Quantos gramas se obtiveram? (duas casas decimais)',
+      'm = m_{teórica} \\cdot \\frac{R}{100}',
+      'm = #2 \\cdot \\frac{#1}{100}',
+      (v) => (v[1]! * v[0]!) / 100,
+    ],
+    [
+      'Uma reação com rendimento de #% partiu de uma massa teórica de # g de produto. Que massa, em gramas, saiu de fato? (duas casas decimais)',
+      'm = m_{teórica} \\cdot \\frac{R}{100}',
+      'm = #2 \\cdot \\frac{#1}{100}',
+      (v) => (v[1]! * v[0]!) / 100,
+    ],
+    [
+      'O rendimento de uma reação é de #%. Para obter # g de produto, quantos gramas do produto TEÓRICO são necessários? (duas casas decimais)',
+      'm_{teórica} = \\frac{m}{R/100}',
+      'm_{teórica} = \\frac{#2}{#1/100}',
+      (v) => v[1]! / (v[0]! / 100),
+    ],
+    [
+      'Uma reação tem rendimento de #% na primeira etapa e de #% na segunda. Qual é o rendimento global, em %? (duas casas decimais)',
+      'R = \\frac{R_1 \\cdot R_2}{100}',
+      'R = \\frac{#1 \\cdot #2}{100}',
+      (v) => (v[0]! * v[1]!) / 100,
+    ],
+    [
+      'Numa reação com #% de excesso de *, são necessários # g dele na proporção estequiométrica. Quantos gramas devem ser postos? (duas casas decimais)',
+      'm = m_0 \\cdot \\left(1 + \\frac{e}{100}\\right)',
+      // O `*` da forma também é um grupo: o nome do reagente fica em `#2`, e os
+      // dois números são o primeiro e o TERCEIRO.
+      'm = #3 \\cdot \\left(1 + \\frac{#1}{100}\\right)',
+      (v) => v[2]! * (1 + v[0]! / 100),
+    ],
+    [
+      'Há # mol de B disponíveis, e cada mol de A consome # mol de B. Quantos mols de A podem reagir completamente? (duas casas decimais)',
+      'n_A = \\frac{n_B}{c}',
+      'n_A = \\frac{#1}{#2}',
+      (v) => v[0]! / v[1]!,
+    ],
+    [
+      'Misturam-se # mol de A com # mol de B. Cada mol de A consome # mol de B. Qual é o REAGENTE LIMITANTE? Responda 1 para A e 2 para B.',
+      'n_B^{*} = n_A \\cdot c',
+      'n_B^{*} = #1 \\cdot #3',
+      (v) => (v[0]! * v[2]! <= v[1]! ? 1 : 2),
+    ],
+  ],
+
   'formulas-e-nomenclatura': [
     [
       'Quantos átomos há ao todo na molécula de *?',

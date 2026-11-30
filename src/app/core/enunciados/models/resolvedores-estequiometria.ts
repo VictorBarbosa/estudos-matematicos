@@ -404,7 +404,7 @@ function porRendimento(texto: string): Resolucao | null {
  * passo que importa é a comparação das duas razões.
  */
 function porLimitante(texto: string): Resolucao | null {
-  if (!/Misturam-se/i.test(texto)) {
+  if (!/Misturam-se|Reagem/i.test(texto)) {
     return null;
   }
 
@@ -448,6 +448,18 @@ function porLimitante(texto: string): Resolucao | null {
   const limitante = lista.reduce((menor, atual) => (atual.razao < menor.razao ? atual : menor));
   const molsAlvo = limitante.razao * alvo.coeficiente;
 
+  // A mesma mistura responde em mols ou em gramas, conforme a pergunta.
+  const molarAlvo = molarDe(alvo.formula);
+  const querMassa = /massa/.test(texto) && molarAlvo !== null;
+  const fecho: Passo[] = querMassa
+    ? [
+        {
+          descricao: 'Os mols formados voltam a ser massa pela massa molar.',
+          tex: `m = ${tex(molsAlvo)} \\cdot ${tex(molarAlvo!)} = ${tex(molsAlvo * molarAlvo!)}\\ \\text{g}`,
+        },
+      ]
+    : [];
+
   return {
     passos: [
       { descricao: 'A equação balanceada é o que dá a proporção.', tex: `\\text{${equacao.escrita}}` },
@@ -466,8 +478,9 @@ function porLimitante(texto: string): Resolucao | null {
         descricao: 'A quantidade formada segue o limitante.',
         tex: `n = ${tex(limitante.razao)} \\cdot ${alvo.coeficiente} = ${tex(molsAlvo)}\\ \\text{mol}`,
       },
+      ...fecho,
     ],
-    valor: duas(molsAlvo),
+    valor: duas(querMassa ? molsAlvo * molarAlvo! : molsAlvo),
   };
 }
 
@@ -547,6 +560,120 @@ function porCombustao(texto: string): Resolucao | null {
 
   return { passos, valor: duas(molsAlvo) };
 }
+
+/**
+ * Quando o enunciado já entrega o limitante.
+ *
+ * «O reagente limitante fornece 2 mol dele; cada mol produz 2 mol de H₂O, cuja
+ * massa molar é 18,015 g/mol» é a conta DEPOIS da parte difícil: quem decide
+ * não é mais o aluno, e o que resta é a cadeia mol → mol → massa. Vale como
+ * exercício porque é exatamente onde a unidade se perde.
+ */
+function porLimitanteDado(texto: string): Resolucao | null {
+  const fornece = /limitante fornece\s+([\d.,]+)\s*mol/.exec(texto);
+  const produz = /produz\s+([\d.,]+)\s*mol/.exec(texto);
+  const molar = /massa molar é\s+([\d.,]+)/.exec(texto);
+
+  if (fornece === null || produz === null || molar === null) {
+    return null;
+  }
+
+  const numero = (achado: RegExpExecArray): number => Number(achado[1]!.replace(',', '.'));
+  const [mols, porCada, massaMolar] = [numero(fornece), numero(produz), numero(molar)];
+  const molsProduto = mols * porCada;
+
+  return {
+    passos: [
+      {
+        descricao: 'Os mols do produto saem da proporção que o enunciado dá.',
+        tex: `n = ${tex(mols)} \\cdot ${tex(porCada)} = ${tex(molsProduto)}\\ \\text{mol}`,
+      },
+      {
+        descricao: 'E a massa sai desses mols pela massa molar.',
+        tex: `m = ${tex(molsProduto)} \\cdot ${tex(massaMolar)} = ${tex(molsProduto * massaMolar)}\\ \\text{g}`,
+        nota: 'A massa molar é a ponte entre contar partículas e pesar matéria.',
+      },
+    ],
+    valor: duas(molsProduto * massaMolar),
+  };
+}
+
+/**
+ * O que SOBRA do reagente em excesso.
+ *
+ * A pergunta parece a mesma da massa formada e é o contrário dela: aqui
+ * interessa quanto do outro reagente NÃO foi consumido. É onde o aluno que
+ * achou o limitante certo ainda erra, por responder o que se formou.
+ */
+function porExcessoQueSobra(texto: string): Resolucao | null {
+  if (!/sobra do reagente em excesso/i.test(texto)) {
+    return null;
+  }
+
+  const equacao = lerEquacao(texto);
+  if (equacao === null) {
+    return null;
+  }
+
+  const entradas = [...texto.matchAll(/([\d.,]+)\s*g\s+de\s+([A-Z][A-Za-z0-9₀-₉()]*)/g)].map(
+    (achado) => ({ massa: Number(achado[1]!.replace(',', '.')), formula: achado[2]! }),
+  );
+
+  if (entradas.length < 2) {
+    return null;
+  }
+
+  const lista = entradas.map((entrada) => {
+    const termo = acharTermo(equacao.reagentes, entrada.formula);
+    const molar = molarDe(entrada.formula);
+    return termo === null || molar === null || molar <= 0
+      ? null
+      : { ...entrada, termo, molar, mols: entrada.massa / molar, razao: entrada.massa / molar / termo.coeficiente };
+  });
+
+  if (lista.some((item) => item === null)) {
+    return null;
+  }
+
+  const itens = lista as NonNullable<(typeof lista)[number]>[];
+  const limitante = itens.reduce((menor, atual) => (atual.razao < menor.razao ? atual : menor));
+  const excesso = itens.find((item) => item !== limitante);
+
+  if (excesso === undefined) {
+    return null;
+  }
+
+  const consumidos = limitante.razao * excesso.termo.coeficiente;
+  const sobra = (excesso.mols - consumidos) * excesso.molar;
+
+  return {
+    passos: [
+      {
+        descricao: 'Quem acaba primeiro manda: é o menor mol dividido pelo coeficiente.',
+        tex: itens
+          .map((i) => `\\frac{${tex(i.mols)}}{${i.termo.coeficiente}} = ${tex(i.razao)}`)
+          .join(' \\qquad '),
+      },
+      {
+        descricao: 'O outro só é consumido na proporção do limitante.',
+        tex: `n_{\\text{consumido}} = ${tex(limitante.razao)} \\cdot ${excesso.termo.coeficiente} = ${tex(consumidos)}\\ \\text{mol}`,
+      },
+      {
+        descricao: 'O que não foi consumido fica, e volta a ser massa.',
+        tex: `m = (${tex(excesso.mols)} - ${tex(consumidos)}) \\cdot ${tex(excesso.molar)} = ${tex(sobra)}\\ \\text{g}`,
+        nota: 'Quem responde aqui a massa formada acertou o limitante e errou a pergunta.',
+      },
+    ],
+    valor: duas(sobra),
+  };
+}
+
+/** As formas de «limitante e rendimento» que as regras declarativas não pegam. */
+export const LIMITANTE_E_RENDIMENTO: readonly ((texto: string) => Resolucao | null)[] = [
+  porLimitanteDado,
+  porExcessoQueSobra,
+  porLimitante,
+];
 
 export const ESTEQUIOMETRIA: readonly ((texto: string) => Resolucao | null)[] = [
   porRendimento,

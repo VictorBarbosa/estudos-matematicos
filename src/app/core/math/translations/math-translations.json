@@ -25054,5 +25054,33 @@
   "A proporção não precisa da equação escrita: ela está na própria fórmula.": {
     "fr": "La proportion n’a pas besoin de l’équation écrite : elle est dans la formule elle-même.",
     "en": "The proportion does not need the written equation: it is in the formula itself."
+  },
+  "Os mols do produto saem da proporção que o enunciado dá.": {
+    "fr": "Les moles du produit sortent de la proportion que l’énoncé donne.",
+    "en": "The moles of product come from the proportion the question gives."
+  },
+  "E a massa sai desses mols pela massa molar.": {
+    "fr": "Et la masse sort de ces moles par la masse molaire.",
+    "en": "And the mass comes from those moles through the molar mass."
+  },
+  "Quem acaba primeiro manda: é o menor mol dividido pelo coeficiente.": {
+    "fr": "Celui qui s’épuise en premier commande : c’est la plus petite mole divisée par le coefficient.",
+    "en": "Whichever runs out first rules: it is the smallest mole count divided by the coefficient."
+  },
+  "O outro só é consumido na proporção do limitante.": {
+    "fr": "L’autre n’est consommé que dans la proportion du limitant.",
+    "en": "The other is consumed only in the limiting reagent’s proportion."
+  },
+  "O que não foi consumido fica, e volta a ser massa.": {
+    "fr": "Ce qui n’a pas été consommé reste, et redevient une masse.",
+    "en": "What was not consumed stays, and turns back into mass."
+  },
+  "A massa molar é a ponte entre contar partículas e pesar matéria.": {
+    "fr": "La masse molaire est le pont entre compter des particules et peser de la matière.",
+    "en": "The molar mass is the bridge between counting particles and weighing matter."
+  },
+  "Quem responde aqui a massa formada acertou o limitante e errou a pergunta.": {
+    "fr": "Répondre ici la masse formée, c’est avoir trouvé le limitant et manqué la question.",
+    "en": "Answering the mass formed here means getting the limiting reagent right and the question wrong."
   }
 }

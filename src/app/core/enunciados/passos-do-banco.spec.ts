@@ -63,8 +63,15 @@ const ENTRADAS = todosOsEnunciados();
  * escrever oito vezes a mesma conta. O resolvedor lê a EQUAÇÃO que o próprio
  * enunciado traz e tira dela a proporção — que é a única coisa que distingue
  * estequiometria de regra de três. 5 893 → 5 953 (79,9% → 80,7%).
+ *
+ * «Limitante e rendimento» veio logo depois, e por dois caminhos: oito formas
+ * são aritmética pura — rendimento, excesso, rendimento global — e viraram
+ * REGRAS declarativas, que é o caminho barato; as três que trazem equação
+ * química não cabem em marcador (`2H₂` tem número dentro) e ficaram com
+ * resolvedores de texto. 5 953 → 6 013 (80,7% → 81,5%), e 78 tópicos ainda sem
+ * resolvedor.
  */
-const COBERTURA_MINIMA = 0.8066;
+const COBERTURA_MINIMA = 0.8147;
 
 /**
  * Quantas substituições ainda mostram conta diferente da resposta.

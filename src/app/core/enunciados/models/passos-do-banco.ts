@@ -9,7 +9,10 @@ import {
   MOL_E_MASSA_MOLAR,
   SOLUCOES,
 } from '@core/enunciados/models/resolvedores-quimica';
-import { ESTEQUIOMETRIA } from '@core/enunciados/models/resolvedores-estequiometria';
+import {
+  ESTEQUIOMETRIA,
+  LIMITANTE_E_RENDIMENTO,
+} from '@core/enunciados/models/resolvedores-estequiometria';
 
 /**
  * Os passos de resolução das perguntas do banco.
@@ -1049,6 +1052,9 @@ const POR_TOPICO: Readonly<Record<string, readonly Resolvedor[]>> = {
     (resolvedor) => (_dados: DadosDoBanco, texto: string) => resolvedor(texto),
   ),
   'estrutura-eletronica': ESTRUTURA_ELETRONICA.map(
+    (resolvedor) => (_dados: DadosDoBanco, texto: string) => resolvedor(texto),
+  ),
+  'limitante-e-rendimento': LIMITANTE_E_RENDIMENTO.map(
     (resolvedor) => (_dados: DadosDoBanco, texto: string) => resolvedor(texto),
   ),
   estequiometria: ESTEQUIOMETRIA.map(
