@@ -61,6 +61,24 @@
     />
   }
 
+  @if (exercicio().cena; as cena) {
+    <app-palco-movimento [cena]="cena" />
+  }
+
+  @if (!exercicio().palco && !exercicio().problema) {
+    <label class="campo">
+      <span class="rotulo">{{ texto('suaResposta') }}</span>
+      <input
+        type="text"
+        inputmode="decimal"
+        autocomplete="off"
+        [value]="resposta()"
+        [attr.placeholder]="formatoDaResposta()"
+        (input)="aoDigitar($event)"
+      />
+    </label>
+  }
+
   @if (exercicio().problema; as problema) {
     @if (problema.passos.length > 0) {
       <ol class="resolucao-do-problema">

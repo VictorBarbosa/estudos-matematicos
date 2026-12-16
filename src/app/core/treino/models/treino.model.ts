@@ -1,4 +1,5 @@
 import { Idioma } from '@core/i18n/models/i18n.model';
+import type { CenaDeMovimento } from '@core/laboratorio/cenas/cenas';
 import type { ApresentacaoDeProblema } from '@core/laboratorio/problemas/problemas';
 import type { PalcoGrafico } from '@core/laboratorio/palco/palco';
 import { Resolucao } from '@core/math/tipos/tipos';
@@ -149,6 +150,14 @@ export interface Exercicio<T> {
    * declara nada, e o treino de hoje não muda de forma alguma.
    */
   readonly problema?: ApresentacaoDeProblema;
+  /**
+   * A cena de movimento que o exercício mostra antes de perguntar.
+   *
+   * A terceira irmã de `palco` e `problema`. Aqui a resposta volta a ser um
+   * número digitado — o que muda é que ele se lê de um movimento que
+   * aconteceu, e não de uma fórmula parada na folha.
+   */
+  readonly cena?: CenaDeMovimento;
 }
 
 /**

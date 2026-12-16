@@ -1,0 +1,39 @@
+<section class="palco-movimento">
+  <app-math-plot
+    [dominio]="cena().dominio"
+    [pontos]="pontos()"
+    [segmentos]="segmentos()"
+    [altura]="altura()"
+    [descricao]="descricao()"
+    [mesmaEscala]="true"
+  />
+
+  <dl class="mostradores">
+    @for (leitura of estado().leituras; track leitura.nome) {
+      <div class="mostrador">
+        <dt>{{ leitura.nome }}</dt>
+        <dd>{{ leitura.valor }}</dd>
+      </div>
+    }
+  </dl>
+
+  <div class="controles">
+    <button type="button" class="principal" (click)="alternar()">
+      {{ tocando() ? i18n.t('depurador.pausar') : i18n.t('depurador.executar') }}
+    </button>
+    <button type="button" (click)="rebobinar()">{{ i18n.t('depurador.reiniciar') }}</button>
+
+    <label class="tempo">
+      <span class="rotulo">t</span>
+      <input
+        type="range"
+        min="0"
+        [max]="cena().duracao"
+        [step]="cena().passo"
+        [value]="t()"
+        (input)="aoArrastar($event)"
+      />
+      <span class="valor">{{ escrever(t()) }} s</span>
+    </label>
+  </div>
+</section>

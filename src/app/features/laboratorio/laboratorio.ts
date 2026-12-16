@@ -17,6 +17,11 @@ import {
   criarAtividadeTransformacoes,
   criarAtividadeZoom,
 } from '@core/laboratorio/atividades/atividades';
+import {
+  criarAtividadeCarrinho,
+  criarAtividadeLancamento,
+  criarAtividadeMola,
+} from '@core/laboratorio/cenas/atividades-de-movimento';
 import { criarProblema, type OpcaoDeProblema } from '@core/laboratorio/problemas/problemas';
 import { MathTranslationsService } from '@core/math/translations/math-translations.service';
 import {
@@ -25,6 +30,7 @@ import {
   Nivel,
   corrigir,
   diagnosticoEm,
+  formatoRespostaEm,
 } from '@core/treino/models/treino.model';
 import { criarRng } from '@core/treino/rng/rng';
 import { geradorEquacao1 } from '@features/algebra/equacao-primeiro-grau/equacao-primeiro-grau.gerador';
@@ -32,6 +38,7 @@ import { geradorEquacao2 } from '@features/algebra/equacao-segundo-grau/equacao-
 import { geradorFracoesAlgebricas } from '@features/algebra/fracoes-algebricas/fracoes-algebricas.gerador';
 import { Formula } from '@shared/components/formula/formula';
 import { PassoAPasso } from '@shared/components/passo-a-passo/passo-a-passo';
+import { PalcoMovimento } from '@shared/components/palco-movimento/palco-movimento';
 import { PlanoInterativo } from '@shared/components/plano-interativo/plano-interativo';
 import textos from '@features/laboratorio/laboratorio.i18n.json';
 
@@ -58,10 +65,25 @@ import textos from '@features/laboratorio/laboratorio.i18n.json';
  * não se provarem — correção sem falso negativo, boa no celular. É por isso
  * que esta tela não injeta `ProgressoService`: o que não conta, não escreve.
  */
+/** As três alas da tela. */
+type Ala = 'desenhar' | 'resolver' | 'movimento';
+
+/**
+ * Apaga o tipo do domínio de um gerador.
+ *
+ * As atividades respondem em texto canônico, em escolha e em número, e a tela
+ * só precisa do que foi digitado. Sem isto, as três famílias não caberiam no
+ * mesmo mapa — e a alternativa seria três mapas e três cópias da mecânica de
+ * conferir, que é justamente o que este Laboratório não quer ter.
+ */
+function qualquer<T>(gerador: GeradorExercicio<T>): GeradorExercicio<never> {
+  return gerador as unknown as GeradorExercicio<never>;
+}
+
 @Component({
   selector: 'app-laboratorio',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Formula, PassoAPasso, PlanoInterativo],
+  imports: [Formula, PalcoMovimento, PassoAPasso, PlanoInterativo],
   templateUrl: './laboratorio.html',
   styleUrl: './laboratorio.scss',
 })
@@ -78,27 +100,30 @@ export class Laboratorio {
    * em todos os níveis: nem toda resolução serve a todo formato, e descobrir
    * isso na tela do aluno seria tarde demais.
    */
-  private readonly atividades: Readonly<Record<string, GeradorExercicio<string>>> = {
-    pontos: criarAtividadePontos(),
-    meio: criarAtividadePontoMedio(),
-    reta: criarAtividadeReta(),
-    paralela: criarAtividadeParalelaPerpendicular(),
-    parabola: criarAtividadeParabola(),
-    circunferencia: criarAtividadeCircunferencia(),
-    transformacoes: criarAtividadeTransformacoes(),
-    racional: criarAtividadeFuncaoRacional(),
-    leitura: criarAtividadeLerOGrafico(),
-    trigonometrico: criarAtividadeCirculoTrigonometrico(),
-    esboco: criarAtividadeEsbocoPorTracos(),
-    tangente: criarAtividadeTangente(),
-    derivada: criarAtividadeDeFParaFLinha(),
-    zoom: criarAtividadeZoom(),
-    completar: criarProblema(geradorEquacao1, 'complete-o-passo'),
-    erro: criarProblema(geradorEquacao2, 'ache-o-erro'),
-    regra: criarProblema(geradorFracoesAlgebricas, 'qual-regra'),
+  private readonly atividades: Readonly<Record<string, GeradorExercicio<never>>> = {
+    pontos: qualquer(criarAtividadePontos()),
+    meio: qualquer(criarAtividadePontoMedio()),
+    reta: qualquer(criarAtividadeReta()),
+    paralela: qualquer(criarAtividadeParalelaPerpendicular()),
+    parabola: qualquer(criarAtividadeParabola()),
+    circunferencia: qualquer(criarAtividadeCircunferencia()),
+    transformacoes: qualquer(criarAtividadeTransformacoes()),
+    racional: qualquer(criarAtividadeFuncaoRacional()),
+    leitura: qualquer(criarAtividadeLerOGrafico()),
+    trigonometrico: qualquer(criarAtividadeCirculoTrigonometrico()),
+    esboco: qualquer(criarAtividadeEsbocoPorTracos()),
+    tangente: qualquer(criarAtividadeTangente()),
+    derivada: qualquer(criarAtividadeDeFParaFLinha()),
+    zoom: qualquer(criarAtividadeZoom()),
+    carrinho: qualquer(criarAtividadeCarrinho()),
+    lancamento: qualquer(criarAtividadeLancamento()),
+    mola: qualquer(criarAtividadeMola()),
+    completar: qualquer(criarProblema(geradorEquacao1, 'complete-o-passo')),
+    erro: qualquer(criarProblema(geradorEquacao2, 'ache-o-erro')),
+    regra: qualquer(criarProblema(geradorFracoesAlgebricas, 'qual-regra')),
   };
 
-  protected readonly alas = ['desenhar', 'resolver'] as const;
+  protected readonly alas = ['desenhar', 'resolver', 'movimento'] as const;
 
   private readonly ATIVIDADES_DA_ALA: Readonly<Record<string, readonly string[]>> = {
     desenhar: [
@@ -118,9 +143,10 @@ export class Laboratorio {
       'zoom',
     ],
     resolver: ['completar', 'erro', 'regra'],
+    movimento: ['carrinho', 'lancamento', 'mola'],
   };
 
-  protected readonly ala = signal<'desenhar' | 'resolver'>('desenhar');
+  protected readonly ala = signal<Ala>('desenhar');
   protected readonly escolhida = signal('pontos');
   protected readonly nivel = signal<Nivel>('facil');
   protected readonly resposta = signal('');
@@ -128,7 +154,7 @@ export class Laboratorio {
 
   protected readonly nomes = computed(() => this.ATIVIDADES_DA_ALA[this.ala()]!);
 
-  protected readonly exercicio = computed<Exercicio<string>>(() =>
+  protected readonly exercicio = computed<Exercicio<never>>(() =>
     this.atividades[this.escolhida()]!.gerar(this.nivel(), criarRng(this.semente())),
   );
 
@@ -176,7 +202,7 @@ export class Laboratorio {
     return idioma === 'pt' ? opcao.rotulo : (opcao.rotuloTraducoes?.[idioma] ?? opcao.rotulo);
   }
 
-  protected trocarAla(ala: 'desenhar' | 'resolver'): void {
+  protected trocarAla(ala: Ala): void {
     this.ala.set(ala);
     this.escolhida.set(this.ATIVIDADES_DA_ALA[ala]![0]!);
     this.proximo();
@@ -201,6 +227,16 @@ export class Laboratorio {
     this.conferido.set(false);
     this.resposta.set('');
   }
+
+  /** O campo de texto das atividades que se respondem com um número. */
+  protected aoDigitar(evento: Event): void {
+    this.aoDesenhar((evento.target as HTMLInputElement).value);
+  }
+
+  /** O texto de apoio do campo, na língua da interface. */
+  protected readonly formatoDaResposta = computed(() =>
+    formatoRespostaEm(this.atividades[this.escolhida()]!, this.i18n.idioma()),
+  );
 
   /** Mexer na resposta apaga o veredito: ele falava da resposta anterior. */
   protected aoDesenhar(valor: string): void {

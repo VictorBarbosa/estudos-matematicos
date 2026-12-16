@@ -1,0 +1,71 @@
+.palco-movimento {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}
+
+.mostradores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin: 0;
+
+  .mostrador {
+    display: flex;
+    gap: var(--esp-1);
+    align-items: baseline;
+    padding: var(--esp-1) var(--esp-3);
+    background: var(--superficie-2);
+    border-radius: var(--raio-md);
+    font-variant-numeric: tabular-nums;
+  }
+
+  dt {
+    font-weight: 700;
+    color: var(--texto-suave);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  align-items: center;
+
+  button {
+    padding: var(--esp-2) var(--esp-4);
+    min-height: 2.75rem;
+    background: var(--superficie);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-md);
+    cursor: pointer;
+
+    &.principal {
+      background: var(--acento);
+      color: var(--superficie);
+      border-color: var(--acento);
+      font-weight: 700;
+    }
+  }
+}
+
+.tempo {
+  display: flex;
+  flex: 1 1 14rem;
+  gap: var(--esp-2);
+  align-items: center;
+
+  input {
+    flex: 1;
+  }
+
+  .valor {
+    min-width: 4rem;
+    font-variant-numeric: tabular-nums;
+  }
+}

@@ -143,5 +143,30 @@
     "pt": "Zoom até virar reta",
     "fr": "Zoom jusqu’à la droite",
     "en": "Zoom until it is a line"
+  },
+  "movimento": {
+    "pt": "Movimento",
+    "fr": "Mouvement",
+    "en": "Motion"
+  },
+  "carrinho": {
+    "pt": "O carrinho na reta",
+    "fr": "Le chariot sur la droite",
+    "en": "The cart on a line"
+  },
+  "lancamento": {
+    "pt": "O lançamento",
+    "fr": "Le lancer",
+    "en": "The launch"
+  },
+  "mola": {
+    "pt": "A mola",
+    "fr": "Le ressort",
+    "en": "The spring"
+  },
+  "suaResposta": {
+    "pt": "Sua resposta",
+    "fr": "Votre réponse",
+    "en": "Your answer"
   }
 }

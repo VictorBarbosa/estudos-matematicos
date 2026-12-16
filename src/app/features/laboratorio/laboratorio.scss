@@ -132,3 +132,26 @@
     }
   }
 }
+
+/* ─────────────── o campo das atividades de movimento ─────────────── */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+
+  .rotulo {
+    font-size: var(--texto-sm);
+    color: var(--texto-suave);
+  }
+
+  input {
+    padding: var(--esp-2) var(--esp-3);
+    min-height: 2.75rem;
+    background: var(--superficie);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-md);
+    font-size: var(--texto-md, 1rem);
+  }
+}
