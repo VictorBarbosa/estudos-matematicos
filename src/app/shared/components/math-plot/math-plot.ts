@@ -13,10 +13,11 @@ import {
   construirPathArea,
   construirPathCurva,
   corCss,
-  deduzirLimitesVerticais,
   desenharArco,
   formatarNumero,
   gerarMarcacoes,
+  limitesDoPlot,
+  margensPadrao,
   passoBonito,
 } from '@shared/components/math-plot/models/math-plot.model';
 
@@ -70,19 +71,20 @@ export class MathPlot {
   protected readonly LARGURA = LARGURA;
   protected readonly idClip = `plot-clip-${proximoId++}`;
 
-  protected readonly margens = computed<Margens>(() => ({
-    topo: 18,
-    direita: 24,
-    baixo: 38,
-    esquerda: this.mostrarEixoY() ? 54 : 24,
-  }));
+  // As duas contas moraram aqui até o plano interativo precisar delas: hoje são
+  // funções puras do modelo, e os dois componentes projetam pelo mesmo cálculo.
+  protected readonly margens = computed<Margens>(() => margensPadrao(this.mostrarEixoY()));
 
-  protected readonly limites = computed(() => {
-    const dominio = this.dominio();
-    const { yMin, yMax } = deduzirLimitesVerticais(dominio, this.curvas(), this.pontos());
-    const limites = { xMin: dominio.xMin, xMax: dominio.xMax, yMin, yMax };
-    return this.mesmaEscala() ? igualarEscalas(limites, this.margens(), this.altura()) : limites;
-  });
+  protected readonly limites = computed(() =>
+    limitesDoPlot(
+      this.dominio(),
+      this.curvas(),
+      this.pontos(),
+      this.margens(),
+      this.altura(),
+      this.mesmaEscala(),
+    ),
+  );
 
   private readonly projecao = computed(
     () => new Projecao(this.limites(), LARGURA, this.altura(), this.margens()),
@@ -255,25 +257,4 @@ function construirPontaSeta(x1: number, y1: number, x2: number, y2: number): str
     `L${(baseX + px).toFixed(2)},${(baseY + py).toFixed(2)} ` +
     `L${(baseX - px).toFixed(2)},${(baseY - py).toFixed(2)} Z`
   );
-}
-
-/** Alarga o eixo que sobra para que uma unidade meça o mesmo em x e em y. */
-function igualarEscalas(
-  limites: { xMin: number; xMax: number; yMin: number; yMax: number },
-  margens: Margens,
-  altura: number,
-): { xMin: number; xMax: number; yMin: number; yMax: number } {
-  const larguraUtil = LARGURA - margens.esquerda - margens.direita;
-  const alturaUtil = altura - margens.topo - margens.baixo;
-  const porX = larguraUtil / (limites.xMax - limites.xMin);
-  const porY = alturaUtil / (limites.yMax - limites.yMin);
-  if (porX > porY) {
-    // x tem pixels de sobra: alargamos o intervalo de x.
-    const meia = larguraUtil / porY / 2;
-    const centro = (limites.xMin + limites.xMax) / 2;
-    return { ...limites, xMin: centro - meia, xMax: centro + meia };
-  }
-  const meia = alturaUtil / porX / 2;
-  const centro = (limites.yMin + limites.yMax) / 2;
-  return { ...limites, yMin: centro - meia, yMax: centro + meia };
 }

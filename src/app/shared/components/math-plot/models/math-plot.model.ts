@@ -272,6 +272,87 @@ export class Projecao {
     const { yMin, yMax } = this.limites;
     return this.margens.topo + ((yMax - y) / (yMax - yMin)) * this.alturaUtil;
   }
+
+  /**
+   * O caminho de volta: do pixel do SVG para a coordenada matemática.
+   *
+   * Existe para o plano interativo, em que o dedo e o mouse falam em pixel e a
+   * resposta precisa estar em coordenada. Nada no desenho usa isto; manter as
+   * duas direções na MESMA classe é o que impede que elas se desencontrem —
+   * uma alça que desenha em um lugar e responde outro é o pior defeito que
+   * este componente pode ter.
+   */
+  mx(px: number): number {
+    const { xMin, xMax } = this.limites;
+    return xMin + ((px - this.margens.esquerda) / this.larguraUtil) * (xMax - xMin);
+  }
+
+  my(py: number): number {
+    const { yMin, yMax } = this.limites;
+    return yMax - ((py - this.margens.topo) / this.alturaUtil) * (yMax - yMin);
+  }
+}
+
+/**
+ * As margens do desenho.
+ *
+ * Era um `computed` dentro do `math-plot`, e o plano interativo precisa das
+ * mesmas para projetar igual. Função pura, num lugar só: duas cópias
+ * divergiriam no primeiro ajuste de layout, e a alça cairia ao lado do ponto.
+ */
+export function margensPadrao(mostrarEixoY: boolean): Margens {
+  return { topo: 18, direita: 24, baixo: 38, esquerda: mostrarEixoY ? 54 : 24 };
+}
+
+/** A largura interna do SVG, em unidades do `viewBox`. */
+export const LARGURA_DO_PLOT = 800;
+
+/**
+ * Alarga o eixo que sobra para que uma unidade meça o mesmo em x e em y.
+ *
+ * Mudou do componente para cá quando `limitesDoPlot` passou a ser pura: a conta
+ * é a mesma, e o plano interativo precisa dela para encaixar a alça onde o
+ * desenho realmente põe o ponto.
+ */
+export function igualarEscalas(
+  limites: { xMin: number; xMax: number; yMin: number; yMax: number },
+  margens: Margens,
+  altura: number,
+): { xMin: number; xMax: number; yMin: number; yMax: number } {
+  const larguraUtil = LARGURA_DO_PLOT - margens.esquerda - margens.direita;
+  const alturaUtil = altura - margens.topo - margens.baixo;
+  const porX = larguraUtil / (limites.xMax - limites.xMin);
+  const porY = alturaUtil / (limites.yMax - limites.yMin);
+  if (porX > porY) {
+    // x tem pixels de sobra: alargamos o intervalo de x.
+    const meia = larguraUtil / porY / 2;
+    const centro = (limites.xMin + limites.xMax) / 2;
+    return { ...limites, xMin: centro - meia, xMax: centro + meia };
+  }
+  const meia = alturaUtil / porX / 2;
+  const centro = (limites.yMin + limites.yMax) / 2;
+  return { ...limites, yMin: centro - meia, yMax: centro + meia };
+}
+
+/**
+ * Os limites efetivos do desenho, já com a dedução vertical e a escala igual.
+ *
+ * Também era um `computed` do componente. O plano interativo tem de chegar
+ * exatamente nos mesmos números, senão a alça encaixa num ponto da grade e o
+ * desenho mostra outro.
+ */
+export function limitesDoPlot(
+  dominio: DominioPlot,
+  curvas: readonly CurvaPlot[],
+  pontos: readonly PontoPlot[],
+  margens: Margens,
+  altura: number,
+  mesmaEscala: boolean,
+): Limites {
+  const { yMin, yMax } = deduzirLimitesVerticais(dominio, curvas, pontos);
+  const limites = { xMin: dominio.xMin, xMax: dominio.xMax, yMin, yMax };
+
+  return mesmaEscala ? igualarEscalas(limites, margens, altura) : limites;
 }
 
 /**

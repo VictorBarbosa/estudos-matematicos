@@ -1,11 +1,14 @@
 import {
+  LARGURA_DO_PLOT,
   Projecao,
-  desenharArco,
   construirPathCurva,
   corCss,
   deduzirLimitesVerticais,
+  desenharArco,
   formatarNumero,
   gerarMarcacoes,
+  limitesDoPlot,
+  margensPadrao,
   passoBonito,
 } from '@shared/components/math-plot/models/math-plot.model';
 
@@ -192,5 +195,53 @@ describe('desenharArco', () => {
     expect(canto.rotuloX).toBeGreaterThanOrEqual(10 + 22);
     expect(canto.rotuloY).toBeGreaterThanOrEqual(10 + 14);
     expect(canto.rotuloY).toBeLessThanOrEqual(10 + projecao.alturaUtil - 6);
+  });
+});
+
+describe('Projecao: a ida e a volta', () => {
+  const limites = { xMin: -4, xMax: 4, yMin: -2, yMax: 6 };
+  const margens = margensPadrao(true);
+  const projecao = new Projecao(limites, LARGURA_DO_PLOT, 460, margens);
+
+  /**
+   * O plano interativo depende disto: o dedo fala em pixel e a resposta tem de
+   * sair em coordenada. Se a volta não for a inversa exata da ida, a alça
+   * desenha num ponto e responde outro — e nada no desenho denuncia.
+   */
+  it('mx desfaz px, e my desfaz py', () => {
+    for (const x of [-4, -1.5, 0, 2.25, 4]) {
+      expect(projecao.mx(projecao.px(x))).toBeCloseTo(x, 9);
+    }
+    for (const y of [-2, 0, 3.5, 6]) {
+      expect(projecao.my(projecao.py(y))).toBeCloseTo(y, 9);
+    }
+  });
+
+  it('as bordas do desenho são as bordas do domínio', () => {
+    expect(projecao.mx(margens.esquerda)).toBeCloseTo(limites.xMin, 9);
+    expect(projecao.mx(LARGURA_DO_PLOT - margens.direita)).toBeCloseTo(limites.xMax, 9);
+    expect(projecao.my(margens.topo)).toBeCloseTo(limites.yMax, 9);
+    expect(projecao.my(460 - margens.baixo)).toBeCloseTo(limites.yMin, 9);
+  });
+
+  it('limitesDoPlot devolve o que o componente desenhava', () => {
+    const dominio = { xMin: -3, xMax: 3, yMin: 0, yMax: 9 };
+    const limitesPlanos = limitesDoPlot(dominio, [], [], margens, 460, false);
+
+    expect(limitesPlanos).toEqual({ xMin: -3, xMax: 3, yMin: 0, yMax: 9 });
+  });
+
+  /** Com escala igual, o eixo que sobra se alarga — e o pedido fica inteiro visível. */
+  it('com mesma escala, uma unidade mede o mesmo nos dois eixos', () => {
+    const dominio = { xMin: -1, xMax: 1, yMin: -1, yMax: 1 };
+    const iguais = limitesDoPlot(dominio, [], [], margens, 460, true);
+    const p = new Projecao(iguais, LARGURA_DO_PLOT, 460, margens);
+
+    const porX = (p.px(1) - p.px(0)) / 1;
+    const porY = (p.py(0) - p.py(1)) / 1;
+
+    expect(porX).toBeCloseTo(porY, 6);
+    expect(iguais.xMin).toBeLessThanOrEqual(-1);
+    expect(iguais.xMax).toBeGreaterThanOrEqual(1);
   });
 });
