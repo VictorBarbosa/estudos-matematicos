@@ -5,6 +5,7 @@ import {
   TermoImplicito,
   curvaImplicitaParaTex,
   curvaPeloPonto,
+  derivadaDeArcoComPassos,
   derivadaImplicitaComPassos,
   derivadaImplicitaNoPonto,
   fatorDaDerivada,
@@ -58,7 +59,7 @@ const TIPOS_POR_NIVEL: Readonly<Record<Nivel, readonly Tipo[]>> = {
   extremo: ['mista', 'produto'],
 };
 
-type Pergunta = 'derivada' | 'tangente' | 'segunda' | 'horizontal';
+type Pergunta = 'derivada' | 'tangente' | 'segunda' | 'horizontal' | 'inversa';
 
 /**
  * A derivada no ponto é a pergunta de entrada; a tangente (para que ela serve),
@@ -66,11 +67,12 @@ type Pergunta = 'derivada' | 'tangente' | 'segunda' | 'horizontal';
  */
 const PERGUNTAS_POR_NIVEL: Readonly<Record<Nivel, readonly Pergunta[]>> = {
   facil: ['derivada', 'tangente'],
-  medio: ['derivada', 'tangente', 'segunda'],
-  dificil: ['derivada', 'segunda', 'tangente'],
+  // A inversa entra do Médio em diante: ela precisa da cadeia já firme.
+  medio: ['derivada', 'tangente', 'segunda', 'inversa'],
+  dificil: ['derivada', 'segunda', 'tangente', 'inversa'],
   // O ponto de tangente horizontal pede resolver dy/dx = 0 junto com a curva:
   // duas equações, a única pergunta que o Difícil não tem.
-  extremo: ['horizontal', 'tangente', 'derivada'],
+  extremo: ['horizontal', 'tangente', 'derivada', 'inversa'],
 };
 
 export const geradorDerivacaoImplicita: GeradorExercicio<number> = {
@@ -79,6 +81,7 @@ export const geradorDerivacaoImplicita: GeradorExercicio<number> = {
 
   gerar(nivel: Nivel, rng: Rng): Exercicio<number> {
     const pergunta = rng.escolher(PERGUNTAS_POR_NIVEL[nivel]);
+    if (pergunta === 'inversa') return exercicioDaInversa(nivel, rng);
     if (pergunta === 'segunda') return exercicioSegundaImplicita(nivel, rng);
     if (pergunta === 'horizontal') return exercicioTangenteHorizontal(nivel, rng);
 
@@ -336,4 +339,166 @@ function comoTangente(base: Exercicio<number>, rng: Rng): Exercicio<number> {
     ),
     dica: `A inclinação da tangente é a derivada no ponto. A reta é y − ${y} = m(x − ${x}); em x = 0, y = ${y} − m·${x}.`,
   };
+}
+
+/**
+ * As três inversas que o curso cobra, e os valores em que a conta fecha redonda.
+ *
+ * O tópico promete gabarito que se escreve em fração — há um guarda exigindo
+ * isso —, e 1/√(1 − u²) só é racional quando u é cateto de um terno pitagórico.
+ * Com u = 3/5 a raiz vale 4/5 e a derivada sai inteira se o k compensar o 5/4;
+ * com u = 0,1 ela sairia 1,005037…, e o exercício viraria teste de
+ * arredondamento. O arco-tangente não precisa disso — 1/(1 + u²) é racional
+ * para todo u racional —, mas segue a mesma tabela para que a resposta também
+ * seja inteira.
+ */
+const ARCOS = [
+  {
+    arco: 'arcsen' as const,
+    escrito: 'arcsen',
+    frances: 'arcsin',
+    ingles: 'arcsin',
+    combos: [
+      { interior: 0.6, k: 1 },
+      { interior: 0.6, k: 2 },
+      { interior: 0.6, k: 4 },
+      { interior: 0.8, k: 1 },
+      { interior: 0.8, k: 2 },
+      { interior: 0.8, k: 4 },
+    ],
+  },
+  {
+    arco: 'arccos' as const,
+    escrito: 'arccos',
+    frances: 'arccos',
+    ingles: 'arccos',
+    combos: [
+      { interior: 0.6, k: 1 },
+      { interior: 0.6, k: 2 },
+      { interior: 0.8, k: 1 },
+      { interior: 0.8, k: 5 },
+    ],
+  },
+  {
+    arco: 'arctg' as const,
+    escrito: 'arctg',
+    frances: 'arctan',
+    ingles: 'arctan',
+    combos: [
+      { interior: 1, k: 1 },
+      { interior: 1, k: 2 },
+      { interior: 1, k: 4 },
+      { interior: 2, k: 2 },
+      { interior: 2, k: 5 },
+      { interior: 3, k: 2 },
+    ],
+  },
+];
+
+/**
+ * A derivada de uma inversa trigonométrica num ponto.
+ *
+ * A segunda lacuna do MATH 203 (§3.9 do Thomas). Ela mora aqui, e não em
+ * Derivadas trigonométricas, porque é a implícita que a DEMONSTRA: de
+ * sen(y) = x saem três linhas e a fórmula inteira.
+ *
+ * O ponto é sempre tal que a conta fecha limpa, e o x fica longe de ±1/k: perto
+ * da borda a raiz tende a zero e a derivada explode, o que transformaria o
+ * exercício num teste de arredondamento.
+ */
+function exercicioDaInversa(nivel: Nivel, rng: Rng): Exercicio<number> {
+  const { arco, escrito, frances, ingles, combos } = rng.escolher(ARCOS);
+  const { interior, k } = rng.escolher(combos);
+
+  /*
+   * O x sai da divisão EXATA, sem arredondar.
+   *
+   * Arredondá-lo para quatro casas parece inofensivo e não é: 0,8/3 vira 0,2667,
+   * o valor de dentro deixa de ser 0,8 por um milésimo, e a derivada passa de
+   * −5 para −5,0011 — um número que não se escreve em fração, e o guarda do
+   * tópico reprova. Por isso cada combinação da tabela tem o k escolhido para
+   * que a divisão termine.
+   */
+  const x = interior / k;
+
+  const analise = derivadaDeArcoComPassos(arco, k, x);
+  const gabarito = analise.resultado;
+
+  const interno = k === 1 ? 'x' : `${k}x`;
+  const tex = `\\frac{d}{dx}\\,\\mathrm{${escrito}}(${interno}) \\Big|_{x = ${numeroComVirgula(x)}}`;
+
+  return {
+    id: `implicita-inversa-${arco}-${k}-${x}-${rng.inteiro(0, 9999)}`,
+    nivel,
+    enunciado: `Derive ${escrito}(${interno}) e calcule o valor em x = ${numeroComVirgula(x)}.`,
+    traducoes: {
+      fr: {
+        enunciado: `Dérivez ${frances}(${interno}) et calculez la valeur en x = ${numeroComVirgula(x)}.`,
+        dica: 'La dérivée d’une inverse est ALGÉBRIQUE : pas de sinus dans la réponse, et la chaîne multiplie par la dérivée de l’intérieur.',
+      },
+      en: {
+        enunciado: `Differentiate ${ingles}(${interno}) and evaluate it at x = ${numeroComVirgula(x)}.`,
+        dica: 'The derivative of an inverse is ALGEBRAIC: no sine in the answer, and the chain rule multiplies by the inside derivative.',
+      },
+    },
+    enunciadoTex: tex,
+    gabarito,
+    resolucao: analise,
+    conceitos: ['implicita.inversas', 'implicita.cadeia'],
+    armadilhas: semColisoes(
+      [
+        {
+          // Trocar 1 + u² por 1 − u² (e vice-versa) é o erro número um.
+          resposta:
+            arco === 'arctg'
+              ? k / Math.sqrt(1 - (k * x) ** 2)
+              : (arco === 'arccos' ? -1 : 1) * (k / (1 + (k * x) ** 2)),
+          diagnostico:
+            'A fórmula trocada: o arco-tangente tem 1 + x² embaixo, SEM raiz; o arco-seno e o ' +
+            'arco-cosseno têm √(1 − x²). Soma com raiz, ou subtração sem raiz, não é nenhuma das três.',
+          diagnosticoTraducoes: {
+            fr:
+              'La formule a été échangée : l’arc tangente a 1 + x² en bas, SANS racine ; l’arc ' +
+              'sinus et l’arc cosinus ont √(1 − x²). Une somme avec racine, ou une différence ' +
+              'sans racine, n’est aucune des trois.',
+            en:
+              'The formulas got swapped: arctangent has 1 + x² underneath, with NO root; arcsine ' +
+              'and arccosine have √(1 − x²). A sum with a root, or a difference without one, is ' +
+              'none of the three.',
+          },
+          passo: 0,
+          conceito: 'implicita.inversas',
+        },
+        ...(k === 1
+          ? []
+          : [
+              {
+                // Esquecer a cadeia: a derivada de dentro não multiplica.
+                resposta: gabarito / k,
+                diagnostico:
+                  'Faltou a cadeia. O que está DENTRO da inversa também se deriva, e o resultado ' +
+                  `multiplica tudo — aqui, por ${k}.`,
+                diagnosticoTraducoes: {
+                  fr:
+                    'La chaîne manque. Ce qui est À L’INTÉRIEUR de l’inverse se dérive aussi, et ' +
+                    `le résultat multiplie le tout — ici, par ${k}.`,
+                  en:
+                    'The chain rule is missing. What is INSIDE the inverse gets differentiated ' +
+                    `too, and the result multiplies everything — here, by ${k}.`,
+                },
+                passo: 1,
+                conceito: 'implicita.cadeia',
+              },
+            ]),
+      ],
+      gabarito,
+      saoEquivalentes,
+    ),
+    dica: 'A derivada de uma inversa é ALGÉBRICA: não sobra seno na resposta, e a cadeia multiplica pela derivada de dentro.',
+  };
+}
+
+/** Número curto com a vírgula brasileira, para o enunciado. */
+function numeroComVirgula(valor: number): string {
+  return Number(valor.toFixed(4)).toLocaleString('pt-BR', { maximumFractionDigits: 4 });
 }

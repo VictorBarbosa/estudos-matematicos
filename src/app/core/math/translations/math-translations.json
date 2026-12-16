@@ -25146,5 +25146,37 @@
   "Longe do ponto a troca deixa de valer, e o erro cresce com o quadrado.": {
     "fr": "Loin du point l’échange ne tient plus, et l’erreur croît comme le carré.",
     "en": "Far from the point the swap stops holding, and the error grows with the square."
+  },
+  "A derivada da inversa sai da implícita, e é sempre uma fração sem raiz de x.": {
+    "fr": "La dérivée de l’inverse sort de l’implicite, et c’est toujours une fraction sans racine de x.",
+    "en": "The inverse’s derivative comes from implicit differentiation, and it is always a fraction with no root of x."
+  },
+  "Pela cadeia, multiplica-se pela derivada do que está dentro.": {
+    "fr": "Par la chaîne, on multiplie par la dérivée de ce qui est à l’intérieur.",
+    "en": "By the chain rule, you multiply by the derivative of what is inside."
+  },
+  "Avaliando no ponto.": {
+    "fr": "En évaluant au point.",
+    "en": "Evaluating at the point."
+  },
+  "Vale a pena deduzi-la uma vez: de sen(y) = x vem cos(y)·y′ = #, e cos(y) = √(# − x²).": {
+    "fr": "Cela vaut la peine de la déduire une fois : de sin(y) = x vient cos(y)·y′ = #, et cos(y) = √(# − x²).",
+    "en": "It is worth deriving it once: from sin(y) = x comes cos(y)·y′ = #, and cos(y) = √(# − x²)."
+  },
+  "Escreva a inversa do avesso, para cair numa função que você já deriva.": {
+    "fr": "Écrivez l’inverse à l’envers, pour retomber sur une fonction que vous savez déjà dériver.",
+    "en": "Write the inverse the other way round, to land on a function you already know how to differentiate."
+  },
+  "Derive os dois lados em relação a x, lembrando que y depende de x.": {
+    "fr": "Dérivez les deux côtés par rapport à x, en vous rappelant que y dépend de x.",
+    "en": "Differentiate both sides with respect to x, remembering that y depends on x."
+  },
+  "Volte para x pela identidade fundamental.": {
+    "fr": "Revenez à x par l’identité fondamentale.",
+    "en": "Go back to x through the fundamental identity."
+  },
+  "Com a tangente o caminho é o mesmo, e a raiz não aparece.": {
+    "fr": "Avec la tangente le chemin est le même, et la racine n’apparaît pas.",
+    "en": "With the tangent the path is the same, and no root appears."
   }
 }

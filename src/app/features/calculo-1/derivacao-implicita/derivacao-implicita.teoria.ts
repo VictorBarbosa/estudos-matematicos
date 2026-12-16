@@ -1,3 +1,4 @@
+import { derivadaDeArcoComPassos } from '@core/math';
 import { Teoria } from '@core/teoria/models/teoria.model';
 
 export const TEORIA_DERIVACAO_IMPLICITA: readonly Teoria[] = [
@@ -113,6 +114,49 @@ export const TEORIA_DERIVACAO_IMPLICITA: readonly Teoria[] = [
       },
     ],
     vejaTambem: ['implicita.cadeia', 'implicita.tangente'],
+  },
+  {
+    id: 'implicita.inversas',
+    titulo: 'As derivadas das inversas trigonométricas',
+    resumo: 'Ninguém decora: deduz-se cada uma em três linhas pela implícita.',
+    definicao:
+      'É aqui que a derivação implícita deixa de ser truque e vira método. Para derivar ' +
+      'y = arcsen(x), escreva-a do avesso — sen(y) = x — e derive os dois lados em relação a x: ' +
+      'cos(y)·y′ = 1, logo y′ = 1/cos(y). Como cos(y) = √(1 − sen²(y)) = √(1 − x²), sai a fórmula ' +
+      'que todo mundo decora sem saber de onde vem. O arco-cosseno segue o mesmo caminho e dá o ' +
+      'mesmo com sinal trocado — é a única das três que DESCE. E o arco-tangente, de tg(y) = x, ' +
+      'dá sec²(y)·y′ = 1, e sec²(y) = 1 + tg²(y) = 1 + x², sem raiz nenhuma. Note o que as três ' +
+      'têm em comum: a derivada de uma função trigonométrica inversa é ALGÉBRICA. O seno some.',
+    formulas: [
+      { tex: "(\\arcsin x)' = \\frac{1}{\\sqrt{1 - x^{2}}}" },
+      { tex: "(\\arccos x)' = -\\frac{1}{\\sqrt{1 - x^{2}}}" },
+      { tex: "(\\arctan x)' = \\frac{1}{1 + x^{2}}", legenda: 'Sem raiz, e com SOMA embaixo.' },
+    ],
+    demonstracao: [
+      {
+        descricao: 'Escreva a inversa do avesso, para cair numa função que você já deriva.',
+        tex: 'y = \\arcsin x \\;\\Longleftrightarrow\\; \\sin y = x',
+      },
+      {
+        descricao: 'Derive os dois lados em relação a x, lembrando que y depende de x.',
+        tex: "\\cos y \\cdot y' = 1 \\;\\Rightarrow\\; y' = \\frac{1}{\\cos y}",
+      },
+      {
+        descricao: 'Volte para x pela identidade fundamental.',
+        tex: "\\cos y = \\sqrt{1 - \\sin^{2} y} = \\sqrt{1 - x^{2}} \\;\\Rightarrow\\; y' = \\frac{1}{\\sqrt{1 - x^{2}}}",
+        nota: 'A raiz é positiva porque o arco-seno vive entre −π/2 e π/2, onde o cosseno não é negativo.',
+      },
+      {
+        descricao: 'Com a tangente o caminho é o mesmo, e a raiz não aparece.',
+        tex: "\\sec^{2} y \\cdot y' = 1 \\;\\Rightarrow\\; y' = \\frac{1}{1 + x^{2}}",
+        nota: 'Trocar o 1 + x² do arco-tangente pelo 1 − x² do arco-seno é o erro mais comum dos três.',
+      },
+    ],
+    exemplo: {
+      enunciado: 'A derivada de arctg(3x) em x = 1.',
+      passos: derivadaDeArcoComPassos('arctg', 3, 1).passos,
+    },
+    vejaTambem: ['implicita.cadeia', 'implicita.quando-usar'],
   },
   {
     id: 'implicita.tangente',

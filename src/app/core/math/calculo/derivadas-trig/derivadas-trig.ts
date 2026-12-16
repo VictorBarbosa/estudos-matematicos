@@ -432,3 +432,78 @@ function aproximacaoTex(valor: ValorExato): string {
   const numero = exatoValor(valor);
   return Number.isInteger(numero) ? '' : ` \\approx ${formatar(Number(numero.toFixed(4)))}`;
 }
+
+/** As inversas que o curso cobra. */
+export type ArcoInverso = 'arcsen' | 'arccos' | 'arctg';
+
+const DERIVADA_DO_ARCO: Readonly<Record<ArcoInverso, string>> = {
+  arcsen: '\\frac{1}{\\sqrt{1 - u^{2}}}',
+  arccos: '-\\frac{1}{\\sqrt{1 - u^{2}}}',
+  arctg: '\\frac{1}{1 + u^{2}}',
+};
+
+const NOME_DO_ARCO: Readonly<Record<ArcoInverso, string>> = {
+  arcsen: '\\arcsin',
+  arccos: '\\arccos',
+  arctg: '\\arctan',
+};
+
+/** A derivada de `arco(u)` em relação a u, avaliada num valor. */
+function fatorDoArco(arco: ArcoInverso, u: number): number {
+  switch (arco) {
+    case 'arcsen':
+      return 1 / Math.sqrt(1 - u * u);
+    case 'arccos':
+      return -1 / Math.sqrt(1 - u * u);
+    case 'arctg':
+      return 1 / (1 + u * u);
+  }
+}
+
+/**
+ * A derivada de `arco(kx)` no ponto, com a cadeia.
+ *
+ * ## Por que ela é uma lacuna que importa
+ *
+ * `arcsen` e `arctg` não existiam em nenhum tópico do site, e a autoavaliação
+ * oficial do MATH 203 pede a derivada de arcsen²(x). Elas são também o melhor
+ * exemplo do que a derivação implícita serve: ninguém decora essas fórmulas, se
+ * deduz cada uma em três linhas a partir de sen(y) = x.
+ *
+ * ## As três confusões que a fórmula esconde
+ *
+ * O 1 + u² do arco-tangente trocado pelo 1 − u² do arco-seno; a raiz esquecida;
+ * e o sinal do arco-cosseno, que é a única das três que DESCE.
+ */
+export function derivadaDeArcoComPassos(
+  arco: ArcoInverso,
+  k: number,
+  x: number,
+): Resolucao<number> {
+  const u = k * x;
+  const fator = fatorDoArco(arco, u);
+  const resultado = fator * k;
+
+  const interno = k === 1 ? 'x' : `${formatar(k)}x`;
+  const dentro = k === 1 ? '' : ` \\cdot ${formatar(k)}`;
+
+  return {
+    resultado,
+    passos: [
+      {
+        descricao: 'A derivada da inversa sai da implícita, e é sempre uma fração sem raiz de x.',
+        tex: `\\frac{d}{dx}\\,${NOME_DO_ARCO[arco]}(u) = ${DERIVADA_DO_ARCO[arco]}`,
+        nota:
+          'Vale a pena deduzi-la uma vez: de sen(y) = x vem cos(y)·y′ = 1, e cos(y) = √(1 − x²).',
+      },
+      {
+        descricao: 'Pela cadeia, multiplica-se pela derivada do que está dentro.',
+        tex: `\\frac{d}{dx}\\,${NOME_DO_ARCO[arco]}(${interno}) = ${DERIVADA_DO_ARCO[arco].replace(/u/g, `(${interno})`)}${dentro}`,
+      },
+      {
+        descricao: 'Avaliando no ponto.',
+        tex: `= ${formatar(resultado)}`,
+      },
+    ],
+  };
+}
