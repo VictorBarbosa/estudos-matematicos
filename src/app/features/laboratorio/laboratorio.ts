@@ -1,7 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { I18nService } from '@core/i18n/services/i18n.service';
 import { textoLocal } from '@core/i18n/textos-locais';
-import { criarAtividadePontos, criarAtividadeReta } from '@core/laboratorio/atividades/atividades';
+import {
+  criarAtividadeCircunferencia,
+  criarAtividadeParabola,
+  criarAtividadeParalelaPerpendicular,
+  criarAtividadePontoMedio,
+  criarAtividadePontos,
+  criarAtividadeReta,
+} from '@core/laboratorio/atividades/atividades';
 import { criarProblema, type OpcaoDeProblema } from '@core/laboratorio/problemas/problemas';
 import { MathTranslationsService } from '@core/math/translations/math-translations.service';
 import {
@@ -65,7 +72,11 @@ export class Laboratorio {
    */
   private readonly atividades: Readonly<Record<string, GeradorExercicio<string>>> = {
     pontos: criarAtividadePontos(),
+    meio: criarAtividadePontoMedio(),
     reta: criarAtividadeReta(),
+    paralela: criarAtividadeParalelaPerpendicular(),
+    parabola: criarAtividadeParabola(),
+    circunferencia: criarAtividadeCircunferencia(),
     completar: criarProblema(geradorEquacao1, 'complete-o-passo'),
     erro: criarProblema(geradorEquacao2, 'ache-o-erro'),
     regra: criarProblema(geradorFracoesAlgebricas, 'qual-regra'),
@@ -74,7 +85,7 @@ export class Laboratorio {
   protected readonly alas = ['desenhar', 'resolver'] as const;
 
   private readonly ATIVIDADES_DA_ALA: Readonly<Record<string, readonly string[]>> = {
-    desenhar: ['pontos', 'reta'],
+    desenhar: ['pontos', 'meio', 'reta', 'paralela', 'parabola', 'circunferencia'],
     resolver: ['completar', 'erro', 'regra'],
   };
 

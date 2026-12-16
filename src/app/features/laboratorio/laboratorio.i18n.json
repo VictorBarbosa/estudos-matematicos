@@ -83,5 +83,25 @@
     "pt": "Alternativas",
     "fr": "Alternatives",
     "en": "Options"
+  },
+  "meio": {
+    "pt": "Ponto médio",
+    "fr": "Milieu",
+    "en": "Midpoint"
+  },
+  "paralela": {
+    "pt": "Paralela e perpendicular",
+    "fr": "Parallèle et perpendiculaire",
+    "en": "Parallel and perpendicular"
+  },
+  "parabola": {
+    "pt": "A parábola",
+    "fr": "La parabole",
+    "en": "The parabola"
+  },
+  "circunferencia": {
+    "pt": "A circunferência",
+    "fr": "Le cercle",
+    "en": "The circle"
   }
 }

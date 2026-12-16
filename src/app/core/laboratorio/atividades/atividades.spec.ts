@@ -1,4 +1,8 @@
 import {
+  criarAtividadeCircunferencia,
+  criarAtividadeParabola,
+  criarAtividadeParalelaPerpendicular,
+  criarAtividadePontoMedio,
   criarAtividadePontos,
   criarAtividadeReta,
 } from '@core/laboratorio/atividades/atividades';
@@ -16,7 +20,11 @@ import { criarRng } from '@core/treino/rng/rng';
  */
 const atividades = [
   ['pontos', criarAtividadePontos()] as const,
+  ['ponto médio', criarAtividadePontoMedio()] as const,
   ['reta', criarAtividadeReta()] as const,
+  ['paralela e perpendicular', criarAtividadeParalelaPerpendicular()] as const,
+  ['parábola', criarAtividadeParabola()] as const,
+  ['circunferência', criarAtividadeCircunferencia()] as const,
 ];
 
 describe('as atividades do Laboratório', () => {
@@ -47,7 +55,11 @@ describe('as atividades do Laboratório', () => {
               ? [figura.ponto]
               : figura.tipo === 'reta'
                 ? [figura.de, figura.ate]
-                : [];
+                : figura.tipo === 'parabola'
+                  ? [figura.vertice, figura.por]
+                  : figura.tipo === 'circunferencia'
+                    ? [figura.centro, { x: figura.centro.x + figura.raio, y: figura.centro.y }]
+                    : [];
 
           for (const ponto of pontos) {
             expect(encaixarNaGrade(ponto.x, palco.passoGrade), exercicio.enunciado).toBeCloseTo(ponto.x, 6);
