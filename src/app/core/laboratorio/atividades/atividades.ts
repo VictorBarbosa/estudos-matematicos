@@ -13,6 +13,7 @@ import {
   SEM_FORMULA,
   semColisoes,
 } from '@core/treino/models/treino.model';
+import { analisarNumero, numeroComCasas } from '@core/treino/resposta-numerica/resposta-numerica';
 import { Rng } from '@core/treino/rng/rng';
 
 /**
@@ -71,6 +72,33 @@ function cabeNoPalco(palco: PalcoGrafico, ponto: PontoDesenhado): boolean {
   );
 }
 
+/**
+ * Um valor da grade, fora do zero e com módulo diferente do já sorteado.
+ *
+ * Existe por causa das armadilhas: o reflexo de (0, 3) no eixo y é o próprio
+ * (0, 3), e o de (2, 2) na diagonal também. Uma armadilha que coincide com o
+ * gabarito é descartada por `semColisoes` — e o exercício sai com menos erros
+ * previstos do que deveria, sem que nada acuse. Sortear longe do zero e das
+ * diagonais é o que garante as três armadilhas sempre.
+ */
+function foraDoEixo(
+  rng: Rng,
+  minimo: number,
+  maximo: number,
+  passo: number,
+  diferenteDe = 0,
+): number {
+  for (let tentativa = 0; tentativa < 40; tentativa++) {
+    const valor = naGrade(rng, minimo, maximo, passo);
+    if (valor !== 0 && Math.abs(valor) !== Math.abs(diferenteDe)) {
+      return valor;
+    }
+  }
+
+  // Saída determinística: vale mais um valor previsível que um laço infinito.
+  return Math.abs(diferenteDe) === maximo ? minimo : maximo;
+}
+
 /** Um valor da grade dentro de um intervalo fechado. */
 function naGrade(rng: Rng, minimo: number, maximo: number, passo: number): number {
   const quantos = Math.round((maximo - minimo) / passo);
@@ -102,8 +130,8 @@ export function criarAtividadePontos(): Atividade {
       const alcance = nivel === 'facil' ? 4 : 6;
       const passo = nivel === 'extremo' ? 0.5 : 1;
 
-      const x = naGrade(rng, -alcance, alcance, passo);
-      const y = naGrade(rng, -alcance, alcance, passo);
+      const x = foraDoEixo(rng, -alcance, alcance, passo);
+      const y = foraDoEixo(rng, -alcance, alcance, passo, x);
 
       const alvo: RespostaGrafica = { tipo: 'ponto', ponto: { x, y } };
       const trocado: RespostaGrafica = { tipo: 'ponto', ponto: { x: y, y: x } };
@@ -151,26 +179,56 @@ export function criarAtividadePontos(): Atividade {
         },
         conceitos: ['laboratorio.plano'],
         armadilhas: semColisoes(
-          x === y
-            ? []
-            : [
-                {
-                  resposta: serializarResposta(trocado),
-                  diagnostico:
-                    'Os dois números foram trocados de lugar. No par ordenado, o primeiro é o ' +
-                    'horizontal e o segundo é o vertical — por isso ele é «ordenado».',
-                  diagnosticoTraducoes: {
-                    fr:
-                      'Les deux nombres ont été intervertis. Dans le couple, le premier est ' +
-                      'l’horizontale et le second la verticale — c’est pour cela qu’il est ordonné.',
-                    en:
-                      'The two numbers were swapped. In the ordered pair the first is the ' +
-                      'horizontal one and the second the vertical one — that is what «ordered» means.',
-                  },
-                  passo: 0,
-                  conceito: 'laboratorio.plano',
-                },
-              ],
+          [
+            {
+              resposta: serializarResposta(trocado),
+              diagnostico:
+                'Os dois números foram trocados de lugar. No par ordenado, o primeiro é o ' +
+                'horizontal e o segundo é o vertical — por isso ele é «ordenado».',
+              diagnosticoTraducoes: {
+                fr:
+                  'Les deux nombres ont été intervertis. Dans le couple, le premier est ' +
+                  'l’horizontale et le second la verticale — c’est pour cela qu’il est ordonné.',
+                en:
+                  'The two numbers were swapped. In the ordered pair the first is the ' +
+                  'horizontal one and the second the vertical one — that is what «ordered» means.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.plano',
+            },
+            {
+              resposta: serializarResposta({ tipo: 'ponto', ponto: { x, y: -y } }),
+              diagnostico:
+                'A altura foi para o lado errado do eixo. Ordenada negativa é ABAIXO da ' +
+                'horizontal; positiva, acima.',
+              diagnosticoTraducoes: {
+                fr:
+                  'La hauteur est partie du mauvais côté de l’axe. Une ordonnée négative est ' +
+                  'EN DESSOUS de l’horizontale ; positive, au-dessus.',
+                en:
+                  'The height went to the wrong side of the axis. A negative ordinate is BELOW ' +
+                  'the horizontal one; positive, above.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.plano',
+            },
+            {
+              resposta: serializarResposta({ tipo: 'ponto', ponto: { x: -x, y } }),
+              diagnostico:
+                'O ponto foi para o lado errado na horizontal. Abscissa negativa é à ESQUERDA ' +
+                'do eixo vertical; positiva, à direita.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Le point est parti du mauvais côté à l’horizontale. Une abscisse négative ' +
+                  'est à GAUCHE de l’axe vertical ; positive, à droite.',
+                en:
+                  'The point went the wrong way horizontally. A negative abscissa is LEFT of ' +
+                  'the vertical axis; positive, right.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.plano',
+            },
+          ],
           serializarResposta(alvo),
           comparar(() => ultimoPalco),
         ),
@@ -211,7 +269,9 @@ export function criarAtividadeReta(): Atividade {
     gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
       // Inclinação inteira pequena: a reta tem de passar por pontos da grade.
       const m = rng.escolher(nivel === 'facil' ? [1, 2, -1, -2] : [1, 2, 3, -1, -2, -3]);
-      const b = naGrade(rng, -3, 3, 1);
+      // Intercepto nunca nulo: com b = 0 a armadilha do intercepto esquecido
+      // seria o próprio gabarito, e o exercício perderia um erro previsto.
+      const b = foraDoEixo(rng, -3, 3, 1);
 
       const noPonto = (x: number): { x: number; y: number } => ({ x, y: m * x + b });
       const alvo: RespostaGrafica = { tipo: 'reta', de: noPonto(0), ate: noPonto(2) };
@@ -280,6 +340,46 @@ export function criarAtividadeReta(): Atividade {
                   'RISES from left to right; a negative one falls.',
               },
               passo: 1,
+              conceito: 'laboratorio.reta',
+            },
+            {
+              resposta: serializarResposta({
+                tipo: 'reta',
+                de: { x: 0, y: -b },
+                ate: { x: 2, y: 2 * m - b },
+              }),
+              diagnostico:
+                'A inclinação está certa, mas a reta corta o eixo vertical do outro lado: o ' +
+                'sinal do b foi lido ao contrário.',
+              diagnosticoTraducoes: {
+                fr:
+                  'La pente est juste, mais la droite coupe l’axe vertical de l’autre côté : le ' +
+                  'signe du b a été lu à l’envers.',
+                en:
+                  'The slope is right, but the line crosses the vertical axis on the other ' +
+                  'side: the sign of b was read backwards.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.reta',
+            },
+            {
+              resposta: serializarResposta({
+                tipo: 'reta',
+                de: { x: 0, y: 0 },
+                ate: { x: 2, y: 2 * m },
+              }),
+              diagnostico:
+                'Essa é a reta certa passando pela ORIGEM: o b ficou de fora. É ele que diz a ' +
+                'que altura a reta cruza o eixo vertical.',
+              diagnosticoTraducoes: {
+                fr:
+                  'C’est la bonne droite passant par l’ORIGINE : le b a été oublié. C’est lui ' +
+                  'qui dit à quelle hauteur la droite coupe l’axe vertical.',
+                en:
+                  'That is the right line through the ORIGIN: the b was left out. It is the b ' +
+                  'that says at what height the line crosses the vertical axis.',
+              },
+              passo: 0,
               conceito: 'laboratorio.reta',
             },
             ...(Math.abs(m) === 1
@@ -358,21 +458,48 @@ export function criarAtividadePontoMedio(): Atividade {
 
       const a = { x: par(), y: par() };
       let b = { x: par(), y: par() };
-      while (b.x === a.x && b.y === a.y) {
+
+      /*
+       * Três recusas, e cada uma salva uma armadilha de virar o gabarito:
+       * pontas iguais não têm meio; soma nula em x ou em y põe o meio na
+       * origem, onde «somar sem dividir» cai no mesmo lugar; e a ordenada de A
+       * nula faz a mistura das duas fórmulas coincidir com a média.
+       */
+      const recusado = (): boolean =>
+        (b.x === a.x && b.y === a.y) ||
+        a.x + b.x === 0 ||
+        a.y + b.y === 0 ||
+        a.y === 0 ||
+        // Mesma altura nas duas pontas: a diferença e a mistura dariam o
+        // mesmo ponto, e duas armadilhas virariam uma.
+        a.y === b.y ||
+        // B = 3A é o caso em que a diferença B − A cai exatamente no meio:
+        // a armadilha viraria o gabarito.
+        (b.x === 3 * a.x && b.y === 3 * a.y);
+
+      for (let tentativa = 0; tentativa < 40 && recusado(); tentativa++) {
         b = { x: par(), y: par() };
+        if (recusado()) {
+          a.x = par();
+          a.y = par();
+        }
       }
 
       const meio = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
       const diferenca = { x: b.x - a.x, y: b.y - a.y };
+      const soma = { x: a.x + b.x, y: a.y + b.y };
+      const misturado = { x: meio.x, y: (b.y - a.y) / 2 };
 
       const alvo: RespostaGrafica = { tipo: 'ponto', ponto: meio };
 
       const palco: PalcoGrafico = {
+        // O dobro do alcance: é o que a SOMA das coordenadas pede. Armadilha
+        // que não cabe no palco é armadilha morta.
         dominio: {
-          xMin: -alcance - 2,
-          xMax: alcance + 2,
-          yMin: -alcance - 2,
-          yMax: alcance + 2,
+          xMin: -2 * alcance,
+          xMax: 2 * alcance,
+          yMin: -2 * alcance,
+          yMax: 2 * alcance,
         },
         passoGrade: 1,
         fixos: {
@@ -422,27 +549,56 @@ export function criarAtividadePontoMedio(): Atividade {
         },
         conceitos: ['laboratorio.plano'],
         armadilhas: semColisoes(
-          // A diferença pode cair fora do palco; quando cai, não há o que caçar.
-          !cabeNoPalco(palco, diferenca)
-            ? []
-            : [
-                {
-                  resposta: serializarResposta({ tipo: 'ponto', ponto: diferenca }),
-                  diagnostico:
-                    'Isso é B − A, a DIFERENÇA entre os pontos — a conta da distância, não a do ' +
-                    'meio. O ponto médio soma as coordenadas e divide por dois.',
-                  diagnosticoTraducoes: {
-                    fr:
-                      'Ceci est B − A, la DIFFÉRENCE entre les points — le calcul de la distance, ' +
-                      'pas celui du milieu. Le milieu additionne les coordonnées et divise par deux.',
-                    en:
-                      'That is B − A, the DIFFERENCE between the points — the distance computation, ' +
-                      'not the midpoint one. The midpoint adds the coordinates and halves them.',
-                  },
-                  passo: 0,
-                  conceito: 'laboratorio.plano',
-                },
-              ],
+          [
+            {
+              resposta: serializarResposta({ tipo: 'ponto', ponto: diferenca }),
+              diagnostico:
+                'Isso é B − A, a DIFERENÇA entre os pontos — a conta da distância, não a do ' +
+                'meio. O ponto médio soma as coordenadas e divide por dois.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Ceci est B − A, la DIFFÉRENCE entre les points — le calcul de la distance, ' +
+                  'pas celui du milieu. Le milieu additionne les coordonnées et divise par deux.',
+                en:
+                  'That is B − A, the DIFFERENCE between the points — the distance computation, ' +
+                  'not the midpoint one. The midpoint adds the coordinates and halves them.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.plano',
+            },
+            {
+              resposta: serializarResposta({ tipo: 'ponto', ponto: soma }),
+              diagnostico:
+                'Faltou dividir por dois: somadas, as coordenadas dão o DOBRO do meio. ' +
+                'Confira sempre se o ponto caiu entre A e B.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Il manque la division par deux : additionnées, les coordonnées donnent ' +
+                  'le DOUBLE du milieu. Vérifiez toujours que le point tombe entre A et B.',
+                en:
+                  'The halving is missing: added up, the coordinates give TWICE the ' +
+                  'midpoint. Always check that the point lands between A and B.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.plano',
+            },
+            {
+              resposta: serializarResposta({ tipo: 'ponto', ponto: misturado }),
+              diagnostico:
+                'As duas fórmulas se misturaram: a abscissa saiu da média, e a ordenada, ' +
+                'da diferença. A mesma conta vale nos dois eixos.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Les deux formules se sont mélangées : l’abscisse vient de la moyenne et ' +
+                  'l’ordonnée de la différence. Le même calcul vaut sur les deux axes.',
+                en:
+                  'The two formulas got mixed: the abscissa came from the average and the ' +
+                  'ordinate from the difference. The same computation holds on both axes.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.plano',
+            },
+          ],
           serializarResposta(alvo),
           comparar(() => ultimoPalco),
         ),
@@ -482,11 +638,32 @@ export function criarAtividadeParalelaPerpendicular(): Atividade {
     },
 
     gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
-      const m = rng.escolher(nivel === 'facil' ? [1, 2, -1, -2] : [1, 2, 3, -1, -2, -3]);
+      /*
+       * Inclinação nunca ±1: ali −m e −1/m são a MESMA reta, e as duas
+       * armadilhas — repetir a inclinação e trocar só o sinal — colapsariam
+       * numa. O exercício perderia justamente a distinção que ele existe para
+       * ensinar.
+       */
+      const m = rng.escolher(nivel === 'facil' ? [2, -2] : [2, 3, -2, -3]);
       const b = naGrade(rng, -3, 3, 1);
       const perpendicular = nivel === 'facil' ? false : rng.booleano();
 
-      const p = { x: naGrade(rng, -3, 3, 1), y: naGrade(rng, -3, 3, 1) };
+      // P fora dos eixos: na origem, «a reta certa pela origem» seria o gabarito.
+      let p = { x: foraDoEixo(rng, -3, 3, 1), y: foraDoEixo(rng, -3, 3, 1) };
+
+      /*
+       * A reta pedida tem de cortar o eixo vertical longe da origem. Não basta
+       * não passar por ela: a correção aceita meio passo de folga, e um
+       * intercepto de 0,5 faria «a reta certa, mas pela origem» contar como
+       * certa — a armadilha desapareceria sem avisar.
+       */
+      const inclinacaoPedida = perpendicular ? -1 / m : m;
+      const longeDaOrigem = (ponto: { x: number; y: number }): boolean =>
+        Math.abs(ponto.y - inclinacaoPedida * ponto.x) >= 1;
+
+      for (let tentativa = 0; tentativa < 20 && !longeDaOrigem(p); tentativa++) {
+        p = { x: foraDoEixo(rng, -3, 3, 1), y: foraDoEixo(rng, -3, 3, 1) };
+      }
 
       // Direção que cai na grade nos dois casos.
       const direcao = perpendicular ? { x: m, y: -1 } : { x: 1, y: m };
@@ -613,6 +790,28 @@ export function criarAtividadeParalelaPerpendicular(): Atividade {
               passo: 1,
               conceito: 'laboratorio.reta',
             },
+            {
+              resposta: serializarResposta({
+                tipo: 'reta',
+                de: { x: 0, y: 0 },
+                ate: direcao,
+              }),
+              diagnostico:
+                'A inclinação está certa, mas a reta não passa por P: ela passa pela origem. ' +
+                'Inclinação sozinha não determina reta nenhuma — falta dizer por onde ela passa.',
+              diagnosticoTraducoes: {
+                fr:
+                  'La pente est juste, mais la droite ne passe pas par P : elle passe par ' +
+                  'l’origine. Une pente seule ne détermine aucune droite — il manque le point ' +
+                  'de passage.',
+                en:
+                  'The slope is right, but the line does not go through P: it goes through the ' +
+                  'origin. A slope alone determines no line — the point it passes through is ' +
+                  'missing.',
+              },
+              passo: 2,
+              conceito: 'laboratorio.reta',
+            },
           ],
           serializarResposta(alvo),
           comparar(() => ultimoPalco),
@@ -654,8 +853,9 @@ export function criarAtividadeParabola(): Atividade {
     },
 
     gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
-      const h = naGrade(rng, -4, 4, 1);
-      const k = naGrade(rng, -4, 4, 1);
+      // Fora dos eixos: com h ou k nulos as três armadilhas colapsam em uma.
+      const h = foraDoEixo(rng, -4, 4, 1);
+      const k = foraDoEixo(rng, -4, 4, 1);
       const a = rng.escolher(nivel === 'facil' ? [1, -1] : [1, -1, 2, -2]);
 
       const vertice = { x: h, y: k };
@@ -756,6 +956,26 @@ export function criarAtividadeParabola(): Atividade {
               passo: 2,
               conceito: 'laboratorio.parabola',
             },
+            {
+              resposta: serializarResposta({
+                tipo: 'parabola',
+                vertice: { x: h, y: -k },
+                por: { x: h + 1, y: -k + a },
+              }),
+              diagnostico:
+                'A altura do vértice saiu com o sinal trocado. O k vai somado POR FORA do ' +
+                'parêntese: ali o sinal é o que está escrito, sem inversão nenhuma.',
+              diagnosticoTraducoes: {
+                fr:
+                  'La hauteur du sommet a le signe inversé. Le k s’ajoute À L’EXTÉRIEUR de la ' +
+                  'parenthèse : là, le signe est celui qui est écrit, sans inversion.',
+                en:
+                  'The height of the vertex came out with the wrong sign. The k is added ' +
+                  'OUTSIDE the parenthesis: there the sign is the one written, with no flip.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.parabola',
+            },
           ],
           serializarResposta(alvo),
           comparar(() => ultimoPalco),
@@ -793,8 +1013,13 @@ export function criarAtividadeCircunferencia(): Atividade {
     },
 
     gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
-      const h = naGrade(rng, -3, 3, 1);
-      const k = naGrade(rng, -3, 3, 1);
+      /*
+       * Fora dos eixos e com módulos diferentes: com h ou k nulos os dois
+       * espelhos viram o mesmo ponto, e com |h| = |k| o centro trocado de
+       * ordem cai sobre o centro espelhado.
+       */
+      const h = foraDoEixo(rng, -3, 3, 1);
+      const k = foraDoEixo(rng, -3, 3, 1, h);
       const raio = rng.inteiro(nivel === 'facil' ? 2 : 1, 4);
 
       const centro = { x: h, y: k };
@@ -893,6 +1118,47 @@ export function criarAtividadeCircunferencia(): Atividade {
               passo: 0,
               conceito: 'laboratorio.circunferencia',
             },
+            {
+              resposta: serializarResposta({
+                tipo: 'circunferencia',
+                centro: { x: h, y: -k },
+                raio,
+              }),
+              diagnostico:
+                'Metade do sinal foi invertida e a outra não. Os dois parênteses seguem a mesma ' +
+                'regra: o centro é o oposto do que está escrito dentro de cada um.',
+              diagnosticoTraducoes: {
+                fr:
+                  'La moitié des signes a été inversée, l’autre non. Les deux parenthèses ' +
+                  'suivent la même règle : le centre est l’opposé de ce qui est écrit dedans.',
+                en:
+                  'Half the sign was flipped and half was not. Both parentheses follow the same ' +
+                  'rule: the centre is the opposite of what is written inside each one.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.circunferencia',
+            },
+            {
+              resposta: serializarResposta({
+                tipo: 'circunferencia',
+                centro: { x: k, y: h },
+                raio,
+              }),
+              diagnostico:
+                'As duas coordenadas do centro trocaram de lugar. O primeiro parêntese fala do ' +
+                'eixo horizontal, o segundo do vertical — nessa ordem, sempre.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Les deux coordonnées du centre ont échangé de place. La première parenthèse ' +
+                  'parle de l’axe horizontal, la seconde du vertical — dans cet ordre, toujours.',
+                en:
+                  'The two coordinates of the centre swapped places. The first parenthesis is ' +
+                  'about the horizontal axis, the second about the vertical one — in that ' +
+                  'order, always.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.circunferencia',
+            },
           ],
           serializarResposta(alvo),
           comparar(() => ultimoPalco),
@@ -941,8 +1207,9 @@ export function criarAtividadeTransformacoes(): Atividade {
 
     gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
       const base = rng.escolher(BASES_DA_TRANSFORMACAO);
-      const h = naGrade(rng, -3, 3, 1);
-      const k = naGrade(rng, -3, 3, 1);
+      // h ≠ k, e nenhum deles nulo: é o que separa as três armadilhas.
+      const h = foraDoEixo(rng, -3, 3, 1);
+      const k = foraDoEixo(rng, -3, 3, 1, h);
       const a = nivel === 'facil' ? 1 : rng.escolher([1, -1, 2, -2]);
 
       const imagemDaOrigem = { x: h, y: k };
@@ -1061,6 +1328,52 @@ export function criarAtividadeTransformacoes(): Atividade {
               passo: 1,
               conceito: 'laboratorio.transformacoes',
             },
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: [
+                  { x: k, y: h },
+                  { x: k + 1, y: a + h },
+                ],
+              }),
+              diagnostico:
+                'O h e o k trocaram de eixo. O que está DENTRO do parêntese mexe na horizontal; ' +
+                'o que está fora, na vertical.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Le h et le k ont échangé d’axe. Ce qui est DANS la parenthèse agit à ' +
+                  'l’horizontale ; ce qui est dehors, à la verticale.',
+                en:
+                  'The h and the k swapped axes. What is INSIDE the parenthesis moves things ' +
+                  'horizontally; what is outside, vertically.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.transformacoes',
+            },
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: [
+                  { x: h, y: -k },
+                  { x: h + 1, y: a - k },
+                ],
+              }),
+              diagnostico:
+                'O deslocamento vertical foi para o lado errado. O k está FORA do parêntese: ' +
+                'ali o sinal é o que está escrito, e a inversão vale só para o de dentro.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Le décalage vertical est parti du mauvais côté. Le k est HORS de la ' +
+                  'parenthèse : là, le signe est celui qui est écrit, et l’inversion ne vaut ' +
+                  'que pour celui de l’intérieur.',
+                en:
+                  'The vertical shift went the wrong way. The k is OUTSIDE the parenthesis: ' +
+                  'there the sign is the one written, and the flip applies only to the inner ' +
+                  'one.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.transformacoes',
+            },
           ],
           serializarResposta(alvo),
           comparar(() => ultimoPalco),
@@ -1100,10 +1413,11 @@ export function criarAtividadeFuncaoRacional(): Atividade {
     },
 
     gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
-      const polo = naGrade(rng, -4, 4, 1);
-      let buraco = naGrade(rng, -4, 4, 1);
-      while (buraco === polo) {
-        buraco = naGrade(rng, -4, 4, 1);
+      // Fora do zero: com polo = 0 a armadilha do sinal da raiz seria o gabarito.
+      const polo = foraDoEixo(rng, -4, 4, 1);
+      let buraco = foraDoEixo(rng, -4, 4, 1);
+      for (let tentativa = 0; tentativa < 20 && buraco === polo; tentativa++) {
+        buraco = foraDoEixo(rng, -4, 4, 1);
       }
 
       // O zero nasce de um múltiplo da distância: assim o valor do buraco é
@@ -1223,6 +1537,28 @@ export function criarAtividadeFuncaoRacional(): Atividade {
               passo: 1,
               conceito: 'laboratorio.racional',
             },
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: [
+                  { x: polo, y: 0 },
+                  { x: buraco, y: 0 },
+                ],
+              }),
+              diagnostico:
+                'O buraco ficou no eixo x. Ele não está no chão: a altura dele é o valor da ' +
+                'expressão JÁ SIMPLIFICADA naquele ponto.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Le trou est resté sur l’axe des x. Il n’est pas au sol : sa hauteur est la ' +
+                  'valeur de l’expression DÉJÀ SIMPLIFIÉE en ce point.',
+                en:
+                  'The hole ended up on the x axis. It is not on the floor: its height is the ' +
+                  'value of the ALREADY SIMPLIFIED expression at that point.',
+              },
+              passo: 2,
+              conceito: 'laboratorio.racional',
+            },
           ],
           serializarResposta(alvo),
           comparar(() => ultimoPalco),
@@ -1264,12 +1600,21 @@ export function criarAtividadeLerOGrafico(): Atividade {
     gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
       const quantos = nivel === 'facil' || nivel === 'medio' ? 2 : 3;
 
+      // Nenhuma raiz em zero: ali o cruzamento com o eixo vertical É um zero,
+      // e a armadilha que confunde os dois deixaria de ser erro.
+      /*
+       * Nenhuma raiz em zero, e nenhum par simétrico: espelhar {−2, 2} devolve
+       * o mesmo conjunto, e a armadilha dos zeros espelhados seria o gabarito.
+       */
       const raizes: number[] = [];
-      while (raizes.length < quantos) {
-        const candidata = naGrade(rng, -4, 4, 1);
-        if (!raizes.includes(candidata)) {
+      for (let tentativa = 0; tentativa < 60 && raizes.length < quantos; tentativa++) {
+        const candidata = foraDoEixo(rng, -4, 4, 1);
+        if (!raizes.includes(candidata) && !raizes.includes(-candidata)) {
           raizes.push(candidata);
         }
+      }
+      while (raizes.length < quantos) {
+        raizes.push(raizes.length + 1);
       }
       raizes.sort((a, b) => a - b);
 
@@ -1350,6 +1695,50 @@ export function criarAtividadeLerOGrafico(): Atividade {
               passo: 1,
               conceito: 'laboratorio.leitura',
             },
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: [{ x: 0, y: 0 }, ...raizes.slice(1).map((raiz) => ({ x: raiz, y: 0 }))],
+              }),
+              diagnostico:
+                'Um dos pontos marcados é a origem, onde a curva cruza o eixo VERTICAL. Isso é ' +
+                'f(0), que é outra pergunta: zero de f é onde ela cruza o horizontal.',
+              diagnosticoTraducoes: {
+                fr:
+                  'L’un des points marqués est l’origine, où la courbe croise l’axe VERTICAL. ' +
+                  'C’est f(0), une autre question : un zéro de f est là où elle croise ' +
+                  'l’horizontale.',
+                en:
+                  'One of the marked points is the origin, where the curve crosses the ' +
+                  'VERTICAL axis. That is f(0), a different question: a zero of f is where it ' +
+                  'crosses the horizontal one.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.leitura',
+            },
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: [
+                  { x: -raizes[0]!, y: 0 },
+                  ...raizes.slice(1).map((raiz) => ({ x: raiz, y: 0 })),
+                ],
+              }),
+              diagnostico:
+                'Um dos zeros saiu espelhado e os outros não. Ou se lê o desenho, ou se lê a ' +
+                'fatoração — misturar os dois é o que produz um sinal certo e outro errado.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Un des zéros est sorti en miroir et les autres non. Ou on lit le dessin, ou ' +
+                  'on lit la factorisation — mélanger les deux donne un signe juste et un faux.',
+                en:
+                  'One zero came out mirrored and the others did not. Either you read the ' +
+                  'drawing or you read the factorisation — mixing the two is what gives one ' +
+                  'right sign and one wrong.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.leitura',
+            },
           ],
           serializarResposta(alvo),
           comparar(() => ultimoPalco),
@@ -1372,15 +1761,12 @@ const ANGULOS_NOTAVEIS: readonly { readonly graus: number; readonly tex: string 
   { graus: 30, tex: '\\frac{\\pi}{6}' },
   { graus: 45, tex: '\\frac{\\pi}{4}' },
   { graus: 60, tex: '\\frac{\\pi}{3}' },
-  { graus: 90, tex: '\\frac{\\pi}{2}' },
   { graus: 120, tex: '\\frac{2\\pi}{3}' },
   { graus: 135, tex: '\\frac{3\\pi}{4}' },
   { graus: 150, tex: '\\frac{5\\pi}{6}' },
-  { graus: 180, tex: '\\pi' },
   { graus: 210, tex: '\\frac{7\\pi}{6}' },
   { graus: 225, tex: '\\frac{5\\pi}{4}' },
   { graus: 240, tex: '\\frac{4\\pi}{3}' },
-  { graus: 270, tex: '\\frac{3\\pi}{2}' },
   { graus: 300, tex: '\\frac{5\\pi}{3}' },
   { graus: 315, tex: '\\frac{7\\pi}{4}' },
   { graus: 330, tex: '\\frac{11\\pi}{6}' },
@@ -1394,8 +1780,11 @@ const ANGULOS_NOTAVEIS: readonly { readonly graus: number; readonly tex: string 
  * sen 120° = √3/2 não cai em grade nenhuma que se possa desenhar, e pedir ao
  * aluno que acerte 0,866 no arrasto seria pedir o impossível.
  *
- * As duas armadilhas são as duas confusões de quadrante: girar para o lado
- * errado, e refletir no eixo y em vez de no x.
+ * As três armadilhas são as três confusões de quadrante: girar para o lado
+ * errado, refletir no eixo y em vez de no x, e tomar o ângulo oposto pelo
+ * vértice. Os ângulos sobre os eixos — 90°, 180°, 270° — ficam de fora da
+ * tabela justamente porque ali as três reflexões colapsam numa só, e o
+ * exercício sairia com uma armadilha em vez de três.
  */
 export function criarAtividadeCirculoTrigonometrico(): Atividade {
   let ultimoPalco: PalcoGrafico | undefined;
@@ -1506,6 +1895,22 @@ export function criarAtividadeCirculoTrigonometrico(): Atividade {
                 en:
                   'That is the reflection across the vertical axis: it has the same sine, so it ' +
                   'looks right until you check the cosine, which changed sign.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.circulo-trigonometrico',
+            },
+            {
+              resposta: serializarResposta({ tipo: 'angulo', graus: escolhido.graus + 180 }),
+              diagnostico:
+                'Esse é o ângulo oposto pelo vértice: mesma reta, ponta contrária. Seno e ' +
+                'cosseno dele são os do pedido com os dois sinais trocados.',
+              diagnosticoTraducoes: {
+                fr:
+                  'C’est l’angle opposé par le sommet : même droite, pointe contraire. Son ' +
+                  'sinus et son cosinus sont ceux demandés avec les deux signes inversés.',
+                en:
+                  'That is the vertically opposite angle: same line, other end. Its sine and ' +
+                  'cosine are the asked ones with both signs flipped.',
               },
               passo: 1,
               conceito: 'laboratorio.circulo-trigonometrico',
@@ -1654,6 +2059,26 @@ export function criarAtividadeTangente(): Atividade {
               passo: 0,
               conceito: 'laboratorio.tangente',
             },
+            {
+              resposta: serializarResposta({
+                tipo: 'reta',
+                de: p,
+                ate: { x: p.x + 1, y: p.y },
+              }),
+              diagnostico:
+                'A reta ficou horizontal, e horizontal ela só é onde f′ se anula — aqui, no ' +
+                `vértice. Em P a derivada vale ${formatarNumero(m)}.`,
+              diagnosticoTraducoes: {
+                fr:
+                  'La droite est restée horizontale, et elle ne l’est que là où f′ s’annule — ' +
+                  `ici, au sommet. En P la dérivée vaut ${formatarNumero(m)}.`,
+                en:
+                  'The line came out horizontal, and it is only horizontal where f′ vanishes — ' +
+                  `here, at the vertex. At P the derivative is ${formatarNumero(m)}.`,
+              },
+              passo: 0,
+              conceito: 'laboratorio.tangente',
+            },
           ],
           serializarResposta(alvo),
           comparar(() => ultimoPalco),
@@ -1694,10 +2119,12 @@ export function criarAtividadeDeFParaFLinha(): Atividade {
     },
 
     gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
-      const p = naGrade(rng, -4, 0, 1);
-      let q = naGrade(rng, 1, 4, 1);
-      while (q === p) {
-        q = naGrade(rng, 1, 4, 1);
+      // p < 0 < q, e q ≠ −p: simétricos fariam a armadilha dos espelhados
+      // coincidir com o gabarito, e o exercício perderia um erro previsto.
+      const p = rng.inteiro(-4, -1);
+      let q = rng.inteiro(1, 4);
+      for (let tentativa = 0; tentativa < 20 && q === -p; tentativa++) {
+        q = rng.inteiro(1, 4);
       }
 
       // Escala pequena: sem ela o cúbico sai do palco antes do segundo extremo.
@@ -1781,6 +2208,51 @@ export function criarAtividadeDeFParaFLinha(): Atividade {
                 en:
                   'x = 0 is where f IS zero — the curve crosses the axis there. The question asks ' +
                   'where f′ is zero, which is where the curve goes flat.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.derivada',
+            },
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: [
+                  { x: 0, y: 0 },
+                  { x: q, y: 0 },
+                ],
+              }),
+              diagnostico:
+                'Um dos dois está certo; o outro, x = 0, é onde f VALE zero. Os dois pontos ' +
+                'pedidos são os dois em que a curva se deita.',
+              diagnosticoTraducoes: {
+                fr:
+                  'L’un des deux est juste ; l’autre, x = 0, est là où f VAUT zéro. Les deux ' +
+                  'points demandés sont ceux où la courbe s’aplatit.',
+                en:
+                  'One of the two is right; the other, x = 0, is where f IS zero. The two ' +
+                  'points asked for are the two where the curve goes flat.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.derivada',
+            },
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: [
+                  { x: -p, y: 0 },
+                  { x: -q, y: 0 },
+                ],
+              }),
+              diagnostico:
+                'Os dois saíram espelhados. Aqui não há fatoração a interpretar: o lugar se lê ' +
+                'direto no desenho, e o sinal é o do eixo.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Les deux sont sortis en miroir. Ici il n’y a pas de factorisation à ' +
+                  'interpréter : l’endroit se lit directement sur le dessin, et le signe est ' +
+                  'celui de l’axe.',
+                en:
+                  'Both came out mirrored. There is no factorisation to interpret here: the ' +
+                  'place is read straight off the drawing, and the sign is the axis’s.',
               },
               passo: 1,
               conceito: 'laboratorio.derivada',
@@ -1916,6 +2388,49 @@ export function criarAtividadeZoom(): Atividade {
               passo: 0,
               conceito: 'laboratorio.tangente',
             },
+            {
+              resposta: serializarResposta({
+                tipo: 'reta',
+                de: p,
+                ate: { x: p.x + 0.5, y: fn(a + 0.5) },
+              }),
+              diagnostico:
+                'Essa reta liga dois pontos da curva: é a secante. De perto ela quase coincide ' +
+                'com a tangente — «quase» é o que a derivada corrige, levando o segundo ponto ' +
+                'até P.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Cette droite joint deux points de la courbe : c’est la sécante. De près ' +
+                  'elle coïncide presque avec la tangente — « presque » est ce que la dérivée ' +
+                  'corrige, en amenant le second point jusqu’à P.',
+                en:
+                  'That line joins two points of the curve: it is the secant. Up close it ' +
+                  'almost coincides with the tangent — «almost» is what the derivative fixes, ' +
+                  'by bringing the second point all the way to P.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.tangente',
+            },
+            {
+              resposta: serializarResposta({
+                tipo: 'reta',
+                de: p,
+                ate: { x: p.x + 0.5, y: p.y - m * 0.5 },
+              }),
+              diagnostico:
+                'A inclinação saiu com o sinal trocado: a reta desce onde a curva sobe. Nesta ' +
+                'escala dá para conferir a olho.',
+              diagnosticoTraducoes: {
+                fr:
+                  'La pente a le signe contraire : la droite descend là où la courbe monte. À ' +
+                  'cette échelle, cela se vérifie à l’œil.',
+                en:
+                  'The slope came out with the wrong sign: the line falls where the curve ' +
+                  'rises. At this scale you can check it by eye.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.tangente',
+            },
           ],
           serializarResposta(alvo),
           comparar(() => ultimoPalco),
@@ -1958,7 +2473,8 @@ export function criarAtividadeEsbocoPorTracos(): Atividade {
       const a = nivel === 'facil' ? 1 : rng.escolher([1, -1]);
       // Mesma paridade: o vértice cai em número inteiro.
       const r1 = rng.inteiro(-2, 0) * 2;
-      const r2 = r1 + rng.escolher([2, 4]);
+      // Zeros simétricos ({−2, 2}) devolveriam o mesmo conjunto ao espelhar.
+      const r2 = r1 + (r1 === -2 ? 2 : rng.escolher([2, 4]));
 
       const vertice = { x: (r1 + r2) / 2, y: -a * ((r2 - r1) / 2) ** 2 };
 
@@ -2072,6 +2588,32 @@ export function criarAtividadeEsbocoPorTracos(): Atividade {
               passo: 0,
               conceito: 'laboratorio.esboco',
             },
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: [
+                  { x: r1, y: 0 },
+                  { x: r2, y: 0 },
+                  { x: vertice.x, y: 0 },
+                ],
+              }),
+              diagnostico:
+                'O vértice ficou no eixo, junto dos zeros. Ele só estaria ali se os dois zeros ' +
+                'fossem o mesmo ponto — com zeros distintos, a curva tem de descer (ou subir) ' +
+                'entre eles.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Le sommet est resté sur l’axe, avec les zéros. Il n’y serait que si les ' +
+                  'deux zéros étaient confondus — avec des zéros distincts, la courbe doit ' +
+                  'descendre (ou monter) entre eux.',
+                en:
+                  'The vertex stayed on the axis, with the zeros. It would only sit there if ' +
+                  'the two zeros were the same point — with distinct zeros the curve has to ' +
+                  'dip (or rise) between them.',
+              },
+              passo: 2,
+              conceito: 'laboratorio.esboco',
+            },
           ],
           serializarResposta(alvo),
           comparar(() => ultimoPalco),
@@ -2084,5 +2626,327 @@ export function criarAtividadeEsbocoPorTracos(): Atividade {
     analisar: (entrada) => (analisarRespostaGrafica(entrada) === null ? null : entrada),
     saoEquivalentes: comparar(() => ultimoPalco),
     formatar: (valor) => valor,
+  };
+}
+
+/* ─────────────────── ler as coordenadas ─────────────────── */
+
+/**
+ * «Que ponto é este?»
+ *
+ * O caminho de volta da primeira atividade. Marcar e LER não são a mesma
+ * habilidade: quem marca escolhe onde pôr a alça e corrige olhando; quem lê
+ * precisa dizer o número, e aí o erro de trocar a ordem do par não tem como se
+ * esconder. O teste de qualificação pede as duas direções.
+ *
+ * Não há alça: o palco serve só para mostrar o ponto, e a resposta é digitada.
+ */
+export function criarAtividadeLerCoordenadas(): Atividade {
+  let ultimoPalco: PalcoGrafico | undefined;
+
+  return {
+    topicoId: 'laboratorio-ler-coordenadas',
+    formatoResposta: 'o par ordenado, ex.: (3, -2)',
+    formatoRespostaTraducoes: {
+      fr: 'le couple ordonné, ex. : (3, -2)',
+      en: 'the ordered pair, e.g.: (3, -2)',
+    },
+
+    gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
+      const alcance = nivel === 'facil' ? 4 : 6;
+      const passo = nivel === 'extremo' ? 0.5 : 1;
+
+      const x = foraDoEixo(rng, -alcance, alcance, passo);
+      const y = foraDoEixo(rng, -alcance, alcance, passo, x);
+
+      const alvo: RespostaGrafica = { tipo: 'ponto', ponto: { x, y } };
+
+      const palco: PalcoGrafico = {
+        dominio: { xMin: -alcance - 1, xMax: alcance + 1, yMin: -alcance - 1, yMax: alcance + 1 },
+        passoGrade: passo,
+        fixos: { pontos: [{ x, y, rotulo: 'P', cor: 'acento' }] },
+        // Sem alça: aqui não se arrasta nada, lê-se.
+        alcas: [],
+        leitura: 'ponto',
+      };
+      ultimoPalco = palco;
+
+      const escrito = `(${formatarNumero(x)}, ${formatarNumero(y)})`;
+
+      return {
+        id: `laboratorio-ler-${x}-${y}-${rng.inteiro(0, 9999)}`,
+        nivel,
+        enunciado: 'Leia as coordenadas do ponto P e escreva o par ordenado.',
+        traducoes: {
+          fr: {
+            enunciado: 'Lisez les coordonnées du point P et écrivez le couple ordonné.',
+            dica: 'D’abord l’horizontale, ensuite la verticale.',
+          },
+          en: {
+            enunciado: 'Read the coordinates of point P and write the ordered pair.',
+            dica: 'The horizontal one first, the vertical one second.',
+          },
+        },
+        enunciadoTex: SEM_FORMULA,
+        gabarito: serializarResposta(alvo),
+        resolucao: {
+          resultado: serializarResposta(alvo),
+          passos: [
+            {
+              descricao: 'Desça do ponto até o eixo horizontal: ali se lê a abscissa.',
+              tex: `x = ${formatarNumero(x)}`,
+            },
+            {
+              descricao: 'Ande do ponto até o eixo vertical: ali se lê a ordenada.',
+              tex: `y = ${formatarNumero(y)}`,
+              nota: 'A ordem do par é sempre x antes de y — é o que «par ordenado» quer dizer.',
+            },
+          ],
+        },
+        conceitos: ['laboratorio.plano'],
+        armadilhas: semColisoes(
+          [
+            {
+              resposta: serializarResposta({ tipo: 'ponto', ponto: { x: y, y: x } }),
+              diagnostico:
+                'Os dois números foram escritos trocados. No par ordenado o primeiro é o ' +
+                'horizontal e o segundo é o vertical.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Les deux nombres ont été écrits à l’envers. Dans le couple, le premier est ' +
+                  'l’horizontale et le second la verticale.',
+                en:
+                  'The two numbers were written swapped. In an ordered pair the first is the ' +
+                  'horizontal one and the second the vertical one.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.plano',
+            },
+            {
+              resposta: serializarResposta({ tipo: 'ponto', ponto: { x, y: -y } }),
+              diagnostico:
+                'O sinal da ordenada saiu invertido. Abaixo do eixo horizontal o y é negativo; ' +
+                'acima, positivo.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Le signe de l’ordonnée est inversé. Sous l’axe horizontal le y est négatif ; ' +
+                  'au-dessus, positif.',
+                en:
+                  'The sign of the ordinate came out flipped. Below the horizontal axis the y ' +
+                  'is negative; above it, positive.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.plano',
+            },
+            {
+              resposta: serializarResposta({ tipo: 'ponto', ponto: { x: -x, y } }),
+              diagnostico:
+                'O sinal da abscissa saiu invertido. À esquerda do eixo vertical o x é ' +
+                'negativo; à direita, positivo.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Le signe de l’abscisse est inversé. À gauche de l’axe vertical le x est ' +
+                  'négatif ; à droite, positif.',
+                en:
+                  'The sign of the abscissa came out flipped. Left of the vertical axis the x ' +
+                  'is negative; right of it, positive.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.plano',
+            },
+          ],
+          serializarResposta(alvo),
+          comparar(() => ultimoPalco),
+        ),
+        dica: 'Primeiro o horizontal, depois o vertical.',
+        palco,
+      };
+    },
+
+    /*
+     * Aceita o par como se escreve no caderno — «(3, -2)», «3,-2», «3; -2» — e
+     * devolve o mesmo texto canônico que o plano interativo produz. É o que
+     * permite às duas direções da atividade dividirem a mesma correção.
+     */
+    analisar(entrada: string): string | null {
+      const direto = analisarRespostaGrafica(entrada);
+      if (direto !== null) {
+        return entrada;
+      }
+
+      const lido = /^\(?\s*(-?\d+(?:[.,]\d+)?)\s*[;,]\s*(-?\d+(?:[.,]\d+)?)\s*\)?$/.exec(
+        entrada.trim(),
+      );
+      if (lido === null) {
+        return null;
+      }
+
+      return serializarResposta({
+        tipo: 'ponto',
+        ponto: {
+          x: Number(lido[1]!.replace(',', '.')),
+          y: Number(lido[2]!.replace(',', '.')),
+        },
+      });
+    },
+
+    saoEquivalentes: comparar(() => ultimoPalco),
+    formatar: (valor) => {
+      const figura = analisarRespostaGrafica(valor);
+      return figura?.tipo === 'ponto'
+        ? `(${formatarNumero(figura.ponto.x)}, ${formatarNumero(figura.ponto.y)})`
+        : valor;
+    },
+  };
+}
+
+/* ─────────────────────── medir o segmento ─────────────────────── */
+
+/** Ternos pitagóricos: a distância sai inteira, e a conta fica à vista. */
+const TERNOS_DO_PALCO: readonly (readonly [number, number, number])[] = [
+  [3, 4, 5],
+  [6, 8, 10],
+  [5, 12, 13],
+];
+
+/**
+ * «Quanto mede AB?»
+ *
+ * O par que falta ao ponto médio: ali se SOMA e divide, aqui se SUBTRAI e tira
+ * raiz. Com o segmento desenhado na tela, as duas diferenças viram catetos que
+ * o aluno pode contar na grade, e a hipotenusa deixa de ser fórmula decorada.
+ *
+ * Os catetos vêm de ternos pitagóricos para que a resposta seja inteira:
+ * pedir «7,21» mede o uso da calculadora, não a fórmula.
+ */
+export function criarAtividadeMedirSegmento(): GeradorExercicio<number> {
+  const { saoEquivalentes: proximos, formatar } = numeroComCasas(2, 1e-4);
+
+  return {
+    topicoId: 'laboratorio-medir',
+    formatoResposta: 'o comprimento, ex.: 5',
+    formatoRespostaTraducoes: {
+      fr: 'la longueur, ex. : 5',
+      en: 'the length, e.g.: 5',
+    },
+
+    gerar(nivel: Nivel, rng: Rng): Exercicio<number> {
+      const [cateto1, cateto2, hipotenusa] = rng.escolher(
+        nivel === 'facil' ? TERNOS_DO_PALCO.slice(0, 1) : TERNOS_DO_PALCO,
+      );
+
+      const a = { x: rng.inteiro(-6, 0), y: rng.inteiro(-6, 0) };
+      const b = { x: a.x + cateto1, y: a.y + cateto2 };
+
+      const palco: PalcoGrafico = {
+        dominio: { xMin: -9, xMax: 9, yMin: -9, yMax: 9 },
+        passoGrade: 1,
+        fixos: {
+          pontos: [
+            { x: a.x, y: a.y, rotulo: 'A' },
+            { x: b.x, y: b.y, rotulo: 'B' },
+          ],
+          segmentos: [
+            { x1: a.x, y1: a.y, x2: b.x, y2: b.y, cor: 'acento' },
+            // Os dois catetos, tracejados: o triângulo que a fórmula usa.
+            { x1: a.x, y1: a.y, x2: b.x, y2: a.y, tracejado: true },
+            { x1: b.x, y1: a.y, x2: b.x, y2: b.y, tracejado: true },
+          ],
+        },
+        alcas: [],
+        leitura: 'ponto',
+      };
+
+      return {
+        id: `laboratorio-medir-${a.x}-${a.y}-${b.x}-${b.y}-${rng.inteiro(0, 9999)}`,
+        nivel,
+        enunciado: 'Conte os catetos na grade e diga quanto mede o segmento AB.',
+        traducoes: {
+          fr: {
+            enunciado: 'Comptez les côtés sur la grille et dites combien mesure le segment AB.',
+            dica: 'La distance est l’hypoténuse du triangle tracé en pointillés.',
+          },
+          en: {
+            enunciado: 'Count the legs on the grid and say how long the segment AB is.',
+            dica: 'The distance is the hypotenuse of the dashed triangle.',
+          },
+        },
+        enunciadoTex: `d = \\sqrt{(\\Delta x)^2 + (\\Delta y)^2}`,
+        gabarito: hipotenusa,
+        resolucao: {
+          resultado: hipotenusa,
+          passos: [
+            {
+              descricao: 'As duas diferenças são os catetos, e estão desenhadas.',
+              tex: `\\Delta x = ${cateto1} \\qquad \\Delta y = ${cateto2}`,
+            },
+            {
+              descricao: 'Pitágoras dá o quadrado da distância.',
+              tex: `d^2 = ${cateto1}^2 + ${cateto2}^2 = ${cateto1 ** 2 + cateto2 ** 2}`,
+            },
+            {
+              descricao: 'E a raiz devolve a distância.',
+              tex: `d = ${hipotenusa}`,
+              nota: 'Como as diferenças são elevadas ao quadrado, a ordem dos pontos não importa.',
+            },
+          ],
+        },
+        conceitos: ['laboratorio.plano'],
+        armadilhas: semColisoes(
+          [
+            {
+              resposta: cateto1 + cateto2,
+              diagnostico:
+                'Somar os dois catetos é andar pelo caminho em L, que está tracejado na tela. ' +
+                'A distância é a RETA, e ela é sempre menor.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Additionner les deux côtés, c’est suivre le chemin en L, celui en ' +
+                  'pointillés. La distance est la DROITE, et elle est toujours plus courte.',
+                en:
+                  'Adding the two legs walks the L-shaped path, the dashed one. The distance ' +
+                  'is the straight LINE, and it is always shorter.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.plano',
+            },
+            {
+              resposta: cateto1 ** 2 + cateto2 ** 2,
+              diagnostico: 'Faltou a raiz: esse número é o quadrado da distância.',
+              diagnosticoTraducoes: {
+                fr: 'Il manque la racine : ce nombre est le carré de la distance.',
+                en: 'The root is missing: that number is the square of the distance.',
+              },
+              passo: 2,
+              conceito: 'laboratorio.plano',
+            },
+            {
+              resposta: Math.abs(cateto2 - cateto1),
+              diagnostico:
+                'Essa é a diferença entre os catetos. A distância não subtrai um cateto do ' +
+                'outro: ela os combina pelo teorema de Pitágoras.',
+              diagnosticoTraducoes: {
+                fr:
+                  'C’est la différence entre les côtés. La distance ne soustrait pas un côté ' +
+                  'de l’autre : elle les combine par le théorème de Pythagore.',
+                en:
+                  'That is the difference between the legs. Distance does not subtract one leg ' +
+                  'from the other: it combines them through Pythagoras.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.plano',
+            },
+          ],
+          hipotenusa,
+          proximos,
+        ),
+        dica: 'A distância é a hipotenusa do triângulo tracejado.',
+        palco,
+      };
+    },
+
+    analisar: analisarNumero,
+    saoEquivalentes: proximos,
+    formatar,
   };
 }

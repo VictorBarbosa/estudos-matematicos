@@ -65,7 +65,7 @@
     <app-palco-movimento [cena]="cena" />
   }
 
-  @if (!exercicio().palco && !exercicio().problema) {
+  @if (pedeTexto()) {
     <label class="campo">
       <span class="rotulo">{{ texto('suaResposta') }}</span>
       <input

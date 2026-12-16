@@ -4,6 +4,7 @@ import {
   criarAtividadeEsbocoPorTracos,
   criarAtividadeCircunferencia,
   criarAtividadeFuncaoRacional,
+  criarAtividadeLerCoordenadas,
   criarAtividadeLerOGrafico,
   criarAtividadeParabola,
   criarAtividadeParalelaPerpendicular,
@@ -28,6 +29,7 @@ import { criarRng } from '@core/treino/rng/rng';
  */
 const atividades = [
   ['pontos', criarAtividadePontos()] as const,
+  ['ler as coordenadas', criarAtividadeLerCoordenadas()] as const,
   ['ponto médio', criarAtividadePontoMedio()] as const,
   ['reta', criarAtividadeReta()] as const,
   ['paralela e perpendicular', criarAtividadeParalelaPerpendicular()] as const,
@@ -94,10 +96,40 @@ describe('as atividades do Laboratório', () => {
     it(`${nome}: tem palco, alças e enunciado nas três línguas`, () => {
       const exercicio = atividade.gerar('medio', criarRng(5));
 
-      expect(exercicio.palco?.alcas.length).toBeGreaterThan(0);
+      /*
+       * Ou há alça para arrastar, ou há figura desenhada para ler. Um palco
+       * sem as duas coisas é uma tela em branco com uma pergunta embaixo.
+       */
+      const palco = exercicio.palco!;
+      const temFigura =
+        (palco.fixos?.pontos?.length ?? 0) +
+          (palco.fixos?.curvas?.length ?? 0) +
+          (palco.fixos?.segmentos?.length ?? 0) >
+        0;
+
+      expect(palco.alcas.length > 0 || temFigura, exercicio.enunciado).toBe(true);
       expect(exercicio.traducoes?.fr?.enunciado).toBeTruthy();
       expect(exercicio.traducoes?.en?.enunciado).toBeTruthy();
       expect(exercicio.dica).toBeTruthy();
+    });
+
+    /*
+     * Três é o piso do plano, e ele não é arbitrário: com uma armadilha só, o
+     * exercício diagnostica um erro e trata todos os outros como «não é isso».
+     * O número também protege contra o que é fácil não notar — uma armadilha
+     * que, por coincidência de sorteio, cai sobre o gabarito ou sobre outra é
+     * descartada por `semColisoes`, em silêncio. Este guarda é o que faz esse
+     * silêncio virar falha.
+     */
+    it(`${nome}: oferece ao menos três armadilhas em todo sorteio`, () => {
+      const rng = criarRng(99);
+
+      for (const nivel of NIVEIS) {
+        for (let i = 0; i < 80; i++) {
+          const exercicio = atividade.gerar(nivel, rng);
+          expect(exercicio.armadilhas.length, exercicio.enunciado).toBeGreaterThanOrEqual(3);
+        }
+      }
     });
 
     it(`${nome}: nenhuma armadilha coincide com o gabarito`, () => {

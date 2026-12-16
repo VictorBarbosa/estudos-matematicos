@@ -7,7 +7,9 @@ import {
   criarAtividadeEsbocoPorTracos,
   criarAtividadeCircunferencia,
   criarAtividadeFuncaoRacional,
+  criarAtividadeLerCoordenadas,
   criarAtividadeLerOGrafico,
+  criarAtividadeMedirSegmento,
   criarAtividadeParabola,
   criarAtividadeParalelaPerpendicular,
   criarAtividadePontoMedio,
@@ -102,6 +104,8 @@ export class Laboratorio {
    */
   private readonly atividades: Readonly<Record<string, GeradorExercicio<never>>> = {
     pontos: qualquer(criarAtividadePontos()),
+    ler: qualquer(criarAtividadeLerCoordenadas()),
+    medir: qualquer(criarAtividadeMedirSegmento()),
     meio: qualquer(criarAtividadePontoMedio()),
     reta: qualquer(criarAtividadeReta()),
     paralela: qualquer(criarAtividadeParalelaPerpendicular()),
@@ -128,7 +132,9 @@ export class Laboratorio {
   private readonly ATIVIDADES_DA_ALA: Readonly<Record<string, readonly string[]>> = {
     desenhar: [
       'pontos',
+      'ler',
       'meio',
+      'medir',
       'reta',
       'paralela',
       'parabola',
@@ -227,6 +233,18 @@ export class Laboratorio {
     this.conferido.set(false);
     this.resposta.set('');
   }
+
+  /**
+   * A resposta se digita?
+   *
+   * Sim quando não há alça para arrastar nem alternativa para tocar. É o caso
+   * das atividades de LEITURA — o palco mostra a figura e o aluno diz o número
+   * — e o das cenas de movimento, que não têm palco nenhum.
+   */
+  protected readonly pedeTexto = computed(() => {
+    const exercicio = this.exercicio();
+    return exercicio.problema === undefined && (exercicio.palco?.alcas.length ?? 0) === 0;
+  });
 
   /** O campo de texto das atividades que se respondem com um número. */
   protected aoDigitar(evento: Event): void {

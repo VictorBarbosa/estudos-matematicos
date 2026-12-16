@@ -168,5 +168,15 @@
     "pt": "Sua resposta",
     "fr": "Votre réponse",
     "en": "Your answer"
+  },
+  "ler": {
+    "pt": "Ler as coordenadas",
+    "fr": "Lire les coordonnées",
+    "en": "Reading coordinates"
+  },
+  "medir": {
+    "pt": "Medir o segmento",
+    "fr": "Mesurer le segment",
+    "en": "Measuring the segment"
   }
 }
