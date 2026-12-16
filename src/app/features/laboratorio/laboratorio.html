@@ -43,6 +43,12 @@
     }
   </section>
 
+  @if (ehPolya()) {
+    <p class="passo-de-polya" aria-live="polite">
+      {{ texto('passoDePolya', { atual: etapa() + 1, total: totalDePassos }) }}
+    </p>
+  }
+
   <section class="enunciado">
     <p>{{ enunciado() }}</p>
     @if (exercicio().enunciadoTex; as tex) {
@@ -117,6 +123,11 @@
 
   <div class="acoes">
     <button type="button" class="principal" (click)="conferir()">{{ texto('conferir') }}</button>
+    @if (ehPolya() && resultado()?.veredito === 'correto' && etapa() + 1 < totalDePassos) {
+      <button type="button" class="principal" (click)="proximoPasso()">
+        {{ texto('proximoPasso') }}
+      </button>
+    }
     <button type="button" (click)="proximo()">{{ texto('outro') }}</button>
   </div>
 

@@ -21,6 +21,7 @@ const LIGADOS: readonly (readonly [string, GeradorExercicio<never>, FormatoDePro
   ['completar', geradorEquacao1 as never, 'complete-o-passo'],
   ['erro', geradorEquacao2 as never, 'ache-o-erro'],
   ['regra', geradorFracoesAlgebricas as never, 'qual-regra'],
+  ['equacao', geradorEquacao1 as never, 'monte-a-equacao'],
 ];
 
 describe('as atividades da ala «Resolver problemas»', () => {

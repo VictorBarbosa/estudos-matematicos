@@ -193,5 +193,30 @@
     "pt": "As forças",
     "fr": "Les forces",
     "en": "The forces"
+  },
+  "equacao": {
+    "pt": "Monte a equação",
+    "fr": "Montez l’équation",
+    "en": "Set up the equation"
+  },
+  "vf": {
+    "pt": "Verdadeiro ou falso",
+    "fr": "Vrai ou faux",
+    "en": "True or false"
+  },
+  "polya": {
+    "pt": "Os quatro passos",
+    "fr": "Les quatre étapes",
+    "en": "The four steps"
+  },
+  "passoDePolya": {
+    "pt": "Passo {atual} de {total}",
+    "fr": "Étape {atual} sur {total}",
+    "en": "Step {atual} of {total}"
+  },
+  "proximoPasso": {
+    "pt": "Próximo passo",
+    "fr": "Étape suivante",
+    "en": "Next step"
   }
 }

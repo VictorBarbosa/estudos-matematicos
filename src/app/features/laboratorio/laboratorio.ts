@@ -27,7 +27,12 @@ import {
   criarAtividadeMola,
   criarAtividadeQualGrafico,
 } from '@core/laboratorio/cenas/atividades-de-movimento';
-import { criarProblema, type OpcaoDeProblema } from '@core/laboratorio/problemas/problemas';
+import { criarPassoDePolya, PASSOS_DE_POLYA } from '@core/laboratorio/problemas/polya';
+import {
+  criarAtividadeVerdadeiroOuFalso,
+  criarProblema,
+  type OpcaoDeProblema,
+} from '@core/laboratorio/problemas/problemas';
 import { MathTranslationsService } from '@core/math/translations/math-translations.service';
 import {
   Exercicio,
@@ -131,6 +136,12 @@ export class Laboratorio {
     completar: qualquer(criarProblema(geradorEquacao1, 'complete-o-passo')),
     erro: qualquer(criarProblema(geradorEquacao2, 'ache-o-erro')),
     regra: qualquer(criarProblema(geradorFracoesAlgebricas, 'qual-regra')),
+    equacao: qualquer(criarProblema(geradorEquacao1, 'monte-a-equacao')),
+    vf: qualquer(criarAtividadeVerdadeiroOuFalso()),
+    'polya-entender': qualquer(criarPassoDePolya('entender')),
+    'polya-planejar': qualquer(criarPassoDePolya('planejar')),
+    'polya-executar': qualquer(criarPassoDePolya('executar')),
+    'polya-conferir': qualquer(criarPassoDePolya('conferir')),
   };
 
   protected readonly alas = ['desenhar', 'resolver', 'movimento'] as const;
@@ -154,7 +165,7 @@ export class Laboratorio {
       'derivada',
       'zoom',
     ],
-    resolver: ['completar', 'erro', 'regra'],
+    resolver: ['completar', 'erro', 'regra', 'equacao', 'vf', 'polya'],
     movimento: ['carrinho', 'grafico', 'velocidade', 'lancamento', 'mola', 'forcas'],
   };
 
@@ -166,8 +177,26 @@ export class Laboratorio {
 
   protected readonly nomes = computed(() => this.ATIVIDADES_DA_ALA[this.ala()]!);
 
+  /**
+   * Em que passo de Pólya o aluno está.
+   *
+   * A sequência é o conteúdo: cada passo só aparece depois de o anterior ser
+   * respondido. Como todos os quatro nascem da MESMA semente, trocar de passo
+   * não troca de problema — é a mesma história, vista do ângulo seguinte.
+   */
+  protected readonly etapa = signal(0);
+
+  protected readonly ehPolya = computed(() => this.escolhida() === 'polya');
+
+  protected readonly totalDePassos = PASSOS_DE_POLYA.length;
+
+  /** A atividade de fato em jogo: em Pólya, a do passo corrente. */
+  private readonly chave = computed(() =>
+    this.ehPolya() ? `polya-${PASSOS_DE_POLYA[this.etapa()]}` : this.escolhida(),
+  );
+
   protected readonly exercicio = computed<Exercicio<never>>(() =>
-    this.atividades[this.escolhida()]!.gerar(this.nivel(), criarRng(this.semente())),
+    this.atividades[this.chave()]!.gerar(this.nivel(), criarRng(this.semente())),
   );
 
   /** O veredito aparece só depois de conferir, e some ao mexer na resposta. */
@@ -178,7 +207,7 @@ export class Laboratorio {
       return null;
     }
 
-    return corrigir(this.atividades[this.escolhida()]!, this.exercicio(), this.resposta());
+    return corrigir(this.atividades[this.chave()]!, this.exercicio(), this.resposta());
   });
 
   /** O diagnóstico na língua da interface, quando o gerador o traduziu. */
@@ -233,7 +262,20 @@ export class Laboratorio {
 
   protected escolher(nome: string): void {
     this.escolhida.set(nome);
+    this.etapa.set(0);
     this.proximo();
+  }
+
+  /**
+   * O passo seguinte, no MESMO problema.
+   *
+   * Não mexe na semente de propósito: é o que mantém o enunciado de pé
+   * enquanto o aluno atravessa os quatro passos.
+   */
+  protected proximoPasso(): void {
+    this.etapa.update((atual) => Math.min(this.totalDePassos - 1, atual + 1));
+    this.conferido.set(false);
+    this.resposta.set('');
   }
 
   protected definirNivel(nivel: Nivel): void {
@@ -247,6 +289,7 @@ export class Laboratorio {
 
   protected proximo(): void {
     this.semente.update((atual) => atual + 1);
+    this.etapa.set(0);
     this.conferido.set(false);
     this.resposta.set('');
   }
@@ -270,7 +313,7 @@ export class Laboratorio {
 
   /** O texto de apoio do campo, na língua da interface. */
   protected readonly formatoDaResposta = computed(() =>
-    formatoRespostaEm(this.atividades[this.escolhida()]!, this.i18n.idioma()),
+    formatoRespostaEm(this.atividades[this.chave()]!, this.i18n.idioma()),
   );
 
   /** Mexer na resposta apaga o veredito: ele falava da resposta anterior. */

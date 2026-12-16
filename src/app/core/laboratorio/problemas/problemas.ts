@@ -1,3 +1,4 @@
+import { AFIRMACOES } from '@core/laboratorio/problemas/afirmacoes';
 import { TITULO_DO_CONCEITO } from '@core/teoria/registro-teorias/registro-teorias';
 import type { Passo } from '@core/math/tipos/tipos';
 import {
@@ -49,7 +50,12 @@ import type { Rng } from '@core/treino/rng/rng';
  */
 
 /** Os três formatos. */
-export type FormatoDeProblema = 'complete-o-passo' | 'ache-o-erro' | 'qual-regra';
+export type FormatoDeProblema =
+  | 'complete-o-passo'
+  | 'ache-o-erro'
+  | 'qual-regra'
+  | 'monte-a-equacao'
+  | 'verdadeiro-ou-falso';
 
 /** Uma alternativa clicável. O id É a resposta canônica. */
 export interface OpcaoDeProblema {
@@ -269,6 +275,16 @@ const FRASES: Readonly<Record<FormatoDeProblema, Readonly<Record<'pt' | 'fr' | '
     fr: 'Un camarade a répondu ceci, et s’est trompé. Quelle règle a-t-il laissé passer ?',
     en: 'A classmate answered this, and got it wrong. Which rule did they miss?',
   },
+  'monte-a-equacao': {
+    pt: 'Não resolva: só diga qual expressão traduz este enunciado.',
+    fr: 'Ne résolvez pas : dites seulement quelle expression traduit cet énoncé.',
+    en: 'Do not solve: just say which expression translates this statement.',
+  },
+  'verdadeiro-ou-falso': {
+    pt: 'Verdadeiro ou falso? Se for falso, escolha o valor que derruba a afirmação.',
+    fr: 'Vrai ou faux ? Si c’est faux, choisissez la valeur qui fait tomber l’affirmation.',
+    en: 'True or false? If it is false, pick the value that brings the claim down.',
+  },
 };
 
 const FORMATO_DA_RESPOSTA: Readonly<
@@ -288,6 +304,16 @@ const FORMATO_DA_RESPOSTA: Readonly<
     pt: 'toque na regra violada',
     fr: 'touchez la règle enfreinte',
     en: 'tap the rule that was broken',
+  },
+  'monte-a-equacao': {
+    pt: 'toque na expressão que traduz o enunciado',
+    fr: 'touchez l’expression qui traduit l’énoncé',
+    en: 'tap the expression that translates the statement',
+  },
+  'verdadeiro-ou-falso': {
+    pt: 'toque em «verdadeiro» ou no contraexemplo',
+    fr: 'touchez « vrai » ou le contre-exemple',
+    en: 'tap «true» or the counterexample',
   },
 };
 
@@ -369,6 +395,69 @@ function montarCompleteOPasso(
     armadilhas,
     passos,
     resumoTex: certo,
+  };
+}
+
+/**
+ * «Qual destas expressões traduz o enunciado?»
+ *
+ * Montar a equação é o passo que o site inteiro pulava: todo exercício já
+ * chegava com a conta armada. Aqui a conta é a RESPOSTA, e não se resolve
+ * nada — o que se mede é a tradução do português para a álgebra.
+ *
+ * As alternativas erradas são deturpações da expressão certa: um sinal que
+ * vira, um número copiado trocado. São os dois deslizes de quem traduz
+ * depressa, e nenhum deles se percebe depois, porque a conta seguinte sai
+ * limpa a partir da equação errada.
+ */
+function montarMonteAEquacao(
+  origem: Exercicio<unknown>,
+  nivel: Nivel,
+  rng: Rng,
+): Montado | null {
+  const certa = origem.enunciadoTex.trim();
+  if (certa === '') {
+    return null;
+  }
+
+  const erradas = estragar(certa, rng, quantasOpcoes(nivel) - 1);
+  if (erradas.length < 2) {
+    return null;
+  }
+
+  const baralho = rng.embaralhar([
+    { tex: certa, deslize: null as Deslize | null },
+    ...erradas.map((e) => ({ tex: e.tex, deslize: e.deslize })),
+  ]);
+
+  const opcoes: OpcaoDeProblema[] = baralho.map((item, i) => ({
+    id: `opcao:${i + 1}`,
+    rotulo: '',
+    tex: item.tex,
+  }));
+
+  const armadilhas: Armadilha<string>[] = baralho.flatMap((item, i) =>
+    item.deslize === null
+      ? []
+      : [
+          {
+            resposta: `opcao:${i + 1}`,
+            diagnostico: DIAGNOSTICO_DO_DESLIZE[item.deslize],
+            diagnosticoTraducoes: DIAGNOSTICO_DO_DESLIZE_TRADUZIDO[item.deslize],
+            passo: 0,
+            conceito: origem.conceitos[0],
+          },
+        ],
+  );
+
+  return {
+    apresentacao: { formato: 'monte-a-equacao', passos: [], opcoes },
+    gabarito: `opcao:${baralho.findIndex((item) => item.deslize === null) + 1}`,
+    armadilhas,
+    // A resolução só aparece depois de conferir: ela é a conta inteira, e
+    // mostrá-la antes responderia a pergunta seguinte.
+    passos: origem.resolucao.passos,
+    resumoTex: certa,
   };
 }
 
@@ -571,7 +660,9 @@ export function criarProblema<T>(
             ? montarCompleteOPasso(origem, nivel, rng)
             : formato === 'ache-o-erro'
               ? montarAcheOErro(origem, nivel, rng)
-              : montarQualRegra(origem, (valor) => base.formatar(valor as T), nivel, rng);
+              : formato === 'monte-a-equacao'
+                ? montarMonteAEquacao(origem, nivel, rng)
+                : montarQualRegra(origem, (valor) => base.formatar(valor as T), nivel, rng);
 
         if (montado === null) {
           continue;
@@ -594,6 +685,10 @@ export function criarProblema<T>(
             fr: { enunciado: enunciados.fr },
             en: { enunciado: enunciados.en },
           },
+          /*
+           * Em «monte a equação» a fórmula do enunciado É a resposta: exibi-la
+           * ao lado da pergunta entregaria o exercício.
+           */
           enunciadoTex: formato === 'qual-regra' ? origem.enunciadoTex : '',
           gabarito: montado.gabarito,
           resolucao: { resultado: montado.gabarito, passos: montado.passos },
@@ -625,6 +720,174 @@ export function criarProblema<T>(
       }
       if (/^\d+$/.test(texto)) {
         return formato === 'ache-o-erro' ? `passo:${texto}` : `opcao:${texto}`;
+      }
+      return null;
+    },
+
+    saoEquivalentes: (a, b) => a === b,
+    formatar: (valor) => rotulos[valor] ?? valor,
+  };
+}
+
+/* ──────────── verdadeiro ou falso, com contraexemplo ──────────── */
+
+const ROTULO_VERDADEIRO: Readonly<Record<'pt' | 'fr' | 'en', string>> = {
+  pt: 'Verdadeiro: vale sempre',
+  fr: 'Vrai : cela vaut toujours',
+  en: 'True: it always holds',
+};
+
+/**
+ * «Verdadeiro ou falso? Se for falso, qual valor derruba?»
+ *
+ * O formato que prepara o «mostre que W não é subespaço» do MATH 204. Dizer
+ * «falso» é barato; o que a prova cobra é exibir a TESTEMUNHA — um valor em
+ * que a afirmação falha. Por isso a resposta de uma afirmação falsa não é a
+ * palavra, é o contraexemplo.
+ *
+ * Entre os candidatos há sempre valores que SATISFAZEM a afirmação falsa, e
+ * escolher um deles tem diagnóstico próprio: é a confusão entre «um caso em
+ * que vale» e «vale sempre», que é a confusão que o formato existe para
+ * desfazer.
+ */
+export function criarAtividadeVerdadeiroOuFalso(): GeradorExercicio<string> {
+  let rotulos: Readonly<Record<string, string>> = {};
+
+  return {
+    topicoId: 'laboratorio-verdadeiro-ou-falso',
+    formatoResposta: FORMATO_DA_RESPOSTA['verdadeiro-ou-falso'].pt,
+    formatoRespostaTraducoes: {
+      fr: FORMATO_DA_RESPOSTA['verdadeiro-ou-falso'].fr,
+      en: FORMATO_DA_RESPOSTA['verdadeiro-ou-falso'].en,
+    },
+
+    gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
+      /*
+       * No Fácil só afirmações falsas, e com elas o aluno aprende o que é um
+       * contraexemplo. As verdadeiras entram depois: elas são mais duras,
+       * porque exigem concluir que NENHUM valor quebra — e é aí que a tentação
+       * de chutar «falso» aparece.
+       */
+      const candidatas =
+        nivel === 'facil' ? AFIRMACOES.filter((a) => !a.verdadeira) : AFIRMACOES;
+      const afirmacao = rng.escolher(candidatas);
+
+      const baralho = rng.embaralhar(afirmacao.candidatos);
+      const opcoes: OpcaoDeProblema[] = [
+        {
+          id: 'vf:verdadeiro',
+          rotulo: ROTULO_VERDADEIRO.pt,
+          rotuloTraducoes: { fr: ROTULO_VERDADEIRO.fr, en: ROTULO_VERDADEIRO.en },
+        },
+        ...baralho.map((candidato) => ({
+          id: `contra:${candidato.id}`,
+          rotulo: '',
+          tex: candidato.tex,
+        })),
+      ];
+
+      const quebra = baralho.find((candidato) => candidato.quebra);
+      const gabarito =
+        afirmacao.verdadeira || quebra === undefined ? 'vf:verdadeiro' : `contra:${quebra.id}`;
+
+      const armadilhas: Armadilha<string>[] = afirmacao.verdadeira
+        ? baralho.map((candidato) => ({
+            resposta: `contra:${candidato.id}`,
+            diagnostico:
+              'Esse valor não derruba nada: substitua e confira que os dois lados dão o mesmo. ' +
+              'Quando nenhum caso quebra, a afirmação é verdadeira.',
+            diagnosticoTraducoes: {
+              fr:
+                'Cette valeur ne fait rien tomber : substituez et vérifiez que les deux côtés ' +
+                'donnent la même chose. Quand aucun cas ne casse, l’affirmation est vraie.',
+              en:
+                'That value brings nothing down: substitute it and check that both sides agree. ' +
+                'When no case breaks, the claim is true.',
+            },
+            passo: 0,
+            conceito: 'laboratorio.contraexemplo',
+          }))
+        : [
+            {
+              resposta: 'vf:verdadeiro',
+              diagnostico:
+                'A afirmação falha em algum valor — e achar esse valor é o exercício. Um caso ' +
+                'em que ela funciona não a torna verdadeira.',
+              diagnosticoTraducoes: {
+                fr:
+                  'L’affirmation échoue pour une certaine valeur — et trouver cette valeur est ' +
+                  'l’exercice. Un cas où elle marche ne la rend pas vraie.',
+                en:
+                  'The claim fails for some value — and finding that value is the exercise. One ' +
+                  'case where it works does not make it true.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.contraexemplo',
+            },
+            ...baralho
+              .filter((candidato) => !candidato.quebra)
+              .map((candidato) => ({
+                resposta: `contra:${candidato.id}`,
+                diagnostico:
+                  'Nesse valor a afirmação SATISFAZ: os dois lados dão o mesmo número. Um ' +
+                  'contraexemplo precisa quebrá-la, não confirmá-la.',
+                diagnosticoTraducoes: {
+                  fr:
+                    'Pour cette valeur l’affirmation EST satisfaite : les deux côtés donnent le ' +
+                    'même nombre. Un contre-exemple doit la casser, pas la confirmer.',
+                  en:
+                    'At that value the claim HOLDS: both sides give the same number. A ' +
+                    'counterexample has to break it, not confirm it.',
+                },
+                passo: 0,
+                conceito: 'laboratorio.contraexemplo',
+              })),
+          ];
+
+      rotulos = Object.fromEntries(
+        opcoes.map((opcao) => [opcao.id, opcao.rotulo || opcao.tex || opcao.id]),
+      );
+
+      return {
+        id: `problema-vf-${afirmacao.id}-${rng.inteiro(0, 9999)}`,
+        nivel,
+        enunciado: FRASES['verdadeiro-ou-falso'].pt,
+        traducoes: {
+          fr: { enunciado: FRASES['verdadeiro-ou-falso'].fr },
+          en: { enunciado: FRASES['verdadeiro-ou-falso'].en },
+        },
+        enunciadoTex: afirmacao.tex,
+        gabarito,
+        resolucao: {
+          resultado: gabarito,
+          passos: [
+            {
+              descricao: afirmacao.verdadeira
+                ? 'Nenhum valor derruba esta: ela vale sempre.'
+                : 'Basta UM valor em que ela falhe, e esse valor é a resposta.',
+              tex: afirmacao.tex,
+            },
+            {
+              descricao: afirmacao.porque,
+              tex: quebra === undefined ? afirmacao.tex : quebra.tex,
+              nota: 'Contraexemplo é prova: um caso que quebra derruba a afirmação inteira. Já mil casos que funcionam não a demonstram.',
+            },
+          ],
+        },
+        conceitos: ['laboratorio.contraexemplo'],
+        armadilhas: semColisoes(armadilhas, gabarito, (a, b) => a === b),
+        problema: { formato: 'verdadeiro-ou-falso', passos: [], opcoes },
+      };
+    },
+
+    analisar(entrada: string): string | null {
+      const texto = entrada.trim().toLowerCase();
+      if (/^(vf|contra):/.test(texto)) {
+        return texto;
+      }
+      // «v» e «f» pelo teclado: quem responde sem mouse também joga.
+      if (texto === 'v' || texto === 'verdadeiro') {
+        return 'vf:verdadeiro';
       }
       return null;
     },
