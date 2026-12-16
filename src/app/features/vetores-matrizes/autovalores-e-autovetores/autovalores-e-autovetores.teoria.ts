@@ -10,8 +10,9 @@ export const TEORIA_AUTOVALORES: readonly Teoria[] = [
       'algumas direções especiais, porém, ela só muda o tamanho: o vetor sai paralelo ao que ' +
       'entrou, multiplicado por um número. Essa direção é um AUTOVETOR e esse número é o ' +
       'AUTOVALOR — é tudo o que a equação diz. O autovetor nunca é único: qualquer múltiplo ' +
-      'dele também serve, porque o que interessa é a direção, não o comprimento. Por isso se ' +
-      'escreve um representante, e não «o» autovetor.',
+      'NÃO NULO dele também serve, porque o que interessa é a direção, não o comprimento. O zero ' +
+      'fica de fora porque não aponta para direção nenhuma. Por isso se escreve um representante, ' +
+      'e não «o» autovetor.',
     formulas: [
       {
         tex: 'A\\,v = \\lambda\\,v, \\quad v \\neq 0',
@@ -114,18 +115,20 @@ export const TEORIA_AUTOVALORES: readonly Teoria[] = [
     resumo: 'Com λ na mão, (A − λI)v = 0 dá o autovetor — e uma linha basta.',
     definicao:
       'Encontrado o autovalor, o autovetor sai de um sistema homogêneo: (A − λI)v = 0. O ' +
-      'sistema tem infinitas soluções, e é isso que se espera — qualquer múltiplo do ' +
+      'sistema tem infinitas soluções, e é isso que se espera — qualquer múltiplo não nulo do ' +
       'autovetor também é autovetor. Na prática, as duas linhas da 2×2 são proporcionais, e ' +
       'por isso UMA delas resolve. Escrevendo v = (1, k), a primeira linha dá ' +
-      '(a − λ) + bk = 0, de onde k = (λ − a)/b. O sinal aí é o tropeço: a conta é λ menos a, e ' +
-      'não o contrário.',
+      '(a − λ) + bk = 0, de onde k = (λ − a)/b — e isso exige b ≠ 0. Com b = 0, use a segunda ' +
+      'linha. O sinal aí é o tropeço: a conta é λ menos a, e não o contrário.',
     formulas: [
       {
         tex: '(A - \\lambda I)\\,v = 0',
-        legenda: 'Sistema homogêneo. Infinitas soluções, todas a mesma direção.',
+        legenda:
+          'Sistema homogêneo, com infinitas soluções. Numa 2×2 com autovalores distintos elas são ' +
+          'todas a mesma direção; em A = λI, porém, TODO vetor não nulo é autovetor.',
       },
       {
-        tex: 'v = (1,\\, k), \\quad k = \\frac{\\lambda - a}{b}',
+        tex: 'v = (1,\\, k), \\quad k = \\frac{\\lambda - a}{b}, \\quad b \\neq 0',
         legenda: 'Da primeira linha, quando b não é zero.',
       },
     ],

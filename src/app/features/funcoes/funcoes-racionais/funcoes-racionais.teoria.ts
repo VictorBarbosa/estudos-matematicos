@@ -66,14 +66,24 @@ export const TEORIA_RACIONAIS: readonly Teoria[] = [
   {
     id: 'racionais.buraco',
     titulo: 'O buraco que não é assíntota',
-    resumo: 'Quando numerador e denominador zeram juntos, o fator se cancela.',
+    resumo: 'Cancele o fator o máximo que der, e veja se o denominador ainda zera.',
     definicao:
       'Se o mesmo fator aparece em cima e embaixo, ele se cancela e a função coincide com uma ' +
       'mais simples em toda parte, menos naquele ponto. O resultado é um buraco: o limite ' +
       'existe e é finito, mas o ponto não pertence ao domínio. É a diferença entre o gráfico ' +
-      'explodir e apenas faltar um ponto nele.',
+      'explodir e apenas faltar um ponto nele. Atenção: zerar junto não basta. Cancele o fator ' +
+      '(x − a) o máximo de vezes que der; se depois disso o a ainda zera o denominador, ali há ' +
+      'assíntota, e não buraco — é o que acontece em (x − 3)/(x − 3)².',
     formulas: [
-      { tex: 'p(a) = q(a) = 0 \\;\\Longrightarrow\\; \\text{buraco em } x = a' },
+      {
+        tex:
+          '\\frac{p(x)}{q(x)} = \\frac{(x-a)^{m}\\,r(x)}{(x-a)^{n}\\,s(x)}, \\quad r(a) \\neq 0,\\; s(a) \\neq 0',
+        legenda: 'Conte quantas vezes o fator cabe de cada lado.',
+      },
+      {
+        tex:
+          'm \\geq n \\;\\Longrightarrow\\; \\text{buraco} \\qquad m < n \\;\\Longrightarrow\\; \\text{assíntota}',
+      },
       { tex: '\\frac{(x - a)r(x)}{(x - a)s(x)} = \\frac{r(x)}{s(x)}, \\quad x \\neq a' },
     ],
     demonstracao: [

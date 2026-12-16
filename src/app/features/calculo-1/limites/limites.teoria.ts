@@ -5,11 +5,13 @@ export const TEORIA_LIMITES: readonly Teoria[] = [
   {
     id: 'limites.propriedades',
     titulo: 'Propriedades operatórias',
-    resumo: 'O limite distribui sobre soma, produto e quociente.',
+    resumo: 'Se os limites de f e de g existem, o limite distribui sobre as operações.',
     definicao:
-      'Limites se comportam bem com as operações: o limite de uma soma é a soma dos limites, ' +
-      'e assim por diante. A única ressalva é o quociente, que exige denominador com limite ' +
-      'diferente de zero.',
+      'Se os limites de f e de g existem, eles se comportam bem com as operações: o limite de ' +
+      'uma soma é a soma dos limites, e assim por diante. A hipótese não é decoração — sem ela a ' +
+      'igualdade falha, e x·(1/x) é o contraexemplo: o limite do produto vale 1 em zero, enquanto ' +
+      'o de 1/x não existe. A ressalva seguinte é o quociente, que exige também denominador com ' +
+      'limite diferente de zero.',
     formulas: [
       { tex: '\\lim (f \\pm g) = \\lim f \\pm \\lim g' },
       { tex: '\\lim (f \\cdot g) = \\lim f \\cdot \\lim g' },
@@ -117,13 +119,15 @@ export const TEORIA_LIMITES: readonly Teoria[] = [
   {
     id: 'limites.existencia',
     titulo: 'Quando o limite não existe',
-    resumo: '0/0 pede simplificar; número/0 é infinito; laterais diferentes, não existe.',
+    resumo: '0/0 pede simplificar; número/0 explode; laterais diferentes, não existe.',
     definicao:
       'A substituição direta diz qual caminho seguir. Se dá um número, é o limite. Se dá 0/0, ' +
       'nada está decidido: fatora-se ou racionaliza-se, e o limite pode existir. Se dá um número ' +
-      'diferente de zero sobre zero, a função explode: o limite é infinito (assíntota vertical). E ' +
-      'há o caso em que os dois laterais são números diferentes, como em |x|/x: o limite não ' +
-      'existe, mesmo sem nada ir ao infinito.',
+      'diferente de zero sobre zero, a função explode perto do ponto: cada lateral vai a +∞ ou a ' +
+      '−∞, e há assíntota vertical. O limite só é +∞ (ou −∞) quando os dois laterais concordam, ' +
+      'como em 1/(x − 2)²; em 1/(x − 2) eles discordam, e o limite não existe. E há o caso em que ' +
+      'os dois laterais são números diferentes, como em |x|/x: o limite não existe, mesmo sem ' +
+      'nada ir ao infinito.',
     formulas: [
       {
         tex: '\\lim_{x \\to a} f(x) = L \\iff \\lim_{x \\to a^{-}} f(x) = \\lim_{x \\to a^{+}} f(x) = L',

@@ -7,12 +7,20 @@ export const TEORIA_TFC: readonly Teoria[] = [
     titulo: 'A ponte entre as duas operações',
     resumo: 'Derivar e integrar são inversas uma da outra.',
     definicao:
-      'O Teorema Fundamental do Cálculo liga as duas grandes ideias do curso: a derivada, ' +
-      'que mede variação, e a integral, que acumula. Ele transforma o cálculo de áreas — ' +
-      'que exigiria um limite de somas infinitas — numa simples subtração.',
+      'Com f CONTÍNUA em [a, b], o Teorema Fundamental do Cálculo liga as duas grandes ideias do ' +
+      'curso: a derivada, que mede variação, e a integral, que acumula. Ele transforma o cálculo ' +
+      'de áreas — que exigiria um limite de somas infinitas — numa simples subtração. A ' +
+      'continuidade não é detalhe: sem ela a conta pode dar um número e não ser a área, como em ' +
+      '1/x² entre −1 e 1.',
     formulas: [
-      { tex: "\\int_{a}^{b} f(x)\\,dx = F(b) - F(a), \\quad F' = f" },
-      { tex: '\\frac{d}{dx}\\int_{a}^{x} f(t)\\,dt = f(x)', legenda: 'A outra metade do teorema.' },
+      {
+        tex: "\\int_{a}^{b} f(x)\\,dx = F(b) - F(a), \\quad F' = f",
+        legenda: 'Com f contínua em [a, b].',
+      },
+      {
+        tex: '\\frac{d}{dx}\\int_{a}^{x} f(t)\\,dt = f(x)',
+        legenda: 'A outra metade do teorema, onde f é contínua.',
+      },
     ],
     demonstracao: [
       {

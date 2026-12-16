@@ -42,7 +42,7 @@ export const geradorVizinhancas: GeradorExercicio<number> = {
             {
               descricao: 'Ali a função explode, porque o numerador não zera junto.',
               tex: `\\lim_{x \\to ${k}} f(x) = \\pm\\infty`,
-              nota: 'Se os dois zerassem juntos, haveria um buraco em vez de assíntota.',
+              nota: 'Se o fator do denominador também estivesse em cima, cancelaria, e ali haveria um buraco.',
             },
           ],
         },

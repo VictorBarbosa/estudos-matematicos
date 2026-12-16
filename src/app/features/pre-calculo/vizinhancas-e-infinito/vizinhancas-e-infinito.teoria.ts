@@ -25,7 +25,8 @@ export const TEORIA_VIZINHANCAS: readonly Teoria[] = [
       },
       {
         descricao: 'O limite existe se, por menor que seja ε, há um δ que mantém a curva na faixa.',
-        tex: '\\varepsilon \\to 0 \\;\\Rightarrow\\; \\delta \\to 0',
+        tex:
+          '\\forall \\varepsilon > 0 \\;\\exists\\, \\delta > 0: \\; 0 < |x - a| < \\delta \\;\\Rightarrow\\; |f(x) - L| < \\varepsilon',
         nota: 'Quanto mais apertada a exigência, mais estreita a vizinhança — mas sempre existe uma.',
       },
       {
@@ -84,11 +85,13 @@ export const TEORIA_VIZINHANCAS: readonly Teoria[] = [
   {
     id: 'vizinhancas.assintotas',
     titulo: 'Assíntotas',
-    resumo: 'Retas que a curva persegue sem nunca alcançar.',
+    resumo: 'Retas das quais a curva se aproxima tanto quanto se queira.',
     definicao:
       'Uma assíntota horizontal aparece quando a função tende a um valor fixo no infinito. ' +
-      'Uma vertical aparece onde a função explode — tipicamente onde um denominador zera sem ' +
-      'que o numerador também zere.',
+      'Ela pode ser CRUZADA pelo caminho: (2x² + x)/(x² + 1) tem assíntota y = 2 e vale ' +
+      'exatamente 2 em x = 2. O que a assíntota promete é a aproximação no infinito, não que a ' +
+      'curva nunca a toque. Uma vertical aparece onde a função explode — tipicamente onde um ' +
+      'denominador zera e o fator não cancela com o numerador.',
     formulas: [
       {
         tex: '\\lim_{x \\to \\pm\\infty} f(x) = L \\;\\Rightarrow\\; y = L \\;\\text{é assíntota horizontal}',
@@ -111,8 +114,9 @@ export const TEORIA_VIZINHANCAS: readonly Teoria[] = [
         tex: '\\lim_{x \\to \\pm\\infty} \\frac{1}{x} = 0 \\;\\Rightarrow\\; y = 0 \\;\\text{é assíntota horizontal}',
       },
       {
-        descricao: 'Se numerador e denominador zeram juntos, não há assíntota: há um buraco.',
-        tex: '\\frac{x^{2}-1}{x-1} \\;\\text{tem buraco em } x = 1, \\text{não assíntota}',
+        descricao:
+          'Zerar junto não basta: cancele o fator o máximo que der e veja se o denominador ainda zera.',
+        tex: '\\frac{x^{2}-1}{x-1} \\;\\text{tem buraco em } x = 1 \\qquad \\frac{x-3}{(x-3)^{2}} \\;\\text{tem assíntota em } x = 3',
       },
     ],
     vejaTambem: ['vizinhancas.infinito', 'limite.lateral'],

@@ -65,14 +65,70 @@ export function raizesInteiras(p: Polinomio, alcance = 30): readonly number[] {
   return achadas;
 }
 
-/** A análise completa de uma função racional. */
+/**
+ * O quociente de `p` por `(x − a)`, por divisão sintética.
+ *
+ * Só serve para binômio, e é por isso que é curto: cada coeficiente novo é o
+ * de cima mais `a` vezes o anterior. O resto cai fora, porque quem chama já
+ * sabe que `a` é raiz.
+ */
+function dividirPorBinomio(p: Polinomio, a: number): Polinomio {
+  const descendentes = Array.from({ length: p.grau + 1 }, (_, i) => p.coeficiente(p.grau - i));
+
+  const quociente: number[] = [];
+  let acumulado = 0;
+
+  for (const [indice, coeficiente] of descendentes.entries()) {
+    acumulado = coeficiente + (indice === 0 ? 0 : a * acumulado);
+    // O último é o resto, e não entra no quociente.
+    if (indice < descendentes.length - 1) {
+      quociente.push(acumulado);
+    }
+  }
+
+  return Polinomio.de(...quociente.reverse());
+}
+
+/**
+ * Quantas vezes `(x − a)` divide `p`.
+ *
+ * ## Por que isto é necessário
+ *
+ * «Numerador e denominador zeram juntos, logo é buraco» é a regra que o site
+ * ensinava, e ela é FALSA: em `(x − 3)/(x − 3)²` os dois zeram em 3, e ali há
+ * assíntota. O que decide é quantas vezes cada lado se deixa dividir pelo
+ * fator — cancele o máximo que der, e veja se o denominador ainda zera.
+ */
+export function multiplicidadeDaRaiz(p: Polinomio, raiz: number): number {
+  let atual = p;
+  let vezes = 0;
+
+  while (atual.grau > 0 && Math.abs(atual.avaliar(raiz)) < 1e-9) {
+    atual = dividirPorBinomio(atual, raiz);
+    vezes += 1;
+  }
+
+  return vezes;
+}
+
+/**
+ * A análise completa de uma função racional.
+ *
+ * A classificação de cada zero do denominador compara MULTIPLICIDADES, e não a
+ * mera coincidência das raízes: com `m` fatores em cima e `n` embaixo, sobra
+ * `m − n`. Se ainda sobra fator embaixo, é assíntota; se não sobra, é buraco; e
+ * se sobra em cima, o ponto é um zero da função simplificada.
+ */
 export function analisarRacional(f: FuncaoRacional): AnaliseRacional {
   const zerosDoDenominador = raizesInteiras(f.denominador);
   const zerosDoNumerador = raizesInteiras(f.numerador);
 
-  const buracos = zerosDoDenominador.filter((x) => zerosDoNumerador.includes(x));
-  const assintotasVerticais = zerosDoDenominador.filter((x) => !zerosDoNumerador.includes(x));
-  const zeros = zerosDoNumerador.filter((x) => !zerosDoDenominador.includes(x));
+  const emCima = (x: number): number => multiplicidadeDaRaiz(f.numerador, x);
+  const embaixo = (x: number): number => multiplicidadeDaRaiz(f.denominador, x);
+
+  const buracos = zerosDoDenominador.filter((x) => emCima(x) >= embaixo(x));
+  const assintotasVerticais = zerosDoDenominador.filter((x) => emCima(x) < embaixo(x));
+  const zeros = zerosDoNumerador.filter((x) => emCima(x) > embaixo(x));
 
   const grauCima = f.numerador.grau;
   const grauBaixo = f.denominador.grau;

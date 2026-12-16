@@ -20831,10 +20831,6 @@
     "fr": "Si la valeur absolue vaut k, ce qui est à l’intérieur peut valoir +k ou −k.",
     "en": "If the absolute value is k, what is inside can be +k or −k."
   },
-  "Se os dois zerassem juntos, haveria um buraco em vez de assíntota.": {
-    "fr": "Si les deux s’annulaient ensemble, il y aurait un trou au lieu d’une asymptote.",
-    "en": "If both vanished together, there would be a hole instead of an asymptote."
-  },
   "Se x vai de #° a #°, então #x vai de #° a #°: são duas voltas para procurar soluções.": {
     "fr": "Si x va de #° à #°, alors #x va de #° à #° : il y a deux tours où chercher des solutions.",
     "en": "If x runs from #° to #°, then #x runs from #° to #°: there are two turns in which to look for solutions."
@@ -25098,5 +25094,13 @@
   "Balanceada, a equação dá esse mesmo número do outro lado.": {
     "fr": "Équilibrée, l’équation donne ce même nombre de l’autre côté.",
     "en": "Balanced, the equation gives that same number on the other side."
+  },
+  "Se o fator do denominador também estivesse em cima, cancelaria, e ali haveria um buraco.": {
+    "fr": "Si le facteur du dénominateur était aussi au numérateur, il se simplifierait, et il y aurait là un trou.",
+    "en": "If the denominator’s factor were also on top, it would cancel, and there would be a hole there."
+  },
+  "Zerar junto não basta: cancele o fator o máximo que der e veja se o denominador ainda zera.": {
+    "fr": "S’annuler ensemble ne suffit pas : simplifiez le facteur autant que possible et voyez si le dénominateur s’annule encore.",
+    "en": "Vanishing together is not enough: cancel the factor as many times as you can and see whether the denominator still vanishes."
   }
 }
