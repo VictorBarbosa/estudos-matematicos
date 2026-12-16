@@ -1,4 +1,5 @@
 import { Idioma } from '@core/i18n/models/i18n.model';
+import type { ApresentacaoDeProblema } from '@core/laboratorio/problemas/problemas';
 import type { PalcoGrafico } from '@core/laboratorio/palco/palco';
 import { Resolucao } from '@core/math/tipos/tipos';
 import { Rng } from '@core/treino/rng/rng';
@@ -138,6 +139,16 @@ export interface Exercicio<T> {
    * precisa saber que existe desenho.
    */
   readonly palco?: PalcoGrafico;
+  /**
+   * A apresentação de um exercício que se responde ESCOLHENDO.
+   *
+   * Irmã de `palco`, e pelo mesmo motivo: a ala «Resolver problemas» do
+   * Laboratório reapresenta um exercício que já existe — a resolução com uma
+   * lacuna, a resolução com um erro plantado, a regra que um erro viola — e a
+   * resposta continua indo pelo `corrigir` de sempre. Quem não é problema não
+   * declara nada, e o treino de hoje não muda de forma alguma.
+   */
+  readonly problema?: ApresentacaoDeProblema;
 }
 
 /**

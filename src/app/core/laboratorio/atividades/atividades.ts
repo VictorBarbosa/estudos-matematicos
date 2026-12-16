@@ -228,11 +228,11 @@ export function criarAtividadeReta(): Atividade {
           passos: [
             {
               descricao: 'O b é a altura em que a reta corta o eixo vertical.',
-              tex: `x = 0 \;\\Rightarrow\; y = ${formatarNumero(b)}`,
+              tex: `x = 0 \\;\\Rightarrow\\; y = ${formatarNumero(b)}`,
             },
             {
               descricao: 'O m diz quanto a reta sobe quando x avança 1.',
-              tex: `x = 1 \;\\Rightarrow\; y = ${formatarNumero(m + b)}`,
+              tex: `x = 1 \\;\\Rightarrow\\; y = ${formatarNumero(m + b)}`,
               nota: 'Dois pontos quaisquer da reta servem: o que se compara é a reta, não os pontos.',
             },
           ],

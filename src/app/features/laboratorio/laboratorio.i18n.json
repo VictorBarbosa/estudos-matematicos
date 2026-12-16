@@ -5,9 +5,9 @@
     "en": "Laboratory"
   },
   "descricao": {
-    "pt": "Aqui você desenha a resposta e o site confere. Arraste com o dedo, o mouse ou as setas do teclado.",
-    "fr": "Ici vous dessinez la réponse et le site la vérifie. Faites glisser au doigt, à la souris ou aux flèches du clavier.",
-    "en": "Here you draw the answer and the site checks it. Drag with your finger, the mouse or the arrow keys."
+    "pt": "Aqui você produz a resposta e o site confere: desenhando no plano, ou escolhendo sobre uma resolução alheia.",
+    "fr": "Ici vous produisez la réponse et le site la vérifie : en dessinant dans le plan, ou en choisissant sur une résolution d’autrui.",
+    "en": "Here you produce the answer and the site checks it: by drawing on the plane, or by choosing over someone else’s worked solution."
   },
   "atividade": {
     "pt": "Atividade",
@@ -48,5 +48,40 @@
     "pt": "Nível",
     "fr": "Niveau",
     "en": "Level"
+  },
+  "ala": {
+    "pt": "Ala",
+    "fr": "Aile",
+    "en": "Wing"
+  },
+  "desenhar": {
+    "pt": "Desenhar",
+    "fr": "Dessiner",
+    "en": "Draw"
+  },
+  "resolver": {
+    "pt": "Resolver problemas",
+    "fr": "Résoudre des problèmes",
+    "en": "Solving problems"
+  },
+  "completar": {
+    "pt": "Complete o passo",
+    "fr": "Complétez l’étape",
+    "en": "Fill in the step"
+  },
+  "erro": {
+    "pt": "Ache o erro",
+    "fr": "Trouvez l’erreur",
+    "en": "Find the mistake"
+  },
+  "regra": {
+    "pt": "Que regra foi violada",
+    "fr": "Quelle règle a été enfreinte",
+    "en": "Which rule was broken"
+  },
+  "opcoes": {
+    "pt": "Alternativas",
+    "fr": "Alternatives",
+    "en": "Options"
   }
 }

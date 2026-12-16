@@ -72,3 +72,63 @@
 .diagnostico {
   margin: var(--esp-2) 0 var(--esp-3);
 }
+
+/* ─────────────── a ala «Resolver problemas» ─────────────── */
+
+.resolucao-do-problema {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: var(--esp-3) var(--esp-4) var(--esp-3) var(--esp-6);
+  background: var(--superficie-2);
+  border-radius: var(--raio-md);
+
+  li {
+    padding: var(--esp-1) 0;
+  }
+
+  .descricao {
+    margin: 0;
+    font-size: var(--texto-sm);
+    color: var(--texto-suave);
+  }
+
+  /* A lacuna é visível de longe: é ela que o aluno vai preencher. */
+  li.lacuna {
+    padding: var(--esp-2) var(--esp-3);
+    background: var(--superficie);
+    border: 2px dashed var(--acento);
+    border-radius: var(--raio-sm, 4px);
+  }
+
+  .vazio {
+    margin: var(--esp-1) 0 0;
+    font-size: var(--texto-lg);
+    font-weight: 700;
+    color: var(--acento);
+    text-align: center;
+  }
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+
+  .opcao {
+    padding: var(--esp-2) var(--esp-4);
+    /* Alvo de toque: a ala inteira se responde com o dedo. */
+    min-height: 2.75rem;
+    background: var(--superficie);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-md);
+    cursor: pointer;
+
+    &.ativo {
+      border-color: var(--acento);
+      box-shadow: inset 0 0 0 1px var(--acento);
+    }
+  }
+}

@@ -4,8 +4,21 @@
     <p class="descricao">{{ texto('descricao') }}</p>
   </header>
 
+  <section class="seletor-pills" role="group" [attr.aria-label]="texto('ala')">
+    @for (nome of alas; track nome) {
+      <button
+        type="button"
+        [class.ativo]="ala() === nome"
+        [attr.aria-pressed]="ala() === nome"
+        (click)="trocarAla(nome)"
+      >
+        {{ texto(nome) }}
+      </button>
+    }
+  </section>
+
   <section class="seletor-pills" role="group" [attr.aria-label]="texto('atividade')">
-    @for (nome of nomes; track nome) {
+    @for (nome of nomes(); track nome) {
       <button
         type="button"
         [class.ativo]="escolhida() === nome"
@@ -48,6 +61,42 @@
     />
   }
 
+  @if (exercicio().problema; as problema) {
+    @if (problema.passos.length > 0) {
+      <ol class="resolucao-do-problema">
+        @for (passo of problema.passos; track passo.numero) {
+          <li [class.lacuna]="passo.lacuna">
+            <p class="descricao">{{ traduzir(passo.descricao) }}</p>
+            @if (passo.lacuna) {
+              <p class="vazio" aria-hidden="true">?</p>
+            } @else {
+              <app-formula [tex]="passo.tex" [bloco]="true" />
+            }
+          </li>
+        }
+      </ol>
+    }
+
+    <section class="opcoes" role="radiogroup" [attr.aria-label]="texto('opcoes')">
+      @for (opcao of problema.opcoes; track opcao.id) {
+        <button
+          type="button"
+          role="radio"
+          class="opcao"
+          [class.ativo]="resposta() === opcao.id"
+          [attr.aria-checked]="resposta() === opcao.id"
+          (click)="aoDesenhar(opcao.id)"
+        >
+          @if (opcao.tex) {
+            <app-formula [tex]="opcao.tex" />
+          } @else {
+            {{ rotulo(opcao) }}
+          }
+        </button>
+      }
+    </section>
+  }
+
   <div class="acoes">
     <button type="button" class="principal" (click)="conferir()">{{ texto('conferir') }}</button>
     <button type="button" (click)="proximo()">{{ texto('outro') }}</button>
@@ -58,8 +107,8 @@
       <p class="frase">
         {{ veredito.veredito === 'correto' ? texto('acertou') : texto('errou') }}
       </p>
-      @if (veredito.diagnostico; as diagnostico) {
-        <p class="diagnostico">{{ diagnostico }}</p>
+      @if (diagnostico(); as explicacao) {
+        <p class="diagnostico">{{ explicacao }}</p>
       }
       <app-passo-a-passo [passos]="exercicio().resolucao.passos" />
     </section>
