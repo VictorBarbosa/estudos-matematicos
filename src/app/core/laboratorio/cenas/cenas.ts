@@ -67,7 +67,12 @@ function escrever(valor: number, casas = 1): string {
  * sinal no instante em que o carrinho para, e a partir dali s começa a
  * diminuir. Ver as duas coisas acontecerem ao mesmo tempo é o exercício.
  */
-export function criarCenaDoCarrinho(s0: number, v0: number, a: number): CenaDeMovimento {
+export function criarCenaDoCarrinho(
+  s0: number,
+  v0: number,
+  a: number,
+  alvo?: number,
+): CenaDeMovimento {
   const s = (t: number): number => s0 + v0 * t + (a * t * t) / 2;
   const v = (t: number): number => v0 + a * t;
 
@@ -82,7 +87,15 @@ export function criarCenaDoCarrinho(s0: number, v0: number, a: number): CenaDeMo
       const x = s(t);
 
       return {
-        corpos: [{ x, y: 0, rotulo: '' }],
+        corpos:
+          alvo === undefined
+            ? [{ x, y: 0, rotulo: '' }]
+            : // O alvo fica desenhado o tempo todo: é contra ele que o aluno
+              // compara a parada.
+              [
+                { x, y: 0, rotulo: '' },
+                { x: alvo, y: 0, rotulo: 'alvo' },
+              ],
         leituras: [
           { nome: 't', valor: `${escrever(t)} s` },
           { nome: 's', valor: `${escrever(x)} m` },
@@ -108,7 +121,11 @@ export function criarCenaDoCarrinho(s0: number, v0: number, a: number): CenaDeMo
  * exercícios de lançamento já usam. Se a física mudar ali, muda aqui, e não há
  * duas versões da mesma conta para envelhecerem em desacordo.
  */
-export function criarCenaDoLancamento(velocidadeInicial: number, anguloGraus: number): CenaDeMovimento {
+export function criarCenaDoLancamento(
+  velocidadeInicial: number,
+  anguloGraus: number,
+  alvo?: number,
+): CenaDeMovimento {
   const lancamento: Lancamento = {
     velocidadeInicial,
     anguloGraus,
@@ -126,7 +143,9 @@ export function criarCenaDoLancamento(velocidadeInicial: number, anguloGraus: nu
   return {
     dominio: {
       xMin: -1,
-      xMax: Math.ceil(alcance) + 2,
+      // O alvo precisa caber na tela mesmo quando o tiro passa longe dele:
+      // é vendo os dois juntos que o aluno sabe para onde corrigir.
+      xMax: Math.max(Math.ceil(alcance), Math.ceil(alvo ?? 0)) + 2,
       yMin: -1,
       yMax: Math.ceil(alturaMaxima) + 2,
     },
@@ -136,7 +155,13 @@ export function criarCenaDoLancamento(velocidadeInicial: number, anguloGraus: nu
       const onde = posicao(lancamento, t);
 
       return {
-        corpos: [{ x: onde.x, y: Math.max(0, onde.y) }],
+        corpos:
+          alvo === undefined
+            ? [{ x: onde.x, y: Math.max(0, onde.y) }]
+            : [
+                { x: onde.x, y: Math.max(0, onde.y) },
+                { x: alvo, y: 0, rotulo: 'alvo' },
+              ],
         leituras: [
           { nome: 't', valor: `${escrever(t, 2)} s` },
           { nome: 'x', valor: `${escrever(onde.x)} m` },
@@ -170,31 +195,67 @@ export function criarCenaDoLancamento(velocidadeInicial: number, anguloGraus: nu
  * O corpo anda na horizontal e o mostrador conta o tempo; a amplitude se lê na
  * distância máxima, e o período, no tempo entre duas passagens pelo mesmo lado.
  */
-export function criarCenaDaMola(amplitude: number, omega: number, fase: number): CenaDeMovimento {
+export function criarCenaDaMola(
+  amplitude: number,
+  omega: number,
+  fase: number,
+  candidato?: { readonly amplitude: number; readonly omega: number; readonly fase: number },
+): CenaDeMovimento {
   const x = (t: number): number => amplitude * Math.cos(omega * t + fase);
   const v = (t: number): number => -amplitude * omega * Math.sin(omega * t + fase);
   const periodo = (2 * Math.PI) / omega;
 
+  const xCandidato = (t: number): number =>
+    candidato === undefined
+      ? 0
+      : candidato.amplitude * Math.cos(candidato.omega * t + candidato.fase);
+
+  const alcanceDaTela = Math.max(amplitude, candidato?.amplitude ?? 0) + 1;
+
   return {
-    dominio: { xMin: -amplitude - 1, xMax: amplitude + 1, yMin: -2, yMax: 2 },
+    dominio: { xMin: -alcanceDaTela, xMax: alcanceDaTela, yMin: -2, yMax: 2 },
     duracao: Number((2 * periodo).toFixed(2)),
     passo: 0.05,
     estado(t: number): EstadoDaCena {
       const onde = x(t);
 
       return {
-        corpos: [{ x: onde, y: 0 }],
+        /*
+         * O corpo do enunciado em cima, o da tentativa embaixo. Casar A, ω e φ
+         * é ver os dois andarem juntos — número nenhum diz isso tão depressa.
+         */
+        corpos:
+          candidato === undefined
+            ? [{ x: onde, y: 0 }]
+            : [
+                { x: onde, y: 0.5, rotulo: 'dado' },
+                { x: xCandidato(t), y: -0.5, rotulo: 'seu' },
+              ],
         leituras: [
           { nome: 't', valor: `${escrever(t, 2)} s` },
           { nome: 'x', valor: `${escrever(onde, 2)} m` },
           { nome: 'v', valor: `${escrever(v(t), 2)} m/s` },
         ],
         // A mola, desenhada como o segmento que liga a parede ao corpo.
-        setas: [{ x1: -amplitude - 1, y1: 0, x2: onde, y2: 0, tracejado: true }],
+        setas:
+          candidato === undefined
+            ? [{ x1: -alcanceDaTela, y1: 0, x2: onde, y2: 0, tracejado: true }]
+            : [
+                { x1: -alcanceDaTela, y1: 0.5, x2: onde, y2: 0.5, tracejado: true },
+                {
+                  x1: -alcanceDaTela,
+                  y1: -0.5,
+                  x2: xCandidato(t),
+                  y2: -0.5,
+                  tracejado: true,
+                  cor: 'acento',
+                },
+              ],
       };
     },
     rastro(t: number) {
-      return { x: x(t), y: 0 };
+      // Com dois corpos na tela, o rastro acompanha o do enunciado.
+      return { x: x(t), y: candidato === undefined ? 0 : 0.5 };
     },
   };
 }

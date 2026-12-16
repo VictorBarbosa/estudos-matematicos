@@ -43,7 +43,14 @@ import { Rng } from '@core/treino/rng/rng';
 /** O que uma atividade precisa devolver além do exercício. */
 type Atividade = GeradorExercicio<string>;
 
-const comparar =
+/**
+ * O comparador de figuras de um palco, pronto para `semColisoes` e `corrigir`.
+ *
+ * Exportado porque as atividades de movimento também desenham — o gráfico de
+ * s(t), o de v(t) — e precisam da mesma folga de meio passo. Duas cópias desta
+ * função seriam duas folgas, que um dia divergiriam.
+ */
+export const comparadorDeFiguras =
   (palco: () => PalcoGrafico | undefined) =>
   (a: string, b: string): boolean => {
     const esperada = analisarRespostaGrafica(a);
@@ -56,6 +63,9 @@ const comparar =
       mesmaFigura(esperada, dada, atual === undefined ? 0.25 : folgaDoPalco(atual))
     );
   };
+
+/** O mesmo comparador, com o nome curto que o arquivo usa. */
+const comparar = comparadorDeFiguras;
 
 /**
  * O ponto cabe dentro do palco?

@@ -158,6 +158,18 @@ export interface Exercicio<T> {
    * aconteceu, e não de uma fórmula parada na folha.
    */
   readonly cena?: CenaDeMovimento;
+  /**
+   * A cena refeita com o que o aluno acabou de digitar.
+   *
+   * É o que transforma «calcule o ângulo» em «ajuste até acertar»: a cada
+   * tecla, a tela remonta o movimento com o valor dado e o aluno VÊ o tiro
+   * passar longe antes de conferir. Quem não implementa mostra sempre a cena
+   * do enunciado, que é o comportamento de antes.
+   *
+   * Devolve `undefined` quando o texto ainda não é um valor utilizável — e aí
+   * a tela continua mostrando a cena do enunciado, em vez de piscar.
+   */
+  readonly cenaDaTentativa?: (entrada: string) => CenaDeMovimento | undefined;
 }
 
 /**

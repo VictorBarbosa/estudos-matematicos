@@ -21,8 +21,11 @@ import {
 } from '@core/laboratorio/atividades/atividades';
 import {
   criarAtividadeCarrinho,
+  criarAtividadeDesenharVelocidade,
+  criarAtividadeForcas,
   criarAtividadeLancamento,
   criarAtividadeMola,
+  criarAtividadeQualGrafico,
 } from '@core/laboratorio/cenas/atividades-de-movimento';
 import { criarProblema, type OpcaoDeProblema } from '@core/laboratorio/problemas/problemas';
 import { MathTranslationsService } from '@core/math/translations/math-translations.service';
@@ -120,6 +123,9 @@ export class Laboratorio {
     derivada: qualquer(criarAtividadeDeFParaFLinha()),
     zoom: qualquer(criarAtividadeZoom()),
     carrinho: qualquer(criarAtividadeCarrinho()),
+    grafico: qualquer(criarAtividadeQualGrafico()),
+    velocidade: qualquer(criarAtividadeDesenharVelocidade()),
+    forcas: qualquer(criarAtividadeForcas()),
     lancamento: qualquer(criarAtividadeLancamento()),
     mola: qualquer(criarAtividadeMola()),
     completar: qualquer(criarProblema(geradorEquacao1, 'complete-o-passo')),
@@ -149,7 +155,7 @@ export class Laboratorio {
       'zoom',
     ],
     resolver: ['completar', 'erro', 'regra'],
-    movimento: ['carrinho', 'lancamento', 'mola'],
+    movimento: ['carrinho', 'grafico', 'velocidade', 'lancamento', 'mola', 'forcas'],
   };
 
   protected readonly ala = signal<Ala>('desenhar');
@@ -195,6 +201,17 @@ export class Laboratorio {
     const idioma = this.i18n.idioma();
 
     return idioma === 'pt' ? exercicio.dica : (exercicio.traducoes?.[idioma]?.dica ?? exercicio.dica);
+  });
+
+  /**
+   * A cena que vai para a tela: a da tentativa, quando o exercício a oferece.
+   *
+   * É o que faz o lançamento virar pontaria — digitar 40, ver cair perto,
+   * digitar 55, ver acertar — em vez de uma conta conferida no fim.
+   */
+  protected readonly cenaMostrada = computed(() => {
+    const exercicio = this.exercicio();
+    return exercicio.cenaDaTentativa?.(this.resposta()) ?? exercicio.cena;
   });
 
   /** A descrição de um passo na língua da interface. */

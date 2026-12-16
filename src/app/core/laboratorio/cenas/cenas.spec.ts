@@ -6,8 +6,11 @@ import {
 } from '@core/laboratorio/cenas/cenas';
 import {
   criarAtividadeCarrinho,
+  criarAtividadeDesenharVelocidade,
+  criarAtividadeForcas,
   criarAtividadeLancamento,
   criarAtividadeMola,
+  criarAtividadeQualGrafico,
 } from '@core/laboratorio/cenas/atividades-de-movimento';
 import { corrigir, NIVEIS } from '@core/treino/models/treino.model';
 import { criarRng } from '@core/treino/rng/rng';
@@ -19,6 +22,27 @@ import { criarRng } from '@core/treino/rng/rng';
  * permite confiar que «arrastar até t = 2» e «tocar até t = 2» mostram a
  * mesma coisa — e é o que torna a cena testável sem relógio nenhum.
  */
+describe('a cena que o aluno está tentando', () => {
+  it('o lançamento remonta o voo com o ângulo digitado', () => {
+    const exercicio = criarAtividadeLancamento().gerar('medio', criarRng(4));
+
+    // Texto que não é ângulo não muda nada: a tela não pode piscar a cada tecla.
+    expect(exercicio.cenaDaTentativa?.('')).toBeUndefined();
+    expect(exercicio.cenaDaTentativa?.('abc')).toBeUndefined();
+
+    const tentativa = exercicio.cenaDaTentativa?.('20');
+    expect(tentativa).toBeDefined();
+    expect(tentativa!.duracao).not.toBe(exercicio.cena!.duracao);
+  });
+
+  it('a mola põe dois corpos na tela quando há tentativa', () => {
+    const exercicio = criarAtividadeMola().gerar('facil', criarRng(6));
+
+    expect(exercicio.cena!.estado(0).corpos.length).toBe(1);
+    expect(exercicio.cenaDaTentativa?.('3')!.estado(0).corpos.length).toBe(2);
+  });
+});
+
 describe('as cenas de movimento', () => {
   it('o estado só depende de t', () => {
     const cena = criarCenaDoCarrinho(0, 10, -2);
@@ -51,6 +75,40 @@ describe('as cenas de movimento', () => {
     expect(cena.rastro!(periodo).x).toBeCloseTo(cena.rastro!(0).x, 6);
     expect(cena.rastro!(periodo / 2).x).toBeCloseTo(-3, 6);
   });
+});
+
+describe('as atividades de movimento que se desenham', () => {
+  const atividades = [
+    ['qual gráfico', criarAtividadeQualGrafico()] as const,
+    ['desenhar v(t)', criarAtividadeDesenharVelocidade()] as const,
+    ['forças', criarAtividadeForcas()] as const,
+  ];
+
+  for (const [nome, atividade] of atividades) {
+    it(`${nome}: tem palco, três armadilhas e o gabarito é aceito`, () => {
+      for (const nivel of NIVEIS) {
+        for (let semente = 1; semente <= 30; semente++) {
+          const exercicio = atividade.gerar(nivel, criarRng(semente * 23));
+
+          expect(exercicio.palco, exercicio.enunciado).toBeDefined();
+          expect(exercicio.armadilhas.length, exercicio.enunciado).toBeGreaterThanOrEqual(3);
+          expect(corrigir(atividade, exercicio, exercicio.gabarito).veredito).toBe('correto');
+        }
+      }
+    });
+
+    it(`${nome}: toda armadilha é diagnosticada`, () => {
+      for (const nivel of NIVEIS) {
+        const exercicio = atividade.gerar(nivel, criarRng(555));
+
+        for (const armadilha of exercicio.armadilhas) {
+          const validacao = corrigir(atividade, exercicio, armadilha.resposta);
+          expect(validacao.veredito, exercicio.enunciado).toBe('incorreto');
+          expect(validacao.diagnostico).toBeDefined();
+        }
+      }
+    });
+  }
 });
 
 describe('as atividades de movimento', () => {

@@ -178,5 +178,20 @@
     "pt": "Medir o segmento",
     "fr": "Mesurer le segment",
     "en": "Measuring the segment"
+  },
+  "grafico": {
+    "pt": "Qual gráfico é este movimento",
+    "fr": "Quel graphe est ce mouvement",
+    "en": "Which graph is this motion"
+  },
+  "velocidade": {
+    "pt": "Desenhe v(t)",
+    "fr": "Tracez v(t)",
+    "en": "Draw v(t)"
+  },
+  "forcas": {
+    "pt": "As forças",
+    "fr": "Les forces",
+    "en": "The forces"
   }
 }
