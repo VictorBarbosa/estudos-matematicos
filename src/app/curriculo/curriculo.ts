@@ -9,7 +9,7 @@
  * tópicos dentro de cada área também: nada aparece antes do que ele precisa.
  * É essa ordem que a trilha usa para liberar um tópico de cada vez, então
  * mover uma entrada daqui muda o que o estudante pode abrir. O teste
- * `core/teoria/teorias.spec.ts` garante que nenhum exercício cobre conceito de
+ * `core/teoria/teorias/teorias.spec.ts` garante que nenhum exercício cobre conceito de
  * etapa posterior.
  *
  * Quatro decisões de ordem que não são óbvias:
@@ -19,10 +19,11 @@
  * - **Funções trigonométricas vêm antes das identidades**: as identidades se
  *   leem no gráfico, não o contrário.
  * - **No Pré-cálculo, do intuitivo ao formal**: a noção intuitiva de limite
- *   vem primeiro, depois a definição ε-δ, e só então sequências e séries, que
- *   usam limite.
- * - **Combinatória e estatística vêm por último**: não são pré-requisito das
- *   engenharias do Québec, e no meio da trilha adiavam o cálculo.
+ *   vem primeiro e a definição ε-δ depois. Sequências e séries ficam no
+ *   Cálculo 2, onde a convergência precisa de integral para ser testada.
+ * - **Combinatória e estatística ficam entre o Cálculo 2 e o Cálculo 3**: não
+ *   são pré-requisito das engenharias do Québec, e no meio da trilha adiavam o
+ *   cálculo.
  *
  * Esta é também a fonte única da navegação e da página inicial. Tópicos ainda
  * não implementados continuam listados, com `pronto: false`: o que falta fica
@@ -102,8 +103,9 @@ export const CURRICULO: readonly AreaCurriculo[] = [
         titulo: 'Frações',
         descricao:
           'Partes de um inteiro, equivalência, simplificação e as quatro operações, nas duas ' +
-          'formas: fração e número misto. Mais a conversão de decimais — nove tipos ao todo, ' +
-          'três acertos em cada um para a etapa abrir.',
+          'formas: fração e número misto. Mais fração com inteiro, mista com fração e a ' +
+          'conversão de decimais — onze tipos ao todo, três acertos em cada um para a etapa ' +
+          'abrir. A lista que vale é de `core/progressao/models/progressao.model.ts`.',
         pronto: true,
       },
       {

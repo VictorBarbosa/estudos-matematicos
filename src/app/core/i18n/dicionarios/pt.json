@@ -459,7 +459,7 @@
         "titulo": "Fórmulas e nomenclatura"
       },
       "fracoes": {
-        "descricao": "Partes de um inteiro, equivalência, simplificação e as quatro operações, nas duas formas: fração e número misto. Mais a conversão de decimais — nove tipos ao todo, três acertos em cada um para a etapa abrir.",
+        "descricao": "Partes de um inteiro, equivalência, simplificação e as quatro operações, nas duas formas: fração e número misto. Mais fração com inteiro, mista com fração e a conversão de decimais — onze tipos ao todo, três acertos em cada um para a etapa abrir. A lista que vale é de `core/progressao/models/progressao.model.ts`.",
         "titulo": "Frações"
       },
       "funcao-afim": {
