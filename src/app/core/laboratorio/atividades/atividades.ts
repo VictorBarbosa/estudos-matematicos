@@ -1524,3 +1524,565 @@ export function criarAtividadeCirculoTrigonometrico(): Atividade {
     formatar: (valor) => valor,
   };
 }
+
+/* ───────────────────────── a tangente ───────────────────────── */
+
+/**
+ * «Arraste a reta até ela tangenciar a curva em P».
+ *
+ * A inclinação da tangente é a derivada, e esta é a primeira vez em que o
+ * aluno a produz em vez de calculá-la. A armadilha é a confusão que o conceito
+ * `derivada.secante` existe para desfazer: a reta que PASSA por P e por outro
+ * ponto da curva é a secante, não a tangente — ela corta onde a tangente
+ * encosta.
+ *
+ * A base é x²/2 porque sua derivada é o próprio x: com P em x par, o ponto e a
+ * inclinação caem ambos na grade, e a reta é desenhável.
+ */
+export function criarAtividadeTangente(): Atividade {
+  let ultimoPalco: PalcoGrafico | undefined;
+
+  return {
+    topicoId: 'laboratorio-tangente',
+    formatoResposta: 'arraste os dois pontos da reta',
+    formatoRespostaTraducoes: {
+      fr: 'faites glisser les deux points de la droite',
+      en: 'drag the two points of the line',
+    },
+
+    gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
+      const concavidade = nivel === 'facil' ? 1 : rng.escolher([1, -1]);
+      const fn = (x: number): number => (concavidade * x * x) / 2;
+      const derivada = (x: number): number => concavidade * x;
+
+      const a = rng.escolher(nivel === 'facil' ? [2, -2] : [2, -2, 4, -4]);
+      const p = { x: a, y: fn(a) };
+      const m = derivada(a);
+
+      const alvo: RespostaGrafica = { tipo: 'reta', de: p, ate: { x: p.x + 1, y: p.y + m } };
+
+      const palco: PalcoGrafico = {
+        dominio: { xMin: -7, xMax: 7, yMin: -10, yMax: 10 },
+        passoGrade: 1,
+        fixos: {
+          curvas: [{ fn, rotulo: 'f' }],
+          pontos: [{ x: p.x, y: p.y, rotulo: 'P' }],
+        },
+        alcas: [
+          { id: 'a', rotulo: 'A', x: -6, y: -8 },
+          { id: 'b', rotulo: 'B', x: -4, y: -8 },
+        ],
+        leitura: 'reta',
+      };
+      ultimoPalco = palco;
+
+      const escritaF = concavidade === 1 ? 'f(x) = x^2/2' : 'f(x) = -x^2/2';
+
+      return {
+        id: `laboratorio-tangente-${concavidade}-${a}-${rng.inteiro(0, 9999)}`,
+        nivel,
+        enunciado: `A curva é ${escritaF}. Arraste A e B até a reta TANGENTE a ela em P.`,
+        traducoes: {
+          fr: {
+            enunciado: `La courbe est ${escritaF}. Faites glisser A et B jusqu’à la TANGENTE en P.`,
+            dica: 'La tangente touche sans traverser : sa pente est la dérivée au point.',
+          },
+          en: {
+            enunciado: `The curve is ${escritaF}. Drag A and B to the line TANGENT to it at P.`,
+            dica: 'The tangent touches without crossing: its slope is the derivative at the point.',
+          },
+        },
+        enunciadoTex: `${escritaF} \\qquad P = (${formatarNumero(p.x)},\; ${formatarNumero(p.y)})`,
+        gabarito: serializarResposta(alvo),
+        resolucao: {
+          resultado: serializarResposta(alvo),
+          passos: [
+            {
+              descricao: 'A inclinação da tangente é a derivada no ponto.',
+              tex: `f'(x) = ${concavidade === 1 ? 'x' : '-x'} \;\\Rightarrow\; m = ${formatarNumero(m)}`,
+            },
+            {
+              descricao: 'E ela passa justamente por P.',
+              tex: `y - ${formatarNumero(p.y)} = ${formatarNumero(m)}\\,(x - ${formatarNumero(p.x)})`,
+              nota: 'Tangente encosta; secante corta. A secante vira tangente quando os dois pontos se juntam.',
+            },
+          ],
+        },
+        conceitos: ['laboratorio.tangente'],
+        armadilhas: semColisoes(
+          [
+            {
+              // A secante por P e pelo ponto da curva uma unidade adiante.
+              resposta: serializarResposta({
+                tipo: 'reta',
+                de: p,
+                ate: { x: p.x + 2, y: fn(a + 2) },
+              }),
+              diagnostico:
+                'Essa é a SECANTE: ela passa por P e por outro ponto da curva, e por isso corta. ' +
+                'A tangente encosta — e a secante só vira tangente quando os dois pontos se juntam.',
+              diagnosticoTraducoes: {
+                fr:
+                  'C’est la SÉCANTE : elle passe par P et par un autre point de la courbe, donc ' +
+                  'elle coupe. La tangente effleure — la sécante ne devient tangente que lorsque ' +
+                  'les deux points se rejoignent.',
+                en:
+                  'That is the SECANT: it goes through P and another point of the curve, so it ' +
+                  'cuts across. The tangent touches — and the secant only becomes the tangent ' +
+                  'when the two points merge.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.tangente',
+            },
+            {
+              resposta: serializarResposta({
+                tipo: 'reta',
+                de: p,
+                ate: { x: p.x + 1, y: p.y - m },
+              }),
+              diagnostico:
+                'A inclinação saiu com o sinal trocado: a reta desce onde a curva sobe. Confira ' +
+                'o sinal de f′ no lado do eixo em que P está.',
+              diagnosticoTraducoes: {
+                fr:
+                  'La pente a le signe contraire : la droite descend là où la courbe monte. ' +
+                  'Vérifiez le signe de f′ du côté de l’axe où se trouve P.',
+                en:
+                  'The slope came out with the wrong sign: the line falls where the curve rises. ' +
+                  'Check the sign of f′ on the side of the axis where P sits.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.tangente',
+            },
+          ],
+          serializarResposta(alvo),
+          comparar(() => ultimoPalco),
+        ),
+        dica: 'Tangente encosta sem cortar, e sua inclinação é f′ no ponto.',
+        palco,
+      };
+    },
+
+    analisar: (entrada) => (analisarRespostaGrafica(entrada) === null ? null : entrada),
+    saoEquivalentes: comparar(() => ultimoPalco),
+    formatar: (valor) => valor,
+  };
+}
+
+/* ─────────────────────── de f para f′ ─────────────────────── */
+
+/**
+ * «Marque onde f′ zera».
+ *
+ * É a travessia que separa quem deriva de quem entende o que a derivada diz:
+ * f′ = 0 é onde a curva fica HORIZONTAL, e não onde ela cruza o eixo. As duas
+ * coisas estão desenhadas na mesma figura, e a armadilha é marcar a segunda.
+ *
+ * A família é f(x) = x³/3 − (p+q)x²/2 + pq·x, cuja derivada é exatamente
+ * (x − p)(x − q): os dois extremos caem em números inteiros, e x = 0 é zero de
+ * f — o que torna a armadilha desenhável, e não hipotética.
+ */
+export function criarAtividadeDeFParaFLinha(): Atividade {
+  let ultimoPalco: PalcoGrafico | undefined;
+
+  return {
+    topicoId: 'laboratorio-de-f-para-f-linha',
+    formatoResposta: 'arraste as alças até os pontos horizontais',
+    formatoRespostaTraducoes: {
+      fr: 'faites glisser les poignées jusqu’aux points horizontaux',
+      en: 'drag the handles to the horizontal points',
+    },
+
+    gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
+      const p = naGrade(rng, -4, 0, 1);
+      let q = naGrade(rng, 1, 4, 1);
+      while (q === p) {
+        q = naGrade(rng, 1, 4, 1);
+      }
+
+      // Escala pequena: sem ela o cúbico sai do palco antes do segundo extremo.
+      const escala = 0.4;
+      const fn = (x: number): number => escala * (x ** 3 / 3 - ((p + q) * x * x) / 2 + p * q * x);
+
+      const alvo: RespostaGrafica = {
+        tipo: 'pontos',
+        pontos: [
+          { x: p, y: 0 },
+          { x: q, y: 0 },
+        ],
+      };
+
+      const palco: PalcoGrafico = {
+        dominio: { xMin: -7, xMax: 7, yMin: -9, yMax: 9 },
+        passoGrade: 1,
+        fixos: { curvas: [{ fn, rotulo: 'f' }] },
+        alcas: [
+          { id: 'c1', rotulo: 'primeiro ponto', x: -6, y: 0, trilho: 'x' },
+          { id: 'c2', rotulo: 'segundo ponto', x: 6, y: 0, trilho: 'x' },
+        ],
+        leitura: 'pontos',
+      };
+      ultimoPalco = palco;
+
+      return {
+        id: `laboratorio-flinha-${p}-${q}-${rng.inteiro(0, 9999)}`,
+        nivel,
+        enunciado:
+          'O gráfico de f está desenhado. Arraste as duas alças, no eixo x, até os valores em ' +
+          'que f′ se anula.',
+        traducoes: {
+          fr: {
+            enunciado:
+              'Le graphe de f est tracé. Faites glisser les deux poignées, sur l’axe x, jusqu’aux ' +
+              'valeurs où f′ s’annule.',
+            dica: 'f′ = 0 là où la courbe est HORIZONTALE, pas là où elle croise l’axe.',
+          },
+          en: {
+            enunciado:
+              'The graph of f is drawn. Drag the two handles, on the x axis, to the values where ' +
+              'f′ vanishes.',
+            dica: 'f′ = 0 where the curve is HORIZONTAL, not where it crosses the axis.',
+          },
+        },
+        enunciadoTex: SEM_FORMULA,
+        gabarito: serializarResposta(alvo),
+        resolucao: {
+          resultado: serializarResposta(alvo),
+          passos: [
+            {
+              descricao: 'A derivada é a inclinação, e ela zera onde a curva fica horizontal.',
+              tex: `f'(x) = 0`,
+            },
+            {
+              descricao: 'No desenho, são os dois cumes — o alto e o baixo.',
+              tex: `x = ${formatarNumero(p)} \\qquad x = ${formatarNumero(q)}`,
+              nota: 'Onde a curva CRUZA o eixo, f vale zero. Onde ela se deita, f′ vale zero. São perguntas diferentes.',
+            },
+          ],
+        },
+        conceitos: ['laboratorio.derivada'],
+        armadilhas: semColisoes(
+          [
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: [
+                  { x: 0, y: 0 },
+                  { x: p, y: 0 },
+                ],
+              }),
+              diagnostico:
+                'x = 0 é onde f VALE zero — a curva cruza o eixo ali. O pedido é onde f′ vale ' +
+                'zero, que é onde ela fica horizontal.',
+              diagnosticoTraducoes: {
+                fr:
+                  'x = 0 est l’endroit où f VAUT zéro — la courbe y croise l’axe. On demande où ' +
+                  'f′ vaut zéro, c’est-à-dire où elle devient horizontale.',
+                en:
+                  'x = 0 is where f IS zero — the curve crosses the axis there. The question asks ' +
+                  'where f′ is zero, which is where the curve goes flat.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.derivada',
+            },
+          ],
+          serializarResposta(alvo),
+          comparar(() => ultimoPalco),
+        ),
+        dica: 'f′ = 0 onde a curva fica HORIZONTAL, não onde ela cruza o eixo.',
+        palco,
+      };
+    },
+
+    analisar: (entrada) => (analisarRespostaGrafica(entrada) === null ? null : entrada),
+    saoEquivalentes: comparar(() => ultimoPalco),
+    formatar: (valor) => valor,
+  };
+}
+
+/* ──────────────────── zoom até virar reta ──────────────────── */
+
+/**
+ * «Aproxime tanto que a curva pareça reta, e desenhe essa reta».
+ *
+ * É a mesma reta da atividade Tangente, e a diferença é a janela — que é
+ * justamente o assunto. Aqui o palco tem duas unidades de largura e passo de
+ * 0,25: nessa escala a parábola é visualmente indistinguível da tangente, e é
+ * disso que a linearização vive. Quem fez a atividade Tangente vê a mesma
+ * conta; quem faz esta vê POR QUE a conta serve para aproximar.
+ */
+export function criarAtividadeZoom(): Atividade {
+  let ultimoPalco: PalcoGrafico | undefined;
+
+  return {
+    topicoId: 'laboratorio-zoom',
+    formatoResposta: 'arraste os dois pontos da reta',
+    formatoRespostaTraducoes: {
+      fr: 'faites glisser les deux points de la droite',
+      en: 'drag the two points of the line',
+    },
+
+    gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
+      const concavidade = nivel === 'facil' ? 1 : rng.escolher([1, -1]);
+      const deslocamento = naGrade(rng, -1, 1, 0.5);
+      const fn = (x: number): number => concavidade * x * x + deslocamento;
+
+      // m = 2·concavidade·a é inteiro, e f(a) cai na grade de 0,25.
+      const a = rng.escolher([0.5, -0.5, 1, -1]);
+      const p = { x: a, y: fn(a) };
+      const m = 2 * concavidade * a;
+
+      const alvo: RespostaGrafica = {
+        tipo: 'reta',
+        de: p,
+        ate: { x: p.x + 0.5, y: p.y + m * 0.5 },
+      };
+
+      const palco: PalcoGrafico = {
+        dominio: { xMin: a - 1, xMax: a + 1, yMin: p.y - 1, yMax: p.y + 1 },
+        passoGrade: 0.25,
+        fixos: {
+          curvas: [{ fn, rotulo: 'f' }],
+          pontos: [{ x: p.x, y: p.y, rotulo: 'P' }],
+        },
+        alcas: [
+          { id: 'a', rotulo: 'A', x: a - 0.75, y: p.y - 0.75 },
+          { id: 'b', rotulo: 'B', x: a + 0.75, y: p.y - 0.75 },
+        ],
+        leitura: 'reta',
+      };
+      ultimoPalco = palco;
+
+      const escritaF =
+        `f(x) = ${concavidade === 1 ? '' : '-'}x^2 ` +
+        `${deslocamento >= 0 ? '+' : '-'} ${Math.abs(deslocamento)}`;
+
+      return {
+        id: `laboratorio-zoom-${concavidade}-${a}-${deslocamento}-${rng.inteiro(0, 9999)}`,
+        nivel,
+        enunciado:
+          `Esta é a vizinhança de P, bem de perto: nesta escala ${escritaF} já parece uma reta. ` +
+          'Arraste A e B até essa reta.',
+        traducoes: {
+          fr: {
+            enunciado:
+              `Voici le voisinage de P, de tout près : à cette échelle ${escritaF} ressemble ` +
+              'déjà à une droite. Faites glisser A et B jusqu’à cette droite.',
+            dica: 'La droite qu’on voit de près est la tangente : c’est ça, la linéarisation.',
+          },
+          en: {
+            enunciado:
+              `This is the neighbourhood of P, up close: at this scale ${escritaF} already looks ` +
+              'like a line. Drag A and B onto that line.',
+            dica: 'The line you see up close is the tangent: that is what linearisation is.',
+          },
+        },
+        enunciadoTex: `L(x) = f(${formatarNumero(a)}) + f'(${formatarNumero(a)})\\,(x - ${formatarNumero(a)})`,
+        gabarito: serializarResposta(alvo),
+        resolucao: {
+          resultado: serializarResposta(alvo),
+          passos: [
+            {
+              descricao: 'De perto, toda curva lisa parece a sua tangente.',
+              tex: `f'(x) = ${2 * concavidade}x \;\\Rightarrow\; f'(${formatarNumero(a)}) = ${formatarNumero(m)}`,
+            },
+            {
+              descricao: 'A reta que se vê é a linearização em torno do ponto.',
+              tex: `L(x) = ${formatarNumero(p.y)} + ${formatarNumero(m)}\\,(x - ${formatarNumero(a)})`,
+              nota: 'Longe de P a aproximação se desfaz — é por isso que ela se chama LOCAL.',
+            },
+          ],
+        },
+        conceitos: ['laboratorio.tangente'],
+        armadilhas: semColisoes(
+          [
+            {
+              resposta: serializarResposta({
+                tipo: 'reta',
+                de: p,
+                ate: { x: p.x + 0.5, y: p.y },
+              }),
+              diagnostico:
+                'A reta ficou horizontal. Ela só é horizontal onde f′ se anula, e aqui ' +
+                `f'(${formatarNumero(a)}) = ${formatarNumero(m)}.`,
+              diagnosticoTraducoes: {
+                fr:
+                  'La droite est restée horizontale. Elle ne l’est que là où f′ s’annule, et ici ' +
+                  `f'(${formatarNumero(a)}) = ${formatarNumero(m)}.`,
+                en:
+                  'The line came out horizontal. It is only horizontal where f′ vanishes, and ' +
+                  `here f'(${formatarNumero(a)}) = ${formatarNumero(m)}.`,
+              },
+              passo: 0,
+              conceito: 'laboratorio.tangente',
+            },
+          ],
+          serializarResposta(alvo),
+          comparar(() => ultimoPalco),
+        ),
+        dica: 'De perto, a curva É a sua tangente — e a inclinação dela é f′(a).',
+        palco,
+      };
+    },
+
+    analisar: (entrada) => (analisarRespostaGrafica(entrada) === null ? null : entrada),
+    saoEquivalentes: comparar(() => ultimoPalco),
+    formatar: (valor) => valor,
+  };
+}
+
+/* ─────────────────── esboço por traços ─────────────────── */
+
+/**
+ * «Esboce f marcando os zeros e o vértice».
+ *
+ * Nada está desenhado: a função vem escrita, e o esboço é a resposta. Confere-
+ * se por TRAÇOS — os pontos que determinam a figura — e não por pixels, porque
+ * desenho à mão livre não se corrige com segurança e porque os traços são
+ * justamente o que a análise de uma função pede.
+ *
+ * As raízes nascem com a mesma paridade para que o vértice caia na grade.
+ */
+export function criarAtividadeEsbocoPorTracos(): Atividade {
+  let ultimoPalco: PalcoGrafico | undefined;
+
+  return {
+    topicoId: 'laboratorio-esboco',
+    formatoResposta: 'arraste os zeros e o vértice',
+    formatoRespostaTraducoes: {
+      fr: 'faites glisser les zéros et le sommet',
+      en: 'drag the zeros and the vertex',
+    },
+
+    gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
+      const a = nivel === 'facil' ? 1 : rng.escolher([1, -1]);
+      // Mesma paridade: o vértice cai em número inteiro.
+      const r1 = rng.inteiro(-2, 0) * 2;
+      const r2 = r1 + rng.escolher([2, 4]);
+
+      const vertice = { x: (r1 + r2) / 2, y: -a * ((r2 - r1) / 2) ** 2 };
+
+      const alvo: RespostaGrafica = {
+        tipo: 'pontos',
+        pontos: [{ x: r1, y: 0 }, { x: r2, y: 0 }, vertice],
+      };
+
+      const palco: PalcoGrafico = {
+        dominio: { xMin: -8, xMax: 8, yMin: -8, yMax: 8 },
+        passoGrade: 1,
+        alcas: [
+          { id: 'z1', rotulo: 'primeiro zero', x: -7, y: 0, trilho: 'x' },
+          { id: 'z2', rotulo: 'segundo zero', x: 7, y: 0, trilho: 'x' },
+          { id: 'v', rotulo: 'vértice', x: 0, y: 6 },
+        ],
+        leitura: 'pontos',
+      };
+      ultimoPalco = palco;
+
+      const fator = (raiz: number): string => `(x ${raiz >= 0 ? '-' : '+'} ${Math.abs(raiz)})`;
+      const escrita = `f(x) = ${a === 1 ? '' : '-'}${fator(r1)}${fator(r2)}`;
+
+      return {
+        id: `laboratorio-esboco-${a}-${r1}-${r2}-${rng.inteiro(0, 9999)}`,
+        nivel,
+        enunciado:
+          'Esboce a função ao lado: arraste as duas alças do eixo x até os zeros, e a terceira ' +
+          'até o vértice.',
+        traducoes: {
+          fr: {
+            enunciado:
+              'Esquissez la fonction ci-contre : amenez les deux poignées de l’axe x sur les ' +
+              'zéros, et la troisième sur le sommet.',
+            dica: 'Le sommet est à mi-chemin entre les zéros ; sa hauteur, on la calcule.',
+          },
+          en: {
+            enunciado:
+              'Sketch the function shown: drag the two handles on the x axis to the zeros, and ' +
+              'the third to the vertex.',
+            dica: 'The vertex sits halfway between the zeros; its height you work out.',
+          },
+        },
+        enunciadoTex: escrita,
+        gabarito: serializarResposta(alvo),
+        resolucao: {
+          resultado: serializarResposta(alvo),
+          passos: [
+            {
+              descricao: 'Produto zero: cada fator dá um zero da função.',
+              tex: `x = ${formatarNumero(r1)} \\qquad x = ${formatarNumero(r2)}`,
+            },
+            {
+              descricao: 'O vértice fica na metade do caminho entre os zeros.',
+              tex: `x_V = \\frac{${formatarNumero(r1)} + ${formatarNumero(r2)}}{2} = ${formatarNumero(vertice.x)}`,
+            },
+            {
+              descricao: 'A altura sai de avaliar a função nesse ponto.',
+              tex: `f(${formatarNumero(vertice.x)}) = ${formatarNumero(vertice.y)}`,
+              nota: 'Com a boca para cima o vértice é o ponto mais BAIXO: a altura dele é negativa quando os zeros são distintos.',
+            },
+          ],
+        },
+        conceitos: ['laboratorio.esboco'],
+        armadilhas: semColisoes(
+          [
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: [
+                  { x: r1, y: 0 },
+                  { x: r2, y: 0 },
+                  { x: vertice.x, y: -vertice.y },
+                ],
+              }),
+              diagnostico:
+                'O vértice saiu do lado errado do eixo. Com a boca para cima ele é o ponto mais ' +
+                'baixo; com a boca para baixo, o mais alto — é o sinal de a que decide.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Le sommet est sorti du mauvais côté de l’axe. Ouverte vers le haut, la ' +
+                  'parabole a son point le plus BAS au sommet ; vers le bas, le plus haut — ' +
+                  'c’est le signe de a qui décide.',
+                en:
+                  'The vertex came out on the wrong side of the axis. Opening upwards it is the ' +
+                  'LOWEST point; opening downwards, the highest — the sign of a decides.',
+              },
+              passo: 2,
+              conceito: 'laboratorio.esboco',
+            },
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: [
+                  { x: -r1, y: 0 },
+                  { x: -r2, y: 0 },
+                  { x: -vertice.x, y: vertice.y },
+                ],
+              }),
+              diagnostico:
+                'Os zeros saíram espelhados: (x + 2) zera em −2, e (x − 2) zera em +2. O sinal ' +
+                'escrito é o contrário da raiz.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Les zéros sont sortis en miroir : (x + 2) s’annule en −2, et (x − 2) en +2. ' +
+                  'Le signe écrit est l’inverse de la racine.',
+                en:
+                  'The zeros came out mirrored: (x + 2) vanishes at −2, and (x − 2) at +2. The ' +
+                  'written sign is the opposite of the root.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.esboco',
+            },
+          ],
+          serializarResposta(alvo),
+          comparar(() => ultimoPalco),
+        ),
+        dica: 'Cada fator dá um zero; o vértice fica na metade do caminho entre eles.',
+        palco,
+      };
+    },
+
+    analisar: (entrada) => (analisarRespostaGrafica(entrada) === null ? null : entrada),
+    saoEquivalentes: comparar(() => ultimoPalco),
+    formatar: (valor) => valor,
+  };
+}

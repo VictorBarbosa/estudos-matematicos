@@ -123,5 +123,25 @@
     "pt": "Círculo trigonométrico",
     "fr": "Cercle trigonométrique",
     "en": "Unit circle"
+  },
+  "esboco": {
+    "pt": "Esboço por traços",
+    "fr": "Esquisse par traits",
+    "en": "Sketch by features"
+  },
+  "tangente": {
+    "pt": "A tangente",
+    "fr": "La tangente",
+    "en": "The tangent"
+  },
+  "derivada": {
+    "pt": "De f para f′",
+    "fr": "De f à f′",
+    "en": "From f to f′"
+  },
+  "zoom": {
+    "pt": "Zoom até virar reta",
+    "fr": "Zoom jusqu’à la droite",
+    "en": "Zoom until it is a line"
   }
 }

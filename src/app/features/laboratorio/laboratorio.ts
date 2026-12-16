@@ -3,6 +3,8 @@ import { I18nService } from '@core/i18n/services/i18n.service';
 import { textoLocal } from '@core/i18n/textos-locais';
 import {
   criarAtividadeCirculoTrigonometrico,
+  criarAtividadeDeFParaFLinha,
+  criarAtividadeEsbocoPorTracos,
   criarAtividadeCircunferencia,
   criarAtividadeFuncaoRacional,
   criarAtividadeLerOGrafico,
@@ -11,7 +13,9 @@ import {
   criarAtividadePontoMedio,
   criarAtividadePontos,
   criarAtividadeReta,
+  criarAtividadeTangente,
   criarAtividadeTransformacoes,
+  criarAtividadeZoom,
 } from '@core/laboratorio/atividades/atividades';
 import { criarProblema, type OpcaoDeProblema } from '@core/laboratorio/problemas/problemas';
 import { MathTranslationsService } from '@core/math/translations/math-translations.service';
@@ -85,6 +89,10 @@ export class Laboratorio {
     racional: criarAtividadeFuncaoRacional(),
     leitura: criarAtividadeLerOGrafico(),
     trigonometrico: criarAtividadeCirculoTrigonometrico(),
+    esboco: criarAtividadeEsbocoPorTracos(),
+    tangente: criarAtividadeTangente(),
+    derivada: criarAtividadeDeFParaFLinha(),
+    zoom: criarAtividadeZoom(),
     completar: criarProblema(geradorEquacao1, 'complete-o-passo'),
     erro: criarProblema(geradorEquacao2, 'ache-o-erro'),
     regra: criarProblema(geradorFracoesAlgebricas, 'qual-regra'),
@@ -104,6 +112,10 @@ export class Laboratorio {
       'racional',
       'leitura',
       'trigonometrico',
+      'esboco',
+      'tangente',
+      'derivada',
+      'zoom',
     ],
     resolver: ['completar', 'erro', 'regra'],
   };

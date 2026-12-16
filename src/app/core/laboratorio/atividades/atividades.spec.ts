@@ -1,5 +1,7 @@
 import {
   criarAtividadeCirculoTrigonometrico,
+  criarAtividadeDeFParaFLinha,
+  criarAtividadeEsbocoPorTracos,
   criarAtividadeCircunferencia,
   criarAtividadeFuncaoRacional,
   criarAtividadeLerOGrafico,
@@ -8,7 +10,9 @@ import {
   criarAtividadePontoMedio,
   criarAtividadePontos,
   criarAtividadeReta,
+  criarAtividadeTangente,
   criarAtividadeTransformacoes,
+  criarAtividadeZoom,
 } from '@core/laboratorio/atividades/atividades';
 import { encaixarNaGrade } from '@core/laboratorio/palco/palco';
 import { analisarRespostaGrafica } from '@core/laboratorio/resposta-grafica/resposta-grafica';
@@ -33,6 +37,10 @@ const atividades = [
   ['função racional', criarAtividadeFuncaoRacional()] as const,
   ['ler o gráfico', criarAtividadeLerOGrafico()] as const,
   ['círculo trigonométrico', criarAtividadeCirculoTrigonometrico()] as const,
+  ['tangente', criarAtividadeTangente()] as const,
+  ['de f para f′', criarAtividadeDeFParaFLinha()] as const,
+  ['zoom', criarAtividadeZoom()] as const,
+  ['esboço por traços', criarAtividadeEsbocoPorTracos()] as const,
 ];
 
 describe('as atividades do Laboratório', () => {
