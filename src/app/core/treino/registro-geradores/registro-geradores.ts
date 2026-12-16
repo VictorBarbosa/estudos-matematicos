@@ -107,6 +107,7 @@ export const CARREGAR_GERADOR: Readonly<
   'notacao-matematica': () => import('@features/matematica-basica/notacao-matematica/notacao-matematica.gerador').then((m) => m.geradorNotacao),
   'numeros-decimais': () => import('@features/matematica-basica/numeros-decimais/numeros-decimais.gerador').then((m) => m.geradorDecimais),
   'operacoes-fundamentais': () => import('@features/matematica-basica/operacoes-fundamentais/operacoes-fundamentais.gerador').then((m) => m.geradorOperacoes),
+  'plano-cartesiano': () => import('@features/matematica-basica/plano-cartesiano/plano-cartesiano.gerador').then((m) => m.geradorPlanoCartesiano),
   'potenciacao-radiciacao': () => import('@features/matematica-basica/potenciacao-radiciacao/potenciacao-radiciacao.gerador').then((m) => m.geradorPotencias),
   'razao-proporcao': () => import('@features/matematica-basica/razao-proporcao/razao-proporcao.gerador').then((m) => m.geradorProporcao),
   'fisica-moderna': () => import('@features/ondas-e-fisica-moderna/fisica-moderna/fisica-moderna.gerador').then((m) => m.geradorFisicaModerna),

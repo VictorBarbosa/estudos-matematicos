@@ -25258,5 +25258,41 @@
   "Dividir é multiplicar pelo inverso: vire a segunda fração de cabeça para baixo.": {
     "fr": "Diviser, c’est multiplier par l’inverse : retournez la seconde fraction.",
     "en": "Dividing is multiplying by the reciprocal: turn the second fraction upside down."
+  },
+  "O espelho é o próprio eixo x: cada ponto vai para o outro lado dele.": {
+    "fr": "Le miroir est l’axe des x lui-même : chaque point passe de l’autre côté.",
+    "en": "The mirror is the x axis itself: every point goes to the other side of it."
+  },
+  "A abscissa não se mexe; a ordenada troca de sinal.": {
+    "fr": "L’abscisse ne bouge pas ; l’ordonnée change de signe.",
+    "en": "The abscissa does not move; the ordinate changes sign."
+  },
+  "No eixo y seria o contrário: ali quem troca de sinal é o x.": {
+    "fr": "Avec l’axe des y ce serait l’inverse : là, c’est le x qui change de signe.",
+    "en": "On the y axis it would be the other way round: there it is the x that changes sign."
+  },
+  "O primeiro número é o horizontal; o segundo, o vertical.": {
+    "fr": "Le premier nombre est l’horizontale ; le second, la verticale.",
+    "en": "The first number is the horizontal one; the second, the vertical one."
+  },
+  "Os quadrantes se contam no sentido anti-horário, a partir do canto (+, +).": {
+    "fr": "Les quadrants se comptent dans le sens inverse des aiguilles, à partir du coin (+, +).",
+    "en": "The quadrants are counted counter-clockwise, starting from the (+, +) corner."
+  },
+  "O segundo quadrante é o de x negativo e y positivo; o quarto é o contrário dele.": {
+    "fr": "Le deuxième quadrant est celui des x négatifs et des y positifs ; le quatrième en est l’inverse.",
+    "en": "The second quadrant is the one with x negative and y positive; the fourth is its opposite."
+  },
+  "O meio de um segmento é a média das pontas, coordenada a coordenada.": {
+    "fr": "Le milieu d’un segment est la moyenne des extrémités, coordonnée par coordonnée.",
+    "en": "The midpoint of a segment is the average of its ends, one coordinate at a time."
+  },
+  "Média SOMA e divide. Quem subtrai está calculando a distância, que é outra pergunta.": {
+    "fr": "La moyenne ADDITIONNE et divise. Qui soustrait calcule la distance, qui est une autre question.",
+    "en": "An average ADDS and halves. Subtracting computes the distance, which is a different question."
+  },
+  "Como as diferenças são elevadas ao quadrado, a ordem dos pontos não importa.": {
+    "fr": "Comme les différences sont élevées au carré, l’ordre des points n’a pas d’importance.",
+    "en": "Since the differences are squared, the order of the points does not matter."
   }
 }

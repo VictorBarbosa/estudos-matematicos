@@ -1,0 +1,23 @@
+{
+  "abscissa": { "pt": "Abscissa de P", "fr": "Abscisse de P", "en": "Abscissa of P" },
+  "ordenada": { "pt": "Ordenada de P", "fr": "Ordonnée de P", "en": "Ordinate of P" },
+  "ondeEle": { "pt": "Onde P está", "fr": "Où P se trouve", "en": "Where P is" },
+  "quadrante": { "pt": "Quadrante", "fr": "Quadrant", "en": "Quadrant" },
+  "noEixo": { "pt": "sobre um eixo", "fr": "sur un axe", "en": "on an axis" },
+  "distanciaAteOrigem": {
+    "pt": "Distância até a origem",
+    "fr": "Distance jusqu’à l’origine",
+    "en": "Distance to the origin"
+  },
+  "oEspelho": { "pt": "Os três espelhos", "fr": "Les trois miroirs", "en": "The three mirrors" },
+  "aExplicacao": {
+    "pt": "Refletir no eixo x troca o sinal do y; no eixo y, o do x; na origem, o dos dois.",
+    "fr": "Refléter par l’axe des x change le signe du y ; par l’axe des y, celui du x ; par l’origine, les deux.",
+    "en": "Reflecting across the x axis flips the y; across the y axis, the x; through the origin, both."
+  },
+  "descricaoGrafico": {
+    "pt": "O ponto P e seus três reflexos, nos quatro quadrantes.",
+    "fr": "Le point P et ses trois reflets, dans les quatre quadrants.",
+    "en": "The point P and its three reflections, across the four quadrants."
+  }
+}

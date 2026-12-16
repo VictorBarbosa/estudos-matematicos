@@ -781,6 +781,10 @@
       "vizinhancas-e-infinito": {
         "descricao": "Epsilon and delta, and how functions behave at infinity.",
         "titulo": "Neighbourhoods and infinity"
+      },
+      "plano-cartesiano": {
+        "titulo": "The coordinate plane",
+        "descricao": "The ordered pair, the four quadrants, the three reflections, distance by Pythagoras and the midpoint as an average."
       }
     }
   },

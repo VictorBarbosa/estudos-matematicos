@@ -104,6 +104,7 @@ import { geradorCircunferencia as g_circunferencia } from '@features/geometria-a
 import { geradorConicas as g_conicas } from '@features/geometria-analitica/conicas/conicas.gerador';
 import { geradorPontoReta as g_ponto_e_reta } from '@features/geometria-analitica/ponto-e-reta/ponto-e-reta.gerador';
 import { geradorFracoes as g_fracoes } from '@features/matematica-basica/fracoes/fracoes.gerador';
+import { geradorPlanoCartesiano as g_plano_cartesiano } from '@features/matematica-basica/plano-cartesiano/plano-cartesiano.gerador';
 import { geradorNotacao as g_notacao_matematica } from '@features/matematica-basica/notacao-matematica/notacao-matematica.gerador';
 import { geradorMmcMdc as g_mmc_mdc } from '@features/matematica-basica/mmc-mdc/mmc-mdc.gerador';
 import { geradorDecimais as g_numeros_decimais } from '@features/matematica-basica/numeros-decimais/numeros-decimais.gerador';
@@ -231,6 +232,7 @@ export const TODOS_OS_GERADORES: readonly (readonly [string, GeradorExercicio<un
   ['ponto-e-reta', g_ponto_e_reta],
   ['equacoes-parametricas', g_equacoes_parametricas],
   ['fracoes', g_fracoes],
+  ['plano-cartesiano', g_plano_cartesiano],
   ['notacao-matematica', g_notacao_matematica],
   ['mmc-mdc', g_mmc_mdc],
   ['numeros-decimais', g_numeros_decimais],

@@ -781,6 +781,10 @@
       "vizinhancas-e-infinito": {
         "descricao": "Epsilon et delta, et le comportement des fonctions à l’infini.",
         "titulo": "Voisinages et infini"
+      },
+      "plano-cartesiano": {
+        "titulo": "Plan cartésien",
+        "descricao": "Le couple ordonné, les quatre quadrants, les trois réflexions, la distance par Pythagore et le milieu comme moyenne."
       }
     }
   },

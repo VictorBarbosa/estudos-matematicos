@@ -135,6 +135,7 @@ const PISO: Readonly<Record<string, readonly [number, number, number, number]>> 
   optica: [7, 11, 16, 6],
   poliedros: [45, 51, 34, 32],
   polinomios: [3, 9, 7, 9],
+  'plano-cartesiano': [2, 3, 3, 2],
   'ponto-e-reta': [2, 9, 9, 8],
   'potenciacao-radiciacao': [2, 3, 3, 2],
   'potencial-e-capacitores': [3, 4, 9, 3],

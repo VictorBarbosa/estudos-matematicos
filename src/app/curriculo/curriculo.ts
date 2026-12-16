@@ -126,6 +126,14 @@ export const CURRICULO: readonly AreaCurriculo[] = [
         descricao: 'Propriedades das potências, expoentes negativos e raízes como potências.',
         pronto: true,
       },
+      {
+        id: 'plano-cartesiano',
+        titulo: 'Plano cartesiano',
+        descricao:
+          'O par ordenado, os quatro quadrantes, as três reflexões, a distância por Pitágoras ' +
+          'e o ponto médio como média.',
+        pronto: true,
+      },
     ],
   },
   {

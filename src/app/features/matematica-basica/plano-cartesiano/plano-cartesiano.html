@@ -1,0 +1,47 @@
+<app-topico-layout topicoId="plano-cartesiano">
+  <div explorar class="explorar">
+    <section class="painel grade-controles">
+      <app-controle-parametro
+        [(valor)]="x"
+        [rotulo]="texto('abscissa')"
+        [min]="-9"
+        [max]="9"
+      />
+      <app-controle-parametro
+        [(valor)]="y"
+        [rotulo]="texto('ordenada')"
+        [min]="-9"
+        [max]="9"
+      />
+    </section>
+
+    <section class="destaque-formula">
+      <app-formula [tex]="pontoTex()" [bloco]="true" />
+      <p class="observacao">{{ texto('quadrante') }}: {{ quadrante() }}</p>
+    </section>
+
+    <section>
+      <h2>{{ texto('oEspelho') }}</h2>
+      <app-math-plot
+        [dominio]="dominio"
+        [pontos]="pontos()"
+        [segmentos]="segmentos()"
+        [descricao]="texto('descricaoGrafico')"
+        [mesmaEscala]="true"
+        [altura]="400"
+      />
+      <p class="observacao">{{ texto('aExplicacao') }}</p>
+    </section>
+
+    <section>
+      <h2>{{ texto('distanciaAteOrigem') }}</h2>
+      <app-passo-a-passo [passos]="ateAOrigem().passos" />
+    </section>
+
+    <app-conceitos-topico [conceitos]="conceitos" />
+  </div>
+
+  <div treinar>
+    <app-area-treino [gerador]="gerador" />
+  </div>
+</app-topico-layout>

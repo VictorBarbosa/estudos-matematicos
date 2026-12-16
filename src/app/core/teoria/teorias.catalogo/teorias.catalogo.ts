@@ -12,6 +12,7 @@ import { TEORIA_EQUACAO_2 as t_equacao_segundo_grau } from '@features/algebra/eq
 import { TEORIA_EXPRESSOES as t_expressoes_algebricas } from '@features/algebra/expressoes-algebricas/expressoes-algebricas.teoria';
 import { TEORIA_FATORACAO as t_fatoracao } from '@features/algebra/fatoracao/fatoracao.teoria';
 import { TEORIA_FRACOES_ALGEBRICAS as t_fracoes_algebricas } from '@features/algebra/fracoes-algebricas/fracoes-algebricas.teoria';
+import { TEORIA_PLANO_CARTESIANO as t_plano_cartesiano } from '@features/matematica-basica/plano-cartesiano/plano-cartesiano.teoria';
 import { TEORIA_ONDAS_E_SOM as t_ondas_e_som } from '@features/ondas-e-fisica-moderna/ondas-e-som/ondas-e-som.teoria';
 import { TEORIA_OPTICA as t_optica } from '@features/ondas-e-fisica-moderna/optica/optica.teoria';
 import { TEORIA_FISICA_MODERNA as t_fisica_moderna } from '@features/ondas-e-fisica-moderna/fisica-moderna/fisica-moderna.teoria';
@@ -145,6 +146,7 @@ export const TODAS_AS_TEORIAS: readonly (readonly [string, readonly Teoria[]])[]
   ['expressoes-algebricas', t_expressoes_algebricas],
   ['fatoracao', t_fatoracao],
   ['fracoes-algebricas', t_fracoes_algebricas],
+  ['plano-cartesiano', t_plano_cartesiano],
   ['inequacoes', t_inequacoes],
   ['ondas-e-som', t_ondas_e_som],
   ['optica', t_optica],

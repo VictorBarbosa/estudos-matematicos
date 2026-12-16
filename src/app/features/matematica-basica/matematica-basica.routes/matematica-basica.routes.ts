@@ -28,6 +28,14 @@ export const rotas: Routes = [
       ),
   },
   {
+    path: 'plano-cartesiano',
+    title: 'Plano cartesiano · Estudos Matemáticos',
+    loadComponent: () =>
+      import('@features/matematica-basica/plano-cartesiano/plano-cartesiano').then(
+        (m) => m.PlanoCartesiano,
+      ),
+  },
+  {
     path: 'potenciacao-radiciacao',
     title: 'Potenciação e radiciação · Estudos Matemáticos',
     loadComponent: () =>

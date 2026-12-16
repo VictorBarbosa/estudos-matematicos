@@ -104,6 +104,7 @@ import { ENTRADAS_DE_NUMEROS_DECIMAIS } from '@core/enunciados/catalogos/numeros
 import { ENTRADAS_DE_ONDAS_E_SOM } from '@core/enunciados/catalogos/ondas-e-som';
 import { ENTRADAS_DE_OPERACOES_FUNDAMENTAIS } from '@core/enunciados/catalogos/operacoes-fundamentais';
 import { ENTRADAS_DE_OPTICA } from '@core/enunciados/catalogos/optica';
+import { ENTRADAS_DE_PLANO_CARTESIANO } from '@core/enunciados/catalogos/plano-cartesiano';
 import { ENTRADAS_DE_POLIEDROS } from '@core/enunciados/catalogos/poliedros';
 import { ENTRADAS_DE_POLINOMIOS } from '@core/enunciados/catalogos/polinomios';
 import { ENTRADAS_DE_PONTO_E_RETA } from '@core/enunciados/catalogos/ponto-e-reta';
@@ -241,6 +242,7 @@ export const ENTRADAS_DE_ENUNCIADO: readonly EntradaDeEnunciado[] = [
   ...ENTRADAS_DE_ONDAS_E_SOM,
   ...ENTRADAS_DE_OPERACOES_FUNDAMENTAIS,
   ...ENTRADAS_DE_OPTICA,
+  ...ENTRADAS_DE_PLANO_CARTESIANO,
   ...ENTRADAS_DE_POLIEDROS,
   ...ENTRADAS_DE_POLINOMIOS,
   ...ENTRADAS_DE_PONTO_E_RETA,

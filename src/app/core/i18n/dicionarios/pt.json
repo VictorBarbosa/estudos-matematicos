@@ -781,6 +781,10 @@
       "vizinhancas-e-infinito": {
         "descricao": "Épsilon e delta, e o comportamento de funções no infinito.",
         "titulo": "Vizinhanças e infinito"
+      },
+      "plano-cartesiano": {
+        "titulo": "Plano cartesiano",
+        "descricao": "O par ordenado, os quatro quadrantes, as três reflexões, a distância por Pitágoras e o ponto médio como média."
       }
     }
   },

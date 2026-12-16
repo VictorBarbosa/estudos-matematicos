@@ -1,0 +1,10 @@
+.explorar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+
+.observacao {
+  margin: var(--esp-2) 0 0;
+  color: var(--texto-suave);
+}
