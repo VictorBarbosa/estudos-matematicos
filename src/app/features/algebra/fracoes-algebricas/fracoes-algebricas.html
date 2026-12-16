@@ -1,0 +1,74 @@
+<app-topico-layout topicoId="fracoes-algebricas">
+  <div explorar class="explorar">
+    <section class="painel grade-controles">
+      <app-controle-parametro
+        [(valor)]="comum"
+        [rotulo]="texto('fatorComum')"
+        [min]="-6"
+        [max]="6"
+        [dica]="texto('dicaFatorComum')"
+      />
+      <app-controle-parametro
+        [(valor)]="outro"
+        [rotulo]="texto('outroFator')"
+        [min]="-8"
+        [max]="8"
+      />
+    </section>
+
+    <section class="destaque-formula">
+      <app-formula [tex]="fracaoTex()" [bloco]="true" />
+      <p class="observacao">{{ texto('igualA') }}</p>
+      <app-formula [tex]="simplificadaTex()" [bloco]="true" />
+    </section>
+
+    <section>
+      <h2>{{ texto('oQueOCorteEsconde') }}</h2>
+      <app-math-plot
+        [dominio]="dominio()"
+        [curvas]="curvas()"
+        [pontos]="pontos()"
+        [descricao]="descricaoGrafico()"
+        [altura]="360"
+      />
+      <p class="observacao">{{ texto('aRestricaoDesenhada') }}</p>
+    </section>
+
+    <section>
+      <h2>{{ i18n.t('explorar.passoAPasso') }}</h2>
+      <app-passo-a-passo [passos]="analise().passos" />
+    </section>
+
+    <section class="seletor-pills" role="group" [attr.aria-label]="texto('operacao')">
+      @for (opcao of operacoes; track opcao) {
+        <button
+          type="button"
+          [class.ativo]="operacao() === opcao"
+          [attr.aria-pressed]="operacao() === opcao"
+          (click)="definirOperacao(opcao)"
+        >
+          {{ texto(opcao) }}
+        </button>
+      }
+    </section>
+
+    <section class="painel">
+      <h2>{{ texto('asQuatroRotas') }}</h2>
+      <app-controle-parametro
+        [(valor)]="segundaRaiz"
+        [rotulo]="texto('segundaRaiz')"
+        [min]="-6"
+        [max]="6"
+      />
+      <app-formula [tex]="contaTex()" [bloco]="true" />
+      <app-passo-a-passo [passos]="analiseDaConta().passos" />
+      <p class="observacao">{{ texto('somaPedeMMC') }}</p>
+    </section>
+
+    <app-conceitos-topico [conceitos]="conceitos" />
+  </div>
+
+  <div treinar>
+    <app-area-treino [gerador]="gerador" />
+  </div>
+</app-topico-layout>

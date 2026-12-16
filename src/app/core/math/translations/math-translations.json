@@ -25178,5 +25178,85 @@
   "Com a tangente o caminho é o mesmo, e a raiz não aparece.": {
     "fr": "Avec la tangente le chemin est le même, et la racine n’apparaît pas.",
     "en": "With the tangent the path is the same, and no root appears."
+  },
+  "Fatore o numerador e o denominador: só se cancela FATOR, nunca termo.": {
+    "fr": "Factorisez le numérateur et le dénominateur : on ne simplifie qu’un FACTEUR, jamais un terme.",
+    "en": "Factor the numerator and the denominator: only a FACTOR cancels, never a term."
+  },
+  "Em (x + #)/# não há nada a cancelar: o # de cima é termo de uma soma, não fator.": {
+    "fr": "Dans (x + #)/# il n’y a rien à simplifier : le # du haut est un terme d’une somme, pas un facteur.",
+    "en": "In (x + #)/# there is nothing to cancel: the # on top is a term of a sum, not a factor."
+  },
+  "Antes de cancelar, anote o que o x não pode ser.": {
+    "fr": "Avant de simplifier, notez ce que x ne peut pas valoir.",
+    "en": "Before cancelling, write down what x cannot be."
+  },
+  "A restrição vem do denominador ORIGINAL: depois do corte ela não está escrita em lugar nenhum.": {
+    "fr": "La restriction vient du dénominateur D’ORIGINE : après la simplification elle n’est écrite nulle part.",
+    "en": "The restriction comes from the ORIGINAL denominator: after the cancellation it is written nowhere."
+  },
+  "Cancele os fatores que aparecem dos dois lados.": {
+    "fr": "Simplifiez les facteurs qui apparaissent des deux côtés.",
+    "en": "Cancel the factors that appear on both sides."
+  },
+  "Com a expressão simplificada, o valor pedido sai direto.": {
+    "fr": "Avec l’expression simplifiée, la valeur demandée vient directement.",
+    "en": "With the expression simplified, the value asked for comes out directly."
+  },
+  "O que proíbe um valor é o DENOMINADOR zerar: divisão por zero não existe.": {
+    "fr": "Ce qui interdit une valeur, c’est que le DÉNOMINATEUR s’annule : la division par zéro n’existe pas.",
+    "en": "What forbids a value is the DENOMINATOR vanishing: division by zero does not exist."
+  },
+  "As raízes do denominador são os valores de fora do domínio.": {
+    "fr": "Les racines du dénominateur sont les valeurs hors du domaine.",
+    "en": "The roots of the denominator are the values outside the domain."
+  },
+  "O numerador não proíbe nada: ele zerando, a fração vale zero, e zero é um valor.": {
+    "fr": "Le numérateur n’interdit rien : s’il s’annule, la fraction vaut zéro, et zéro est une valeur.",
+    "en": "The numerator forbids nothing: if it vanishes, the fraction is zero, and zero is a value."
+  },
+  "A pergunta quer o maior deles.": {
+    "fr": "La question demande le plus grand d’entre eux.",
+    "en": "The question asks for the largest of them."
+  },
+  "A conta, como ela aparece.": {
+    "fr": "Le calcul, tel qu’il se présente.",
+    "en": "The computation, as it stands."
+  },
+  "O denominador comum é o MMC: cada fator distinto, no maior expoente.": {
+    "fr": "Le dénominateur commun est le PPCM : chaque facteur distinct, au plus grand exposant.",
+    "en": "The common denominator is the LCM: each distinct factor, at the highest exponent."
+  },
+  "Multiplique cada numerador pelo que falta ao seu denominador.": {
+    "fr": "Multipliez chaque numérateur par ce qui manque à son dénominateur.",
+    "en": "Multiply each numerator by what its denominator is missing."
+  },
+  "O parêntese não é enfeite: o menos entra em TODOS os termos de trás.": {
+    "fr": "La parenthèse n’est pas décorative : le moins entre dans TOUS les termes qui suivent.",
+    "en": "The parenthesis is not decoration: the minus goes into ALL the terms behind it."
+  },
+  "Juntando.": {
+    "fr": "En regroupant.",
+    "en": "Putting it together."
+  },
+  "Não há fator comum: a fração já está simplificada.": {
+    "fr": "Il n’y a pas de facteur commun : la fraction est déjà simplifiée.",
+    "en": "There is no common factor: the fraction is already in lowest terms."
+  },
+  "Com o resultado na mão, o valor pedido sai direto.": {
+    "fr": "Le résultat en main, la valeur demandée vient directement.",
+    "en": "With the result in hand, the value asked for comes out directly."
+  },
+  "No produto não há MMC: multiplica-se em cima e embaixo.": {
+    "fr": "Dans le produit il n’y a pas de PPCM : on multiplie en haut et en bas.",
+    "en": "In a product there is no LCM: you multiply on top and on the bottom."
+  },
+  "O denominador comum é coisa da SOMA; aqui ele só atrapalharia.": {
+    "fr": "Le dénominateur commun est l’affaire de la SOMME ; ici il ne ferait que gêner.",
+    "en": "The common denominator belongs to the SUM; here it would only get in the way."
+  },
+  "Dividir é multiplicar pelo inverso: vire a segunda fração de cabeça para baixo.": {
+    "fr": "Diviser, c’est multiplier par l’inverse : retournez la seconde fraction.",
+    "en": "Dividing is multiplying by the reciprocal: turn the second fraction upside down."
   }
 }

@@ -16,6 +16,14 @@ export const rotas: Routes = [
       ),
   },
   {
+    path: 'fracoes-algebricas',
+    title: 'Frações algébricas · Estudos Matemáticos',
+    loadComponent: () =>
+      import('@features/algebra/fracoes-algebricas/fracoes-algebricas').then(
+        (m) => m.FracoesAlgebricas,
+      ),
+  },
+  {
     path: 'equacao-segundo-grau',
     title: 'Equação do 2º grau · Estudos Matemáticos',
     loadComponent: () =>

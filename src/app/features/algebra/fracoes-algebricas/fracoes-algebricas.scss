@@ -1,0 +1,12 @@
+.explorar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+
+.destaque-formula {
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--superficie-2);
+  border-radius: var(--raio-md);
+  text-align: center;
+}

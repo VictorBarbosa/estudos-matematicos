@@ -1,0 +1,43 @@
+{
+  "fatorComum": { "pt": "Raiz do fator comum", "fr": "Racine du facteur commun", "en": "Root of the common factor" },
+  "dicaFatorComum": {
+    "pt": "É este fator que aparece em cima e embaixo — e é ele que vira a restrição.",
+    "fr": "C’est ce facteur qui apparaît en haut et en bas — et c’est lui qui devient la restriction.",
+    "en": "This is the factor that appears on top and bottom — and it is the one that becomes the restriction."
+  },
+  "outroFator": { "pt": "Raiz do outro fator", "fr": "Racine de l’autre facteur", "en": "Root of the other factor" },
+  "segundaRaiz": { "pt": "Raiz do segundo denominador", "fr": "Racine du second dénominateur", "en": "Root of the second denominator" },
+  "igualA": {
+    "pt": "é a mesma coisa que, em todo x menos um:",
+    "fr": "revient au même, pour tout x sauf un :",
+    "en": "is the same thing, for every x but one:"
+  },
+  "oQueOCorteEsconde": {
+    "pt": "O que o corte esconde",
+    "fr": "Ce que la simplification cache",
+    "en": "What the cancelling hides"
+  },
+  "curvaSimplificada": { "pt": "a forma simplificada", "fr": "la forme simplifiée", "en": "the simplified form" },
+  "oBuraco": { "pt": "o buraco", "fr": "le trou", "en": "the hole" },
+  "aRestricaoDesenhada": {
+    "pt": "A fração original é esta mesma curva com o ponto vazado removido. Cancelar apaga essa informação do papel, não do gráfico.",
+    "fr": "La fraction d’origine est cette même courbe avec le point évidé retiré. Simplifier efface cette information du papier, pas du graphique.",
+    "en": "The original fraction is this same curve with the hollow point removed. Cancelling erases that from the paper, not from the graph."
+  },
+  "descricaoGrafico": {
+    "pt": "A forma simplificada é uma curva contínua, com um ponto vazado em x igual a {x}: ali a fração original não existe.",
+    "fr": "La forme simplifiée est une courbe continue, avec un point évidé en x égal à {x} : là, la fraction d’origine n’existe pas.",
+    "en": "The simplified form is a continuous curve with a hollow point at x equal to {x}: the original fraction does not exist there."
+  },
+  "operacao": { "pt": "Operação", "fr": "Opération", "en": "Operation" },
+  "somar": { "pt": "Somar", "fr": "Additionner", "en": "Add" },
+  "subtrair": { "pt": "Subtrair", "fr": "Soustraire", "en": "Subtract" },
+  "multiplicar": { "pt": "Multiplicar", "fr": "Multiplier", "en": "Multiply" },
+  "dividir": { "pt": "Dividir", "fr": "Diviser", "en": "Divide" },
+  "asQuatroRotas": { "pt": "As quatro rotas, lado a lado", "fr": "Les quatre routes, côte à côte", "en": "The four routes, side by side" },
+  "somaPedeMMC": {
+    "pt": "Troque a operação e veja: só a soma e a subtração procuram denominador comum.",
+    "fr": "Changez d’opération et voyez : seules l’addition et la soustraction cherchent un dénominateur commun.",
+    "en": "Switch the operation and watch: only adding and subtracting look for a common denominator."
+  }
+}

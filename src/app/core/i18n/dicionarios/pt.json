@@ -462,6 +462,10 @@
         "descricao": "Partes de um inteiro, equivalência, simplificação e as quatro operações, nas duas formas: fração e número misto. Mais fração com inteiro, mista com fração e a conversão de decimais — onze tipos ao todo, três acertos em cada um para a etapa abrir. A lista que vale é de `core/progressao/models/progressao.model.ts`.",
         "titulo": "Frações"
       },
+      "fracoes-algebricas": {
+        "titulo": "Frações algébricas",
+        "descricao": "Simplificar cancelando FATOR, as quatro operações com MMC de polinômios e a restrição de domínio que o cancelamento esconde."
+      },
       "funcao-afim": {
         "descricao": "Coeficiente angular e linear, crescimento e zero da função.",
         "titulo": "Função afim"

@@ -23,6 +23,7 @@ import { geradorEquacao1 as g_equacao_primeiro_grau } from '@features/algebra/eq
 import { geradorEquacao2 as g_equacao_segundo_grau } from '@features/algebra/equacao-segundo-grau/equacao-segundo-grau.gerador';
 import { geradorExpressoes as g_expressoes_algebricas } from '@features/algebra/expressoes-algebricas/expressoes-algebricas.gerador';
 import { geradorFatoracao as g_fatoracao } from '@features/algebra/fatoracao/fatoracao.gerador';
+import { geradorFracoesAlgebricas as g_fracoes_algebricas } from '@features/algebra/fracoes-algebricas/fracoes-algebricas.gerador';
 import { geradorOndasESom as g_ondas_e_som } from '@features/ondas-e-fisica-moderna/ondas-e-som/ondas-e-som.gerador';
 import { geradorOptica as g_optica } from '@features/ondas-e-fisica-moderna/optica/optica.gerador';
 import { geradorFisicaModerna as g_fisica_moderna } from '@features/ondas-e-fisica-moderna/fisica-moderna/fisica-moderna.gerador';
@@ -149,6 +150,7 @@ export const TODOS_OS_GERADORES: readonly (readonly [string, GeradorExercicio<un
   ['equacao-segundo-grau', g_equacao_segundo_grau],
   ['expressoes-algebricas', g_expressoes_algebricas],
   ['fatoracao', g_fatoracao],
+  ['fracoes-algebricas', g_fracoes_algebricas],
   ['inequacoes', g_inequacoes],
   ['ondas-e-som', g_ondas_e_som],
   ['optica', g_optica],

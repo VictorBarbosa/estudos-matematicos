@@ -61,6 +61,7 @@ import { ENTRADAS_DE_FISICA_MODERNA } from '@core/enunciados/catalogos/fisica-mo
 import { ENTRADAS_DE_FLUIDOS_E_AERODINAMICA } from '@core/enunciados/catalogos/fluidos-e-aerodinamica';
 import { ENTRADAS_DE_FORMULAS_E_NOMENCLATURA } from '@core/enunciados/catalogos/formulas-e-nomenclatura';
 import { ENTRADAS_DE_FRACOES } from '@core/enunciados/catalogos/fracoes';
+import { ENTRADAS_DE_FRACOES_ALGEBRICAS } from '@core/enunciados/catalogos/fracoes-algebricas';
 import { ENTRADAS_DE_FUNCAO_AFIM } from '@core/enunciados/catalogos/funcao-afim';
 import { ENTRADAS_DE_FUNCAO_EXPONENCIAL } from '@core/enunciados/catalogos/funcao-exponencial';
 import { ENTRADAS_DE_FUNCAO_LOGARITMICA } from '@core/enunciados/catalogos/funcao-logaritmica';
@@ -197,6 +198,7 @@ export const ENTRADAS_DE_ENUNCIADO: readonly EntradaDeEnunciado[] = [
   ...ENTRADAS_DE_FLUIDOS_E_AERODINAMICA,
   ...ENTRADAS_DE_FORMULAS_E_NOMENCLATURA,
   ...ENTRADAS_DE_FRACOES,
+  ...ENTRADAS_DE_FRACOES_ALGEBRICAS,
   ...ENTRADAS_DE_FUNCAO_AFIM,
   ...ENTRADAS_DE_FUNCAO_EXPONENCIAL,
   ...ENTRADAS_DE_FUNCAO_LOGARITMICA,

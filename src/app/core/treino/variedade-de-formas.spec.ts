@@ -72,6 +72,12 @@ const PISO: Readonly<Record<string, readonly [number, number, number, number]>> 
   'estatistica-e-incerteza': [10, 11, 7, 2],
   'expressoes-algebricas': [1, 1, 1, 2],
   fatoracao: [1, 2, 3, 5],
+  /*
+   * Poucas formas, e de propósito: o tópico tem três perguntas, e a forma de
+   * uma pergunta não muda com os números (`formaDaPergunta` troca dígito por
+   * N). O Médio é o único nível que oferece as três.
+   */
+  'fracoes-algebricas': [2, 3, 2, 2],
   'fisica-com-calculo': [2, 3, 3, 2],
   'fisica-moderna': [3, 14, 16, 3],
   'fluidos-e-aerodinamica': [2, 3, 3, 2],

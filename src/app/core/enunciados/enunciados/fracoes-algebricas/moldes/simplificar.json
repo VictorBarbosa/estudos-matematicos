@@ -1,0 +1,7 @@
+{
+  "enunciado": {
+    "br": "Simplifique a expressão ao lado e calcule o valor em x = {dados-calculo.x}.",
+    "fr": "Simplifiez l’expression ci-contre et calculez la valeur en x = {dados-calculo.x}.",
+    "en": "Simplify the expression beside this and evaluate it at x = {dados-calculo.x}."
+  }
+}

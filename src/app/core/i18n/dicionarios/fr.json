@@ -462,6 +462,10 @@
         "descricao": "Parties d’un entier, équivalence, simplification et les quatre opérations, sous les deux formes : fraction et nombre fractionnaire. Plus fraction avec entier, nombre fractionnaire avec fraction et la conversion des décimaux — onze types en tout, trois réussites dans chacun pour ouvrir l’étape.",
         "titulo": "Fractions"
       },
+      "fracoes-algebricas": {
+        "titulo": "Fractions algébriques",
+        "descricao": "Simplifier en annulant un FACTEUR, les quatre opérations avec le PPCM de polynômes, et la restriction de domaine que la simplification cache."
+      },
       "funcao-afim": {
         "descricao": "Pente et ordonnée à l’origine, croissance et zéro de la fonction.",
         "titulo": "Fonction affine"

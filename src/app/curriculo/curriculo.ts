@@ -165,6 +165,14 @@ export const CURRICULO: readonly AreaCurriculo[] = [
         pronto: true,
       },
       {
+        id: 'fracoes-algebricas',
+        titulo: 'Frações algébricas',
+        descricao:
+          'Simplificar cancelando FATOR, as quatro operações com MMC de polinômios e a ' +
+          'restrição de domínio que o cancelamento esconde.',
+        pronto: true,
+      },
+      {
         id: 'equacao-segundo-grau',
         titulo: 'Equação do 2º grau',
         descricao: 'Bhaskara, discriminante e as três situações possíveis de raízes.',

@@ -1,0 +1,7 @@
+{
+  "enunciado": {
+    "br": "Efetue a conta ao lado e simplifique. Quanto vale o resultado em x = {dados-calculo.x}?",
+    "fr": "Effectuez le calcul ci-contre et simplifiez. Que vaut le résultat en x = {dados-calculo.x} ?",
+    "en": "Carry out the computation beside this and simplify. What is the result at x = {dados-calculo.x}?"
+  }
+}

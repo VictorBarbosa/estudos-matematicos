@@ -462,6 +462,10 @@
         "descricao": "Parts of a whole, equivalence, simplifying and the four operations, in both forms: fraction and mixed number. Plus fraction with a whole, mixed with fraction and converting decimals — eleven types in all, three correct answers in each to open the stage.",
         "titulo": "Fractions"
       },
+      "fracoes-algebricas": {
+        "titulo": "Algebraic fractions",
+        "descricao": "Simplifying by cancelling a FACTOR, the four operations with the LCM of polynomials, and the domain restriction that cancelling hides."
+      },
       "funcao-afim": {
         "descricao": "Slope and intercept, growth and the zero of the function.",
         "titulo": "Linear functions"
