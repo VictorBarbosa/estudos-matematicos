@@ -1053,6 +1053,10 @@
   "idioma": {
     "conteudoEmPortugues": "A interface está em {idioma}. Os enunciados, as explicações e as resoluções dos exercícios continuam em português."
   },
+  "laboratorio": {
+    "descricaoDoPlano": "Plano cartesiano com pontos que se arrastam para montar a resposta.",
+    "teclasDoPlano": "Tab passa de um ponto a outro; as setas movem um passo da grade; Home devolve ao lugar inicial."
+  },
   "material": {
     "alumínio": "alumínio",
     "ar parado": "ar parado",
@@ -1172,6 +1176,7 @@
   "sidebar": {
     "configuracoes": "Configurações",
     "emBreve": "em breve",
+    "laboratorio": "Laboratório",
     "prontos": "{prontos} de {total} prontos",
     "prova": "Prova final",
     "provaAberta": "aberta",

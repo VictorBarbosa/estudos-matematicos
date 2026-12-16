@@ -1053,6 +1053,10 @@
   "idioma": {
     "conteudoEmPortugues": "The interface is in {idioma}. Exercise statements, explanations and solutions are still in Portuguese."
   },
+  "laboratorio": {
+    "descricaoDoPlano": "Cartesian plane with points you drag to build the answer.",
+    "teclasDoPlano": "Tab moves between points; the arrows move one grid step; Home returns to the starting place."
+  },
   "material": {
     "alumínio": "aluminium",
     "ar parado": "still air",
@@ -1172,6 +1176,7 @@
   "sidebar": {
     "configuracoes": "Settings",
     "emBreve": "coming soon",
+    "laboratorio": "Laboratory",
     "prontos": "{prontos} of {total} done",
     "prova": "Final exam",
     "provaAberta": "open",

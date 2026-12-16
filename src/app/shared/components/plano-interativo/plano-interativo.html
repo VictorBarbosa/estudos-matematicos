@@ -1,0 +1,56 @@
+<div class="plano">
+  <app-math-plot
+    [dominio]="palco().dominio"
+    [curvas]="curvas()"
+    [pontos]="pontosFixos()"
+    [segmentos]="segmentos()"
+    [descricao]="i18n.t('laboratorio.descricaoDoPlano')"
+    [altura]="altura()"
+  />
+
+  <!--
+    A camada das alças usa o MESMO viewBox do gráfico, e por isso o ponto cai
+    onde o desenho o põe. `touch-action: none` é o que permite arrastar com o
+    dedo sem que a página role junto.
+  -->
+  <svg
+    #camada
+    class="camada"
+    [attr.viewBox]="'0 0 ' + LARGURA + ' ' + altura()"
+    preserveAspectRatio="xMidYMid meet"
+    (pointermove)="aoMover($event)"
+    (pointerup)="aoSoltar($event)"
+    (pointercancel)="aoSoltar($event)"
+  >
+    @for (item of alcas(); track item.alca.id) {
+      <g class="alca" [class.arrastando]="arrastando() === item.alca.id">
+        <!-- Área de toque generosa: o dedo não acerta um raio de 6 px. -->
+        <circle
+          class="pega"
+          [attr.cx]="px(item.ponto.x)"
+          [attr.cy]="py(item.ponto.y)"
+          r="22"
+          tabindex="0"
+          role="slider"
+          [attr.aria-label]="item.alca.rotulo"
+          [attr.aria-valuetext]="anuncio(item.alca)"
+          (pointerdown)="aoApontar($event, item.alca.id)"
+          (keydown)="aoTeclar($event, item.alca)"
+        />
+        <circle class="marca" [attr.cx]="px(item.ponto.x)" [attr.cy]="py(item.ponto.y)" r="7" />
+        <text class="rotulo" [attr.x]="px(item.ponto.x) + 12" [attr.y]="py(item.ponto.y) - 12">
+          {{ item.alca.rotulo }}
+        </text>
+      </g>
+    }
+  </svg>
+
+  <!-- O que mudou, para quem não vê a tela. Só fala quando a alça para. -->
+  <p class="anuncio" aria-live="polite">
+    @if (arrastando() === null) {
+      {{ alcas().length > 0 ? anuncio(alcas()[0]!.alca) : '' }}
+    }
+  </p>
+
+  <p class="teclas">{{ i18n.t('laboratorio.teclasDoPlano') }}</p>
+</div>

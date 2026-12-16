@@ -1,0 +1,52 @@
+{
+  "titulo": {
+    "pt": "Laboratório",
+    "fr": "Laboratoire",
+    "en": "Laboratory"
+  },
+  "descricao": {
+    "pt": "Aqui você desenha a resposta e o site confere. Arraste com o dedo, o mouse ou as setas do teclado.",
+    "fr": "Ici vous dessinez la réponse et le site la vérifie. Faites glisser au doigt, à la souris ou aux flèches du clavier.",
+    "en": "Here you draw the answer and the site checks it. Drag with your finger, the mouse or the arrow keys."
+  },
+  "atividade": {
+    "pt": "Atividade",
+    "fr": "Activité",
+    "en": "Activity"
+  },
+  "pontos": {
+    "pt": "Marcar pontos",
+    "fr": "Placer des points",
+    "en": "Plotting points"
+  },
+  "reta": {
+    "pt": "A reta",
+    "fr": "La droite",
+    "en": "The line"
+  },
+  "conferir": {
+    "pt": "Conferir",
+    "fr": "Vérifier",
+    "en": "Check"
+  },
+  "outro": {
+    "pt": "Outro exercício",
+    "fr": "Un autre exercice",
+    "en": "Another exercise"
+  },
+  "acertou": {
+    "pt": "Certo.",
+    "fr": "Correct.",
+    "en": "Correct."
+  },
+  "errou": {
+    "pt": "Ainda não.",
+    "fr": "Pas encore.",
+    "en": "Not yet."
+  },
+  "nivel": {
+    "pt": "Nível",
+    "fr": "Niveau",
+    "en": "Level"
+  }
+}

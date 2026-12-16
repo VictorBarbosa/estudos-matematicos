@@ -12,6 +12,15 @@
   }
 
   <a
+    class="atalho-laboratorio"
+    routerLink="/laboratorio"
+    routerLinkActive="ativo"
+    (click)="navegou.emit()"
+  >
+    {{ i18n.t('sidebar.laboratorio') }}
+  </a>
+
+  <a
     class="atalho-configuracoes"
     routerLink="/configuracoes"
     routerLinkActive="ativo"

@@ -130,7 +130,9 @@ li.prova {
 }
 
 /* Atalho para os ajustes da progressão, no mesmo formato do de revisão. */
-.atalho-configuracoes {
+.atalho-configuracoes,
+/* E o do Laboratório, que é treino livre e fica fora das áreas. */
+.atalho-laboratorio {
   display: block;
   padding: var(--esp-2) var(--esp-3);
   border: 1px solid var(--borda);

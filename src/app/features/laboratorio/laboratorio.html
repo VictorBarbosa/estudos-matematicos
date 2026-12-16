@@ -1,0 +1,67 @@
+<article class="laboratorio">
+  <header class="cabecalho">
+    <h1>{{ texto('titulo') }}</h1>
+    <p class="descricao">{{ texto('descricao') }}</p>
+  </header>
+
+  <section class="seletor-pills" role="group" [attr.aria-label]="texto('atividade')">
+    @for (nome of nomes; track nome) {
+      <button
+        type="button"
+        [class.ativo]="escolhida() === nome"
+        [attr.aria-pressed]="escolhida() === nome"
+        (click)="escolher(nome)"
+      >
+        {{ texto(nome) }}
+      </button>
+    }
+  </section>
+
+  <section class="seletor-pills" role="group" [attr.aria-label]="texto('nivel')">
+    @for (opcao of ['facil', 'medio', 'dificil', 'extremo']; track opcao) {
+      <button
+        type="button"
+        [class.ativo]="nivel() === opcao"
+        [attr.aria-pressed]="nivel() === opcao"
+        (click)="definirNivel($any(opcao))"
+      >
+        {{ i18n.t('nivel.' + opcao) }}
+      </button>
+    }
+  </section>
+
+  <section class="enunciado">
+    <p>{{ enunciado() }}</p>
+    @if (exercicio().enunciadoTex; as tex) {
+      <app-formula [tex]="tex" [bloco]="true" />
+    }
+    @if (dica(); as ajuda) {
+      <p class="dica">{{ ajuda }}</p>
+    }
+  </section>
+
+  @if (exercicio().palco; as palco) {
+    <app-plano-interativo
+      [palco]="palco"
+      [resposta]="resposta()"
+      (respostaChange)="aoDesenhar($event)"
+    />
+  }
+
+  <div class="acoes">
+    <button type="button" class="principal" (click)="conferir()">{{ texto('conferir') }}</button>
+    <button type="button" (click)="proximo()">{{ texto('outro') }}</button>
+  </div>
+
+  @if (resultado(); as veredito) {
+    <section class="veredito" [class.certo]="veredito.veredito === 'correto'" aria-live="polite">
+      <p class="frase">
+        {{ veredito.veredito === 'correto' ? texto('acertou') : texto('errou') }}
+      </p>
+      @if (veredito.diagnostico; as diagnostico) {
+        <p class="diagnostico">{{ diagnostico }}</p>
+      }
+      <app-passo-a-passo [passos]="exercicio().resolucao.passos" />
+    </section>
+  }
+</article>

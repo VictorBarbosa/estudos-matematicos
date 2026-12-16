@@ -31,6 +31,19 @@ export const routes: Routes = [
     loadComponent: () => import('@features/surpresa/surpresa').then((m) => m.Surpresa),
   },
   {
+    /*
+     * O Laboratório fica fora da trilha de propósito.
+     *
+     * É treino livre: o aluno desenha a resposta e o site confere, sem mexer no
+     * domínio nem na progressão. Quando uma atividade se provar — correção sem
+     * falso negativo, boa no celular —, o tipo gráfico entra no gerador do
+     * tópico correspondente e aí sim passa a contar.
+     */
+    path: 'laboratorio',
+    title: 'Laboratório · Estudos Matemáticos',
+    loadComponent: () => import('@features/laboratorio/laboratorio').then((m) => m.Laboratorio),
+  },
+  {
     // A revisão fica fora da trilha: ela só usa tópicos já vencidos, então não
     // há o que o guard de tópico precise barrar aqui. Mas revisar é estudar, e
     // com uma prova surpresa aberta o estudo espera.

@@ -73,16 +73,25 @@
     }
   </div>
 
-  <app-campo-resposta
-    #campo
-    [(valor)]="s.resposta"
-    [rotulo]="i18n.t('treino.suaResposta')"
-    [ajuda]="ajudaDoFormato()"
-    [simbolos]="gerador().simbolos ?? []"
-    [estado]="estadoCampo()"
-    [bloqueado]="s.corrigido()"
-    (enviar)="aoEnviar()"
-  />
+  <!--
+    O exercício que se responde DESENHANDO troca o campo pelo plano interativo.
+    A resposta continua chegando como texto, pelo mesmo `corrigir`: é por isso
+    que o resto da tela — correção, armadilhas, progresso — não muda.
+  -->
+  @if (s.exercicio()?.palco; as palco) {
+    <app-plano-interativo [palco]="palco" [(resposta)]="s.resposta" />
+  } @else {
+    <app-campo-resposta
+      #campo
+      [(valor)]="s.resposta"
+      [rotulo]="i18n.t('treino.suaResposta')"
+      [ajuda]="ajudaDoFormato()"
+      [simbolos]="gerador().simbolos ?? []"
+      [estado]="estadoCampo()"
+      [bloqueado]="s.corrigido()"
+      (enviar)="aoEnviar()"
+    />
+  }
 
   <div class="acoes">
     @if (s.corrigido()) {

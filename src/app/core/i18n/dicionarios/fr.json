@@ -1053,6 +1053,10 @@
   "idioma": {
     "conteudoEmPortugues": "L’interface est en {idioma}. Les énoncés, les explications et les solutions des exercices restent en portugais."
   },
+  "laboratorio": {
+    "descricaoDoPlano": "Plan cartésien avec des points à faire glisser pour construire la réponse.",
+    "teclasDoPlano": "Tab passe d’un point à l’autre ; les flèches déplacent d’un pas de la grille ; Home ramène au départ."
+  },
   "material": {
     "alumínio": "aluminium",
     "ar parado": "air immobile",
@@ -1172,6 +1176,7 @@
   "sidebar": {
     "configuracoes": "Réglages",
     "emBreve": "bientôt",
+    "laboratorio": "Laboratoire",
     "prontos": "{prontos} sur {total} terminés",
     "prova": "Examen final",
     "provaAberta": "ouvert",

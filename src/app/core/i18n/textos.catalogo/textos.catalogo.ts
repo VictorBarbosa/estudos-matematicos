@@ -96,6 +96,7 @@ import t_circulo_e_poligonos from '@features/geometria/circulo-e-poligonos/circu
 import t_poliedros from '@features/geometria/poliedros/poliedros.i18n.json';
 import t_semelhanca_e_pitagoras from '@features/geometria/semelhanca-e-pitagoras/semelhanca-e-pitagoras.i18n.json';
 import t_solidos_e_volumes from '@features/geometria/solidos-e-volumes/solidos-e-volumes.i18n.json';
+import t_laboratorio from '@features/laboratorio/laboratorio.i18n.json';
 import t_fracoes from '@features/matematica-basica/fracoes/fracoes.i18n.json';
 import t_mmc_mdc from '@features/matematica-basica/mmc-mdc/mmc-mdc.i18n.json';
 import t_notacao_matematica from '@features/matematica-basica/notacao-matematica/notacao-matematica.i18n.json';
@@ -231,6 +232,7 @@ export const TODOS_OS_TEXTOS: ReadonlyMap<string, TabelaDeTextos> = new Map([
   ['poliedros', t_poliedros as TabelaDeTextos],
   ['semelhanca-e-pitagoras', t_semelhanca_e_pitagoras as TabelaDeTextos],
   ['solidos-e-volumes', t_solidos_e_volumes as TabelaDeTextos],
+  ['laboratorio', t_laboratorio as TabelaDeTextos],
   ['fracoes', t_fracoes as TabelaDeTextos],
   ['mmc-mdc', t_mmc_mdc as TabelaDeTextos],
   ['notacao-matematica', t_notacao_matematica as TabelaDeTextos],

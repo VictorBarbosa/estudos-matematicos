@@ -1,0 +1,122 @@
+import {
+  criarAtividadePontos,
+  criarAtividadeReta,
+} from '@core/laboratorio/atividades/atividades';
+import { encaixarNaGrade } from '@core/laboratorio/palco/palco';
+import { analisarRespostaGrafica } from '@core/laboratorio/resposta-grafica/resposta-grafica';
+import { NIVEIS, corrigir } from '@core/treino/models/treino.model';
+import { criarRng } from '@core/treino/rng/rng';
+
+/**
+ * As atividades gráficas, pelo que pode dar errado nelas.
+ *
+ * O risco próprio delas não é a conta: é o gabarito cair FORA da grade. Se a
+ * reta certa corta o eixo em 1/3 e a alça encaixa de meio em meio, o aluno
+ * nunca chega lá, e o exercício é impossível sem que nada acuse.
+ */
+const atividades = [
+  ['pontos', criarAtividadePontos()] as const,
+  ['reta', criarAtividadeReta()] as const,
+];
+
+describe('as atividades do Laboratório', () => {
+  for (const [nome, atividade] of atividades) {
+    it(`${nome}: a mesma semente devolve o mesmo exercício`, () => {
+      for (const nivel of NIVEIS) {
+        const primeiro = atividade.gerar(nivel, criarRng(777));
+        const segundo = atividade.gerar(nivel, criarRng(777));
+
+        expect(primeiro.gabarito).toBe(segundo.gabarito);
+        expect(primeiro.enunciado).toBe(segundo.enunciado);
+      }
+    });
+
+    it(`${nome}: todo gabarito cai na grade do palco`, () => {
+      const rng = criarRng(2026);
+
+      for (const nivel of NIVEIS) {
+        for (let i = 0; i < 120; i++) {
+          const exercicio = atividade.gerar(nivel, rng);
+          const palco = exercicio.palco!;
+          const figura = analisarRespostaGrafica(exercicio.gabarito)!;
+
+          expect(figura, exercicio.enunciado).not.toBeNull();
+
+          const pontos =
+            figura.tipo === 'ponto'
+              ? [figura.ponto]
+              : figura.tipo === 'reta'
+                ? [figura.de, figura.ate]
+                : [];
+
+          for (const ponto of pontos) {
+            expect(encaixarNaGrade(ponto.x, palco.passoGrade), exercicio.enunciado).toBeCloseTo(ponto.x, 6);
+            expect(encaixarNaGrade(ponto.y, palco.passoGrade), exercicio.enunciado).toBeCloseTo(ponto.y, 6);
+            expect(ponto.x).toBeGreaterThanOrEqual(palco.dominio.xMin);
+            expect(ponto.x).toBeLessThanOrEqual(palco.dominio.xMax);
+          }
+        }
+      }
+    });
+
+    it(`${nome}: tem palco, alças e enunciado nas três línguas`, () => {
+      const exercicio = atividade.gerar('medio', criarRng(5));
+
+      expect(exercicio.palco?.alcas.length).toBeGreaterThan(0);
+      expect(exercicio.traducoes?.fr?.enunciado).toBeTruthy();
+      expect(exercicio.traducoes?.en?.enunciado).toBeTruthy();
+      expect(exercicio.dica).toBeTruthy();
+    });
+
+    it(`${nome}: nenhuma armadilha coincide com o gabarito`, () => {
+      const rng = criarRng(13);
+
+      for (const nivel of NIVEIS) {
+        for (let i = 0; i < 60; i++) {
+          const exercicio = atividade.gerar(nivel, rng);
+          for (const armadilha of exercicio.armadilhas) {
+            expect(
+              atividade.saoEquivalentes(exercicio.gabarito, armadilha.resposta),
+              exercicio.enunciado,
+            ).toBe(false);
+          }
+        }
+      }
+    });
+  }
+
+  it('o ponto certo é aceito, e o trocado é diagnosticado', () => {
+    const atividade = criarAtividadePontos();
+    const rng = criarRng(31);
+
+    // Um caso com x ≠ y, para que a troca seja de fato outra resposta.
+    let exercicio = atividade.gerar('medio', rng);
+    while (exercicio.armadilhas.length === 0) {
+      exercicio = atividade.gerar('medio', rng);
+    }
+
+    expect(corrigir(atividade, exercicio, exercicio.gabarito).veredito).toBe('correto');
+
+    const trocado = corrigir(atividade, exercicio, exercicio.armadilhas[0]!.resposta);
+    expect(trocado.veredito).toBe('incorreto');
+    expect(trocado.diagnostico).toContain('trocados');
+  });
+
+  /** O coração da correção gráfica: a reta é a reta, não o par de alças. */
+  it('na reta, dois pontos quaisquer dela valem', () => {
+    const atividade = criarAtividadeReta();
+    const exercicio = atividade.gerar('facil', criarRng(8));
+    const certa = analisarRespostaGrafica(exercicio.gabarito)!;
+
+    if (certa.tipo !== 'reta') {
+      throw new Error('a atividade da reta deveria devolver uma reta');
+    }
+
+    const m = (certa.ate.y - certa.de.y) / (certa.ate.x - certa.de.x);
+    const b = certa.de.y - m * certa.de.x;
+    // Outros dois pontos da MESMA reta, ambos na grade.
+    const outra = `reta(${-2},${-2 * m + b})(${3},${3 * m + b})`;
+
+    expect(corrigir(atividade, exercicio, outra).veredito).toBe('correto');
+  });
+});

@@ -1,4 +1,5 @@
 import { Idioma } from '@core/i18n/models/i18n.model';
+import type { PalcoGrafico } from '@core/laboratorio/palco/palco';
 import { Resolucao } from '@core/math/tipos/tipos';
 import { Rng } from '@core/treino/rng/rng';
 import { FOLGA_DE_CONSTANTE_ARREDONDADA } from '@core/treino/resposta-numerica/resposta-numerica';
@@ -126,6 +127,17 @@ export interface Exercicio<T> {
    * a outra escrita.
    */
   readonly exigeFracao?: boolean;
+  /**
+   * O palco de um exercício que se responde DESENHANDO.
+   *
+   * Sem ele, o exercício é o de sempre e a resposta vem de um campo de texto.
+   * Com ele, a tela troca o campo pelo plano interativo, e o desenho chega ao
+   * `corrigir` como texto canônico — pelo mesmo caminho, com as mesmas
+   * armadilhas, contando para o mesmo domínio. É por isso que o campo é
+   * opcional em vez de um tipo novo de exercício: o treino que já funciona não
+   * precisa saber que existe desenho.
+   */
+  readonly palco?: PalcoGrafico;
 }
 
 /**
