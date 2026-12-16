@@ -1,0 +1,7 @@
+{
+  "enunciado": {
+    "br": "Um reservatório de {dados-calculo.b} litros está com {dados-calculo.a}% da capacidade. Quantos litros há nele?",
+    "fr": "Un réservoir de {dados-calculo.b} litres est rempli à {dados-calculo.a} %. Combien de litres contient-il ?",
+    "en": "A tank of {dados-calculo.b} litres is at {dados-calculo.a}% of capacity. How many litres are in it?"
+  }
+}

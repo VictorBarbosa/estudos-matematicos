@@ -104,6 +104,13 @@ import erazaoProporcaoMoldesInversa09 from '@core/enunciados/enunciados/razao-pr
 import erazaoProporcaoMoldesInversa10 from '@core/enunciados/enunciados/razao-proporcao/moldes/inversa/10.json';
 import erazaoProporcaoMoldesInversa11 from '@core/enunciados/enunciados/razao-proporcao/moldes/inversa/11.json';
 import erazaoProporcaoMoldesInversa12 from '@core/enunciados/enunciados/razao-proporcao/moldes/inversa/12.json';
+import erazaoProporcaoMoldesPorcentagemDe01 from '@core/enunciados/enunciados/razao-proporcao/moldes/porcentagem-de/01.json';
+import erazaoProporcaoMoldesPorcentagemDe02 from '@core/enunciados/enunciados/razao-proporcao/moldes/porcentagem-de/02.json';
+import erazaoProporcaoMoldesPorcentagemDe03 from '@core/enunciados/enunciados/razao-proporcao/moldes/porcentagem-de/03.json';
+import erazaoProporcaoMoldesPorcentagemDe04 from '@core/enunciados/enunciados/razao-proporcao/moldes/porcentagem-de/04.json';
+import erazaoProporcaoMoldesPorcentagemQual01 from '@core/enunciados/enunciados/razao-proporcao/moldes/porcentagem-qual/01.json';
+import erazaoProporcaoMoldesPorcentagemQual02 from '@core/enunciados/enunciados/razao-proporcao/moldes/porcentagem-qual/02.json';
+import erazaoProporcaoMoldesPorcentagemQual03 from '@core/enunciados/enunciados/razao-proporcao/moldes/porcentagem-qual/03.json';
 import erazaoProporcaoMoldesUnitariaDireta01 from '@core/enunciados/enunciados/razao-proporcao/moldes/unitaria-direta/01.json';
 import erazaoProporcaoMoldesUnitariaDireta02 from '@core/enunciados/enunciados/razao-proporcao/moldes/unitaria-direta/02.json';
 import erazaoProporcaoMoldesUnitariaDireta03 from '@core/enunciados/enunciados/razao-proporcao/moldes/unitaria-direta/03.json';
@@ -213,6 +220,13 @@ export const ENTRADAS_DE_RAZAO_PROPORCAO: readonly EntradaDeEnunciado[] = [
   { topico: 'razao-proporcao', forma: 'inversa', conteudo: erazaoProporcaoMoldesInversa10 },
   { topico: 'razao-proporcao', forma: 'inversa', conteudo: erazaoProporcaoMoldesInversa11 },
   { topico: 'razao-proporcao', forma: 'inversa', conteudo: erazaoProporcaoMoldesInversa12 },
+  { topico: 'razao-proporcao', forma: 'porcentagem-de', conteudo: erazaoProporcaoMoldesPorcentagemDe01 },
+  { topico: 'razao-proporcao', forma: 'porcentagem-de', conteudo: erazaoProporcaoMoldesPorcentagemDe02 },
+  { topico: 'razao-proporcao', forma: 'porcentagem-de', conteudo: erazaoProporcaoMoldesPorcentagemDe03 },
+  { topico: 'razao-proporcao', forma: 'porcentagem-de', conteudo: erazaoProporcaoMoldesPorcentagemDe04 },
+  { topico: 'razao-proporcao', forma: 'porcentagem-qual', conteudo: erazaoProporcaoMoldesPorcentagemQual01 },
+  { topico: 'razao-proporcao', forma: 'porcentagem-qual', conteudo: erazaoProporcaoMoldesPorcentagemQual02 },
+  { topico: 'razao-proporcao', forma: 'porcentagem-qual', conteudo: erazaoProporcaoMoldesPorcentagemQual03 },
   { topico: 'razao-proporcao', forma: 'unitaria-direta', conteudo: erazaoProporcaoMoldesUnitariaDireta01 },
   { topico: 'razao-proporcao', forma: 'unitaria-direta', conteudo: erazaoProporcaoMoldesUnitariaDireta02 },
   { topico: 'razao-proporcao', forma: 'unitaria-direta', conteudo: erazaoProporcaoMoldesUnitariaDireta03 },

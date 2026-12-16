@@ -1,6 +1,11 @@
 import { Idioma } from '@core/i18n/models/i18n.model';
 import { moldesDe, textosDoMolde } from '@core/enunciados/moldes/moldes.model';
-import { Passo, regraDeTresComPassos } from '@core/math';
+import {
+  Passo,
+  porcentagemComPassos,
+  qualPorcentagemComPassos,
+  regraDeTresComPassos,
+} from '@core/math';
 import { Rng } from '@core/treino/rng/rng';
 import { analisarNumero, numeroComCasas } from '@core/treino/resposta-numerica/resposta-numerica';
 import {
@@ -28,7 +33,9 @@ type Forma =
   | 'unitaria-direta'
   | 'unitaria-inversa'
   | 'composta-direta-direta'
-  | 'composta-inversa-inversa';
+  | 'composta-inversa-inversa'
+  | 'porcentagem-de'
+  | 'porcentagem-qual';
 
 /*
  * Perguntas de valor unitário: o mesmo cálculo, com a pergunta mudada.
@@ -113,6 +120,19 @@ function parametrosUnitarios(
 // ─────────────────────────────────────────────────────────────────────────────
 
 type Dica = Readonly<Record<Idioma, (a: number, b: number, c: number) => string>>;
+
+/** As duas dicas da porcentagem: a ida e a volta pedem lembretes diferentes. */
+const DICA_PORCENTAGEM = {
+  pt: 'Por cento é «a cada cem»: a taxa vale ela dividida por 100. Multiplique o valor por essa fração.',
+  fr: 'Pour cent, c’est « pour cent » : le taux vaut lui-même divisé par 100. Multipliez la valeur par cette fraction.',
+  en: 'Per cent means «per hundred»: the rate is itself divided by 100. Multiply the value by that fraction.',
+};
+
+const DICA_PORCENTAGEM_VOLTA = {
+  pt: 'Divida a parte pelo TODO — o inteiro de referência vai embaixo — e multiplique por 100.',
+  fr: 'Divisez la part par le TOUT — l’entier de référence va en bas — et multipliez par 100.',
+  en: 'Divide the part by the WHOLE — the reference amount goes on the bottom — and multiply by 100.',
+};
 
 const DICA_DIRETA: Dica = {
   pt: (a, b, c) =>
@@ -233,6 +253,18 @@ export const geradorProporcao: GeradorExercicio<number> = {
   gerar(nivel: Nivel, rng: Rng): Exercicio<number> {
     if (nivel === 'extremo') {
       return exercicioComposto(rng);
+    }
+
+    /*
+     * Uma em cada quatro é de porcentagem.
+     *
+     * Ela não aparecia em tópico nenhum, e é a proporção que o aluno mais
+     * encontra fora da escola — desconto, imposto, rendimento. Como é a regra
+     * de três com o primeiro termo igual a 100, ela mora aqui e não em tópico
+     * próprio.
+     */
+    if (rng.booleano(0.25)) {
+      return exercicioDePorcentagem(nivel, rng);
     }
 
     const inversa = nivel === 'facil' ? false : rng.booleano();
@@ -442,5 +474,138 @@ function resolucaoComposta(tipo: TipoComposto, v: ValoresCompostos) {
   return {
     resultado: segunda.resultado,
     passos: [plano, ...primeira.passos, ...segunda.passos],
+  };
+}
+
+/**
+ * Porcentagem, nos dois sentidos.
+ *
+ * «Quanto é p% de v» e «v é quantos por cento de w» são a mesma conta lida de
+ * dois lados, e é por isso que as duas convivem: quem só treina a primeira
+ * decora «multiplica e divide por cem» sem nunca ver de onde o cem vem.
+ */
+function exercicioDePorcentagem(nivel: Nivel, rng: Rng): Exercicio<number> {
+  // No Fácil, só o sentido direto: o de volta exige enxergar quem é o todo.
+  const deVolta = nivel !== 'facil' && rng.booleano();
+
+  // Taxas redondas no Fácil; de cinco em cinco depois.
+  const taxa = nivel === 'facil' ? rng.escolher([10, 20, 25, 50]) : rng.inteiro(1, 19) * 5;
+  const todo = rng.inteiro(2, 24) * (nivel === 'facil' ? 10 : 20);
+  const parte = (todo * taxa) / 100;
+
+  const forma: Forma = deVolta ? 'porcentagem-qual' : 'porcentagem-de';
+  const molde = rng.escolher(moldesDe('razao-proporcao', forma));
+  const textos = textosDoMolde(molde, deVolta ? { b: todo, c: parte } : { a: taxa, b: todo });
+
+  const resolucao = deVolta
+    ? qualPorcentagemComPassos(parte, todo)
+    : porcentagemComPassos(todo, taxa);
+
+  const dica = deVolta ? DICA_PORCENTAGEM_VOLTA : DICA_PORCENTAGEM;
+
+  return {
+    id: `proporcao-porcentagem${deVolta ? '-volta' : ''}-${taxa}-${todo}-${rng.inteiro(0, 9999)}`,
+    nivel,
+    enunciado: textos.pt,
+    traducoes: {
+      fr: { enunciado: textos.fr, dica: dica.fr },
+      en: { enunciado: textos.en, dica: dica.en },
+    },
+    /*
+     * A montagem vem pronta até o Médio, como no resto do tópico.
+     *
+     * Aqui ela é a própria lição: ver `20% = 20/100` ao lado do enunciado é o
+     * que impede de multiplicar por 20. Do Difícil em diante some, e montar
+     * passa a ser parte do exercício.
+     */
+    enunciadoTex: nivelAoMenos(nivel, 'dificil')
+      ? SEM_FORMULA
+      : deVolta
+        ? `\\frac{${parte}}{${todo}} \\cdot 100 = \\;?`
+        : `${taxa}\\% = \\frac{${taxa}}{100} \\qquad x = \\;?`,
+    gabarito: resolucao.resultado,
+    resolucao,
+    /*
+     * A porcentagem declara a regra de três, e não por formalidade.
+     *
+     * Ela É a regra de três com o primeiro termo igual a 100 — é o que a teoria
+     * deste conceito diz —, e o guarda do tópico cobra que todo exercício daqui
+     * exercite essa decisão.
+     */
+    conceitos: ['proporcao.porcentagem', 'proporcao.regra-de-tres'],
+    armadilhas: semColisoes(
+      deVolta
+        ? [
+            {
+              resposta: (todo / parte) * 100,
+              diagnostico:
+                'A divisão saiu invertida. Embaixo vai o TODO — o inteiro de referência —, e em ' +
+                'cima a parte que se quer comparar com ele.',
+              diagnosticoTraducoes: {
+                fr:
+                  'La division est inversée. En bas va le TOUT — l’entier de référence — et en ' +
+                  'haut la part qu’on veut lui comparer.',
+                en:
+                  'The division came out upside down. The WHOLE — the reference amount — goes on ' +
+                  'the bottom, and the part you are comparing with it on top.',
+              },
+              passo: 0,
+              conceito: 'proporcao.porcentagem',
+            },
+            {
+              resposta: parte / todo,
+              diagnostico:
+                'Essa é a fração, não a porcentagem. Falta multiplicar por 100 para passar de ' +
+                '«quanto do todo» para «quantos a cada cem».',
+              diagnosticoTraducoes: {
+                fr:
+                  'C’est la fraction, pas le pourcentage. Il manque la multiplication par 100 ' +
+                  'pour passer de « quelle part du tout » à « combien pour cent ».',
+                en:
+                  'That is the fraction, not the percentage. It still needs the times 100 to go ' +
+                  'from «how much of the whole» to «how many per hundred».',
+              },
+              passo: 1,
+              conceito: 'proporcao.porcentagem',
+            },
+          ]
+        : [
+            {
+              resposta: todo * taxa,
+              diagnostico:
+                'Faltou dividir por 100. Por cento quer dizer «a cada cem»: a taxa é uma fração ' +
+                'de denominador 100, e não um número inteiro de vezes.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Il manque la division par 100. Pour cent veut dire « pour cent » : le taux est ' +
+                  'une fraction de dénominateur 100, et non un nombre entier de fois.',
+                en:
+                  'The division by 100 is missing. Per cent means «per hundred»: the rate is a ' +
+                  'fraction with denominator 100, not a whole number of times.',
+              },
+              passo: 0,
+              conceito: 'proporcao.porcentagem',
+            },
+            {
+              resposta: todo - parte,
+              diagnostico:
+                'Isso é o que SOBRA depois de tirar a porcentagem, e a pergunta é pela própria ' +
+                'porcentagem. Leia o que se pede: a parte, ou o resto dela.',
+              diagnosticoTraducoes: {
+                fr:
+                  'C’est ce qui RESTE après avoir retiré le pourcentage, et la question porte sur ' +
+                  'le pourcentage lui-même. Relisez ce qui est demandé : la part, ou le reste.',
+                en:
+                  'That is what is LEFT after taking the percentage off, and the question asks for ' +
+                  'the percentage itself. Read what is being asked: the part, or the remainder.',
+              },
+              passo: 1,
+              conceito: 'proporcao.porcentagem',
+            },
+          ],
+      resolucao.resultado,
+      proximos,
+    ),
+    dica: dica.pt,
   };
 }

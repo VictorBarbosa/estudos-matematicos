@@ -74,9 +74,9 @@ export const CURRICULO: readonly AreaCurriculo[] = [
     descricao: 'O alicerce: como os números se combinam, se comparam e se medem.',
     referencias: [
       {
-        titulo: 'OpenStax, *Prealgebra 2e* (caps. 1, 4, 5 e 7)',
+        titulo: 'OpenStax, *Prealgebra 2e* (caps. 1, 3, 4, 5, 6 e 7)',
         url: 'https://openstax.org/details/books/prealgebra-2e',
-        nota: 'Frações, decimais e potências com exercícios resolvidos.',
+        nota: 'Inteiros, frações, decimais, porcentagem e potências com exercícios resolvidos.',
       },
     ],
     topicos: [

@@ -1,0 +1,7 @@
+{
+  "enunciado": {
+    "br": "Numa turma de {dados-calculo.b} estudantes, {dados-calculo.a}% escolheram engenharia. Quantos estudantes são?",
+    "fr": "Dans une classe de {dados-calculo.b} étudiants, {dados-calculo.a} % ont choisi le génie. Combien d’étudiants cela fait-il ?",
+    "en": "In a class of {dados-calculo.b} students, {dados-calculo.a}% chose engineering. How many students is that?"
+  }
+}

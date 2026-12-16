@@ -87,7 +87,14 @@ function exercicioSimbolico(nivel: Nivel, rng: Rng): Exercicio<number> {
     gabarito,
     resolucao,
     conceitos: ['operacoes.ordem', 'operacoes.sinais'],
-    armadilhas: semColisoes([armadilhaDaLeituraLinear(termos, gabarito)], gabarito, saoIguais),
+    armadilhas: semColisoes(
+      [
+        armadilhaDaLeituraLinear(termos, gabarito),
+        ...(gabarito < 0 ? [armadilhaDoSinalPerdido(gabarito)] : []),
+      ],
+      gabarito,
+      saoIguais,
+    ),
     dica: nivel === 'facil' ? 'O que deve ser resolvido primeiro nessa expressão?' : undefined,
   };
 }
@@ -155,6 +162,33 @@ function armadilhaDaLeituraLinear(termos: Termos, gabarito: number) {
   } as const;
 }
 
+/**
+ * O sinal que some no caminho.
+ *
+ * Quando a conta dá negativo, o erro mais frequente não é de ordem: é chegar ao
+ * número certo e escrevê-lo positivo, porque «o resultado é esse tanto». Vale
+ * para toda expressão de resposta negativa, e é por isso que a armadilha nasce
+ * do gabarito, e não da forma sorteada.
+ */
+function armadilhaDoSinalPerdido(gabarito: number) {
+  return {
+    resposta: -gabarito,
+    diagnostico:
+      'O número está certo e o sinal, não. Conta que termina abaixo de zero responde ' +
+      'negativo: o sinal faz parte da resposta, não é enfeite.',
+    diagnosticoTraducoes: {
+      fr:
+        'Le nombre est bon, le signe ne l’est pas. Un calcul qui finit sous zéro répond ' +
+        'négatif : le signe fait partie de la réponse, ce n’est pas un ornement.',
+      en:
+        'The number is right and the sign is not. A computation that ends below zero answers ' +
+        'negative: the sign is part of the answer, not decoration.',
+    },
+    passo: 1,
+    conceito: 'operacoes.sinais',
+  } as const;
+}
+
 /** Um termo da expressão, guardado na ordem em que foi escrito. */
 interface Termo {
   readonly operador: '+' | '-' | '*' | '/';
@@ -169,6 +203,22 @@ interface ExpressaoSorteada {
 
 function sortearExpressao(nivel: Nivel, rng: Rng): ExpressaoSorteada {
   const pequeno = (): number => rng.inteiro(2, 9);
+
+  /*
+   * Um terço das expressões passa por um negativo.
+   *
+   * A teoria deste tópico já ensina a regra de sinais, e nenhum exercício a
+   * cobrava: `pequeno()` sorteia de 2 a 9, e o resultado nunca descia de zero.
+   * O erro de sinal é o que mais reaparece depois, na Álgebra, e treiná-lo aqui
+   * é mais barato do que consertá-lo lá.
+   *
+   * O negativo nasce de um parêntese que dá resultado negativo, e não de um
+   * literal com menos: assim a expressão continua legível — `-2 * (3 - 7)`, e
+   * não `-2 * -4` — e é a mesma forma que o exemplo da teoria usa.
+   */
+  if (rng.booleano(1 / 3)) {
+    return sortearComSinais(nivel, rng, pequeno);
+  }
 
   if (nivel === 'facil') {
     // a + b × c — o caso mínimo em que a precedência muda o resultado.
@@ -259,4 +309,65 @@ function avaliarLinearmente({ inicial, seguintes }: Termos): number {
         return acumulado ** valor;
     }
   }, avaliar(inicial));
+}
+
+/**
+ * Uma expressão em que o sinal decide a resposta.
+ *
+ * O parêntese é montado para dar NEGATIVO: `(3 - 7)`. Multiplicado, ele cobra a
+ * regra de sinais; somado, cobra a soma de dívidas, que é a outra metade da
+ * regra e aquela em que menos com menos não dá mais.
+ */
+function sortearComSinais(nivel: Nivel, rng: Rng, pequeno: () => number): ExpressaoSorteada {
+  // Dentro do parêntese, o menor primeiro: a diferença sai negativa de propósito.
+  const menor = pequeno();
+  const maior = menor + rng.inteiro(1, 6);
+  const parenteses = op('-', numero(menor), numero(maior));
+  const fator = pequeno();
+
+  if (nivel === 'facil') {
+    // a × (b − c), com b < c: um produto de sinais diferentes.
+    return {
+      arvore: op('*', numero(fator), parenteses),
+      termos: {
+        inicial: numero(fator),
+        seguintes: [
+          { operador: '*', valor: numero(menor) },
+          { operador: '-', valor: numero(maior) },
+        ],
+      },
+    };
+  }
+
+  if (nivel === 'medio') {
+    // a × (b − c) + d: o negativo precisa sobreviver à soma seguinte.
+    const soma = pequeno();
+    return {
+      arvore: op('+', op('*', numero(fator), parenteses), numero(soma)),
+      termos: {
+        inicial: numero(fator),
+        seguintes: [
+          { operador: '*', valor: numero(menor) },
+          { operador: '-', valor: numero(maior) },
+          { operador: '+', valor: numero(soma) },
+        ],
+      },
+    };
+  }
+
+  // (a − b) × (c − d), os dois negativos: é aqui que menos com menos dá mais.
+  const outroMenor = pequeno();
+  const outroMaior = outroMenor + rng.inteiro(1, 6);
+
+  return {
+    arvore: op('*', parenteses, op('-', numero(outroMenor), numero(outroMaior))),
+    termos: {
+      inicial: numero(menor),
+      seguintes: [
+        { operador: '-', valor: numero(maior) },
+        { operador: '*', valor: numero(outroMenor) },
+        { operador: '-', valor: numero(outroMaior) },
+      ],
+    },
+  };
 }

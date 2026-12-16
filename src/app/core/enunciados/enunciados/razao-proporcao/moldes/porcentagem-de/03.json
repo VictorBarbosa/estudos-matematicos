@@ -1,0 +1,7 @@
+{
+  "enunciado": {
+    "br": "Um salário de R$ {dados-calculo.b} sofre desconto de {dados-calculo.a}% de imposto. Quanto é o imposto, em reais?",
+    "fr": "Un salaire de {dados-calculo.b} $ subit une retenue d’impôt de {dados-calculo.a} %. À combien s’élève l’impôt, en dollars ?",
+    "en": "A salary of ${dados-calculo.b} has {dados-calculo.a}% withheld as tax. How much is the tax, in dollars?"
+  }
+}

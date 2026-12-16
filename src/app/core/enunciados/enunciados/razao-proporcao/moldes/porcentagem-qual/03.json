@@ -1,0 +1,7 @@
+{
+  "enunciado": {
+    "br": "De {dados-calculo.b} parafusos produzidos, {dados-calculo.c} saíram fora da medida. Que porcentagem saiu fora?",
+    "fr": "Sur {dados-calculo.b} vis produites, {dados-calculo.c} étaient hors tolérance. Quel pourcentage est hors tolérance ?",
+    "en": "Of {dados-calculo.b} screws produced, {dados-calculo.c} were out of spec. What percentage was out of spec?"
+  }
+}

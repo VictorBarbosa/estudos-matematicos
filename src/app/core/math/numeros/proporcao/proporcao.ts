@@ -134,3 +134,65 @@ export function divisaoProporcionalComPassos(
 export function ehProporcao(a: number, b: number, c: number, d: number): boolean {
   return a * d === b * c;
 }
+
+/**
+ * Quanto é `taxa`% de `valor`.
+ *
+ * ## Por que não é só uma regra de três
+ *
+ * É, de fato — mas a de denominador 100, e é nesse detalhe que mora a lição.
+ * «Por cento» quer dizer «a cada cem»: a taxa não é um número solto, é uma
+ * fração cujo denominador já está escolhido. Quem aprende isso não divide por
+ * 100 porque mandaram, e não erra 20% de 50 achando 1000 ou 2,5.
+ */
+export function porcentagemComPassos(valor: number, taxa: number): Resolucao<number> {
+  const resultado = (valor * taxa) / 100;
+
+  return {
+    resultado,
+    passos: [
+      {
+        descricao: 'Por cento quer dizer «a cada cem»: a taxa é uma fração de denominador 100.',
+        tex: `${formatar(taxa)}\\% = \\frac{${formatar(taxa)}}{100}`,
+      },
+      {
+        descricao: 'Tomar essa fração do valor é multiplicar por ela.',
+        tex: `${formatar(valor)} \\cdot \\frac{${formatar(taxa)}}{100}`,
+      },
+      {
+        descricao: 'Calculando.',
+        tex: `= ${formatar(resultado)}`,
+      },
+    ],
+  };
+}
+
+/**
+ * Que porcentagem `parte` é de `todo`.
+ *
+ * O caminho de volta, e o que ele cobra é saber quem é o todo: o denominador é
+ * sempre o inteiro de referência, e trocar os dois é o erro da casa.
+ */
+export function qualPorcentagemComPassos(parte: number, todo: number): Resolucao<number> {
+  if (todo === 0) {
+    throw new ErroMatematico('O todo não pode ser zero.');
+  }
+
+  const fracao = parte / todo;
+  const resultado = fracao * 100;
+
+  return {
+    resultado,
+    passos: [
+      {
+        descricao: 'A porcentagem é a parte dividida pelo todo.',
+        tex: `\\frac{${formatar(parte)}}{${formatar(todo)}} = ${formatar(fracao)}`,
+        nota: 'O todo é o inteiro de referência, e vai embaixo.',
+      },
+      {
+        descricao: 'Essa fração vira por cento multiplicando por 100.',
+        tex: `${formatar(fracao)} \\cdot 100 = ${formatar(resultado)}\\%`,
+      },
+    ],
+  };
+}

@@ -1,0 +1,7 @@
+{
+  "enunciado": {
+    "br": "Uma loja dá {dados-calculo.a}% de desconto numa peça de R$ {dados-calculo.b}. De quanto é o desconto, em reais?",
+    "fr": "Un magasin accorde {dados-calculo.a} % de remise sur un article de {dados-calculo.b} $. De combien est la remise, en dollars ?",
+    "en": "A shop gives {dados-calculo.a}% off an item costing ${dados-calculo.b}. How much is the discount, in dollars?"
+  }
+}

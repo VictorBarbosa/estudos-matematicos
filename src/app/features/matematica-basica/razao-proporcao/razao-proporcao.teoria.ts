@@ -1,4 +1,4 @@
-import { divisaoProporcionalComPassos, razaoComPassos, regraDeTresComPassos } from '@core/math';
+import { divisaoProporcionalComPassos, porcentagemComPassos, razaoComPassos, regraDeTresComPassos } from '@core/math';
 import { Teoria } from '@core/teoria/models/teoria.model';
 
 export const TEORIA_PROPORCAO: readonly Teoria[] = [
@@ -165,6 +165,45 @@ export const TEORIA_PROPORCAO: readonly Teoria[] = [
       ],
     },
     vejaTambem: ['proporcao.regra-de-tres', 'proporcao.divisao'],
+  },
+  {
+    id: 'proporcao.porcentagem',
+    titulo: 'Por cento é a cada cem',
+    resumo: 'A taxa não é um número solto: é uma fração de denominador 100.',
+    definicao:
+      'Por cento quer dizer «a cada cem». Então 20% não é 20: é 20/100, ou seja, 0,2 — e tomar ' +
+      '20% de um valor é multiplicar por essa fração. É a mesma regra de três de sempre, com o ' +
+      'primeiro termo já escolhido: 100 está para o todo assim como a taxa está para a parte. ' +
+      'Quem guarda isso não divide por 100 porque mandaram, e não confunde 20% de 50 com 1000 ' +
+      'nem com 2,5. O caminho de volta — «quanto por cento é isto daquilo» — é a parte dividida ' +
+      'pelo todo, vezes 100, e ali o erro é trocar quem vai embaixo: o todo é sempre o inteiro ' +
+      'de referência.',
+    formulas: [
+      { tex: 'p\\% = \\frac{p}{100}' },
+      { tex: '\\text{parte} = \\text{todo} \\cdot \\frac{p}{100}' },
+      { tex: 'p = \\frac{\\text{parte}}{\\text{todo}} \\cdot 100' },
+    ],
+    demonstracao: [
+      {
+        descricao: 'Por cento quer dizer «a cada cem»: a taxa é uma fração de denominador 100.',
+        tex: '20\\% = \\frac{20}{100} = 0{,}2',
+      },
+      {
+        descricao: 'Tomar essa fração do valor é multiplicar por ela.',
+        tex: '50 \\cdot \\frac{20}{100} = 10',
+        nota: 'É a regra de três com o primeiro termo igual a 100.',
+      },
+      {
+        descricao: 'A porcentagem é a parte dividida pelo todo.',
+        tex: '\\frac{10}{50} = 0{,}2 \\;\\Rightarrow\\; 20\\%',
+        nota: 'O todo é o inteiro de referência, e vai embaixo.',
+      },
+    ],
+    exemplo: {
+      enunciado: 'Um desconto de 15% numa peça de R$ 240.',
+      passos: porcentagemComPassos(240, 15).passos,
+    },
+    vejaTambem: ['proporcao.regra-de-tres', 'proporcao.razao'],
   },
   {
     id: 'proporcao.divisao',

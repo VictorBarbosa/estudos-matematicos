@@ -25102,5 +25102,29 @@
   "Zerar junto não basta: cancele o fator o máximo que der e veja se o denominador ainda zera.": {
     "fr": "S’annuler ensemble ne suffit pas : simplifiez le facteur autant que possible et voyez si le dénominateur s’annule encore.",
     "en": "Vanishing together is not enough: cancel the factor as many times as you can and see whether the denominator still vanishes."
+  },
+  "Tomar essa fração do valor é multiplicar por ela.": {
+    "fr": "Prendre cette fraction de la valeur, c’est multiplier par elle.",
+    "en": "Taking that fraction of the value means multiplying by it."
+  },
+  "A porcentagem é a parte dividida pelo todo.": {
+    "fr": "Le pourcentage est la part divisée par le tout.",
+    "en": "The percentage is the part divided by the whole."
+  },
+  "O todo é o inteiro de referência, e vai embaixo.": {
+    "fr": "Le tout est l’entier de référence, et il va en bas.",
+    "en": "The whole is the reference amount, and it goes on the bottom."
+  },
+  "É a regra de três com o primeiro termo igual a 100.": {
+    "fr": "C’est la règle de trois avec le premier terme égal à 100.",
+    "en": "It is the rule of three with the first term equal to 100."
+  },
+  "Por cento quer dizer «a cada cem»: a taxa é uma fração de denominador #.": {
+    "fr": "Pour cent veut dire « pour cent » : le taux est une fraction de dénominateur #.",
+    "en": "Per cent means «per hundred»: the rate is a fraction with denominator #."
+  },
+  "Essa fração vira por cento multiplicando por #.": {
+    "fr": "Cette fraction devient un pourcentage en multipliant par #.",
+    "en": "That fraction becomes a percentage by multiplying by #."
   }
 }

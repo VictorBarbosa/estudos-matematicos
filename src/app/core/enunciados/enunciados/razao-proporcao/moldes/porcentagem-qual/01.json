@@ -1,0 +1,7 @@
+{
+  "enunciado": {
+    "br": "De {dados-calculo.b} questões, o aluno acertou {dados-calculo.c}. Quantos por cento ele acertou?",
+    "fr": "Sur {dados-calculo.b} questions, l’élève en a réussi {dados-calculo.c}. Quel pourcentage a-t-il réussi ?",
+    "en": "Out of {dados-calculo.b} questions, the student got {dados-calculo.c} right. What percentage is that?"
+  }
+}
