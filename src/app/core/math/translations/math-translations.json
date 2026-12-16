@@ -25126,5 +25126,25 @@
   "Essa fração vira por cento multiplicando por #.": {
     "fr": "Cette fraction devient un pourcentage en multipliant par #.",
     "en": "That fraction becomes a percentage by multiplying by #."
+  },
+  "A reta tangente precisa do valor e da inclinação no ponto.": {
+    "fr": "La tangente a besoin de la valeur et de la pente au point.",
+    "en": "The tangent line needs the value and the slope at the point."
+  },
+  "A linearização é o valor no ponto mais a inclinação vezes o deslocamento.": {
+    "fr": "La linéarisation, c’est la valeur au point plus la pente fois le déplacement.",
+    "en": "The linearisation is the value at the point plus the slope times the displacement."
+  },
+  "Avaliando no ponto pedido.": {
+    "fr": "En évaluant au point demandé.",
+    "en": "Evaluating at the point asked for."
+  },
+  "O valor exato é #: a diferença é o preço de trocar a curva pela reta, e ela cresce com o quadrado da distância ao ponto.": {
+    "fr": "La valeur exacte est # : l’écart est le prix du remplacement de la courbe par la droite, et il croît comme le carré de la distance au point.",
+    "en": "The exact value is #: the gap is the price of swapping the curve for the line, and it grows with the square of the distance to the point."
+  },
+  "Longe do ponto a troca deixa de valer, e o erro cresce com o quadrado.": {
+    "fr": "Loin du point l’échange ne tient plus, et l’erreur croît comme le carré.",
+    "en": "Far from the point the swap stops holding, and the error grows with the square."
   }
 }

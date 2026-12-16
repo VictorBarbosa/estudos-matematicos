@@ -1,4 +1,4 @@
-import { Polinomio, derivarPolinomioComPassos } from '@core/math';
+import { Polinomio, derivarPolinomioComPassos, linearizacaoComPassos } from '@core/math';
 import { Teoria } from '@core/teoria/models/teoria.model';
 
 export const TEORIA_APLICACOES_DERIVADA: readonly Teoria[] = [
@@ -151,6 +151,51 @@ export const TEORIA_APLICACOES_DERIVADA: readonly Teoria[] = [
       },
     ],
     vejaTambem: ['aplic-derivada.extremos', 'cadeia.regra', 'taxa.instantanea'],
+  },
+  {
+    id: 'aplic-derivada.linearizacao',
+    titulo: 'Linearização e diferenciais',
+    resumo: 'Perto do ponto, a curva e a tangente são quase a mesma coisa.',
+    definicao:
+      'A reta tangente não serve só para descrever a curva num ponto: perto dele, ela SUBSTITUI ' +
+      'a curva com erro pequeno. É isso que permite estimar √4,1 de cabeça — a raiz é feia, a ' +
+      'reta não. A fórmula é L(x) = f(a) + f′(a)(x − a): o valor no ponto, mais a inclinação ' +
+      'vezes o quanto se andou. Escrita em diferenciais, a mesma ideia fica dy = f′(x)·dx, que é ' +
+      'como ela aparece na física: a variação da saída é a derivada vezes a variação da entrada. ' +
+      'O erro não é defeito da conta, é o preço de trocar a curva pela reta, e ele cresce com o ' +
+      'QUADRADO da distância ao ponto: dobrar a distância quadruplica o erro.',
+    formulas: [
+      { tex: "L(x) = f(a) + f'(a)\\,(x - a)", legenda: 'A reta tangente, usada como aproximação.' },
+      { tex: "dy = f'(x)\\,dx", legenda: 'A mesma ideia em diferenciais.' },
+      { tex: '\\sqrt{4{,}1} \\approx 2 + \\frac{1}{4}(0{,}1) = 2{,}025' },
+    ],
+    demonstracao: [
+      {
+        descricao: 'A reta tangente precisa do valor e da inclinação no ponto.',
+        tex: "f(4) = 2 \\qquad f'(4) = \\frac{1}{2\\sqrt{4}} = \\frac{1}{4}",
+      },
+      {
+        descricao: 'A linearização é o valor no ponto mais a inclinação vezes o deslocamento.',
+        tex: 'L(x) = 2 + \\frac{1}{4}(x - 4)',
+      },
+      {
+        descricao: 'Avaliando no ponto pedido.',
+        tex: 'L(4{,}1) = 2{,}025',
+        nota:
+          'O valor exato é 2,02485…: o erro é de dois centésimos de milésimo, e vem de trocar a ' +
+          'curva pela reta.',
+      },
+      {
+        descricao: 'Longe do ponto a troca deixa de valer, e o erro cresce com o quadrado.',
+        tex: 'L(9) = 3{,}25 \\qquad \\sqrt{9} = 3',
+        nota: 'Por isso a linearização é uma ferramenta LOCAL: ela promete pouco, e perto.',
+      },
+    ],
+    exemplo: {
+      enunciado: 'Estimar f(2,2) pela tangente em x = 2, com f(x) = x² − 3x + 1.',
+      passos: linearizacaoComPassos(Polinomio.de(1, -3, 1), 2, 2.2).passos,
+    },
+    vejaTambem: ['aplic-derivada.extremos', 'derivada.interpretacao'],
   },
   {
     id: 'aplic-derivada.lhopital',

@@ -184,3 +184,47 @@ export function pontosCriticos(
       })
   );
 }
+
+/**
+ * A linearização de `p` em torno de `a`, avaliada em `x`.
+ *
+ * ## O que ela ensina
+ *
+ * Que perto do ponto a curva e a tangente são quase a mesma coisa. É a ideia de
+ * derivada usada como ferramenta, e é o que permite estimar √4,1 de cabeça: a
+ * raiz é feia, a reta não.
+ *
+ * O passo que importa é o último: a diferença entre a estimativa e o valor
+ * verdadeiro não é defeito da conta, é o preço de trocar a curva pela reta — e
+ * ele cresce com o quadrado da distância ao ponto.
+ */
+export function linearizacaoComPassos(
+  p: Polinomio,
+  a: number,
+  x: number,
+): Resolucao<number> {
+  const derivada = p.derivar();
+  const valor = p.avaliar(a);
+  const inclinacao = derivada.avaliar(a);
+  const estimativa = valor + inclinacao * (x - a);
+  const verdadeiro = p.avaliar(x);
+
+  return {
+    resultado: estimativa,
+    passos: [
+      {
+        descricao: 'A reta tangente precisa do valor e da inclinação no ponto.',
+        tex: `f(${formatar(a)}) = ${formatar(valor)} \\qquad f'(${formatar(a)}) = ${formatar(inclinacao)}`,
+      },
+      {
+        descricao: 'A linearização é o valor no ponto mais a inclinação vezes o deslocamento.',
+        tex: `L(x) = ${formatar(valor)} + ${formatar(inclinacao)}\\,(x - ${formatar(a)})`,
+      },
+      {
+        descricao: 'Avaliando no ponto pedido.',
+        tex: `L(${formatar(x)}) = ${formatar(estimativa)}`,
+        nota: `O valor exato é ${formatarEmTexto(verdadeiro)}: a diferença é o preço de trocar a curva pela reta, e ela cresce com o quadrado da distância ao ponto.`,
+      },
+    ],
+  };
+}

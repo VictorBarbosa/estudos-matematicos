@@ -1,5 +1,5 @@
 import { moldesDe, textoDoMolde, traducoesDoMolde } from '@core/enunciados/moldes/moldes.model';
-import { Polinomio } from '@core/math';
+import { Polinomio, linearizacaoComPassos } from '@core/math';
 import { Rng } from '@core/treino/rng/rng';
 import { analisarNumero, numeroComCasas } from '@core/treino/resposta-numerica/resposta-numerica';
 import {
@@ -29,7 +29,8 @@ type Pergunta =
   | 'lhopital'
   | 'valor-medio'
   | 'crescimento'
-  | 'inflexao';
+  | 'inflexao'
+  | 'linearizacao';
 
 /** Exercícios de aplicação da derivada: extremos, otimização, taxas, L'Hôpital e valor médio. */
 export const geradorAplicacoesDerivada: GeradorExercicio<number> = {
@@ -49,6 +50,10 @@ export const geradorAplicacoesDerivada: GeradorExercicio<number> = {
 
     if (pergunta === 'inflexao') {
       return exercicioInflexao(nivel, rng);
+    }
+
+    if (pergunta === 'linearizacao') {
+      return exercicioLinearizacao(nivel, rng);
     }
 
     if (pergunta === 'lhopital') {
@@ -266,6 +271,7 @@ function sortearPergunta(nivel: Nivel, rng: Rng): Pergunta {
         'lhopital',
         'valor-medio',
         'crescimento',
+        'linearizacao',
       ]);
     case 'dificil':
       return rng.escolher<Pergunta>([
@@ -275,6 +281,7 @@ function sortearPergunta(nivel: Nivel, rng: Rng): Pergunta {
         'lhopital',
         'valor-medio',
         'crescimento',
+        'linearizacao',
       ]);
     // Taxas relacionadas exige montar a relação antes de derivar; L'Hôpital
     // duas vezes e o valor médio numa cúbica fora da origem pedem a conta longa.
@@ -528,5 +535,101 @@ function exercicioTaxasRelacionadas(nivel: Nivel, rng: Rng): Exercicio<number> {
       proximos,
     ),
     dica: 'Derive x² + y² = L² em relação a t. O comprimento é constante.',
+  };
+}
+
+/** A mesma dica nas três línguas: ela é a fórmula lida em palavras. */
+const DICA_LINEARIZACAO = {
+  pt: 'A linearização é L(x) = f(a) + f′(a)(x − a): o valor no ponto mais a inclinação vezes o quanto se andou.',
+  fr: 'La linéarisation est L(x) = f(a) + f′(a)(x − a) : la valeur au point plus la pente fois le déplacement.',
+  en: 'The linearisation is L(x) = f(a) + f′(a)(x − a): the value at the point plus the slope times how far you moved.',
+};
+
+/**
+ * Estimar pela reta tangente: a derivada virando ferramenta.
+ *
+ * É uma das duas lacunas do MATH 203 que o site não cobria (§3.11 do Thomas), e
+ * a autoavaliação oficial a pede. A pergunta é sempre num ponto PRÓXIMO do de
+ * tangência, porque é só ali que a troca da curva pela reta vale alguma coisa —
+ * e a nota do último passo diz justamente isso.
+ */
+function exercicioLinearizacao(nivel: Nivel, rng: Rng): Exercicio<number> {
+  // Quadrática de coeficientes pequenos: a conta é limpa e o erro, visível.
+  const a2 = rng.inteiro(1, 3);
+  const a1 = rng.inteiro(-4, 4);
+  const a0 = rng.inteiro(-3, 6);
+  const funcao = Polinomio.de(a0, a1, a2);
+
+  const ponto = rng.inteiro(1, 4);
+  /*
+   * Dois ou três décimos para o lado.
+   *
+   * Perto o bastante para a reta servir, e longe o bastante para o erro
+   * aparecer: numa quadrática ele vale exatamente a·(x − a)², e com um décimo
+   * só ele cairia em 0,01 — que é a tolerância da correção. A estimativa e o
+   * valor exato ficariam indistinguíveis, e a armadilha que compara os dois
+   * deixaria de existir.
+   */
+  const passo = rng.escolher([-0.3, -0.2, 0.2, 0.3]);
+  const alvo = Number((ponto + passo).toFixed(2));
+
+  const analise = linearizacaoComPassos(funcao, ponto, alvo);
+  const gabarito = analise.resultado;
+  const exato = funcao.avaliar(alvo);
+
+  const valores = { a: ponto, x: alvo, funcao: funcao.toString() };
+  const molde = moldesDe('aplicacoes-da-derivada', 'linearizacao')[0]!;
+
+  return {
+    id: `aplic-derivada-linearizacao-${a2}-${a1}-${a0}-${ponto}-${alvo}-${rng.inteiro(0, 9999)}`,
+    nivel,
+    enunciado: textoDoMolde(molde, valores, 'pt'),
+    traducoes: {
+      fr: { enunciado: textoDoMolde(molde, valores, 'fr'), dica: DICA_LINEARIZACAO.fr },
+      en: { enunciado: textoDoMolde(molde, valores, 'en'), dica: DICA_LINEARIZACAO.en },
+    },
+    enunciadoTex: `L(x) = f(a) + f'(a)(x - a)`,
+    gabarito,
+    resolucao: analise,
+    conceitos: ['aplic-derivada.linearizacao'],
+    armadilhas: semColisoes(
+      [
+        {
+          resposta: exato,
+          diagnostico:
+            'Esse é o valor EXATO, calculado na função. A pergunta é pela estimativa da reta ' +
+            'tangente — e a diferença entre as duas é justamente o que o método custa.',
+          diagnosticoTraducoes: {
+            fr:
+              'C’est la valeur EXACTE, calculée dans la fonction. La question porte sur ' +
+              'l’estimation par la tangente — et l’écart entre les deux est le prix de la méthode.',
+            en:
+              'That is the EXACT value, computed from the function. The question asks for the ' +
+              'tangent line’s estimate — and the gap between them is what the method costs.',
+          },
+          passo: 2,
+          conceito: 'aplic-derivada.linearizacao',
+        },
+        {
+          resposta: funcao.avaliar(ponto),
+          diagnostico:
+            'Essa é f(a), o valor no próprio ponto de tangência. Falta andar: somar a inclinação ' +
+            'vezes a distância até o x pedido.',
+          diagnosticoTraducoes: {
+            fr:
+              'C’est f(a), la valeur au point de tangence lui-même. Il manque le déplacement : ' +
+              'ajouter la pente fois la distance jusqu’au x demandé.',
+            en:
+              'That is f(a), the value at the point of tangency itself. The step is missing: add ' +
+              'the slope times the distance to the x being asked about.',
+          },
+          passo: 1,
+          conceito: 'aplic-derivada.linearizacao',
+        },
+      ],
+      gabarito,
+      proximos,
+    ),
+    dica: DICA_LINEARIZACAO.pt,
   };
 }

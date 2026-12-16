@@ -80,6 +80,7 @@ import eaplicacoesDaDerivadaMoldesIntervaloCrescenteEsquerdo from '@core/enuncia
 import eaplicacoesDaDerivadaMoldesIntervaloDecrescenteDireito from '@core/enunciados/enunciados/aplicacoes-da-derivada/moldes/intervalo-decrescente-direito.json';
 import eaplicacoesDaDerivadaMoldesIntervaloDecrescenteEsquerdo from '@core/enunciados/enunciados/aplicacoes-da-derivada/moldes/intervalo-decrescente-esquerdo.json';
 import eaplicacoesDaDerivadaMoldesLimitePorLhopital from '@core/enunciados/enunciados/aplicacoes-da-derivada/moldes/limite-por-lhopital.json';
+import eaplicacoesDaDerivadaMoldesLinearizacao from '@core/enunciados/enunciados/aplicacoes-da-derivada/moldes/linearizacao.json';
 import eaplicacoesDaDerivadaMoldesPontoDeInflexao from '@core/enunciados/enunciados/aplicacoes-da-derivada/moldes/ponto-de-inflexao.json';
 import eaplicacoesDaDerivadaMoldesTeoremaDoValorMedio from '@core/enunciados/enunciados/aplicacoes-da-derivada/moldes/teorema-do-valor-medio.json';
 import { EntradaDeEnunciado } from '@core/enunciados/models/entrada-de-enunciado';
@@ -159,6 +160,7 @@ export const ENTRADAS_DE_APLICACOES_DA_DERIVADA: readonly EntradaDeEnunciado[] =
   { topico: 'aplicacoes-da-derivada', forma: 'intervalo-decrescente-direito', conteudo: eaplicacoesDaDerivadaMoldesIntervaloDecrescenteDireito },
   { topico: 'aplicacoes-da-derivada', forma: 'intervalo-decrescente-esquerdo', conteudo: eaplicacoesDaDerivadaMoldesIntervaloDecrescenteEsquerdo },
   { topico: 'aplicacoes-da-derivada', forma: 'limite-por-lhopital', conteudo: eaplicacoesDaDerivadaMoldesLimitePorLhopital },
+  { topico: 'aplicacoes-da-derivada', forma: 'linearizacao', conteudo: eaplicacoesDaDerivadaMoldesLinearizacao },
   { topico: 'aplicacoes-da-derivada', forma: 'ponto-de-inflexao', conteudo: eaplicacoesDaDerivadaMoldesPontoDeInflexao },
   { topico: 'aplicacoes-da-derivada', forma: 'teorema-do-valor-medio', conteudo: eaplicacoesDaDerivadaMoldesTeoremaDoValorMedio },
 ];

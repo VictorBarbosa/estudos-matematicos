@@ -1,0 +1,7 @@
+{
+  "enunciado": {
+    "br": "Use a reta tangente em x = {dados-calculo.a} para estimar f({dados-calculo.x}), com f(x) = {dados-calculo.funcao}.",
+    "fr": "Utilisez la tangente en x = {dados-calculo.a} pour estimer f({dados-calculo.x}), avec f(x) = {dados-calculo.funcao}.",
+    "en": "Use the tangent line at x = {dados-calculo.a} to estimate f({dados-calculo.x}), where f(x) = {dados-calculo.funcao}."
+  }
+}
