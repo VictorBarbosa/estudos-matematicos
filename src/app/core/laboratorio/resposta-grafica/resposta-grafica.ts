@@ -23,14 +23,22 @@ export interface PontoDesenhado {
 }
 
 /** O que as alças significam quando viram resposta. */
-export type LeituraGrafica = 'ponto' | 'pontos' | 'reta' | 'parabola' | 'circunferencia';
+export type LeituraGrafica = 'ponto' | 'pontos' | 'reta' | 'parabola' | 'circunferencia' | 'angulo';
 
 export type RespostaGrafica =
   | { readonly tipo: 'ponto'; readonly ponto: PontoDesenhado }
   | { readonly tipo: 'pontos'; readonly pontos: readonly PontoDesenhado[] }
   | { readonly tipo: 'reta'; readonly de: PontoDesenhado; readonly ate: PontoDesenhado }
   | { readonly tipo: 'parabola'; readonly vertice: PontoDesenhado; readonly por: PontoDesenhado }
-  | { readonly tipo: 'circunferencia'; readonly centro: PontoDesenhado; readonly raio: number };
+  | { readonly tipo: 'circunferencia'; readonly centro: PontoDesenhado; readonly raio: number }
+  /** Um ângulo no círculo trigonométrico, em graus, medido do eixo x positivo. */
+  | { readonly tipo: 'angulo'; readonly graus: number };
+
+/** De quanto em quanto a alça do círculo trigonométrico pousa, em graus. */
+export const PASSO_DO_ANGULO = 15;
+
+/** Meio passo do círculo: o máximo que a alça erra sozinha. */
+export const FOLGA_DO_ANGULO = PASSO_DO_ANGULO / 2;
 
 /** Quantas casas o texto canônico guarda: a grade mais fina do site é 0,25. */
 const CASAS = 4;
@@ -51,6 +59,8 @@ export function serializarResposta(resposta: RespostaGrafica): string {
       return `parabola${par(resposta.vertice)}${par(resposta.por)}`;
     case 'circunferencia':
       return `circ${par(resposta.centro)}${numero(resposta.raio)}`;
+    case 'angulo':
+      return `angulo(${numero(normalizarGraus(resposta.graus))})`;
   }
 }
 
@@ -89,14 +99,36 @@ export function analisarRespostaGrafica(entrada: string): RespostaGrafica | null
     return { tipo: 'parabola', vertice: pontos[0]!, por: pontos[1]! };
   }
 
+  if (texto.startsWith('angulo(')) {
+    const lido = /^angulo\(\s*(-?\d+(?:[.,]\d+)?)\s*\)$/.exec(texto);
+    if (lido !== null) {
+      return { tipo: 'angulo', graus: Number(lido[1]!.replace(',', '.')) };
+    }
+  }
+
   if (texto.startsWith('circ(') && pontos.length === 1) {
     const raio = /\)\s*(-?\d+(?:[.,]\d+)?)\s*$/.exec(texto);
     if (raio !== null) {
-      return { tipo: 'circunferencia', centro: pontos[0]!, raio: Number(raio[1]!.replace(',', '.')) };
+      return {
+        tipo: 'circunferencia',
+        centro: pontos[0]!,
+        raio: Number(raio[1]!.replace(',', '.')),
+      };
     }
   }
 
   return null;
+}
+
+/**
+ * O ângulo trazido para [0, 360).
+ *
+ * −90° e 270° são a mesma posição no círculo, e o aluno pode chegar a ela
+ * girando para qualquer lado. Guardar as duas escritas faria o texto canônico
+ * depender do caminho, e não do lugar.
+ */
+function normalizarGraus(graus: number): number {
+  return ((graus % 360) + 360) % 360;
 }
 
 /** A reta pelos dois pontos, reduzida ao que ela é. */
@@ -144,7 +176,8 @@ export function mesmaFigura(
   }
 
   const perto = (a: number, b: number): boolean => Math.abs(a - b) <= folga + 1e-9;
-  const mesmoPonto = (a: PontoDesenhado, b: PontoDesenhado): boolean => perto(a.x, b.x) && perto(a.y, b.y);
+  const mesmoPonto = (a: PontoDesenhado, b: PontoDesenhado): boolean =>
+    perto(a.x, b.x) && perto(a.y, b.y);
 
   switch (esperada.tipo) {
     case 'ponto':
@@ -173,7 +206,9 @@ export function mesmaFigura(
         return false;
       }
       // Na vertical só existe o x; nas demais, inclinação E intercepto.
-      return alvo.vertical ? perto(alvo.a, feita.a) : perto(alvo.a, feita.a) && perto(alvo.b, feita.b);
+      return alvo.vertical
+        ? perto(alvo.a, feita.a)
+        : perto(alvo.a, feita.a) && perto(alvo.b, feita.b);
     }
 
     case 'parabola': {
@@ -186,6 +221,20 @@ export function mesmaFigura(
     case 'circunferencia': {
       const outra = dada as typeof esperada;
       return mesmoPonto(esperada.centro, outra.centro) && perto(esperada.raio, outra.raio);
+    }
+
+    case 'angulo': {
+      /*
+       * A folga da grade não serve aqui: no círculo a alça não pousa num ponto
+       * da grade cartesiana, pousa num múltiplo de 15°. A folga é metade desse
+       * passo, pelo mesmo raciocínio — é o máximo que o componente erra
+       * sozinho —, e a distância é medida pelo caminho curto, para que 350° e
+       * 5° fiquem a 15° um do outro, e não a 345°.
+       */
+      const diferenca = Math.abs(
+        normalizarGraus(esperada.graus) - normalizarGraus((dada as typeof esperada).graus),
+      );
+      return Math.min(diferenca, 360 - diferenca) <= FOLGA_DO_ANGULO + 1e-9;
     }
   }
 }

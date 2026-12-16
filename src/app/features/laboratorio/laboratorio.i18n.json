@@ -103,5 +103,25 @@
     "pt": "A circunferência",
     "fr": "Le cercle",
     "en": "The circle"
+  },
+  "transformacoes": {
+    "pt": "Transformações",
+    "fr": "Transformations",
+    "en": "Transformations"
+  },
+  "racional": {
+    "pt": "Função racional",
+    "fr": "Fonction rationnelle",
+    "en": "Rational function"
+  },
+  "leitura": {
+    "pt": "Ler o gráfico",
+    "fr": "Lire le graphe",
+    "en": "Reading the graph"
+  },
+  "trigonometrico": {
+    "pt": "Círculo trigonométrico",
+    "fr": "Cercle trigonométrique",
+    "en": "Unit circle"
   }
 }

@@ -40,12 +40,14 @@ export interface Alca {
   readonly x: number;
   readonly y: number;
   /**
-   * Prende a alça a um eixo.
+   * Prende a alça a um eixo, ou ao círculo.
    *
    * A assíntota vertical só anda em x, e deixar que ela suba seria oferecer ao
-   * aluno um grau de liberdade que a matemática não tem.
+   * aluno um grau de liberdade que a matemática não tem. No círculo
+   * trigonométrico o raio é fixo e o que varia é só o ângulo: a alça anda na
+   * borda, de 15 em 15 graus, e nunca sai dela.
    */
-  readonly trilho?: 'x' | 'y';
+  readonly trilho?: 'x' | 'y' | 'circulo';
 }
 
 /**

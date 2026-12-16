@@ -1,10 +1,14 @@
 import {
+  criarAtividadeCirculoTrigonometrico,
   criarAtividadeCircunferencia,
+  criarAtividadeFuncaoRacional,
+  criarAtividadeLerOGrafico,
   criarAtividadeParabola,
   criarAtividadeParalelaPerpendicular,
   criarAtividadePontoMedio,
   criarAtividadePontos,
   criarAtividadeReta,
+  criarAtividadeTransformacoes,
 } from '@core/laboratorio/atividades/atividades';
 import { encaixarNaGrade } from '@core/laboratorio/palco/palco';
 import { analisarRespostaGrafica } from '@core/laboratorio/resposta-grafica/resposta-grafica';
@@ -25,6 +29,10 @@ const atividades = [
   ['paralela e perpendicular', criarAtividadeParalelaPerpendicular()] as const,
   ['parábola', criarAtividadeParabola()] as const,
   ['circunferência', criarAtividadeCircunferencia()] as const,
+  ['transformações', criarAtividadeTransformacoes()] as const,
+  ['função racional', criarAtividadeFuncaoRacional()] as const,
+  ['ler o gráfico', criarAtividadeLerOGrafico()] as const,
+  ['círculo trigonométrico', criarAtividadeCirculoTrigonometrico()] as const,
 ];
 
 describe('as atividades do Laboratório', () => {
@@ -59,7 +67,11 @@ describe('as atividades do Laboratório', () => {
                   ? [figura.vertice, figura.por]
                   : figura.tipo === 'circunferencia'
                     ? [figura.centro, { x: figura.centro.x + figura.raio, y: figura.centro.y }]
-                    : [];
+                    : figura.tipo === 'pontos'
+                      ? figura.pontos
+                      : // O ângulo não pousa na grade cartesiana: pousa de 15 em
+                        // 15 graus na borda, e quem o confere é o teste do círculo.
+                        [];
 
           for (const ponto of pontos) {
             expect(encaixarNaGrade(ponto.x, palco.passoGrade), exercicio.enunciado).toBeCloseTo(ponto.x, 6);

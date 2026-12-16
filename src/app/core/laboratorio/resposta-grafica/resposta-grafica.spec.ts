@@ -143,3 +143,23 @@ describe('mesmaFigura', () => {
     expect(mesmaFigura(ponto, reta, FOLGA)).toBe(false);
   });
 });
+
+describe('o ângulo do círculo trigonométrico', () => {
+  it('vai e volta pelo texto canônico, já trazido para [0, 360)', () => {
+    expect(serializarResposta({ tipo: 'angulo', graus: 120 })).toBe('angulo(120)');
+    // Girar para o outro lado chega ao mesmo lugar, e o texto não lembra o caminho.
+    expect(serializarResposta({ tipo: 'angulo', graus: -90 })).toBe('angulo(270)');
+    expect(analisarRespostaGrafica('angulo(120)')).toEqual({ tipo: 'angulo', graus: 120 });
+    expect(analisarRespostaGrafica('angulo()')).toBeNull();
+  });
+
+  it('mede pelo caminho curto, e aceita meio passo de folga', () => {
+    const alvo: RespostaGrafica = { tipo: 'angulo', graus: 350 };
+
+    // 5° está a 15° de 350°, e não a 345°.
+    expect(mesmaFigura(alvo, { tipo: 'angulo', graus: 5 }, FOLGA)).toBe(false);
+    expect(mesmaFigura(alvo, { tipo: 'angulo', graus: 357 }, FOLGA)).toBe(true);
+    expect(mesmaFigura(alvo, { tipo: 'angulo', graus: -10 }, FOLGA)).toBe(true);
+    expect(mesmaFigura(alvo, { tipo: 'angulo', graus: 350 - 360 }, FOLGA)).toBe(true);
+  });
+});

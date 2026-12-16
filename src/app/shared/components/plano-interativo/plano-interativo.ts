@@ -12,12 +12,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { I18nService } from '@core/i18n/services/i18n.service';
+import { encaixarNaGrade, type Alca, type PalcoGrafico } from '@core/laboratorio/palco/palco';
 import {
-  encaixarNaGrade,
-  type Alca,
-  type PalcoGrafico,
-} from '@core/laboratorio/palco/palco';
-import {
+  PASSO_DO_ANGULO,
   serializarResposta,
   type PontoDesenhado,
   type RespostaGrafica,
@@ -85,7 +82,14 @@ export class PlanoInterativo {
   private readonly margens = computed(() => margensPadrao(true));
 
   private readonly limites = computed(() =>
-    limitesDoPlot(this.palco().dominio, this.curvas(), this.pontosFixos(), this.margens(), this.altura(), false),
+    limitesDoPlot(
+      this.palco().dominio,
+      this.curvas(),
+      this.pontosFixos(),
+      this.margens(),
+      this.altura(),
+      false,
+    ),
   );
 
   private readonly projecao = computed(
@@ -113,9 +117,20 @@ export class PlanoInterativo {
     return desenhada === null ? doEnunciado : [...doEnunciado, desenhada];
   });
 
-  /** Os segmentos do enunciado, mais a corda do raio quando é circunferência. */
+  /** Os segmentos do enunciado, mais o raio que as alças estão formando. */
   protected readonly segmentos = computed<readonly SegmentoPlot[]>(() => {
     const palco = this.palco();
+
+    // No círculo trigonométrico o raio sai da origem e vai até a alça: é ele
+    // que o aluno está girando, e sem ele a tela mostra um ponto solto.
+    if (palco.leitura === 'angulo' && this.alcas().length >= 1) {
+      const ponta = this.alcas()[0]!.ponto;
+      return [
+        ...this.segmentosFixos(),
+        { x1: 0, y1: 0, x2: ponta.x, y2: ponta.y, cor: 'acento' as const },
+      ];
+    }
+
     if (palco.leitura !== 'circunferencia' || this.alcas().length < 2) {
       return this.segmentosFixos();
     }
@@ -190,6 +205,19 @@ export class PlanoInterativo {
       return;
     }
 
+    // No círculo, esquerda e direita GIRAM: andar em x tiraria a alça da borda.
+    if (alca.trilho === 'circulo') {
+      const giro = evento.key === 'ArrowRight' || evento.key === 'ArrowUp' ? 1 : -1;
+      if (movimentos[evento.key] === undefined) {
+        return;
+      }
+      evento.preventDefault();
+      const raio = Math.hypot(alca.x, alca.y) || 1;
+      const radianos = ((this.grausDe(atual) + giro * PASSO_DO_ANGULO) * Math.PI) / 180;
+      this.mover(alca.id, raio * Math.cos(radianos), raio * Math.sin(radianos));
+      return;
+    }
+
     const movimento = movimentos[evento.key];
     if (movimento === undefined) {
       return;
@@ -202,6 +230,12 @@ export class PlanoInterativo {
   /** O que o leitor de tela diz da alça: o rótulo e onde ela está. */
   protected anuncio(alca: Alca): string {
     const ponto = this.pontoDe(alca);
+
+    // No círculo, o par de coordenadas não é o que se está escolhendo.
+    if (alca.trilho === 'circulo') {
+      return `${alca.rotulo}: ${this.grausDe(ponto)}°`;
+    }
+
     return `${alca.rotulo}: (${this.escrever(ponto.x)}, ${this.escrever(ponto.y)})`;
   }
 
@@ -231,13 +265,47 @@ export class PlanoInterativo {
     const { xMin, xMax, yMin, yMax } = this.limites();
     const passo = this.palco().passoGrade;
 
-    const destino: PontoDesenhado = {
-      x: alca.trilho === 'y' ? alca.x : encaixarNaGrade(Math.min(xMax, Math.max(xMin, x)), passo),
-      y: alca.trilho === 'x' ? alca.y : encaixarNaGrade(Math.min(yMax, Math.max(yMin, y)), passo),
-    };
+    const destino: PontoDesenhado =
+      alca.trilho === 'circulo'
+        ? this.naBorda(alca, x, y)
+        : {
+            x:
+              alca.trilho === 'y'
+                ? alca.x
+                : encaixarNaGrade(Math.min(xMax, Math.max(xMin, x)), passo),
+            y:
+              alca.trilho === 'x'
+                ? alca.y
+                : encaixarNaGrade(Math.min(yMax, Math.max(yMin, y)), passo),
+          };
 
     this.posicoes.update((atuais) => ({ ...atuais, [id]: destino }));
     this.publicar();
+  }
+
+  /**
+   * A alça do círculo: mesmo raio de sempre, ângulo de 15 em 15 graus.
+   *
+   * O raio vem de onde a alça nasceu, e não do ponteiro: no círculo
+   * trigonométrico o que o aluno escolhe é o ÂNGULO, e deixar o raio variar
+   * sugeriria que o seno depende do tamanho do desenho.
+   */
+  private naBorda(alca: Alca, x: number, y: number): PontoDesenhado {
+    const raio = Math.hypot(alca.x, alca.y) || 1;
+    const bruto = (Math.atan2(y, x) * 180) / Math.PI;
+    const graus = Math.round(bruto / PASSO_DO_ANGULO) * PASSO_DO_ANGULO;
+    const radianos = (graus * Math.PI) / 180;
+
+    return {
+      x: Number((raio * Math.cos(radianos)).toFixed(4)),
+      y: Number((raio * Math.sin(radianos)).toFixed(4)),
+    };
+  }
+
+  /** O ângulo da alça, em graus de 0 a 360. */
+  private grausDe(ponto: PontoDesenhado): number {
+    const bruto = (Math.atan2(ponto.y, ponto.x) * 180) / Math.PI;
+    return (Math.round((((bruto % 360) + 360) % 360) / PASSO_DO_ANGULO) * PASSO_DO_ANGULO) % 360;
   }
 
   /**
@@ -309,7 +377,11 @@ export class PlanoInterativo {
       case 'reta':
         return pontos.length >= 2 ? { tipo: 'reta', de: pontos[0]!, ate: pontos[1]! } : null;
       case 'parabola':
-        return pontos.length >= 2 ? { tipo: 'parabola', vertice: pontos[0]!, por: pontos[1]! } : null;
+        return pontos.length >= 2
+          ? { tipo: 'parabola', vertice: pontos[0]!, por: pontos[1]! }
+          : null;
+      case 'angulo':
+        return pontos.length >= 1 ? { tipo: 'angulo', graus: this.grausDe(pontos[0]!) } : null;
       case 'circunferencia':
         return pontos.length >= 2
           ? {

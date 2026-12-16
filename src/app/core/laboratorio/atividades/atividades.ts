@@ -6,7 +6,13 @@ import {
   type PontoDesenhado,
   type RespostaGrafica,
 } from '@core/laboratorio/resposta-grafica/resposta-grafica';
-import { Exercicio, GeradorExercicio, Nivel, semColisoes } from '@core/treino/models/treino.model';
+import {
+  Exercicio,
+  GeradorExercicio,
+  Nivel,
+  SEM_FORMULA,
+  semColisoes,
+} from '@core/treino/models/treino.model';
 import { Rng } from '@core/treino/rng/rng';
 
 /**
@@ -892,6 +898,623 @@ export function criarAtividadeCircunferencia(): Atividade {
           comparar(() => ultimoPalco),
         ),
         dica: 'O número da direita é r², não r — e o centro vem com o sinal trocado.',
+        palco,
+      };
+    },
+
+    analisar: (entrada) => (analisarRespostaGrafica(entrada) === null ? null : entrada),
+    saoEquivalentes: comparar(() => ultimoPalco),
+    formatar: (valor) => valor,
+  };
+}
+
+/* ─────────────────────── transformações ─────────────────────── */
+
+/** As funções-base das transformações: todas com f(0) = 0 e f(1) = 1. */
+const BASES_DA_TRANSFORMACAO = [
+  { nome: 'x^2', fn: (x: number) => x * x },
+  { nome: '|x|', fn: (x: number) => Math.abs(x) },
+  { nome: 'x^3', fn: (x: number) => x ** 3 },
+] as const;
+
+/**
+ * «Arraste P e Q até onde eles vão parar depois da transformação».
+ *
+ * A curva tracejada é f. O aluno não desenha a curva inteira — desenha para
+ * onde vão DOIS pontos dela: a origem, que carrega h e k, e o ponto (1, 1),
+ * que carrega também o a. Três números conferidos com duas alças.
+ *
+ * As três bases têm f(0) = 0 e f(1) = 1 de propósito: com isso as imagens são
+ * (h, k) e (h + 1, a + k), que caem na grade sempre que a, h e k são inteiros.
+ * Sem essa escolha, a alça nunca alcançaria o alvo.
+ */
+export function criarAtividadeTransformacoes(): Atividade {
+  let ultimoPalco: PalcoGrafico | undefined;
+
+  return {
+    topicoId: 'laboratorio-transformacoes',
+    formatoResposta: 'arraste os dois pontos marcados',
+    formatoRespostaTraducoes: {
+      fr: 'faites glisser les deux points marqués',
+      en: 'drag the two marked points',
+    },
+
+    gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
+      const base = rng.escolher(BASES_DA_TRANSFORMACAO);
+      const h = naGrade(rng, -3, 3, 1);
+      const k = naGrade(rng, -3, 3, 1);
+      const a = nivel === 'facil' ? 1 : rng.escolher([1, -1, 2, -2]);
+
+      const imagemDaOrigem = { x: h, y: k };
+      const imagemDoUm = { x: h + 1, y: a + k };
+      const alvo: RespostaGrafica = { tipo: 'pontos', pontos: [imagemDaOrigem, imagemDoUm] };
+
+      const palco: PalcoGrafico = {
+        dominio: { xMin: -8, xMax: 8, yMin: -8, yMax: 8 },
+        passoGrade: 1,
+        fixos: {
+          curvas: [{ fn: base.fn, tracejada: true, rotulo: 'f' }],
+          pontos: [
+            { x: 0, y: 0, rotulo: 'O' },
+            { x: 1, y: 1, rotulo: 'U' },
+          ],
+        },
+        alcas: [
+          { id: 'p', rotulo: 'imagem de O', x: -6, y: -6 },
+          { id: 'q', rotulo: 'imagem de U', x: -5, y: -6 },
+        ],
+        leitura: 'pontos',
+      };
+      ultimoPalco = palco;
+
+      const sinalH = h >= 0 ? '-' : '+';
+      const escrita =
+        `g(x) = ${a === 1 ? '' : a === -1 ? '-' : a}f(x ${sinalH} ${Math.abs(h)}) ` +
+        `${k >= 0 ? '+' : '-'} ${Math.abs(k)}`;
+
+      return {
+        id: `laboratorio-transf-${base.nome}-${a}-${h}-${k}-${rng.inteiro(0, 9999)}`,
+        nivel,
+        enunciado:
+          `A tracejada é f(x) = ${base.nome}, com O = (0, 0) e U = (1, 1) marcados. ` +
+          `Arraste as duas alças até onde O e U vão parar no gráfico de ${escrita}.`,
+        traducoes: {
+          fr: {
+            enunciado:
+              `La courbe en pointillés est f(x) = ${base.nome}, avec O = (0, 0) et U = (1, 1) ` +
+              `marqués. Faites glisser les deux poignées là où O et U arrivent sur ${escrita}.`,
+            dica: 'Le h déplace à l’horizontale AVEC le signe contraire ; le k monte ; le a étire.',
+          },
+          en: {
+            enunciado:
+              `The dashed curve is f(x) = ${base.nome}, with O = (0, 0) and U = (1, 1) marked. ` +
+              `Drag the two handles to where O and U land on ${escrita}.`,
+            dica: 'The h shifts sideways WITH the opposite sign; the k lifts; the a stretches.',
+          },
+        },
+        enunciadoTex: escrita,
+        gabarito: serializarResposta(alvo),
+        resolucao: {
+          resultado: serializarResposta(alvo),
+          passos: [
+            {
+              descricao: 'O h desloca na horizontal, e com o sinal contrário ao que está escrito.',
+              tex: `x \\mapsto x + ${formatarNumero(h)}`,
+            },
+            {
+              descricao: 'O a estica na vertical, e o k levanta tudo no fim.',
+              tex: `y \\mapsto ${formatarNumero(a)}\\,y + ${formatarNumero(k)}`,
+              nota: 'A ordem importa: estica primeiro, levanta depois. Trocar as duas muda o resultado.',
+            },
+            {
+              descricao: 'As duas imagens, então.',
+              tex:
+                `O \\mapsto (${formatarNumero(h)},\; ${formatarNumero(k)}) \\qquad ` +
+                `U \\mapsto (${formatarNumero(h + 1)},\; ${formatarNumero(a + k)})`,
+            },
+          ],
+        },
+        conceitos: ['laboratorio.transformacoes'],
+        armadilhas: semColisoes(
+          [
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: [
+                  { x: -h, y: k },
+                  { x: -h + 1, y: a + k },
+                ],
+              }),
+              diagnostico:
+                'O deslocamento horizontal saiu para o lado errado. Em f(x − 3) o gráfico anda ' +
+                'para a DIREITA: o sinal que se lê dentro do parêntese é o contrário do movimento.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Le décalage horizontal est parti du mauvais côté. Dans f(x − 3) le graphe va ' +
+                  'vers la DROITE : le signe lu dans la parenthèse est l’inverse du mouvement.',
+                en:
+                  'The horizontal shift went the wrong way. In f(x − 3) the graph moves RIGHT: ' +
+                  'the sign you read inside the parenthesis is the opposite of the motion.',
+              },
+              passo: 0,
+              conceito: 'laboratorio.transformacoes',
+            },
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: [
+                  { x: h, y: k },
+                  { x: h + 1, y: 1 + k },
+                ],
+              }),
+              diagnostico:
+                'O a ficou de fora: ele multiplica a ALTURA, então o ponto (1, 1) sobe para a, e ' +
+                'só depois o k entra.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Le a est resté dehors : il multiplie la HAUTEUR, donc le point (1, 1) monte ' +
+                  'à a, et seulement ensuite le k s’ajoute.',
+                en:
+                  'The a was left out: it multiplies the HEIGHT, so the point (1, 1) rises to a, ' +
+                  'and only then does k come in.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.transformacoes',
+            },
+          ],
+          serializarResposta(alvo),
+          comparar(() => ultimoPalco),
+        ),
+        dica: 'O h anda na horizontal com o sinal trocado; o a estica; o k levanta.',
+        palco,
+      };
+    },
+
+    analisar: (entrada) => (analisarRespostaGrafica(entrada) === null ? null : entrada),
+    saoEquivalentes: comparar(() => ultimoPalco),
+    formatar: (valor) => valor,
+  };
+}
+
+/* ───────────────────────── função racional ───────────────────────── */
+
+/**
+ * «Marque a assíntota vertical e o buraco».
+ *
+ * O fator que cancela e o que não cancela parecem iguais na folha e fazem
+ * coisas opostas no gráfico: um abre um buraco — um único ponto que falta —, o
+ * outro levanta uma parede. Trocar os dois é o erro, e é a primeira armadilha.
+ *
+ * A alça da assíntota anda só em x, presa a y = 0: deixá-la subir ofereceria
+ * um grau de liberdade que a matemática não tem.
+ */
+export function criarAtividadeFuncaoRacional(): Atividade {
+  let ultimoPalco: PalcoGrafico | undefined;
+
+  return {
+    topicoId: 'laboratorio-funcao-racional',
+    formatoResposta: 'arraste a assíntota e o buraco',
+    formatoRespostaTraducoes: {
+      fr: 'faites glisser l’asymptote et le trou',
+      en: 'drag the asymptote and the hole',
+    },
+
+    gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
+      const polo = naGrade(rng, -4, 4, 1);
+      let buraco = naGrade(rng, -4, 4, 1);
+      while (buraco === polo) {
+        buraco = naGrade(rng, -4, 4, 1);
+      }
+
+      // O zero nasce de um múltiplo da distância: assim o valor do buraco é
+      // inteiro, e a alça consegue pousar nele.
+      const salto = rng.escolher(nivel === 'facil' ? [1, -1] : [1, -1, 2, -2]);
+      const zero = buraco - salto * (buraco - polo);
+      const alturaDoBuraco = salto;
+
+      const alvo: RespostaGrafica = {
+        tipo: 'pontos',
+        pontos: [
+          { x: polo, y: 0 },
+          { x: buraco, y: alturaDoBuraco },
+        ],
+      };
+
+      const palco: PalcoGrafico = {
+        dominio: { xMin: -8, xMax: 8, yMin: -8, yMax: 8 },
+        passoGrade: 1,
+        alcas: [
+          { id: 'a', rotulo: 'assíntota vertical', x: 0, y: 0, trilho: 'x' },
+          { id: 'b', rotulo: 'buraco', x: 6, y: 6 },
+        ],
+        leitura: 'pontos',
+      };
+      ultimoPalco = palco;
+
+      const fator = (raiz: number): string => `(x ${raiz >= 0 ? '-' : '+'} ${Math.abs(raiz)})`;
+      const escrita = `f(x) = \\frac{${fator(buraco)}${fator(zero)}}{${fator(buraco)}${fator(polo)}}`;
+
+      return {
+        id: `laboratorio-racional-${polo}-${buraco}-${zero}-${rng.inteiro(0, 9999)}`,
+        nivel,
+        enunciado:
+          'Na função ao lado, marque a assíntota vertical no eixo x e, com a outra alça, ' +
+          'o buraco do gráfico.',
+        traducoes: {
+          fr: {
+            enunciado:
+              'Dans la fonction ci-contre, marquez l’asymptote verticale sur l’axe x et, avec ' +
+              'l’autre poignée, le trou du graphe.',
+            dica: 'Le facteur qui se simplifie fait un trou ; celui qui reste en bas fait un mur.',
+          },
+          en: {
+            enunciado:
+              'In the function shown, mark the vertical asymptote on the x axis and, with the ' +
+              'other handle, the hole in the graph.',
+            dica: 'The factor that cancels makes a hole; the one left downstairs makes a wall.',
+          },
+        },
+        enunciadoTex: escrita,
+        gabarito: serializarResposta(alvo),
+        resolucao: {
+          resultado: serializarResposta(alvo),
+          passos: [
+            {
+              descricao: 'O fator que aparece em cima e embaixo cancela: ali falta um ponto só.',
+              tex: `x = ${formatarNumero(buraco)}`,
+            },
+            {
+              descricao: 'O fator que sobra no denominador zera sozinho: ali está a parede.',
+              tex: `x = ${formatarNumero(polo)}`,
+              nota: 'Buraco e assíntota saem do mesmo lugar da folha e fazem coisas opostas no gráfico.',
+            },
+            {
+              descricao: 'A altura do buraco é o valor da expressão já simplificada.',
+              tex:
+                `\\lim_{x \\to ${formatarNumero(buraco)}} f(x) = ` +
+                `${formatarNumero(alturaDoBuraco)}`,
+            },
+          ],
+        },
+        conceitos: ['laboratorio.racional'],
+        armadilhas: semColisoes(
+          [
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: [
+                  { x: buraco, y: 0 },
+                  { x: polo, y: alturaDoBuraco },
+                ],
+              }),
+              diagnostico:
+                'Os dois trocaram de papel. O fator que CANCELA abre o buraco; o que fica ' +
+                'sozinho no denominador levanta a assíntota.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Les deux ont échangé leurs rôles. Le facteur qui SE SIMPLIFIE ouvre le trou ; ' +
+                  'celui qui reste seul au dénominateur dresse l’asymptote.',
+                en:
+                  'The two swapped roles. The factor that CANCELS opens the hole; the one left ' +
+                  'alone in the denominator raises the asymptote.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.racional',
+            },
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: [
+                  { x: -polo, y: 0 },
+                  { x: buraco, y: alturaDoBuraco },
+                ],
+              }),
+              diagnostico:
+                'A assíntota saiu no x oposto: (x − 2) zera em +2, não em −2. O sinal escrito é ' +
+                'o contrário da raiz.',
+              diagnosticoTraducoes: {
+                fr:
+                  'L’asymptote est sortie au x opposé : (x − 2) s’annule en +2, pas en −2. Le ' +
+                  'signe écrit est l’inverse de la racine.',
+                en:
+                  'The asymptote came out at the opposite x: (x − 2) vanishes at +2, not at −2. ' +
+                  'The written sign is the opposite of the root.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.racional',
+            },
+          ],
+          serializarResposta(alvo),
+          comparar(() => ultimoPalco),
+        ),
+        dica: 'O fator que cancela faz buraco; o que sobra embaixo faz parede.',
+        palco,
+      };
+    },
+
+    analisar: (entrada) => (analisarRespostaGrafica(entrada) === null ? null : entrada),
+    saoEquivalentes: comparar(() => ultimoPalco),
+    formatar: (valor) => valor,
+  };
+}
+
+/* ───────────────────────── ler o gráfico ───────────────────────── */
+
+/**
+ * «Marque os zeros de f».
+ *
+ * O gráfico está desenhado e a pergunta é de leitura — a leitura que o MATH
+ * 203 supõe e que nenhum exercício do site pedia, porque todos davam a função
+ * escrita. Aqui a função não aparece escrita em lugar nenhum: só a curva.
+ *
+ * As alças andam presas a y = 0, porque zero de função é ponto do eixo x, e
+ * deixá-las subir deixaria passar «quase no eixo» como resposta.
+ */
+export function criarAtividadeLerOGrafico(): Atividade {
+  let ultimoPalco: PalcoGrafico | undefined;
+
+  return {
+    topicoId: 'laboratorio-ler-o-grafico',
+    formatoResposta: 'arraste as alças até os zeros',
+    formatoRespostaTraducoes: {
+      fr: 'faites glisser les poignées jusqu’aux zéros',
+      en: 'drag the handles onto the zeros',
+    },
+
+    gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
+      const quantos = nivel === 'facil' || nivel === 'medio' ? 2 : 3;
+
+      const raizes: number[] = [];
+      while (raizes.length < quantos) {
+        const candidata = naGrade(rng, -4, 4, 1);
+        if (!raizes.includes(candidata)) {
+          raizes.push(candidata);
+        }
+      }
+      raizes.sort((a, b) => a - b);
+
+      // Escala pequena: com três raízes o cúbico sobe depressa demais.
+      const escala = quantos === 3 ? 0.25 : 0.5;
+      const fn = (x: number): number =>
+        escala * raizes.reduce((produto, raiz) => produto * (x - raiz), 1);
+
+      const alvo: RespostaGrafica = {
+        tipo: 'pontos',
+        pontos: raizes.map((raiz) => ({ x: raiz, y: 0 })),
+      };
+
+      const palco: PalcoGrafico = {
+        dominio: { xMin: -7, xMax: 7, yMin: -8, yMax: 8 },
+        passoGrade: 1,
+        fixos: { curvas: [{ fn, rotulo: 'f' }] },
+        alcas: raizes.map((_, i) => ({
+          id: `z${i}`,
+          rotulo: `zero ${i + 1}`,
+          x: -6 + i,
+          y: 0,
+          trilho: 'x' as const,
+        })),
+        leitura: 'pontos',
+      };
+      ultimoPalco = palco;
+
+      return {
+        id: `laboratorio-zeros-${raizes.join('-')}-${rng.inteiro(0, 9999)}`,
+        nivel,
+        enunciado: `O gráfico de f está desenhado. Arraste as ${quantos} alças até os zeros de f.`,
+        traducoes: {
+          fr: {
+            enunciado: `Le graphe de f est tracé. Faites glisser les ${quantos} poignées jusqu’aux zéros de f.`,
+            dica: 'Un zéro est un endroit où la courbe TOUCHE l’axe horizontal.',
+          },
+          en: {
+            enunciado: `The graph of f is drawn. Drag the ${quantos} handles onto the zeros of f.`,
+            dica: 'A zero is a place where the curve MEETS the horizontal axis.',
+          },
+        },
+        enunciadoTex: SEM_FORMULA,
+        gabarito: serializarResposta(alvo),
+        resolucao: {
+          resultado: serializarResposta(alvo),
+          passos: [
+            {
+              descricao: 'Zero de função é onde o gráfico cruza o eixo horizontal.',
+              tex: `f(x) = 0`,
+            },
+            {
+              descricao: 'Lendo os cruzamentos no desenho.',
+              tex: raizes.map((raiz) => `x = ${formatarNumero(raiz)}`).join(' \\qquad '),
+              nota: 'Onde a curva corta o eixo VERTICAL é f(0), que é outra pergunta.',
+            },
+          ],
+        },
+        conceitos: ['laboratorio.leitura'],
+        armadilhas: semColisoes(
+          [
+            {
+              resposta: serializarResposta({
+                tipo: 'pontos',
+                pontos: raizes.map((raiz) => ({ x: -raiz, y: 0 })),
+              }),
+              diagnostico:
+                'Os zeros saíram espelhados. Leia o lugar em que a curva encosta no eixo, e não ' +
+                'o sinal que apareceria numa fatoração.',
+              diagnosticoTraducoes: {
+                fr:
+                  'Les zéros sont sortis en miroir. Lisez l’endroit où la courbe touche l’axe, ' +
+                  'et non le signe qui apparaîtrait dans une factorisation.',
+                en:
+                  'The zeros came out mirrored. Read where the curve meets the axis, not the ' +
+                  'sign that a factorisation would show.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.leitura',
+            },
+          ],
+          serializarResposta(alvo),
+          comparar(() => ultimoPalco),
+        ),
+        dica: 'Zero é onde a curva ENCOSTA no eixo horizontal.',
+        palco,
+      };
+    },
+
+    analisar: (entrada) => (analisarRespostaGrafica(entrada) === null ? null : entrada),
+    saoEquivalentes: comparar(() => ultimoPalco),
+    formatar: (valor) => valor,
+  };
+}
+
+/* ──────────────────── o círculo trigonométrico ──────────────────── */
+
+/** Os ângulos notáveis, com o nome em radianos como o cálculo os escreve. */
+const ANGULOS_NOTAVEIS: readonly { readonly graus: number; readonly tex: string }[] = [
+  { graus: 30, tex: '\\frac{\\pi}{6}' },
+  { graus: 45, tex: '\\frac{\\pi}{4}' },
+  { graus: 60, tex: '\\frac{\\pi}{3}' },
+  { graus: 90, tex: '\\frac{\\pi}{2}' },
+  { graus: 120, tex: '\\frac{2\\pi}{3}' },
+  { graus: 135, tex: '\\frac{3\\pi}{4}' },
+  { graus: 150, tex: '\\frac{5\\pi}{6}' },
+  { graus: 180, tex: '\\pi' },
+  { graus: 210, tex: '\\frac{7\\pi}{6}' },
+  { graus: 225, tex: '\\frac{5\\pi}{4}' },
+  { graus: 240, tex: '\\frac{4\\pi}{3}' },
+  { graus: 270, tex: '\\frac{3\\pi}{2}' },
+  { graus: 300, tex: '\\frac{5\\pi}{3}' },
+  { graus: 315, tex: '\\frac{7\\pi}{4}' },
+  { graus: 330, tex: '\\frac{11\\pi}{6}' },
+];
+
+/**
+ * «Gire o raio até 2π/3».
+ *
+ * A alça não anda na grade cartesiana: anda na BORDA do círculo, de 15 em 15
+ * graus. É o único jeito honesto — cos 120° = −1/2 cai na grade, mas
+ * sen 120° = √3/2 não cai em grade nenhuma que se possa desenhar, e pedir ao
+ * aluno que acerte 0,866 no arrasto seria pedir o impossível.
+ *
+ * As duas armadilhas são as duas confusões de quadrante: girar para o lado
+ * errado, e refletir no eixo y em vez de no x.
+ */
+export function criarAtividadeCirculoTrigonometrico(): Atividade {
+  let ultimoPalco: PalcoGrafico | undefined;
+
+  return {
+    topicoId: 'laboratorio-circulo-trigonometrico',
+    formatoResposta: 'gire o raio até o ângulo',
+    formatoRespostaTraducoes: {
+      fr: 'faites tourner le rayon jusqu’à l’angle',
+      en: 'turn the radius to the angle',
+    },
+
+    gerar(nivel: Nivel, rng: Rng): Exercicio<string> {
+      const candidatos =
+        nivel === 'facil'
+          ? ANGULOS_NOTAVEIS.filter((a) => a.graus <= 90)
+          : nivel === 'medio'
+            ? ANGULOS_NOTAVEIS.filter((a) => a.graus <= 180)
+            : ANGULOS_NOTAVEIS;
+
+      const escolhido = rng.escolher(candidatos);
+      const alvo: RespostaGrafica = { tipo: 'angulo', graus: escolhido.graus };
+
+      const palco: PalcoGrafico = {
+        dominio: { xMin: -1.4, xMax: 1.4, yMin: -1.4, yMax: 1.4 },
+        // A grade não governa esta alça, mas governa a leitura dos eixos.
+        passoGrade: 0.5,
+        fixos: {
+          curvas: [
+            { fn: (x) => Math.sqrt(Math.max(0, 1 - x * x)), tracejada: true },
+            { fn: (x) => -Math.sqrt(Math.max(0, 1 - x * x)), tracejada: true },
+          ],
+        },
+        alcas: [{ id: 'r', rotulo: 'ponta do raio', x: 1, y: 0, trilho: 'circulo' }],
+        leitura: 'angulo',
+      };
+      ultimoPalco = palco;
+
+      const radianos = (escolhido.graus * Math.PI) / 180;
+      const cosseno = Math.cos(radianos);
+      const seno = Math.sin(radianos);
+      const quadrante = Math.floor((((escolhido.graus % 360) + 360) % 360) / 90) + 1;
+
+      return {
+        id: `laboratorio-circulo-${escolhido.graus}-${rng.inteiro(0, 9999)}`,
+        nivel,
+        enunciado: `Gire a ponta do raio até o ângulo ao lado.`,
+        traducoes: {
+          fr: {
+            enunciado: 'Faites tourner le bout du rayon jusqu’à l’angle ci-contre.',
+            dica: 'On compte depuis l’axe x positif, dans le sens inverse des aiguilles.',
+          },
+          en: {
+            enunciado: 'Turn the tip of the radius to the angle shown.',
+            dica: 'You count from the positive x axis, counter-clockwise.',
+          },
+        },
+        enunciadoTex: `\\theta = ${escolhido.tex}`,
+        gabarito: serializarResposta(alvo),
+        resolucao: {
+          resultado: serializarResposta(alvo),
+          passos: [
+            {
+              descricao: 'Em graus, o ângulo pedido é este.',
+              tex: `${escolhido.tex} = ${escolhido.graus}^\\circ`,
+            },
+            {
+              descricao: 'Conta-se do eixo x positivo, girando no sentido anti-horário.',
+              tex: `\\text{quadrante } ${quadrante}`,
+              nota: 'O quadrante é o que decide os sinais do cosseno e do seno, antes de qualquer conta.',
+            },
+            {
+              descricao: 'E a ponta do raio pousa com estas coordenadas.',
+              tex:
+                `(\\cos\\theta,\; \\operatorname{sen}\\theta) = ` +
+                `(${formatarNumero(cosseno)},\; ${formatarNumero(seno)})`,
+            },
+          ],
+        },
+        conceitos: ['laboratorio.circulo-trigonometrico'],
+        armadilhas: semColisoes(
+          [
+            {
+              resposta: serializarResposta({ tipo: 'angulo', graus: 360 - escolhido.graus }),
+              diagnostico:
+                'O giro foi para o lado errado. O ângulo positivo anda no sentido ANTI-HORÁRIO; ' +
+                'no horário ele seria negativo.',
+              diagnosticoTraducoes: {
+                fr:
+                  'La rotation est partie du mauvais côté. L’angle positif tourne dans le sens ' +
+                  'INVERSE des aiguilles ; dans l’autre sens il serait négatif.',
+                en:
+                  'The turn went the wrong way. A positive angle goes COUNTER-CLOCKWISE; the ' +
+                  'other way round it would be negative.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.circulo-trigonometrico',
+            },
+            {
+              resposta: serializarResposta({ tipo: 'angulo', graus: 180 - escolhido.graus }),
+              diagnostico:
+                'Esse é o reflexo no eixo vertical: ele tem o mesmo seno, e por isso parece ' +
+                'certo até você olhar o cosseno, que trocou de sinal.',
+              diagnosticoTraducoes: {
+                fr:
+                  'C’est le reflet par l’axe vertical : il a le même sinus, et il paraît donc ' +
+                  'juste jusqu’à ce qu’on regarde le cosinus, qui a changé de signe.',
+                en:
+                  'That is the reflection across the vertical axis: it has the same sine, so it ' +
+                  'looks right until you check the cosine, which changed sign.',
+              },
+              passo: 1,
+              conceito: 'laboratorio.circulo-trigonometrico',
+            },
+          ],
+          serializarResposta(alvo),
+          comparar(() => ultimoPalco),
+        ),
+        dica: 'Conta-se do eixo x positivo, no sentido anti-horário.',
         palco,
       };
     },

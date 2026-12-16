@@ -2,12 +2,16 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { I18nService } from '@core/i18n/services/i18n.service';
 import { textoLocal } from '@core/i18n/textos-locais';
 import {
+  criarAtividadeCirculoTrigonometrico,
   criarAtividadeCircunferencia,
+  criarAtividadeFuncaoRacional,
+  criarAtividadeLerOGrafico,
   criarAtividadeParabola,
   criarAtividadeParalelaPerpendicular,
   criarAtividadePontoMedio,
   criarAtividadePontos,
   criarAtividadeReta,
+  criarAtividadeTransformacoes,
 } from '@core/laboratorio/atividades/atividades';
 import { criarProblema, type OpcaoDeProblema } from '@core/laboratorio/problemas/problemas';
 import { MathTranslationsService } from '@core/math/translations/math-translations.service';
@@ -77,6 +81,10 @@ export class Laboratorio {
     paralela: criarAtividadeParalelaPerpendicular(),
     parabola: criarAtividadeParabola(),
     circunferencia: criarAtividadeCircunferencia(),
+    transformacoes: criarAtividadeTransformacoes(),
+    racional: criarAtividadeFuncaoRacional(),
+    leitura: criarAtividadeLerOGrafico(),
+    trigonometrico: criarAtividadeCirculoTrigonometrico(),
     completar: criarProblema(geradorEquacao1, 'complete-o-passo'),
     erro: criarProblema(geradorEquacao2, 'ache-o-erro'),
     regra: criarProblema(geradorFracoesAlgebricas, 'qual-regra'),
@@ -85,7 +93,18 @@ export class Laboratorio {
   protected readonly alas = ['desenhar', 'resolver'] as const;
 
   private readonly ATIVIDADES_DA_ALA: Readonly<Record<string, readonly string[]>> = {
-    desenhar: ['pontos', 'meio', 'reta', 'paralela', 'parabola', 'circunferencia'],
+    desenhar: [
+      'pontos',
+      'meio',
+      'reta',
+      'paralela',
+      'parabola',
+      'circunferencia',
+      'transformacoes',
+      'racional',
+      'leitura',
+      'trigonometrico',
+    ],
     resolver: ['completar', 'erro', 'regra'],
   };
 
