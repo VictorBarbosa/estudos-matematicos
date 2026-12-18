@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Uma televisão custa R$ {dados-calculo.avista},00 à vista e R$ {dados-calculo.prazo},00 em {dados-calculo.parcelas} prestações mensais iguais. Qual é a taxa de juros simples mensal cobrada, em porcentagem? Use duas casas decimais.",
+    "fr": "Une télévision coûte {dados-calculo.avista} reais comptant et {dados-calculo.prazo} reais en {dados-calculo.parcelas} mensualités égales. Quel est le taux d’intérêt simple mensuel, en pourcentage ? Avec deux décimales.",
+    "en": "A television costs {dados-calculo.avista} reais cash or {dados-calculo.prazo} reais in {dados-calculo.parcelas} equal monthly instalments. What monthly simple interest rate is charged, as a percentage? Use two decimal places."
+  },
+  "dados-calculo": {
+    "avista": "1400",
+    "prazo": "1700",
+    "parcelas": "10",
+    "total": "2.14"
+  }
+}

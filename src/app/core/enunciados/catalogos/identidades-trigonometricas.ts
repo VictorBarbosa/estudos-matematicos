@@ -18,6 +18,11 @@ import eidentidadesTrigonometricasDificil01 from '@core/enunciados/enunciados/id
 import eidentidadesTrigonometricasDificil02 from '@core/enunciados/enunciados/identidades-trigonometricas/dificil/02.json';
 import eidentidadesTrigonometricasDificil03 from '@core/enunciados/enunciados/identidades-trigonometricas/dificil/03.json';
 import eidentidadesTrigonometricasDificil04 from '@core/enunciados/enunciados/identidades-trigonometricas/dificil/04.json';
+import eidentidadesTrigonometricasDificilBanco18301 from '@core/enunciados/enunciados/identidades-trigonometricas/dificil/banco-183-01.json';
+import eidentidadesTrigonometricasDificilBanco18302 from '@core/enunciados/enunciados/identidades-trigonometricas/dificil/banco-183-02.json';
+import eidentidadesTrigonometricasDificilBanco18303 from '@core/enunciados/enunciados/identidades-trigonometricas/dificil/banco-183-03.json';
+import eidentidadesTrigonometricasDificilBanco18304 from '@core/enunciados/enunciados/identidades-trigonometricas/dificil/banco-183-04.json';
+import eidentidadesTrigonometricasDificilBanco18305 from '@core/enunciados/enunciados/identidades-trigonometricas/dificil/banco-183-05.json';
 import eidentidadesTrigonometricasExtremo01 from '@core/enunciados/enunciados/identidades-trigonometricas/extremo/01.json';
 import eidentidadesTrigonometricasExtremo02 from '@core/enunciados/enunciados/identidades-trigonometricas/extremo/02.json';
 import eidentidadesTrigonometricasExtremo03 from '@core/enunciados/enunciados/identidades-trigonometricas/extremo/03.json';
@@ -40,6 +45,11 @@ export const ENTRADAS_DE_IDENTIDADES_TRIGONOMETRICAS: readonly EntradaDeEnunciad
   { topico: 'identidades-trigonometricas', nivel: 'dificil', conteudo: eidentidadesTrigonometricasDificil02 },
   { topico: 'identidades-trigonometricas', nivel: 'dificil', conteudo: eidentidadesTrigonometricasDificil03 },
   { topico: 'identidades-trigonometricas', nivel: 'dificil', conteudo: eidentidadesTrigonometricasDificil04 },
+  { topico: 'identidades-trigonometricas', nivel: 'dificil', conteudo: eidentidadesTrigonometricasDificilBanco18301 },
+  { topico: 'identidades-trigonometricas', nivel: 'dificil', conteudo: eidentidadesTrigonometricasDificilBanco18302 },
+  { topico: 'identidades-trigonometricas', nivel: 'dificil', conteudo: eidentidadesTrigonometricasDificilBanco18303 },
+  { topico: 'identidades-trigonometricas', nivel: 'dificil', conteudo: eidentidadesTrigonometricasDificilBanco18304 },
+  { topico: 'identidades-trigonometricas', nivel: 'dificil', conteudo: eidentidadesTrigonometricasDificilBanco18305 },
   { topico: 'identidades-trigonometricas', nivel: 'extremo', conteudo: eidentidadesTrigonometricasExtremo01 },
   { topico: 'identidades-trigonometricas', nivel: 'extremo', conteudo: eidentidadesTrigonometricasExtremo02 },
   { topico: 'identidades-trigonometricas', nivel: 'extremo', conteudo: eidentidadesTrigonometricasExtremo03 },

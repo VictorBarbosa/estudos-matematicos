@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Use log 2 = {dados-calculo.l2} e log 3 = {dados-calculo.l3}. Quanto vale log {dados-calculo.numero}? Use quatro casas decimais.",
+    "fr": "Utilisez log 2 = {dados-calculo.l2} et log 3 = {dados-calculo.l3}. Combien vaut log {dados-calculo.numero} ? Avec quatre décimales.",
+    "en": "Use log 2 = {dados-calculo.l2} and log 3 = {dados-calculo.l3}. What is log {dados-calculo.numero}? Use four decimal places."
+  },
+  "dados-calculo": {
+    "l2": "0.301",
+    "l3": "0.4771",
+    "numero": "12",
+    "total": "1.0791"
+  }
+}

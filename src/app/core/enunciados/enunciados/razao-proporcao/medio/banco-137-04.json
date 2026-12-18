@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Num total de {dados-calculo.pessoas} pessoas, o número de um grupo está para o do outro assim como {dados-calculo.a} está para {dados-calculo.b}. Quantas pessoas tem o segundo grupo?",
+    "fr": "Sur un total de {dados-calculo.pessoas} personnes, l’effectif d’un groupe est à celui de l’autre comme {dados-calculo.a} est à {dados-calculo.b}. Combien de personnes compte le second groupe ?",
+    "en": "Out of {dados-calculo.pessoas} people, one group is to the other as {dados-calculo.a} is to {dados-calculo.b}. How many people are in the second group?"
+  },
+  "dados-calculo": {
+    "pessoas": "340",
+    "a": "9",
+    "b": "8",
+    "total": "160"
+  }
+}

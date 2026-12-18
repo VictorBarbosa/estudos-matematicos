@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "De {dados-calculo.entrevistados} pessoas entrevistadas, {dados-calculo.sim} responderam «sim». Sorteando uma delas, qual é a probabilidade de ela NÃO ter respondido «sim»? Use quatro casas decimais.",
+    "fr": "Sur {dados-calculo.entrevistados} personnes interrogées, {dados-calculo.sim} ont répondu « oui ». En tirant l’une d’elles au sort, quelle est la probabilité qu’elle n’ait PAS répondu « oui » ? Avec quatre décimales.",
+    "en": "Of {dados-calculo.entrevistados} people surveyed, {dados-calculo.sim} said «yes». Drawing one at random, what is the probability that they did NOT say «yes»? Use four decimal places."
+  },
+  "dados-calculo": {
+    "entrevistados": "226",
+    "sim": "54",
+    "total": "0.7611"
+  }
+}

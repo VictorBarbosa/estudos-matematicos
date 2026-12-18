@@ -10,10 +10,26 @@ import epontoERetaFacil01 from '@core/enunciados/enunciados/ponto-e-reta/facil/0
 import epontoERetaFacil02 from '@core/enunciados/enunciados/ponto-e-reta/facil/02.json';
 import epontoERetaFacil03 from '@core/enunciados/enunciados/ponto-e-reta/facil/03.json';
 import epontoERetaFacil04 from '@core/enunciados/enunciados/ponto-e-reta/facil/04.json';
+import epontoERetaFacilBanco16301 from '@core/enunciados/enunciados/ponto-e-reta/facil/banco-163-01.json';
+import epontoERetaFacilBanco16302 from '@core/enunciados/enunciados/ponto-e-reta/facil/banco-163-02.json';
+import epontoERetaFacilBanco16303 from '@core/enunciados/enunciados/ponto-e-reta/facil/banco-163-03.json';
+import epontoERetaFacilBanco16304 from '@core/enunciados/enunciados/ponto-e-reta/facil/banco-163-04.json';
+import epontoERetaFacilBanco16305 from '@core/enunciados/enunciados/ponto-e-reta/facil/banco-163-05.json';
+import epontoERetaFacilBanco16306 from '@core/enunciados/enunciados/ponto-e-reta/facil/banco-163-06.json';
+import epontoERetaFacilBanco16307 from '@core/enunciados/enunciados/ponto-e-reta/facil/banco-163-07.json';
+import epontoERetaFacilBanco16308 from '@core/enunciados/enunciados/ponto-e-reta/facil/banco-163-08.json';
 import epontoERetaMedio01 from '@core/enunciados/enunciados/ponto-e-reta/medio/01.json';
 import epontoERetaMedio02 from '@core/enunciados/enunciados/ponto-e-reta/medio/02.json';
 import epontoERetaMedio03 from '@core/enunciados/enunciados/ponto-e-reta/medio/03.json';
 import epontoERetaMedio04 from '@core/enunciados/enunciados/ponto-e-reta/medio/04.json';
+import epontoERetaMedioBanco16401 from '@core/enunciados/enunciados/ponto-e-reta/medio/banco-164-01.json';
+import epontoERetaMedioBanco16402 from '@core/enunciados/enunciados/ponto-e-reta/medio/banco-164-02.json';
+import epontoERetaMedioBanco16403 from '@core/enunciados/enunciados/ponto-e-reta/medio/banco-164-03.json';
+import epontoERetaMedioBanco16404 from '@core/enunciados/enunciados/ponto-e-reta/medio/banco-164-04.json';
+import epontoERetaMedioBanco16405 from '@core/enunciados/enunciados/ponto-e-reta/medio/banco-164-05.json';
+import epontoERetaMedioBanco16406 from '@core/enunciados/enunciados/ponto-e-reta/medio/banco-164-06.json';
+import epontoERetaMedioBanco16407 from '@core/enunciados/enunciados/ponto-e-reta/medio/banco-164-07.json';
+import epontoERetaMedioBanco16408 from '@core/enunciados/enunciados/ponto-e-reta/medio/banco-164-08.json';
 import epontoERetaDificil01 from '@core/enunciados/enunciados/ponto-e-reta/dificil/01.json';
 import epontoERetaDificil02 from '@core/enunciados/enunciados/ponto-e-reta/dificil/02.json';
 import epontoERetaDificil03 from '@core/enunciados/enunciados/ponto-e-reta/dificil/03.json';
@@ -40,10 +56,26 @@ export const ENTRADAS_DE_PONTO_E_RETA: readonly EntradaDeEnunciado[] = [
   { topico: 'ponto-e-reta', nivel: 'facil', conteudo: epontoERetaFacil02 },
   { topico: 'ponto-e-reta', nivel: 'facil', conteudo: epontoERetaFacil03 },
   { topico: 'ponto-e-reta', nivel: 'facil', conteudo: epontoERetaFacil04 },
+  { topico: 'ponto-e-reta', nivel: 'facil', conteudo: epontoERetaFacilBanco16301 },
+  { topico: 'ponto-e-reta', nivel: 'facil', conteudo: epontoERetaFacilBanco16302 },
+  { topico: 'ponto-e-reta', nivel: 'facil', conteudo: epontoERetaFacilBanco16303 },
+  { topico: 'ponto-e-reta', nivel: 'facil', conteudo: epontoERetaFacilBanco16304 },
+  { topico: 'ponto-e-reta', nivel: 'facil', conteudo: epontoERetaFacilBanco16305 },
+  { topico: 'ponto-e-reta', nivel: 'facil', conteudo: epontoERetaFacilBanco16306 },
+  { topico: 'ponto-e-reta', nivel: 'facil', conteudo: epontoERetaFacilBanco16307 },
+  { topico: 'ponto-e-reta', nivel: 'facil', conteudo: epontoERetaFacilBanco16308 },
   { topico: 'ponto-e-reta', nivel: 'medio', conteudo: epontoERetaMedio01 },
   { topico: 'ponto-e-reta', nivel: 'medio', conteudo: epontoERetaMedio02 },
   { topico: 'ponto-e-reta', nivel: 'medio', conteudo: epontoERetaMedio03 },
   { topico: 'ponto-e-reta', nivel: 'medio', conteudo: epontoERetaMedio04 },
+  { topico: 'ponto-e-reta', nivel: 'medio', conteudo: epontoERetaMedioBanco16401 },
+  { topico: 'ponto-e-reta', nivel: 'medio', conteudo: epontoERetaMedioBanco16402 },
+  { topico: 'ponto-e-reta', nivel: 'medio', conteudo: epontoERetaMedioBanco16403 },
+  { topico: 'ponto-e-reta', nivel: 'medio', conteudo: epontoERetaMedioBanco16404 },
+  { topico: 'ponto-e-reta', nivel: 'medio', conteudo: epontoERetaMedioBanco16405 },
+  { topico: 'ponto-e-reta', nivel: 'medio', conteudo: epontoERetaMedioBanco16406 },
+  { topico: 'ponto-e-reta', nivel: 'medio', conteudo: epontoERetaMedioBanco16407 },
+  { topico: 'ponto-e-reta', nivel: 'medio', conteudo: epontoERetaMedioBanco16408 },
   { topico: 'ponto-e-reta', nivel: 'dificil', conteudo: epontoERetaDificil01 },
   { topico: 'ponto-e-reta', nivel: 'dificil', conteudo: epontoERetaDificil02 },
   { topico: 'ponto-e-reta', nivel: 'dificil', conteudo: epontoERetaDificil03 },

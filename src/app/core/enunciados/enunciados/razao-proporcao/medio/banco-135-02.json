@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Uma quantia de R$ {dados-calculo.valor},00 será repartida em partes diretamente proporcionais a {dados-calculo.a}, {dados-calculo.b} e {dados-calculo.c}. Quanto recebe a MAIOR parte?",
+    "fr": "Une somme de {dados-calculo.valor} reais sera partagée en parts directement proportionnelles à {dados-calculo.a}, {dados-calculo.b} et {dados-calculo.c}. Combien revient à la PLUS GRANDE part ?",
+    "en": "An amount of {dados-calculo.valor} reais will be split into parts directly proportional to {dados-calculo.a}, {dados-calculo.b} and {dados-calculo.c}. How much does the LARGEST share get?"
+  },
+  "dados-calculo": {
+    "valor": "126000",
+    "a": "22",
+    "b": "35",
+    "c": "33",
+    "total": "49000"
+  }
+}

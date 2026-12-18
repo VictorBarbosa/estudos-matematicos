@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Um copo cilíndrico tem {dados-calculo.volume} cm³ de capacidade e raio da base de {dados-calculo.r} cm. Qual é a altura dele, em centímetros? Use π = 3 e duas casas decimais.",
+    "fr": "Un verre cylindrique a une capacité de {dados-calculo.volume} cm³ et un rayon de base de {dados-calculo.r} cm. Quelle est sa hauteur, en centimètres ? Utilisez π = 3 et deux décimales.",
+    "en": "A cylindrical glass holds {dados-calculo.volume} cm³ and its base radius is {dados-calculo.r} cm. How tall is it, in centimetres? Use π = 3 and two decimal places."
+  },
+  "dados-calculo": {
+    "volume": "450",
+    "r": "6",
+    "total": "4.17"
+  }
+}

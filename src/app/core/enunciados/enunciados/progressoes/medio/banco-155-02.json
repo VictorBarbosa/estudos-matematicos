@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Qual é a soma dos {dados-calculo.n} primeiros termos da progressão aritmética de primeiro termo {dados-calculo.a1} e razão {dados-calculo.r}?",
+    "fr": "Quelle est la somme des {dados-calculo.n} premiers termes de la progression arithmétique de premier terme {dados-calculo.a1} et de raison {dados-calculo.r} ?",
+    "en": "What is the sum of the first {dados-calculo.n} terms of the arithmetic progression with first term {dados-calculo.a1} and difference {dados-calculo.r}?"
+  },
+  "dados-calculo": {
+    "n": "28",
+    "a1": "8",
+    "r": "-3",
+    "total": "-910"
+  }
+}

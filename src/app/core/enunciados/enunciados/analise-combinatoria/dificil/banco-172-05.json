@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "De {dados-calculo.n} pessoas, {dados-calculo.p} serão escolhidas para uma comissão. Duas delas têm presença garantida. Quantas comissões podem ser formadas?",
+    "fr": "Parmi {dados-calculo.n} personnes, {dados-calculo.p} seront choisies pour une commission. Deux d’entre elles y sont assurées. Combien de commissions peut-on former ?",
+    "en": "From {dados-calculo.n} people, {dados-calculo.p} will be chosen for a committee. Two of them are guaranteed a place. How many committees are possible?"
+  },
+  "dados-calculo": {
+    "n": "7",
+    "p": "3",
+    "total": "5"
+  }
+}

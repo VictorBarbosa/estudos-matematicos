@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Numa progressão aritmética, o primeiro termo é {dados-calculo.a1} e a razão é {dados-calculo.r}. Qual é o termo de posição {dados-calculo.n}?",
+    "fr": "Dans une progression arithmétique, le premier terme est {dados-calculo.a1} et la raison {dados-calculo.r}. Quel est le terme de rang {dados-calculo.n} ?",
+    "en": "In an arithmetic progression the first term is {dados-calculo.a1} and the common difference is {dados-calculo.r}. What is the term in position {dados-calculo.n}?"
+  },
+  "dados-calculo": {
+    "a1": "26",
+    "r": "4",
+    "n": "6",
+    "total": "46"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Uma progressão aritmética tem {dados-calculo.n} termos, soma {dados-calculo.soma} e último termo {dados-calculo.ultimo}. Qual é a razão?",
+    "fr": "Une progression arithmétique a {dados-calculo.n} termes, une somme de {dados-calculo.soma} et un dernier terme {dados-calculo.ultimo}. Quelle est la raison ?",
+    "en": "An arithmetic progression has {dados-calculo.n} terms, sum {dados-calculo.soma} and last term {dados-calculo.ultimo}. What is the common difference?"
+  },
+  "dados-calculo": {
+    "n": "11",
+    "soma": "451",
+    "ultimo": "76",
+    "total": "7"
+  }
+}

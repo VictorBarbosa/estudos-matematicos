@@ -25826,5 +25826,213 @@
   "Ponha o fator comum em evidência antes de substituir os valores.": {
     "fr": "Mettez le facteur commun en évidence avant de remplacer les valeurs.",
     "en": "Factor out the common factor before putting the values in."
+  },
+  "Some as partes, divida o total por essa soma e multiplique pela maior delas.": {
+    "fr": "Additionnez les parts, divisez le total par cette somme et multipliez par la plus grande.",
+    "en": "Add the parts, divide the total by that sum and multiply by the largest one."
+  },
+  "Inversamente proporcional a n é diretamente proporcional a 1/n: o maior valor cabe ao menor número.": {
+    "fr": "Inversement proportionnel à n, c’est directement proportionnel à 1/n : la plus grande valeur revient au plus petit nombre.",
+    "en": "Inversely proportional to n means directly proportional to 1/n: the biggest value goes to the smallest number."
+  },
+  "Some os dois termos da razão: o total se divide nessa quantidade de partes iguais.": {
+    "fr": "Additionnez les deux termes du rapport : le total se divise en autant de parts égales.",
+    "en": "Add the two terms of the ratio: the total splits into that many equal parts."
+  },
+  "O que falta da obra é o mesmo; mais gente significa menos dias, na proporção inversa.": {
+    "fr": "Ce qui reste du chantier ne change pas ; plus d’ouvriers, moins de jours, en proportion inverse.",
+    "en": "What is left of the job does not change; more workers means fewer days, in inverse proportion."
+  },
+  "A área cresce com o QUADRADO do raio: triplicar o raio multiplica o custo por nove.": {
+    "fr": "L’aire croît comme le CARRÉ du rayon : tripler le rayon multiplie le coût par neuf.",
+    "en": "Area grows with the SQUARE of the radius: tripling the radius multiplies the cost by nine."
+  },
+  "Um litro é um decímetro cúbico: a conversão é direta, e o resto é divisão.": {
+    "fr": "Un litre est un décimètre cube : la conversion est directe, et le reste est une division.",
+    "en": "A litre is a cubic decimetre: the conversion is direct, and the rest is division."
+  },
+  "A distributiva dos conjuntos diz que (A ∪ B) ∩ (A ∪ C) é A ∪ (B ∩ C).": {
+    "fr": "La distributivité des ensembles dit que (A ∪ B) ∩ (A ∪ C) vaut A ∪ (B ∩ C).",
+    "en": "The distributive law for sets says (A ∪ B) ∩ (A ∪ C) is A ∪ (B ∩ C)."
+  },
+  "Os pares já contam quem lê os três: some tudo e compare com o total.": {
+    "fr": "Les paires comptent déjà ceux qui lisent les trois : additionnez tout et comparez au total.",
+    "en": "The pairs already count those who read all three: add everything and compare with the total."
+  },
+  "Dentro da raiz quadrada, só entra o que é maior ou igual a zero.": {
+    "fr": "Sous une racine carrée, seul ce qui est positif ou nul est admis.",
+    "en": "Under a square root, only what is zero or greater is allowed."
+  },
+  "Cada raiz impõe a sua condição; o domínio é a interseção das duas.": {
+    "fr": "Chaque racine impose sa condition ; le domaine est l’intersection des deux.",
+    "en": "Each root sets its own condition; the domain is where both hold."
+  },
+  "A inversa desfaz a função: tire o termo independente e divida pelo coeficiente.": {
+    "fr": "La réciproque défait la fonction : retirez le terme constant et divisez par le coefficient.",
+    "en": "The inverse undoes the function: take off the constant term and divide by the coefficient."
+  },
+  "Troque f(x) por y, isole o x e devolva os nomes trocados.": {
+    "fr": "Remplacez f(x) par y, isolez x, puis échangez les noms.",
+    "en": "Swap f(x) for y, isolate x, and swap the names back."
+  },
+  "A função afim cresce quando o coeficiente de x é positivo.": {
+    "fr": "Une fonction affine croît quand le coefficient de x est positif.",
+    "en": "An affine function increases when the coefficient of x is positive."
+  },
+  "No cruzamento as duas valem o mesmo: iguale as expressões e resolva.": {
+    "fr": "Au croisement les deux valent la même chose : égalez les expressions et résolvez.",
+    "en": "At the crossing both are equal: set the expressions equal and solve."
+  },
+  "Chame de x o número de viagens: a carga por viagem é o total dividido por x.": {
+    "fr": "Appelez x le nombre de voyages : la charge par voyage est le total divisé par x.",
+    "en": "Call x the number of trips: the load per trip is the total divided by x."
+  },
+  "O logaritmo de um produto é a soma dos logaritmos, na mesma base.": {
+    "fr": "Le logarithme d’un produit est la somme des logarithmes, dans la même base.",
+    "en": "The logarithm of a product is the sum of the logarithms, in the same base."
+  },
+  "O expoente de dentro do logaritmo sai multiplicando por fora.": {
+    "fr": "L’exposant à l’intérieur du logarithme sort en facteur.",
+    "en": "An exponent inside the logarithm comes out as a multiplier."
+  },
+  "Fatore o número em potências de 2 e de 3 e troque cada fator pelo seu logaritmo.": {
+    "fr": "Décomposez le nombre en puissances de 2 et de 3 et remplacez chaque facteur par son logarithme.",
+    "en": "Factor the number into powers of 2 and 3 and swap each factor for its logarithm."
+  },
+  "No termo geral da PA, a razão entra multiplicada por uma posição a menos.": {
+    "fr": "Dans le terme général d’une PA, la raison est multipliée par un rang de moins.",
+    "en": "In the general term of an AP, the difference is multiplied by one position less."
+  },
+  "Isole a posição no termo geral: some um à diferença dividida pela razão.": {
+    "fr": "Isolez le rang dans le terme général : ajoutez un à l’écart divisé par la raison.",
+    "en": "Isolate the position in the general term: add one to the gap divided by the difference."
+  },
+  "A soma é a média entre o primeiro e o último termo, multiplicada pela quantidade de termos.": {
+    "fr": "La somme est la moyenne du premier et du dernier terme, multipliée par le nombre de termes.",
+    "en": "The sum is the average of the first and last term, times how many terms there are."
+  },
+  "Da soma sai o primeiro termo; com ele e o último, a razão vem do termo geral.": {
+    "fr": "La somme donne le premier terme ; avec lui et le dernier, la raison vient du terme général.",
+    "en": "The sum gives the first term; with it and the last one, the difference comes from the general term."
+  },
+  "Na PG, a razão entra elevada a uma posição a menos.": {
+    "fr": "Dans une PG, la raison est élevée à un rang de moins.",
+    "en": "In a GP, the ratio is raised to one position less."
+  },
+  "Volte dividindo pela razão tantas vezes quanto a posição pede.": {
+    "fr": "Revenez en divisant par la raison autant de fois que le rang l’exige.",
+    "en": "Go back by dividing by the ratio as many times as the position asks."
+  },
+  "Nos juros simples, o rendimento é capital vezes taxa vezes tempo: isole o capital.": {
+    "fr": "En intérêts simples, le gain est capital fois taux fois temps : isolez le capital.",
+    "en": "In simple interest, earnings are principal times rate times time: isolate the principal."
+  },
+  "Compare o total a prazo com o preço à vista e divida o acréscimo pelo número de meses.": {
+    "fr": "Comparez le total à crédit au prix comptant et divisez le supplément par le nombre de mois.",
+    "en": "Compare the instalment total with the cash price and divide the extra by the number of months."
+  },
+  "No determinante de ordem dois, multiplica-se a diagonal principal e subtrai-se a secundária.": {
+    "fr": "Dans un déterminant d’ordre deux, on multiplie la diagonale principale et on soustrait la secondaire.",
+    "en": "In a 2×2 determinant you multiply the main diagonal and subtract the other one."
+  },
+  "Multiplicar UMA linha por um número multiplica o determinante por esse mesmo número.": {
+    "fr": "Multiplier UNE ligne par un nombre multiplie le déterminant par ce même nombre.",
+    "en": "Multiplying ONE row by a number multiplies the determinant by that same number."
+  },
+  "A distância é a hipotenusa do triângulo que as diferenças das coordenadas formam.": {
+    "fr": "La distance est l’hypoténuse du triangle formé par les différences des coordonnées.",
+    "en": "The distance is the hypotenuse of the triangle the coordinate differences make."
+  },
+  "O meio é a média das pontas: dobre a coordenada do meio e tire a da ponta conhecida.": {
+    "fr": "Le milieu est la moyenne des extrémités : doublez la coordonnée du milieu et retirez celle connue.",
+    "en": "The midpoint is the average of the ends: double the midpoint’s coordinate and take off the known end."
+  },
+  "Com os três lados e sem altura nenhuma, a área sai pela fórmula de Heron.": {
+    "fr": "Avec les trois côtés et aucune hauteur, l’aire vient de la formule de Héron.",
+    "en": "With the three sides and no height, the area comes from Heron’s formula."
+  },
+  "A área do losango é o produto das diagonais dividido por dois: mantenha o produto.": {
+    "fr": "L’aire du losange est le produit des diagonales divisé par deux : gardez le produit.",
+    "en": "A rhombus’s area is the product of the diagonals halved: keep the product fixed."
+  },
+  "Eleve a soma ao quadrado: aparece o produto dos catetos, e com ele a soma e o produto das duas medidas.": {
+    "fr": "Élevez la somme au carré : le produit des côtés apparaît, et avec lui la somme et le produit des deux mesures.",
+    "en": "Square the sum: the product of the legs shows up, and with it the sum and product of the two lengths."
+  },
+  "Com todas as letras distintas, o número de anagramas é o fatorial da quantidade de letras.": {
+    "fr": "Avec toutes les lettres distinctes, le nombre d’anagrammes est la factorielle du nombre de lettres.",
+    "en": "With all letters distinct, the number of anagrams is the factorial of how many letters there are."
+  },
+  "Fixe a primeira letra entre as vogais e permute livremente as que sobram.": {
+    "fr": "Fixez la première lettre parmi les voyelles et permutez librement les autres.",
+    "en": "Fix the first letter among the vowels and permute the rest freely."
+  },
+  "A ordem não importa: é combinação, e cada escolha repetida se divide pelas permutações dela.": {
+    "fr": "L’ordre n’importe pas : c’est une combinaison, et chaque choix répété se divise par ses permutations.",
+    "en": "Order does not matter: it is a combination, and each repeated choice is divided by its permutations."
+  },
+  "Cada jogo junta dois times, e a ordem não importa: é a combinação de dois a dois.": {
+    "fr": "Chaque match réunit deux équipes, et l’ordre n’importe pas : c’est la combinaison deux à deux.",
+    "en": "Each match pairs two teams, and order does not matter: it is the two-at-a-time combination."
+  },
+  "Quem já está dentro não se escolhe: sobram menos vagas e menos candidatos.": {
+    "fr": "Ceux qui sont déjà dedans ne se choisissent pas : il reste moins de places et moins de candidats.",
+    "en": "Those already in are not chosen: fewer seats and fewer candidates remain."
+  },
+  "Conte quantos múltiplos cabem no intervalo e divida pelo total de casos.": {
+    "fr": "Comptez combien de multiples tiennent dans l’intervalle et divisez par le nombre total de cas.",
+    "en": "Count how many multiples fit in the range and divide by the total number of cases."
+  },
+  "O complementar é tudo menos o caso favorável: conte os que sobram.": {
+    "fr": "Le complémentaire, c’est tout sauf le cas favorable : comptez ceux qui restent.",
+    "en": "The complement is everything but the favourable case: count what is left."
+  },
+  "Há segunda tentativa quando o primeiro corte não explode nem desativa.": {
+    "fr": "Il y a une deuxième tentative quand le premier fil n’explose ni ne désamorce.",
+    "en": "There is a second try when the first cut neither explodes nor defuses."
+  },
+  "Cada valor pesa quantas vezes ele aparece: some os produtos e divida pelo total de pessoas.": {
+    "fr": "Chaque valeur pèse autant de fois qu’elle apparaît : additionnez les produits et divisez par le total.",
+    "en": "Each value weighs as often as it appears: add the products and divide by the total count."
+  },
+  "A média geral é a soma de todas as notas dividida por todos: recupere a soma que falta.": {
+    "fr": "La moyenne générale est la somme de toutes les notes divisée par tous : retrouvez la somme manquante.",
+    "en": "The overall mean is the sum of all marks over everyone: recover the missing sum."
+  },
+  "Ordene os valores: com uma quantidade ímpar, a mediana é o do meio.": {
+    "fr": "Ordonnez les valeurs : avec un effectif impair, la médiane est celle du milieu.",
+    "en": "Sort the values: with an odd count, the median is the middle one."
+  },
+  "O centro sai dos parênteses com o sinal trocado, e o raio é a raiz do número da direita.": {
+    "fr": "Le centre sort des parenthèses avec le signe opposé, et le rayon est la racine du nombre de droite.",
+    "en": "The centre comes out of the parentheses with the opposite sign, and the radius is the root of the number on the right."
+  },
+  "Na equação geral, os coeficientes de x e de y são menos o dobro das coordenadas do centro.": {
+    "fr": "Dans l’équation générale, les coefficients de x et de y valent moins le double des coordonnées du centre.",
+    "en": "In the general equation, the x and y coefficients are minus twice the centre’s coordinates."
+  },
+  "O volume do cilindro é a área da base vezes a altura: isole a altura.": {
+    "fr": "Le volume du cylindre est l’aire de la base fois la hauteur : isolez la hauteur.",
+    "en": "A cylinder’s volume is base area times height: isolate the height."
+  },
+  "O volume de água não muda: iguale os dois cilindros e isole a altura nova.": {
+    "fr": "Le volume d’eau ne change pas : égalez les deux cylindres et isolez la nouvelle hauteur.",
+    "en": "The volume of water does not change: equate the two cylinders and isolate the new height."
+  },
+  "O seno do arco dobro é duas vezes o seno vezes o cosseno — e o cosseno sai da relação fundamental.": {
+    "fr": "Le sinus de l’arc double vaut deux fois le sinus fois le cosinus — et le cosinus vient de la relation fondamentale.",
+    "en": "The sine of the double angle is twice sine times cosine — and the cosine comes from the fundamental identity."
+  },
+  "O módulo é a distância até a origem no plano de Argand-Gauss: Pitágoras com as duas partes.": {
+    "fr": "Le module est la distance à l’origine dans le plan d’Argand-Gauss : Pythagore avec les deux parties.",
+    "en": "The modulus is the distance to the origin in the Argand plane: Pythagoras with the two parts."
+  },
+  "Some parte real com parte real e imaginária com imaginária; só depois tire o módulo.": {
+    "fr": "Additionnez partie réelle avec partie réelle et imaginaire avec imaginaire ; le module vient après.",
+    "en": "Add real to real and imaginary to imaginary; take the modulus only afterwards."
+  },
+  "O resto da divisão por x − r é o próprio polinômio avaliado em r.": {
+    "fr": "Le reste de la division par x − r est le polynôme évalué en r.",
+    "en": "The remainder on division by x − r is the polynomial evaluated at r."
   }
 }

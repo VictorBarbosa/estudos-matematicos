@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Considere f(x) = √(x − {dados-calculo.a}) + √({dados-calculo.b} − {dados-calculo.c}x). Multiplique todos os valores INTEIROS do domínio de f. Qual é o produto?",
+    "fr": "Soit f(x) = √(x − {dados-calculo.a}) + √({dados-calculo.b} − {dados-calculo.c}x). Multipliez toutes les valeurs ENTIÈRES du domaine de f. Quel est le produit ?",
+    "en": "Let f(x) = √(x − {dados-calculo.a}) + √({dados-calculo.b} − {dados-calculo.c}x). Multiply every INTEGER value in the domain of f. What is the product?"
+  },
+  "dados-calculo": {
+    "a": "4",
+    "b": "14",
+    "c": "2",
+    "total": "840"
+  }
+}

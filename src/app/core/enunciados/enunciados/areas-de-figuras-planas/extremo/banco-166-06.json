@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Um losango tem diagonais de {dados-calculo.d1} cm e {dados-calculo.d2} cm. Se a diagonal maior diminuir {dados-calculo.queda} cm, de quanto a menor precisa aumentar para a área não mudar? Use quatro casas decimais.",
+    "fr": "Un losange a des diagonales de {dados-calculo.d1} cm et {dados-calculo.d2} cm. Si la grande diagonale diminue de {dados-calculo.queda} cm, de combien la petite doit-elle augmenter pour que l’aire ne change pas ? Avec quatre décimales.",
+    "en": "A rhombus has diagonals of {dados-calculo.d1} cm and {dados-calculo.d2} cm. If the longer one shrinks by {dados-calculo.queda} cm, by how much must the shorter grow so the area stays the same? Use four decimal places."
+  },
+  "dados-calculo": {
+    "d1": "26",
+    "d2": "10",
+    "queda": "6",
+    "total": "3.0000"
+  }
+}

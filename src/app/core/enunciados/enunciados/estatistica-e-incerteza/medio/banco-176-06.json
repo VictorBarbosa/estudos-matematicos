@@ -1,0 +1,16 @@
+{
+  "enunciado": {
+    "br": "Num grupo há {dados-calculo.q1} pessoas de {dados-calculo.v1} anos, {dados-calculo.q2} de {dados-calculo.v2} anos e {dados-calculo.q3} de {dados-calculo.v3} anos. Qual é a média de idade? Use quatro casas decimais.",
+    "fr": "Dans un groupe il y a {dados-calculo.q1} personnes de {dados-calculo.v1} ans, {dados-calculo.q2} de {dados-calculo.v2} ans et {dados-calculo.q3} de {dados-calculo.v3} ans. Quelle est la moyenne d’âge ? Avec quatre décimales.",
+    "en": "A group has {dados-calculo.q1} people aged {dados-calculo.v1}, {dados-calculo.q2} aged {dados-calculo.v2} and {dados-calculo.q3} aged {dados-calculo.v3}. What is the mean age? Use four decimal places."
+  },
+  "dados-calculo": {
+    "q1": "3",
+    "v1": "38",
+    "q2": "14",
+    "v2": "25",
+    "q3": "13",
+    "v3": "58",
+    "total": "40.6000"
+  }
+}

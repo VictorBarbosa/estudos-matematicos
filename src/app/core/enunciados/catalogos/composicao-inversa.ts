@@ -36,6 +36,14 @@ import ecomposicaoInversaMedio12 from '@core/enunciados/enunciados/composicao-in
 import ecomposicaoInversaMedio13 from '@core/enunciados/enunciados/composicao-inversa/medio/13.json';
 import ecomposicaoInversaMedio14 from '@core/enunciados/enunciados/composicao-inversa/medio/14.json';
 import ecomposicaoInversaMedio15 from '@core/enunciados/enunciados/composicao-inversa/medio/15.json';
+import ecomposicaoInversaMedioBanco14501 from '@core/enunciados/enunciados/composicao-inversa/medio/banco-145-01.json';
+import ecomposicaoInversaMedioBanco14502 from '@core/enunciados/enunciados/composicao-inversa/medio/banco-145-02.json';
+import ecomposicaoInversaMedioBanco14503 from '@core/enunciados/enunciados/composicao-inversa/medio/banco-145-03.json';
+import ecomposicaoInversaMedioBanco14504 from '@core/enunciados/enunciados/composicao-inversa/medio/banco-145-04.json';
+import ecomposicaoInversaMedioBanco14505 from '@core/enunciados/enunciados/composicao-inversa/medio/banco-145-05.json';
+import ecomposicaoInversaMedioBanco14506 from '@core/enunciados/enunciados/composicao-inversa/medio/banco-145-06.json';
+import ecomposicaoInversaMedioBanco14507 from '@core/enunciados/enunciados/composicao-inversa/medio/banco-145-07.json';
+import ecomposicaoInversaMedioBanco14508 from '@core/enunciados/enunciados/composicao-inversa/medio/banco-145-08.json';
 import ecomposicaoInversaDificil01 from '@core/enunciados/enunciados/composicao-inversa/dificil/01.json';
 import ecomposicaoInversaDificil02 from '@core/enunciados/enunciados/composicao-inversa/dificil/02.json';
 import ecomposicaoInversaDificil03 from '@core/enunciados/enunciados/composicao-inversa/dificil/03.json';
@@ -51,6 +59,14 @@ import ecomposicaoInversaDificil12 from '@core/enunciados/enunciados/composicao-
 import ecomposicaoInversaDificil13 from '@core/enunciados/enunciados/composicao-inversa/dificil/13.json';
 import ecomposicaoInversaDificil14 from '@core/enunciados/enunciados/composicao-inversa/dificil/14.json';
 import ecomposicaoInversaDificil15 from '@core/enunciados/enunciados/composicao-inversa/dificil/15.json';
+import ecomposicaoInversaDificilBanco14601 from '@core/enunciados/enunciados/composicao-inversa/dificil/banco-146-01.json';
+import ecomposicaoInversaDificilBanco14602 from '@core/enunciados/enunciados/composicao-inversa/dificil/banco-146-02.json';
+import ecomposicaoInversaDificilBanco14603 from '@core/enunciados/enunciados/composicao-inversa/dificil/banco-146-03.json';
+import ecomposicaoInversaDificilBanco14604 from '@core/enunciados/enunciados/composicao-inversa/dificil/banco-146-04.json';
+import ecomposicaoInversaDificilBanco14605 from '@core/enunciados/enunciados/composicao-inversa/dificil/banco-146-05.json';
+import ecomposicaoInversaDificilBanco14606 from '@core/enunciados/enunciados/composicao-inversa/dificil/banco-146-06.json';
+import ecomposicaoInversaDificilBanco14607 from '@core/enunciados/enunciados/composicao-inversa/dificil/banco-146-07.json';
+import ecomposicaoInversaDificilBanco14608 from '@core/enunciados/enunciados/composicao-inversa/dificil/banco-146-08.json';
 import ecomposicaoInversaExtremo01 from '@core/enunciados/enunciados/composicao-inversa/extremo/01.json';
 import ecomposicaoInversaExtremo02 from '@core/enunciados/enunciados/composicao-inversa/extremo/02.json';
 import ecomposicaoInversaExtremo03 from '@core/enunciados/enunciados/composicao-inversa/extremo/03.json';
@@ -103,6 +119,14 @@ export const ENTRADAS_DE_COMPOSICAO_INVERSA: readonly EntradaDeEnunciado[] = [
   { topico: 'composicao-inversa', nivel: 'medio', conteudo: ecomposicaoInversaMedio13 },
   { topico: 'composicao-inversa', nivel: 'medio', conteudo: ecomposicaoInversaMedio14 },
   { topico: 'composicao-inversa', nivel: 'medio', conteudo: ecomposicaoInversaMedio15 },
+  { topico: 'composicao-inversa', nivel: 'medio', conteudo: ecomposicaoInversaMedioBanco14501 },
+  { topico: 'composicao-inversa', nivel: 'medio', conteudo: ecomposicaoInversaMedioBanco14502 },
+  { topico: 'composicao-inversa', nivel: 'medio', conteudo: ecomposicaoInversaMedioBanco14503 },
+  { topico: 'composicao-inversa', nivel: 'medio', conteudo: ecomposicaoInversaMedioBanco14504 },
+  { topico: 'composicao-inversa', nivel: 'medio', conteudo: ecomposicaoInversaMedioBanco14505 },
+  { topico: 'composicao-inversa', nivel: 'medio', conteudo: ecomposicaoInversaMedioBanco14506 },
+  { topico: 'composicao-inversa', nivel: 'medio', conteudo: ecomposicaoInversaMedioBanco14507 },
+  { topico: 'composicao-inversa', nivel: 'medio', conteudo: ecomposicaoInversaMedioBanco14508 },
   { topico: 'composicao-inversa', nivel: 'dificil', conteudo: ecomposicaoInversaDificil01 },
   { topico: 'composicao-inversa', nivel: 'dificil', conteudo: ecomposicaoInversaDificil02 },
   { topico: 'composicao-inversa', nivel: 'dificil', conteudo: ecomposicaoInversaDificil03 },
@@ -118,6 +142,14 @@ export const ENTRADAS_DE_COMPOSICAO_INVERSA: readonly EntradaDeEnunciado[] = [
   { topico: 'composicao-inversa', nivel: 'dificil', conteudo: ecomposicaoInversaDificil13 },
   { topico: 'composicao-inversa', nivel: 'dificil', conteudo: ecomposicaoInversaDificil14 },
   { topico: 'composicao-inversa', nivel: 'dificil', conteudo: ecomposicaoInversaDificil15 },
+  { topico: 'composicao-inversa', nivel: 'dificil', conteudo: ecomposicaoInversaDificilBanco14601 },
+  { topico: 'composicao-inversa', nivel: 'dificil', conteudo: ecomposicaoInversaDificilBanco14602 },
+  { topico: 'composicao-inversa', nivel: 'dificil', conteudo: ecomposicaoInversaDificilBanco14603 },
+  { topico: 'composicao-inversa', nivel: 'dificil', conteudo: ecomposicaoInversaDificilBanco14604 },
+  { topico: 'composicao-inversa', nivel: 'dificil', conteudo: ecomposicaoInversaDificilBanco14605 },
+  { topico: 'composicao-inversa', nivel: 'dificil', conteudo: ecomposicaoInversaDificilBanco14606 },
+  { topico: 'composicao-inversa', nivel: 'dificil', conteudo: ecomposicaoInversaDificilBanco14607 },
+  { topico: 'composicao-inversa', nivel: 'dificil', conteudo: ecomposicaoInversaDificilBanco14608 },
   { topico: 'composicao-inversa', nivel: 'extremo', conteudo: ecomposicaoInversaExtremo01 },
   { topico: 'composicao-inversa', nivel: 'extremo', conteudo: ecomposicaoInversaExtremo02 },
   { topico: 'composicao-inversa', nivel: 'extremo', conteudo: ecomposicaoInversaExtremo03 },

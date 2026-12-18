@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Seja f(x) = {dados-calculo.a}x + {dados-calculo.b} uma função invertível. Quanto vale f⁻¹({dados-calculo.y})?",
+    "fr": "Soit f(x) = {dados-calculo.a}x + {dados-calculo.b} une fonction inversible. Combien vaut f⁻¹({dados-calculo.y}) ?",
+    "en": "Let f(x) = {dados-calculo.a}x + {dados-calculo.b} be an invertible function. What is f⁻¹({dados-calculo.y})?"
+  },
+  "dados-calculo": {
+    "a": "-3",
+    "b": "8",
+    "y": "5",
+    "total": "1"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "A circunferência x² + y² − mx − {dados-calculo.d}y − c = 0 tem centro C({dados-calculo.a}, {dados-calculo.b}) e raio {dados-calculo.r}. Quanto vale m + c?",
+    "fr": "Le cercle x² + y² − mx − {dados-calculo.d}y − c = 0 a pour centre C({dados-calculo.a}, {dados-calculo.b}) et pour rayon {dados-calculo.r}. Combien vaut m + c ?",
+    "en": "The circle x² + y² − mx − {dados-calculo.d}y − c = 0 has centre C({dados-calculo.a}, {dados-calculo.b}) and radius {dados-calculo.r}. How much is m + c?"
+  },
+  "dados-calculo": {
+    "d": "14",
+    "a": "6",
+    "b": "7",
+    "r": "4",
+    "total": "-57"
+  }
+}

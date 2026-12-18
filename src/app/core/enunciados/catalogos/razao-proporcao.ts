@@ -60,6 +60,30 @@ import erazaoProporcaoMedioBanco02505 from '@core/enunciados/enunciados/razao-pr
 import erazaoProporcaoMedioBanco02506 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-025-06.json';
 import erazaoProporcaoMedioBanco02507 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-025-07.json';
 import erazaoProporcaoMedioBanco02508 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-025-08.json';
+import erazaoProporcaoMedioBanco13501 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-135-01.json';
+import erazaoProporcaoMedioBanco13502 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-135-02.json';
+import erazaoProporcaoMedioBanco13503 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-135-03.json';
+import erazaoProporcaoMedioBanco13504 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-135-04.json';
+import erazaoProporcaoMedioBanco13505 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-135-05.json';
+import erazaoProporcaoMedioBanco13506 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-135-06.json';
+import erazaoProporcaoMedioBanco13507 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-135-07.json';
+import erazaoProporcaoMedioBanco13508 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-135-08.json';
+import erazaoProporcaoMedioBanco13701 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-137-01.json';
+import erazaoProporcaoMedioBanco13702 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-137-02.json';
+import erazaoProporcaoMedioBanco13703 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-137-03.json';
+import erazaoProporcaoMedioBanco13704 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-137-04.json';
+import erazaoProporcaoMedioBanco13705 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-137-05.json';
+import erazaoProporcaoMedioBanco13706 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-137-06.json';
+import erazaoProporcaoMedioBanco13707 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-137-07.json';
+import erazaoProporcaoMedioBanco13708 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-137-08.json';
+import erazaoProporcaoMedioBanco14001 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-140-01.json';
+import erazaoProporcaoMedioBanco14002 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-140-02.json';
+import erazaoProporcaoMedioBanco14003 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-140-03.json';
+import erazaoProporcaoMedioBanco14004 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-140-04.json';
+import erazaoProporcaoMedioBanco14005 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-140-05.json';
+import erazaoProporcaoMedioBanco14006 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-140-06.json';
+import erazaoProporcaoMedioBanco14007 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-140-07.json';
+import erazaoProporcaoMedioBanco14008 from '@core/enunciados/enunciados/razao-proporcao/medio/banco-140-08.json';
 import erazaoProporcaoDificil01 from '@core/enunciados/enunciados/razao-proporcao/dificil/01.json';
 import erazaoProporcaoDificil02 from '@core/enunciados/enunciados/razao-proporcao/dificil/02.json';
 import erazaoProporcaoDificil03 from '@core/enunciados/enunciados/razao-proporcao/dificil/03.json';
@@ -107,6 +131,22 @@ import erazaoProporcaoDificilBanco10605 from '@core/enunciados/enunciados/razao-
 import erazaoProporcaoDificilBanco10606 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-106-06.json';
 import erazaoProporcaoDificilBanco10607 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-106-07.json';
 import erazaoProporcaoDificilBanco10608 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-106-08.json';
+import erazaoProporcaoDificilBanco13601 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-136-01.json';
+import erazaoProporcaoDificilBanco13602 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-136-02.json';
+import erazaoProporcaoDificilBanco13603 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-136-03.json';
+import erazaoProporcaoDificilBanco13604 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-136-04.json';
+import erazaoProporcaoDificilBanco13605 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-136-05.json';
+import erazaoProporcaoDificilBanco13606 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-136-06.json';
+import erazaoProporcaoDificilBanco13607 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-136-07.json';
+import erazaoProporcaoDificilBanco13608 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-136-08.json';
+import erazaoProporcaoDificilBanco13901 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-139-01.json';
+import erazaoProporcaoDificilBanco13902 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-139-02.json';
+import erazaoProporcaoDificilBanco13903 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-139-03.json';
+import erazaoProporcaoDificilBanco13904 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-139-04.json';
+import erazaoProporcaoDificilBanco13905 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-139-05.json';
+import erazaoProporcaoDificilBanco13906 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-139-06.json';
+import erazaoProporcaoDificilBanco13907 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-139-07.json';
+import erazaoProporcaoDificilBanco13908 from '@core/enunciados/enunciados/razao-proporcao/dificil/banco-139-08.json';
 import erazaoProporcaoExtremo01 from '@core/enunciados/enunciados/razao-proporcao/extremo/01.json';
 import erazaoProporcaoExtremo02 from '@core/enunciados/enunciados/razao-proporcao/extremo/02.json';
 import erazaoProporcaoExtremo03 from '@core/enunciados/enunciados/razao-proporcao/extremo/03.json';
@@ -154,6 +194,14 @@ import erazaoProporcaoExtremoBanco11905 from '@core/enunciados/enunciados/razao-
 import erazaoProporcaoExtremoBanco11906 from '@core/enunciados/enunciados/razao-proporcao/extremo/banco-119-06.json';
 import erazaoProporcaoExtremoBanco11907 from '@core/enunciados/enunciados/razao-proporcao/extremo/banco-119-07.json';
 import erazaoProporcaoExtremoBanco11908 from '@core/enunciados/enunciados/razao-proporcao/extremo/banco-119-08.json';
+import erazaoProporcaoExtremoBanco13801 from '@core/enunciados/enunciados/razao-proporcao/extremo/banco-138-01.json';
+import erazaoProporcaoExtremoBanco13802 from '@core/enunciados/enunciados/razao-proporcao/extremo/banco-138-02.json';
+import erazaoProporcaoExtremoBanco13803 from '@core/enunciados/enunciados/razao-proporcao/extremo/banco-138-03.json';
+import erazaoProporcaoExtremoBanco13804 from '@core/enunciados/enunciados/razao-proporcao/extremo/banco-138-04.json';
+import erazaoProporcaoExtremoBanco13805 from '@core/enunciados/enunciados/razao-proporcao/extremo/banco-138-05.json';
+import erazaoProporcaoExtremoBanco13806 from '@core/enunciados/enunciados/razao-proporcao/extremo/banco-138-06.json';
+import erazaoProporcaoExtremoBanco13807 from '@core/enunciados/enunciados/razao-proporcao/extremo/banco-138-07.json';
+import erazaoProporcaoExtremoBanco13808 from '@core/enunciados/enunciados/razao-proporcao/extremo/banco-138-08.json';
 import erazaoProporcaoMoldesCompostaDiretaDireta01 from '@core/enunciados/enunciados/razao-proporcao/moldes/composta-direta-direta/01.json';
 import erazaoProporcaoMoldesCompostaDiretaDireta02 from '@core/enunciados/enunciados/razao-proporcao/moldes/composta-direta-direta/02.json';
 import erazaoProporcaoMoldesCompostaDiretaDireta03 from '@core/enunciados/enunciados/razao-proporcao/moldes/composta-direta-direta/03.json';
@@ -264,6 +312,30 @@ export const ENTRADAS_DE_RAZAO_PROPORCAO: readonly EntradaDeEnunciado[] = [
   { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco02506 },
   { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco02507 },
   { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco02508 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13501 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13502 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13503 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13504 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13505 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13506 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13507 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13508 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13701 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13702 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13703 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13704 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13705 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13706 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13707 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco13708 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco14001 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco14002 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco14003 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco14004 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco14005 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco14006 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco14007 },
+  { topico: 'razao-proporcao', nivel: 'medio', conteudo: erazaoProporcaoMedioBanco14008 },
   { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificil01 },
   { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificil02 },
   { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificil03 },
@@ -311,6 +383,22 @@ export const ENTRADAS_DE_RAZAO_PROPORCAO: readonly EntradaDeEnunciado[] = [
   { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco10606 },
   { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco10607 },
   { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco10608 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13601 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13602 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13603 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13604 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13605 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13606 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13607 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13608 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13901 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13902 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13903 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13904 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13905 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13906 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13907 },
+  { topico: 'razao-proporcao', nivel: 'dificil', conteudo: erazaoProporcaoDificilBanco13908 },
   { topico: 'razao-proporcao', nivel: 'extremo', conteudo: erazaoProporcaoExtremo01 },
   { topico: 'razao-proporcao', nivel: 'extremo', conteudo: erazaoProporcaoExtremo02 },
   { topico: 'razao-proporcao', nivel: 'extremo', conteudo: erazaoProporcaoExtremo03 },
@@ -358,6 +446,14 @@ export const ENTRADAS_DE_RAZAO_PROPORCAO: readonly EntradaDeEnunciado[] = [
   { topico: 'razao-proporcao', nivel: 'extremo', conteudo: erazaoProporcaoExtremoBanco11906 },
   { topico: 'razao-proporcao', nivel: 'extremo', conteudo: erazaoProporcaoExtremoBanco11907 },
   { topico: 'razao-proporcao', nivel: 'extremo', conteudo: erazaoProporcaoExtremoBanco11908 },
+  { topico: 'razao-proporcao', nivel: 'extremo', conteudo: erazaoProporcaoExtremoBanco13801 },
+  { topico: 'razao-proporcao', nivel: 'extremo', conteudo: erazaoProporcaoExtremoBanco13802 },
+  { topico: 'razao-proporcao', nivel: 'extremo', conteudo: erazaoProporcaoExtremoBanco13803 },
+  { topico: 'razao-proporcao', nivel: 'extremo', conteudo: erazaoProporcaoExtremoBanco13804 },
+  { topico: 'razao-proporcao', nivel: 'extremo', conteudo: erazaoProporcaoExtremoBanco13805 },
+  { topico: 'razao-proporcao', nivel: 'extremo', conteudo: erazaoProporcaoExtremoBanco13806 },
+  { topico: 'razao-proporcao', nivel: 'extremo', conteudo: erazaoProporcaoExtremoBanco13807 },
+  { topico: 'razao-proporcao', nivel: 'extremo', conteudo: erazaoProporcaoExtremoBanco13808 },
   { topico: 'razao-proporcao', forma: 'composta-direta-direta', conteudo: erazaoProporcaoMoldesCompostaDiretaDireta01 },
   { topico: 'razao-proporcao', forma: 'composta-direta-direta', conteudo: erazaoProporcaoMoldesCompostaDiretaDireta02 },
   { topico: 'razao-proporcao', forma: 'composta-direta-direta', conteudo: erazaoProporcaoMoldesCompostaDiretaDireta03 },

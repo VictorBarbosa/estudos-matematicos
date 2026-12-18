@@ -14,10 +14,26 @@ import ecircunferenciaMedio01 from '@core/enunciados/enunciados/circunferencia/m
 import ecircunferenciaMedio02 from '@core/enunciados/enunciados/circunferencia/medio/02.json';
 import ecircunferenciaMedio03 from '@core/enunciados/enunciados/circunferencia/medio/03.json';
 import ecircunferenciaMedio04 from '@core/enunciados/enunciados/circunferencia/medio/04.json';
+import ecircunferenciaMedioBanco17901 from '@core/enunciados/enunciados/circunferencia/medio/banco-179-01.json';
+import ecircunferenciaMedioBanco17902 from '@core/enunciados/enunciados/circunferencia/medio/banco-179-02.json';
+import ecircunferenciaMedioBanco17903 from '@core/enunciados/enunciados/circunferencia/medio/banco-179-03.json';
+import ecircunferenciaMedioBanco17904 from '@core/enunciados/enunciados/circunferencia/medio/banco-179-04.json';
+import ecircunferenciaMedioBanco17905 from '@core/enunciados/enunciados/circunferencia/medio/banco-179-05.json';
+import ecircunferenciaMedioBanco17906 from '@core/enunciados/enunciados/circunferencia/medio/banco-179-06.json';
+import ecircunferenciaMedioBanco17907 from '@core/enunciados/enunciados/circunferencia/medio/banco-179-07.json';
+import ecircunferenciaMedioBanco17908 from '@core/enunciados/enunciados/circunferencia/medio/banco-179-08.json';
 import ecircunferenciaDificil01 from '@core/enunciados/enunciados/circunferencia/dificil/01.json';
 import ecircunferenciaDificil02 from '@core/enunciados/enunciados/circunferencia/dificil/02.json';
 import ecircunferenciaDificil03 from '@core/enunciados/enunciados/circunferencia/dificil/03.json';
 import ecircunferenciaDificil04 from '@core/enunciados/enunciados/circunferencia/dificil/04.json';
+import ecircunferenciaDificilBanco18001 from '@core/enunciados/enunciados/circunferencia/dificil/banco-180-01.json';
+import ecircunferenciaDificilBanco18002 from '@core/enunciados/enunciados/circunferencia/dificil/banco-180-02.json';
+import ecircunferenciaDificilBanco18003 from '@core/enunciados/enunciados/circunferencia/dificil/banco-180-03.json';
+import ecircunferenciaDificilBanco18004 from '@core/enunciados/enunciados/circunferencia/dificil/banco-180-04.json';
+import ecircunferenciaDificilBanco18005 from '@core/enunciados/enunciados/circunferencia/dificil/banco-180-05.json';
+import ecircunferenciaDificilBanco18006 from '@core/enunciados/enunciados/circunferencia/dificil/banco-180-06.json';
+import ecircunferenciaDificilBanco18007 from '@core/enunciados/enunciados/circunferencia/dificil/banco-180-07.json';
+import ecircunferenciaDificilBanco18008 from '@core/enunciados/enunciados/circunferencia/dificil/banco-180-08.json';
 import ecircunferenciaExtremo01 from '@core/enunciados/enunciados/circunferencia/extremo/01.json';
 import ecircunferenciaExtremo02 from '@core/enunciados/enunciados/circunferencia/extremo/02.json';
 import ecircunferenciaExtremo03 from '@core/enunciados/enunciados/circunferencia/extremo/03.json';
@@ -40,10 +56,26 @@ export const ENTRADAS_DE_CIRCUNFERENCIA: readonly EntradaDeEnunciado[] = [
   { topico: 'circunferencia', nivel: 'medio', conteudo: ecircunferenciaMedio02 },
   { topico: 'circunferencia', nivel: 'medio', conteudo: ecircunferenciaMedio03 },
   { topico: 'circunferencia', nivel: 'medio', conteudo: ecircunferenciaMedio04 },
+  { topico: 'circunferencia', nivel: 'medio', conteudo: ecircunferenciaMedioBanco17901 },
+  { topico: 'circunferencia', nivel: 'medio', conteudo: ecircunferenciaMedioBanco17902 },
+  { topico: 'circunferencia', nivel: 'medio', conteudo: ecircunferenciaMedioBanco17903 },
+  { topico: 'circunferencia', nivel: 'medio', conteudo: ecircunferenciaMedioBanco17904 },
+  { topico: 'circunferencia', nivel: 'medio', conteudo: ecircunferenciaMedioBanco17905 },
+  { topico: 'circunferencia', nivel: 'medio', conteudo: ecircunferenciaMedioBanco17906 },
+  { topico: 'circunferencia', nivel: 'medio', conteudo: ecircunferenciaMedioBanco17907 },
+  { topico: 'circunferencia', nivel: 'medio', conteudo: ecircunferenciaMedioBanco17908 },
   { topico: 'circunferencia', nivel: 'dificil', conteudo: ecircunferenciaDificil01 },
   { topico: 'circunferencia', nivel: 'dificil', conteudo: ecircunferenciaDificil02 },
   { topico: 'circunferencia', nivel: 'dificil', conteudo: ecircunferenciaDificil03 },
   { topico: 'circunferencia', nivel: 'dificil', conteudo: ecircunferenciaDificil04 },
+  { topico: 'circunferencia', nivel: 'dificil', conteudo: ecircunferenciaDificilBanco18001 },
+  { topico: 'circunferencia', nivel: 'dificil', conteudo: ecircunferenciaDificilBanco18002 },
+  { topico: 'circunferencia', nivel: 'dificil', conteudo: ecircunferenciaDificilBanco18003 },
+  { topico: 'circunferencia', nivel: 'dificil', conteudo: ecircunferenciaDificilBanco18004 },
+  { topico: 'circunferencia', nivel: 'dificil', conteudo: ecircunferenciaDificilBanco18005 },
+  { topico: 'circunferencia', nivel: 'dificil', conteudo: ecircunferenciaDificilBanco18006 },
+  { topico: 'circunferencia', nivel: 'dificil', conteudo: ecircunferenciaDificilBanco18007 },
+  { topico: 'circunferencia', nivel: 'dificil', conteudo: ecircunferenciaDificilBanco18008 },
   { topico: 'circunferencia', nivel: 'extremo', conteudo: ecircunferenciaExtremo01 },
   { topico: 'circunferencia', nivel: 'extremo', conteudo: ecircunferenciaExtremo02 },
   { topico: 'circunferencia', nivel: 'extremo', conteudo: ecircunferenciaExtremo03 },

@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Num triângulo retângulo, a soma dos catetos é {dados-calculo.soma} cm e a hipotenusa mede {dados-calculo.hip} cm. Quanto mede o MAIOR cateto?",
+    "fr": "Dans un triangle rectangle, la somme des côtés est {dados-calculo.soma} cm et l’hypoténuse mesure {dados-calculo.hip} cm. Combien mesure le PLUS GRAND côté ?",
+    "en": "In a right triangle the legs add up to {dados-calculo.soma} cm and the hypotenuse is {dados-calculo.hip} cm. How long is the LONGER leg?"
+  },
+  "dados-calculo": {
+    "soma": "123",
+    "hip": "87",
+    "total": "63"
+  }
+}

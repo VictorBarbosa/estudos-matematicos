@@ -1,0 +1,15 @@
+{
+  "enunciado": {
+    "br": "Qual é o resto da divisão de P(x) = {dados-calculo.a}x³ + {dados-calculo.b}x² + {dados-calculo.c}x + {dados-calculo.d} por x − {dados-calculo.r}?",
+    "fr": "Quel est le reste de la division de P(x) = {dados-calculo.a}x³ + {dados-calculo.b}x² + {dados-calculo.c}x + {dados-calculo.d} par x − {dados-calculo.r} ?",
+    "en": "What is the remainder when P(x) = {dados-calculo.a}x³ + {dados-calculo.b}x² + {dados-calculo.c}x + {dados-calculo.d} is divided by x − {dados-calculo.r}?"
+  },
+  "dados-calculo": {
+    "a": "-4",
+    "b": "-1",
+    "c": "-6",
+    "d": "-9",
+    "r": "4",
+    "total": "-305"
+  }
+}

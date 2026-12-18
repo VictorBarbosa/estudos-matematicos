@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Limpar um terreno circular de {dados-calculo.r1} m de raio custa R$ {dados-calculo.custo},00. Mantido o mesmo preço por metro quadrado, quanto custa limpar um terreno circular de {dados-calculo.r2} m de raio?",
+    "fr": "Nettoyer un terrain circulaire de {dados-calculo.r1} m de rayon coûte {dados-calculo.custo} reais. Au même prix au mètre carré, combien coûte un terrain circulaire de {dados-calculo.r2} m de rayon ?",
+    "en": "Clearing a circular plot of radius {dados-calculo.r1} m costs {dados-calculo.custo} reais. At the same price per square metre, how much does a circular plot of radius {dados-calculo.r2} m cost?"
+  },
+  "dados-calculo": {
+    "r1": "10",
+    "custo": "360",
+    "r2": "20",
+    "total": "1440"
+  }
+}

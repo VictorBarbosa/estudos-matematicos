@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Se log x = {dados-calculo.lx} e log y = {dados-calculo.ly}, quanto vale {dados-calculo.m}·log x + {dados-calculo.n}·log y?",
+    "fr": "Si log x = {dados-calculo.lx} et log y = {dados-calculo.ly}, combien vaut {dados-calculo.m}·log x + {dados-calculo.n}·log y ?",
+    "en": "If log x = {dados-calculo.lx} and log y = {dados-calculo.ly}, how much is {dados-calculo.m}·log x + {dados-calculo.n}·log y?"
+  },
+  "dados-calculo": {
+    "lx": "8",
+    "ly": "2",
+    "m": "5",
+    "n": "5",
+    "total": "50"
+  }
+}

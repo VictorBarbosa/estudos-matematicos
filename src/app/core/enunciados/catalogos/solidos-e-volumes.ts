@@ -60,6 +60,14 @@ import esolidosEVolumesMedioBanco12905 from '@core/enunciados/enunciados/solidos
 import esolidosEVolumesMedioBanco12906 from '@core/enunciados/enunciados/solidos-e-volumes/medio/banco-129-06.json';
 import esolidosEVolumesMedioBanco12907 from '@core/enunciados/enunciados/solidos-e-volumes/medio/banco-129-07.json';
 import esolidosEVolumesMedioBanco12908 from '@core/enunciados/enunciados/solidos-e-volumes/medio/banco-129-08.json';
+import esolidosEVolumesMedioBanco18101 from '@core/enunciados/enunciados/solidos-e-volumes/medio/banco-181-01.json';
+import esolidosEVolumesMedioBanco18102 from '@core/enunciados/enunciados/solidos-e-volumes/medio/banco-181-02.json';
+import esolidosEVolumesMedioBanco18103 from '@core/enunciados/enunciados/solidos-e-volumes/medio/banco-181-03.json';
+import esolidosEVolumesMedioBanco18104 from '@core/enunciados/enunciados/solidos-e-volumes/medio/banco-181-04.json';
+import esolidosEVolumesMedioBanco18105 from '@core/enunciados/enunciados/solidos-e-volumes/medio/banco-181-05.json';
+import esolidosEVolumesMedioBanco18106 from '@core/enunciados/enunciados/solidos-e-volumes/medio/banco-181-06.json';
+import esolidosEVolumesMedioBanco18107 from '@core/enunciados/enunciados/solidos-e-volumes/medio/banco-181-07.json';
+import esolidosEVolumesMedioBanco18108 from '@core/enunciados/enunciados/solidos-e-volumes/medio/banco-181-08.json';
 import esolidosEVolumesDificil01 from '@core/enunciados/enunciados/solidos-e-volumes/dificil/01.json';
 import esolidosEVolumesDificil02 from '@core/enunciados/enunciados/solidos-e-volumes/dificil/02.json';
 import esolidosEVolumesDificil03 from '@core/enunciados/enunciados/solidos-e-volumes/dificil/03.json';
@@ -119,6 +127,14 @@ import esolidosEVolumesExtremoBanco13305 from '@core/enunciados/enunciados/solid
 import esolidosEVolumesExtremoBanco13306 from '@core/enunciados/enunciados/solidos-e-volumes/extremo/banco-133-06.json';
 import esolidosEVolumesExtremoBanco13307 from '@core/enunciados/enunciados/solidos-e-volumes/extremo/banco-133-07.json';
 import esolidosEVolumesExtremoBanco13308 from '@core/enunciados/enunciados/solidos-e-volumes/extremo/banco-133-08.json';
+import esolidosEVolumesExtremoBanco18201 from '@core/enunciados/enunciados/solidos-e-volumes/extremo/banco-182-01.json';
+import esolidosEVolumesExtremoBanco18202 from '@core/enunciados/enunciados/solidos-e-volumes/extremo/banco-182-02.json';
+import esolidosEVolumesExtremoBanco18203 from '@core/enunciados/enunciados/solidos-e-volumes/extremo/banco-182-03.json';
+import esolidosEVolumesExtremoBanco18204 from '@core/enunciados/enunciados/solidos-e-volumes/extremo/banco-182-04.json';
+import esolidosEVolumesExtremoBanco18205 from '@core/enunciados/enunciados/solidos-e-volumes/extremo/banco-182-05.json';
+import esolidosEVolumesExtremoBanco18206 from '@core/enunciados/enunciados/solidos-e-volumes/extremo/banco-182-06.json';
+import esolidosEVolumesExtremoBanco18207 from '@core/enunciados/enunciados/solidos-e-volumes/extremo/banco-182-07.json';
+import esolidosEVolumesExtremoBanco18208 from '@core/enunciados/enunciados/solidos-e-volumes/extremo/banco-182-08.json';
 import esolidosEVolumesMoldesForma1 from '@core/enunciados/enunciados/solidos-e-volumes/moldes/forma-1.json';
 import esolidosEVolumesMoldesForma2 from '@core/enunciados/enunciados/solidos-e-volumes/moldes/forma-2.json';
 import esolidosEVolumesMoldesSufixoCasas2 from '@core/enunciados/enunciados/solidos-e-volumes/moldes/sufixo-casas-2.json';
@@ -186,6 +202,14 @@ export const ENTRADAS_DE_SOLIDOS_E_VOLUMES: readonly EntradaDeEnunciado[] = [
   { topico: 'solidos-e-volumes', nivel: 'medio', conteudo: esolidosEVolumesMedioBanco12906 },
   { topico: 'solidos-e-volumes', nivel: 'medio', conteudo: esolidosEVolumesMedioBanco12907 },
   { topico: 'solidos-e-volumes', nivel: 'medio', conteudo: esolidosEVolumesMedioBanco12908 },
+  { topico: 'solidos-e-volumes', nivel: 'medio', conteudo: esolidosEVolumesMedioBanco18101 },
+  { topico: 'solidos-e-volumes', nivel: 'medio', conteudo: esolidosEVolumesMedioBanco18102 },
+  { topico: 'solidos-e-volumes', nivel: 'medio', conteudo: esolidosEVolumesMedioBanco18103 },
+  { topico: 'solidos-e-volumes', nivel: 'medio', conteudo: esolidosEVolumesMedioBanco18104 },
+  { topico: 'solidos-e-volumes', nivel: 'medio', conteudo: esolidosEVolumesMedioBanco18105 },
+  { topico: 'solidos-e-volumes', nivel: 'medio', conteudo: esolidosEVolumesMedioBanco18106 },
+  { topico: 'solidos-e-volumes', nivel: 'medio', conteudo: esolidosEVolumesMedioBanco18107 },
+  { topico: 'solidos-e-volumes', nivel: 'medio', conteudo: esolidosEVolumesMedioBanco18108 },
   { topico: 'solidos-e-volumes', nivel: 'dificil', conteudo: esolidosEVolumesDificil01 },
   { topico: 'solidos-e-volumes', nivel: 'dificil', conteudo: esolidosEVolumesDificil02 },
   { topico: 'solidos-e-volumes', nivel: 'dificil', conteudo: esolidosEVolumesDificil03 },
@@ -245,6 +269,14 @@ export const ENTRADAS_DE_SOLIDOS_E_VOLUMES: readonly EntradaDeEnunciado[] = [
   { topico: 'solidos-e-volumes', nivel: 'extremo', conteudo: esolidosEVolumesExtremoBanco13306 },
   { topico: 'solidos-e-volumes', nivel: 'extremo', conteudo: esolidosEVolumesExtremoBanco13307 },
   { topico: 'solidos-e-volumes', nivel: 'extremo', conteudo: esolidosEVolumesExtremoBanco13308 },
+  { topico: 'solidos-e-volumes', nivel: 'extremo', conteudo: esolidosEVolumesExtremoBanco18201 },
+  { topico: 'solidos-e-volumes', nivel: 'extremo', conteudo: esolidosEVolumesExtremoBanco18202 },
+  { topico: 'solidos-e-volumes', nivel: 'extremo', conteudo: esolidosEVolumesExtremoBanco18203 },
+  { topico: 'solidos-e-volumes', nivel: 'extremo', conteudo: esolidosEVolumesExtremoBanco18204 },
+  { topico: 'solidos-e-volumes', nivel: 'extremo', conteudo: esolidosEVolumesExtremoBanco18205 },
+  { topico: 'solidos-e-volumes', nivel: 'extremo', conteudo: esolidosEVolumesExtremoBanco18206 },
+  { topico: 'solidos-e-volumes', nivel: 'extremo', conteudo: esolidosEVolumesExtremoBanco18207 },
+  { topico: 'solidos-e-volumes', nivel: 'extremo', conteudo: esolidosEVolumesExtremoBanco18208 },
   { topico: 'solidos-e-volumes', forma: 'forma-1', conteudo: esolidosEVolumesMoldesForma1 },
   { topico: 'solidos-e-volumes', forma: 'forma-2', conteudo: esolidosEVolumesMoldesForma2 },
   { topico: 'solidos-e-volumes', forma: 'sufixo-casas-2', conteudo: esolidosEVolumesMoldesSufixoCasas2 },

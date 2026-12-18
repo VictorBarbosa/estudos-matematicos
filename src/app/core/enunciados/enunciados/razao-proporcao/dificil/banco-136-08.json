@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Os quatro ângulos internos de um quadrilátero são inversamente proporcionais a {dados-calculo.a}, {dados-calculo.b}, {dados-calculo.c} e {dados-calculo.d}. Quanto mede o MAIOR deles, em graus? Use duas casas decimais.",
+    "fr": "Les quatre angles intérieurs d’un quadrilatère sont inversement proportionnels à {dados-calculo.a}, {dados-calculo.b}, {dados-calculo.c} et {dados-calculo.d}. Combien mesure le PLUS GRAND, en degrés ? Avec deux décimales.",
+    "en": "The four interior angles of a quadrilateral are inversely proportional to {dados-calculo.a}, {dados-calculo.b}, {dados-calculo.c} and {dados-calculo.d}. How large is the BIGGEST one, in degrees? Use two decimal places."
+  },
+  "dados-calculo": {
+    "a": "2",
+    "b": "5",
+    "c": "3",
+    "d": "6",
+    "total": "150.00"
+  }
+}

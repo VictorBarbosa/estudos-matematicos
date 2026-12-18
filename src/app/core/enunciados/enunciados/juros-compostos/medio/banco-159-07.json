@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Qual capital, aplicado a juros simples de {dados-calculo.taxa}% ao mês durante {dados-calculo.meses} meses, rende R$ {dados-calculo.juros},00?",
+    "fr": "Quel capital, placé à intérêts simples de {dados-calculo.taxa} % par mois pendant {dados-calculo.meses} mois, rapporte {dados-calculo.juros} reais ?",
+    "en": "What principal, at {dados-calculo.taxa}% simple interest per month for {dados-calculo.meses} months, earns {dados-calculo.juros} reais?"
+  },
+  "dados-calculo": {
+    "taxa": "4",
+    "meses": "17",
+    "juros": "9180",
+    "total": "13500"
+  }
+}

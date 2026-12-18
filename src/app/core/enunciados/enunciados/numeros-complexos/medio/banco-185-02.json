@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Sejam z₁ = {dados-calculo.a} + {dados-calculo.b}i e z₂ = {dados-calculo.c} + {dados-calculo.d}i. Qual é o módulo de z₁ + z₂? Use quatro casas decimais.",
+    "fr": "Soient z₁ = {dados-calculo.a} + {dados-calculo.b}i et z₂ = {dados-calculo.c} + {dados-calculo.d}i. Quel est le module de z₁ + z₂ ? Avec quatre décimales.",
+    "en": "Let z₁ = {dados-calculo.a} + {dados-calculo.b}i and z₂ = {dados-calculo.c} + {dados-calculo.d}i. What is the modulus of z₁ + z₂? Use four decimal places."
+  },
+  "dados-calculo": {
+    "a": "-1",
+    "b": "-1",
+    "c": "7",
+    "d": "7",
+    "total": "8.4853"
+  }
+}

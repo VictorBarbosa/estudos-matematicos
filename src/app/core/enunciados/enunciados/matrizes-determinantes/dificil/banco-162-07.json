@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Uma matriz de ordem 2 tem determinante {dados-calculo.det}. Multiplicando uma linha inteira por {dados-calculo.k}, qual passa a ser o determinante?",
+    "fr": "Une matrice d’ordre 2 a un déterminant de {dados-calculo.det}. En multipliant une ligne entière par {dados-calculo.k}, que devient le déterminant ?",
+    "en": "A 2×2 matrix has determinant {dados-calculo.det}. Multiplying one whole row by {dados-calculo.k}, what does the determinant become?"
+  },
+  "dados-calculo": {
+    "det": "10",
+    "k": "5",
+    "total": "50"
+  }
+}

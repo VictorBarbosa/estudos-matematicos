@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Qual é o módulo do número complexo z = {dados-calculo.a} + {dados-calculo.b}i? Use quatro casas decimais.",
+    "fr": "Quel est le module du nombre complexe z = {dados-calculo.a} + {dados-calculo.b}i ? Avec quatre décimales.",
+    "en": "What is the modulus of the complex number z = {dados-calculo.a} + {dados-calculo.b}i? Use four decimal places."
+  },
+  "dados-calculo": {
+    "a": "-7",
+    "b": "-8",
+    "total": "10.6301"
+  }
+}

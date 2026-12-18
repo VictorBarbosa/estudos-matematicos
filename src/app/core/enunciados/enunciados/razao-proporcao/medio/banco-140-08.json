@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Uma indústria importa {dados-calculo.barris} barris de {dados-calculo.litros} litros cada e vai engarrafar tudo em recipientes de {dados-calculo.dm3} dm³. Quantos recipientes serão necessários?",
+    "fr": "Une usine importe {dados-calculo.barris} barils de {dados-calculo.litros} litres chacun et va tout embouteiller dans des récipients de {dados-calculo.dm3} dm³. Combien de récipients faut-il ?",
+    "en": "A plant imports {dados-calculo.barris} barrels of {dados-calculo.litros} litres each and will bottle it all in {dados-calculo.dm3} dm³ containers. How many containers are needed?"
+  },
+  "dados-calculo": {
+    "barris": "40",
+    "litros": "130",
+    "dm3": "0.5",
+    "total": "10400"
+  }
+}

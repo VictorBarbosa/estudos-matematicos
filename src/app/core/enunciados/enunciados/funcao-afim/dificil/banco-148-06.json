@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "As retas f(x) = {dados-calculo.a}x + {dados-calculo.b} e g(x) = {dados-calculo.c}x + {dados-calculo.d} se cruzam num ponto. Qual é a abscissa desse ponto?",
+    "fr": "Les droites f(x) = {dados-calculo.a}x + {dados-calculo.b} et g(x) = {dados-calculo.c}x + {dados-calculo.d} se coupent en un point. Quelle est son abscisse ?",
+    "en": "The lines f(x) = {dados-calculo.a}x + {dados-calculo.b} and g(x) = {dados-calculo.c}x + {dados-calculo.d} meet at a point. What is its abscissa?"
+  },
+  "dados-calculo": {
+    "a": "5",
+    "b": "-9",
+    "c": "-3",
+    "d": "7",
+    "total": "2"
+  }
+}

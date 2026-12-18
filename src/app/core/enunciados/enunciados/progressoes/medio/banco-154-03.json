@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Na progressão aritmética que começa em {dados-calculo.a1} e tem razão {dados-calculo.r}, que posição ocupa o termo igual a {dados-calculo.termo}?",
+    "fr": "Dans la progression arithmétique qui commence à {dados-calculo.a1} et a pour raison {dados-calculo.r}, quel rang occupe le terme {dados-calculo.termo} ?",
+    "en": "In the arithmetic progression starting at {dados-calculo.a1} with difference {dados-calculo.r}, which position holds the term {dados-calculo.termo}?"
+  },
+  "dados-calculo": {
+    "a1": "18",
+    "r": "-5",
+    "termo": "-47",
+    "total": "14"
+  }
+}

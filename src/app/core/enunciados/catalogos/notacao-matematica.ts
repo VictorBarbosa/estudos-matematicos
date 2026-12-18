@@ -68,6 +68,22 @@ import enotacaoMatematicaExtremoBanco05202 from '@core/enunciados/enunciados/not
 import enotacaoMatematicaExtremoBanco05203 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-052-03.json';
 import enotacaoMatematicaExtremoBanco05204 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-052-04.json';
 import enotacaoMatematicaExtremoBanco05205 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-052-05.json';
+import enotacaoMatematicaExtremoBanco14101 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-141-01.json';
+import enotacaoMatematicaExtremoBanco14102 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-141-02.json';
+import enotacaoMatematicaExtremoBanco14103 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-141-03.json';
+import enotacaoMatematicaExtremoBanco14104 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-141-04.json';
+import enotacaoMatematicaExtremoBanco14105 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-141-05.json';
+import enotacaoMatematicaExtremoBanco14106 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-141-06.json';
+import enotacaoMatematicaExtremoBanco14107 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-141-07.json';
+import enotacaoMatematicaExtremoBanco14108 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-141-08.json';
+import enotacaoMatematicaExtremoBanco14201 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-142-01.json';
+import enotacaoMatematicaExtremoBanco14202 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-142-02.json';
+import enotacaoMatematicaExtremoBanco14203 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-142-03.json';
+import enotacaoMatematicaExtremoBanco14204 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-142-04.json';
+import enotacaoMatematicaExtremoBanco14205 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-142-05.json';
+import enotacaoMatematicaExtremoBanco14206 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-142-06.json';
+import enotacaoMatematicaExtremoBanco14207 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-142-07.json';
+import enotacaoMatematicaExtremoBanco14208 from '@core/enunciados/enunciados/notacao-matematica/extremo/banco-142-08.json';
 import enotacaoMatematicaMoldesForma1 from '@core/enunciados/enunciados/notacao-matematica/moldes/forma-1.json';
 import enotacaoMatematicaMoldesForma2 from '@core/enunciados/enunciados/notacao-matematica/moldes/forma-2.json';
 import enotacaoMatematicaMoldesForma3 from '@core/enunciados/enunciados/notacao-matematica/moldes/forma-3.json';
@@ -140,6 +156,22 @@ export const ENTRADAS_DE_NOTACAO_MATEMATICA: readonly EntradaDeEnunciado[] = [
   { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco05203 },
   { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco05204 },
   { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco05205 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14101 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14102 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14103 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14104 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14105 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14106 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14107 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14108 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14201 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14202 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14203 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14204 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14205 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14206 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14207 },
+  { topico: 'notacao-matematica', nivel: 'extremo', conteudo: enotacaoMatematicaExtremoBanco14208 },
   { topico: 'notacao-matematica', forma: 'forma-1', conteudo: enotacaoMatematicaMoldesForma1 },
   { topico: 'notacao-matematica', forma: 'forma-2', conteudo: enotacaoMatematicaMoldesForma2 },
   { topico: 'notacao-matematica', forma: 'forma-3', conteudo: enotacaoMatematicaMoldesForma3 },

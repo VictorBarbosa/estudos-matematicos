@@ -115,6 +115,14 @@ import eareasDeFigurasPlanasDificilBanco13205 from '@core/enunciados/enunciados/
 import eareasDeFigurasPlanasDificilBanco13206 from '@core/enunciados/enunciados/areas-de-figuras-planas/dificil/banco-132-06.json';
 import eareasDeFigurasPlanasDificilBanco13207 from '@core/enunciados/enunciados/areas-de-figuras-planas/dificil/banco-132-07.json';
 import eareasDeFigurasPlanasDificilBanco13208 from '@core/enunciados/enunciados/areas-de-figuras-planas/dificil/banco-132-08.json';
+import eareasDeFigurasPlanasDificilBanco16501 from '@core/enunciados/enunciados/areas-de-figuras-planas/dificil/banco-165-01.json';
+import eareasDeFigurasPlanasDificilBanco16502 from '@core/enunciados/enunciados/areas-de-figuras-planas/dificil/banco-165-02.json';
+import eareasDeFigurasPlanasDificilBanco16503 from '@core/enunciados/enunciados/areas-de-figuras-planas/dificil/banco-165-03.json';
+import eareasDeFigurasPlanasDificilBanco16504 from '@core/enunciados/enunciados/areas-de-figuras-planas/dificil/banco-165-04.json';
+import eareasDeFigurasPlanasDificilBanco16505 from '@core/enunciados/enunciados/areas-de-figuras-planas/dificil/banco-165-05.json';
+import eareasDeFigurasPlanasDificilBanco16506 from '@core/enunciados/enunciados/areas-de-figuras-planas/dificil/banco-165-06.json';
+import eareasDeFigurasPlanasDificilBanco16507 from '@core/enunciados/enunciados/areas-de-figuras-planas/dificil/banco-165-07.json';
+import eareasDeFigurasPlanasDificilBanco16508 from '@core/enunciados/enunciados/areas-de-figuras-planas/dificil/banco-165-08.json';
 import eareasDeFigurasPlanasExtremo01 from '@core/enunciados/enunciados/areas-de-figuras-planas/extremo/01.json';
 import eareasDeFigurasPlanasExtremo02 from '@core/enunciados/enunciados/areas-de-figuras-planas/extremo/02.json';
 import eareasDeFigurasPlanasExtremo03 from '@core/enunciados/enunciados/areas-de-figuras-planas/extremo/03.json';
@@ -130,6 +138,14 @@ import eareasDeFigurasPlanasExtremo12 from '@core/enunciados/enunciados/areas-de
 import eareasDeFigurasPlanasExtremo13 from '@core/enunciados/enunciados/areas-de-figuras-planas/extremo/13.json';
 import eareasDeFigurasPlanasExtremo14 from '@core/enunciados/enunciados/areas-de-figuras-planas/extremo/14.json';
 import eareasDeFigurasPlanasExtremo15 from '@core/enunciados/enunciados/areas-de-figuras-planas/extremo/15.json';
+import eareasDeFigurasPlanasExtremoBanco16601 from '@core/enunciados/enunciados/areas-de-figuras-planas/extremo/banco-166-01.json';
+import eareasDeFigurasPlanasExtremoBanco16602 from '@core/enunciados/enunciados/areas-de-figuras-planas/extremo/banco-166-02.json';
+import eareasDeFigurasPlanasExtremoBanco16603 from '@core/enunciados/enunciados/areas-de-figuras-planas/extremo/banco-166-03.json';
+import eareasDeFigurasPlanasExtremoBanco16604 from '@core/enunciados/enunciados/areas-de-figuras-planas/extremo/banco-166-04.json';
+import eareasDeFigurasPlanasExtremoBanco16605 from '@core/enunciados/enunciados/areas-de-figuras-planas/extremo/banco-166-05.json';
+import eareasDeFigurasPlanasExtremoBanco16606 from '@core/enunciados/enunciados/areas-de-figuras-planas/extremo/banco-166-06.json';
+import eareasDeFigurasPlanasExtremoBanco16607 from '@core/enunciados/enunciados/areas-de-figuras-planas/extremo/banco-166-07.json';
+import eareasDeFigurasPlanasExtremoBanco16608 from '@core/enunciados/enunciados/areas-de-figuras-planas/extremo/banco-166-08.json';
 import eareasDeFigurasPlanasMoldesForma1 from '@core/enunciados/enunciados/areas-de-figuras-planas/moldes/forma-1.json';
 import eareasDeFigurasPlanasMoldesForma2 from '@core/enunciados/enunciados/areas-de-figuras-planas/moldes/forma-2.json';
 import eareasDeFigurasPlanasMoldesForma3 from '@core/enunciados/enunciados/areas-de-figuras-planas/moldes/forma-3.json';
@@ -253,6 +269,14 @@ export const ENTRADAS_DE_AREAS_DE_FIGURAS_PLANAS: readonly EntradaDeEnunciado[] 
   { topico: 'areas-de-figuras-planas', nivel: 'dificil', conteudo: eareasDeFigurasPlanasDificilBanco13206 },
   { topico: 'areas-de-figuras-planas', nivel: 'dificil', conteudo: eareasDeFigurasPlanasDificilBanco13207 },
   { topico: 'areas-de-figuras-planas', nivel: 'dificil', conteudo: eareasDeFigurasPlanasDificilBanco13208 },
+  { topico: 'areas-de-figuras-planas', nivel: 'dificil', conteudo: eareasDeFigurasPlanasDificilBanco16501 },
+  { topico: 'areas-de-figuras-planas', nivel: 'dificil', conteudo: eareasDeFigurasPlanasDificilBanco16502 },
+  { topico: 'areas-de-figuras-planas', nivel: 'dificil', conteudo: eareasDeFigurasPlanasDificilBanco16503 },
+  { topico: 'areas-de-figuras-planas', nivel: 'dificil', conteudo: eareasDeFigurasPlanasDificilBanco16504 },
+  { topico: 'areas-de-figuras-planas', nivel: 'dificil', conteudo: eareasDeFigurasPlanasDificilBanco16505 },
+  { topico: 'areas-de-figuras-planas', nivel: 'dificil', conteudo: eareasDeFigurasPlanasDificilBanco16506 },
+  { topico: 'areas-de-figuras-planas', nivel: 'dificil', conteudo: eareasDeFigurasPlanasDificilBanco16507 },
+  { topico: 'areas-de-figuras-planas', nivel: 'dificil', conteudo: eareasDeFigurasPlanasDificilBanco16508 },
   { topico: 'areas-de-figuras-planas', nivel: 'extremo', conteudo: eareasDeFigurasPlanasExtremo01 },
   { topico: 'areas-de-figuras-planas', nivel: 'extremo', conteudo: eareasDeFigurasPlanasExtremo02 },
   { topico: 'areas-de-figuras-planas', nivel: 'extremo', conteudo: eareasDeFigurasPlanasExtremo03 },
@@ -268,6 +292,14 @@ export const ENTRADAS_DE_AREAS_DE_FIGURAS_PLANAS: readonly EntradaDeEnunciado[] 
   { topico: 'areas-de-figuras-planas', nivel: 'extremo', conteudo: eareasDeFigurasPlanasExtremo13 },
   { topico: 'areas-de-figuras-planas', nivel: 'extremo', conteudo: eareasDeFigurasPlanasExtremo14 },
   { topico: 'areas-de-figuras-planas', nivel: 'extremo', conteudo: eareasDeFigurasPlanasExtremo15 },
+  { topico: 'areas-de-figuras-planas', nivel: 'extremo', conteudo: eareasDeFigurasPlanasExtremoBanco16601 },
+  { topico: 'areas-de-figuras-planas', nivel: 'extremo', conteudo: eareasDeFigurasPlanasExtremoBanco16602 },
+  { topico: 'areas-de-figuras-planas', nivel: 'extremo', conteudo: eareasDeFigurasPlanasExtremoBanco16603 },
+  { topico: 'areas-de-figuras-planas', nivel: 'extremo', conteudo: eareasDeFigurasPlanasExtremoBanco16604 },
+  { topico: 'areas-de-figuras-planas', nivel: 'extremo', conteudo: eareasDeFigurasPlanasExtremoBanco16605 },
+  { topico: 'areas-de-figuras-planas', nivel: 'extremo', conteudo: eareasDeFigurasPlanasExtremoBanco16606 },
+  { topico: 'areas-de-figuras-planas', nivel: 'extremo', conteudo: eareasDeFigurasPlanasExtremoBanco16607 },
+  { topico: 'areas-de-figuras-planas', nivel: 'extremo', conteudo: eareasDeFigurasPlanasExtremoBanco16608 },
   { topico: 'areas-de-figuras-planas', forma: 'forma-1', conteudo: eareasDeFigurasPlanasMoldesForma1 },
   { topico: 'areas-de-figuras-planas', forma: 'forma-2', conteudo: eareasDeFigurasPlanasMoldesForma2 },
   { topico: 'areas-de-figuras-planas', forma: 'forma-3', conteudo: eareasDeFigurasPlanasMoldesForma3 },

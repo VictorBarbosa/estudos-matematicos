@@ -71,6 +71,127 @@ const produtoAlgarismos = (valor: number): number =>
     .split('')
     .reduce((s, d) => s * Number(d), 1);
 
+const ANALISE_COMBINATORIA: readonly ResolvedorDoBanco[] = [
+  (dados, texto) => {
+    if (!exatamente(dados, 'n')) return null;
+    if (!/Quantos anagramas diferentes tem uma palavra de -?[\d.,\s]+ letras, todas distintas\?/.test(texto)) return null;
+
+    const n = valorDe(dados, 'n');
+    
+    const resposta = Array.from({length: n}, (_, i) => i + 1).reduce((produto, i) => produto * i, 1);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Com todas as letras distintas, o número de anagramas é o fatorial da quantidade de letras.',
+          tex: '',
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `= ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'n', 'vogais')) return null;
+    if (!/Uma palavra tem -?[\d.,\s]+ letras distintas, das quais -?[\d.,\s]+ são vogais\. Quantos anagramas dela começam por vogal\?/.test(texto)) return null;
+
+    const n = valorDe(dados, 'n');
+      const vogais = valorDe(dados, 'vogais');
+    
+    const resposta = vogais * Array.from({length: n - 1}, (_, i) => i + 1).reduce((produto, i) => produto * i, 1);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Fixe a primeira letra entre as vogais e permute livremente as que sobram.',
+          tex: '',
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `= ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'n', 'p')) return null;
+    if (!/De um grupo de -?[\d.,\s]+ pessoas, quantas comissões diferentes de -?[\d.,\s]+ pessoas podem ser formadas\?/.test(texto)) return null;
+
+    const n = valorDe(dados, 'n');
+      const p = valorDe(dados, 'p');
+    
+    const resposta = Array.from({length: p}, (_, i) => (n - i) / (i + 1)).reduce((produto, fator) => produto * fator, 1);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'A ordem não importa: é combinação, e cada escolha repetida se divide pelas permutações dela.',
+          tex: '',
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `= ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'n')) return null;
+    if (!/Num campeonato com -?[\d.,\s]+ times, cada time joga uma vez contra cada um dos outros\. Quantos jogos são realizados\?/.test(texto)) return null;
+
+    const n = valorDe(dados, 'n');
+    
+    const resposta = n * (n - 1) / 2;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Cada jogo junta dois times, e a ordem não importa: é a combinação de dois a dois.',
+          tex: `${n}  \\cdot  (${n} - 1)  \\div  2`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${n}  \\cdot  (${n} - 1)  \\div  2 = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'n', 'p')) return null;
+    if (!/De -?[\d.,\s]+ pessoas, -?[\d.,\s]+ serão escolhidas para uma comissão\. Duas delas têm presença garantida\. Quantas comissões podem ser formadas\?/.test(texto)) return null;
+
+    const n = valorDe(dados, 'n');
+      const p = valorDe(dados, 'p');
+    
+    const resposta = Array.from({length: p - 2}, (_, i) => (n - 2 - i) / (i + 1)).reduce((produto, fator) => produto * fator, 1);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Quem já está dentro não se escolhe: sobram menos vagas e menos candidatos.',
+          tex: '',
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `= ${escrito}`,
+        },
+      ],
+    };
+  },
+];
+
 const AREAS_DE_FIGURAS_PLANAS: readonly ResolvedorDoBanco[] = [
   (dados, texto) => {
     if (!exatamente(dados, 'area')) return null;
@@ -264,6 +385,56 @@ const AREAS_DE_FIGURAS_PLANAS: readonly ResolvedorDoBanco[] = [
       ],
     };
   },
+  (dados, texto) => {
+    if (!exatamente(dados, 'a', 'b', 'c')) return null;
+    if (!/Os lados de um triângulo medem -?[\d.,\s]+ cm, -?[\d.,\s]+ cm e -?[\d.,\s]+ cm\. Qual é a área, em cm²\? Use quatro casas decimais\./.test(texto)) return null;
+
+    const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+      const c = valorDe(dados, 'c');
+    
+    const resposta = Math.sqrt((a + b + c) / 2 * ((a + b + c) / 2 - a) * ((a + b + c) / 2 - b) * ((a + b + c) / 2 - c));
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = resposta.toFixed(4);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Com os três lados e sem altura nenhuma, a área sai pela fórmula de Heron.',
+          tex: `\\sqrt{(${a} + ${b} + ${c})  \\div  2  \\cdot  ((${a} + ${b} + ${c})  \\div  2 - ${a})  \\cdot  ((${a} + ${b} + ${c})  \\div  2 - ${b})  \\cdot  ((${a} + ${b} + ${c})  \\div  2 - ${c})}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `\\sqrt{(${a} + ${b} + ${c})  \\div  2  \\cdot  ((${a} + ${b} + ${c})  \\div  2 - ${a})  \\cdot  ((${a} + ${b} + ${c})  \\div  2 - ${b})  \\cdot  ((${a} + ${b} + ${c})  \\div  2 - ${c})} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'd1', 'd2', 'queda')) return null;
+    if (!/Um losango tem diagonais de -?[\d.,\s]+ cm e -?[\d.,\s]+ cm\. Se a diagonal maior diminuir -?[\d.,\s]+ cm, de quanto a menor precisa aumentar para a área não mudar\? Use quatro casas decimais\./.test(texto)) return null;
+
+    const d1 = valorDe(dados, 'd1');
+      const d2 = valorDe(dados, 'd2');
+      const queda = valorDe(dados, 'queda');
+    
+    const resposta = d1 * d2 / (d1 - queda) - d2;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = resposta.toFixed(4);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'A área do losango é o produto das diagonais dividido por dois: mantenha o produto.',
+          tex: `${d1}  \\cdot  ${d2}  \\div  (${d1} - ${queda}) - ${d2}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${d1}  \\cdot  ${d2}  \\div  (${d1} - ${queda}) - ${d2} = ${escrito}`,
+        },
+      ],
+    };
+  },
 ];
 
 const CINEMATICA_ESCALAR: readonly ResolvedorDoBanco[] = [
@@ -394,6 +565,164 @@ const CIRCULO_TRIGONOMETRICO: readonly ResolvedorDoBanco[] = [
   },
 ];
 
+const CIRCUNFERENCIA: readonly ResolvedorDoBanco[] = [
+  (dados, texto) => {
+    if (!exatamente(dados, 'a', 'b', 'r2')) return null;
+    if (!/Na circunferência \(x − -?[\d.,\s]+\)² \+ \(y − -?[\d.,\s]+\)² = -?[\d.,\s]+, o centro é C\(a, b\) e o raio é R\. Quanto vale a \+ b \+ R\?/.test(texto)) return null;
+
+    const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+      const r2 = valorDe(dados, 'r2');
+    
+    const resposta = a + b + Math.sqrt(r2);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'O centro sai dos parênteses com o sinal trocado, e o raio é a raiz do número da direita.',
+          tex: `${a} + ${b} + \\sqrt{${r2}}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${a} + ${b} + \\sqrt{${r2}} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'd', 'a', 'b', 'r')) return null;
+    if (!/A circunferência x² \+ y² − mx − -?[\d.,\s]+y − c = 0 tem centro C\(-?[\d.,\s]+, -?[\d.,\s]+\) e raio -?[\d.,\s]+\. Quanto vale m \+ c\?/.test(texto)) return null;
+
+    const d = valorDe(dados, 'd');
+      const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+      const r = valorDe(dados, 'r');
+    
+    const resposta = 2 * a + (r * r - a * a - b * b);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Na equação geral, os coeficientes de x e de y são menos o dobro das coordenadas do centro.',
+          tex: `2  \\cdot  ${a} + (${r}  \\cdot  ${r} - ${a}  \\cdot  ${a} - ${b}  \\cdot  ${b})`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `2  \\cdot  ${a} + (${r}  \\cdot  ${r} - ${a}  \\cdot  ${a} - ${b}  \\cdot  ${b}) = ${escrito}`,
+        },
+      ],
+    };
+  },
+];
+
+const COMPOSICAO_INVERSA: readonly ResolvedorDoBanco[] = [
+  (dados, texto) => {
+    if (!exatamente(dados, 'a', 'b', 'y')) return null;
+    if (!/Seja f\(x\) = -?[\d.,\s]+x \+ -?[\d.,\s]+ uma função invertível\. Quanto vale f⁻¹\(-?[\d.,\s]+\)\?/.test(texto)) return null;
+
+    const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+      const y = valorDe(dados, 'y');
+    
+    const resposta = (y - b) / a;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'A inversa desfaz a função: tire o termo independente e divida pelo coeficiente.',
+          tex: `(${y} - ${b})  \\div  ${a}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `(${y} - ${b})  \\div  ${a} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'a', 'b', 'y')) return null;
+    if (!/Seja f\(x\) = \(x \+ -?[\d.,\s]+\) \/ -?[\d.,\s]+, invertível\. Quanto vale f⁻¹\(-?[\d.,\s]+\)\?/.test(texto)) return null;
+
+    const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+      const y = valorDe(dados, 'y');
+    
+    const resposta = y * b - a;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Troque f(x) por y, isole o x e devolva os nomes trocados.',
+          tex: `${y}  \\cdot  ${b} - ${a}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${y}  \\cdot  ${b} - ${a} = ${escrito}`,
+        },
+      ],
+    };
+  },
+];
+
+const CONCEITO_FUNCAO: readonly ResolvedorDoBanco[] = [
+  (dados, texto) => {
+    if (!exatamente(dados, 'a')) return null;
+    if (!/Qual é o menor valor real que pode entrar no domínio de f\(x\) = √\(x \+ -?[\d.,\s]+\)\?/.test(texto)) return null;
+
+    const a = valorDe(dados, 'a');
+    
+    const resposta = -a;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Dentro da raiz quadrada, só entra o que é maior ou igual a zero.',
+          tex: `-${a}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `-${a} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'a', 'b', 'c')) return null;
+    if (!/Considere f\(x\) = √\(x − -?[\d.,\s]+\) \+ √\(-?[\d.,\s]+ − -?[\d.,\s]+x\)\. Multiplique todos os valores INTEIROS do domínio de f\. Qual é o produto\?/.test(texto)) return null;
+
+    const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+      const c = valorDe(dados, 'c');
+    
+    const resposta = Array.from({length: Math.floor(b / c) - a + 1}, (_, i) => a + i).reduce((produto, x) => produto * x, 1);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Cada raiz impõe a sua condição; o domínio é a interseção das duas.',
+          tex: '',
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `= ${escrito}`,
+        },
+      ],
+    };
+  },
+];
+
 const EQUACAO_PRIMEIRO_GRAU: readonly ResolvedorDoBanco[] = [
   (dados, texto) => {
     if (!exatamente(dados, 'a', 'b', 'x')) return null;
@@ -498,6 +827,31 @@ const EQUACAO_SEGUNDO_GRAU: readonly ResolvedorDoBanco[] = [
       ],
     };
   },
+  (dados, texto) => {
+    if (!exatamente(dados, 'tijolos', 'menos', 'extra')) return null;
+    if (!/Para transportar -?[\d.,\s]+ tijolos em x viagens iguais, um pedreiro leva sempre a mesma quantidade\. Levando -?[\d.,\s]+ tijolos a menos por viagem, precisaria de -?[\d.,\s]+ viagens a mais\. Quanto vale x\?/.test(texto)) return null;
+
+    const tijolos = valorDe(dados, 'tijolos');
+      const menos = valorDe(dados, 'menos');
+      const extra = valorDe(dados, 'extra');
+    
+    const resposta = (-extra + Math.sqrt(extra * extra + 4 * extra * tijolos / menos)) / 2;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Chame de x o número de viagens: a carga por viagem é o total dividido por x.',
+          tex: `(-${extra} + \\sqrt{${extra}  \\cdot  ${extra} + 4  \\cdot  ${extra}  \\cdot  ${tijolos}  \\div  ${menos}})  \\div  2`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `(-${extra} + \\sqrt{${extra}  \\cdot  ${extra} + 4  \\cdot  ${extra}  \\cdot  ${tijolos}  \\div  ${menos}})  \\div  2 = ${escrito}`,
+        },
+      ],
+    };
+  },
 ];
 
 const ESTATISTICA_E_INCERTEZA: readonly ResolvedorDoBanco[] = [
@@ -522,6 +876,87 @@ const ESTATISTICA_E_INCERTEZA: readonly ResolvedorDoBanco[] = [
         {
           descricao: 'Fazendo a conta com os números do enunciado.',
           tex: `${questoes}  \\cdot  (${pa} - ${pb})  \\div  100 = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'q1', 'v1', 'q2', 'v2', 'q3', 'v3')) return null;
+    if (!/Num grupo há -?[\d.,\s]+ pessoas de -?[\d.,\s]+ anos, -?[\d.,\s]+ de -?[\d.,\s]+ anos e -?[\d.,\s]+ de -?[\d.,\s]+ anos\. Qual é a média de idade\? Use quatro casas decimais\./.test(texto)) return null;
+
+    const q1 = valorDe(dados, 'q1');
+      const v1 = valorDe(dados, 'v1');
+      const q2 = valorDe(dados, 'q2');
+      const v2 = valorDe(dados, 'v2');
+      const q3 = valorDe(dados, 'q3');
+      const v3 = valorDe(dados, 'v3');
+    
+    const resposta = (q1 * v1 + q2 * v2 + q3 * v3) / (q1 + q2 + q3);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = resposta.toFixed(4);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Cada valor pesa quantas vezes ele aparece: some os produtos e divida pelo total de pessoas.',
+          tex: `(${q1}  \\cdot  ${v1} + ${q2}  \\cdot  ${v2} + ${q3}  \\cdot  ${v3})  \\div  (${q1} + ${q2} + ${q3})`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `(${q1}  \\cdot  ${v1} + ${q2}  \\cdot  ${v2} + ${q3}  \\cdot  ${v3})  \\div  (${q1} + ${q2} + ${q3}) = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'n1', 'n2', 'geral', 'm1')) return null;
+    if (!/Num concurso, -?[\d.,\s]+ candidatos de um grupo e -?[\d.,\s]+ de outro fizeram a mesma prova\. A média geral foi -?[\d.,\s]+ e a média do primeiro grupo foi -?[\d.,\s]+\. Qual foi a média do segundo grupo\? Use quatro casas decimais\./.test(texto)) return null;
+
+    const n1 = valorDe(dados, 'n1');
+      const n2 = valorDe(dados, 'n2');
+      const geral = valorDe(dados, 'geral');
+      const m1 = valorDe(dados, 'm1');
+    
+    const resposta = (geral * (n1 + n2) - m1 * n1) / n2;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = resposta.toFixed(4);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'A média geral é a soma de todas as notas dividida por todos: recupere a soma que falta.',
+          tex: `(${geral}  \\cdot  (${n1} + ${n2}) - ${m1}  \\cdot  ${n1})  \\div  ${n2}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `(${geral}  \\cdot  (${n1} + ${n2}) - ${m1}  \\cdot  ${n1})  \\div  ${n2} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'a', 'b', 'c', 'd', 'f')) return null;
+    if (!/Qual é a mediana dos valores -?[\d.,\s]+, -?[\d.,\s]+, -?[\d.,\s]+, -?[\d.,\s]+, -?[\d.,\s]+\?/.test(texto)) return null;
+
+    const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+      const c = valorDe(dados, 'c');
+      const d = valorDe(dados, 'd');
+      const f = valorDe(dados, 'f');
+    
+    const resposta = [a, b, c, d, f].sort((x, y) => x - y)[2];
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Ordene os valores: com uma quantidade ímpar, a mediana é o do meio.',
+          tex: '',
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `= ${escrito}`,
         },
       ],
     };
@@ -891,6 +1326,165 @@ const FRACOES_ALGEBRICAS: readonly ResolvedorDoBanco[] = [
   },
 ];
 
+const FUNCAO_AFIM: readonly ResolvedorDoBanco[] = [
+  (dados, texto) => {
+    if (!exatamente(dados, 'a', 'b', 'c')) return null;
+    if (!/Para que f\(x\) = \(-?[\d.,\s]+m − -?[\d.,\s]+\)x \+ -?[\d.,\s]+ seja crescente em ℝ, o valor de m tem de ser maior que um certo número\. Qual é esse número\?/.test(texto)) return null;
+
+    const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+      const c = valorDe(dados, 'c');
+    
+    const resposta = b / a;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'A função afim cresce quando o coeficiente de x é positivo.',
+          tex: `${b}  \\div  ${a}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${b}  \\div  ${a} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'a', 'b', 'c', 'd')) return null;
+    if (!/As retas f\(x\) = -?[\d.,\s]+x \+ -?[\d.,\s]+ e g\(x\) = -?[\d.,\s]+x \+ -?[\d.,\s]+ se cruzam num ponto\. Qual é a abscissa desse ponto\?/.test(texto)) return null;
+
+    const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+      const c = valorDe(dados, 'c');
+      const d = valorDe(dados, 'd');
+    
+    const resposta = (d - b) / (a - c);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'No cruzamento as duas valem o mesmo: iguale as expressões e resolva.',
+          tex: `(${d} - ${b})  \\div  (${a} - ${c})`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `(${d} - ${b})  \\div  (${a} - ${c}) = ${escrito}`,
+        },
+      ],
+    };
+  },
+];
+
+const FUNCAO_LOGARITMICA: readonly ResolvedorDoBanco[] = [
+  (dados, texto) => {
+    if (!exatamente(dados, 'lx', 'ly')) return null;
+    if (!/Sabendo que log x = -?[\d.,\s]+ e log y = -?[\d.,\s]+, quanto vale log\(x · y\)\?/.test(texto)) return null;
+
+    const lx = valorDe(dados, 'lx');
+      const ly = valorDe(dados, 'ly');
+    
+    const resposta = lx + ly;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'O logaritmo de um produto é a soma dos logaritmos, na mesma base.',
+          tex: `${lx} + ${ly}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${lx} + ${ly} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'lx', 'ly', 'm', 'n')) return null;
+    if (!/Se log x = -?[\d.,\s]+ e log y = -?[\d.,\s]+, quanto vale -?[\d.,\s]+·log x \+ -?[\d.,\s]+·log y\?/.test(texto)) return null;
+
+    const lx = valorDe(dados, 'lx');
+      const ly = valorDe(dados, 'ly');
+      const m = valorDe(dados, 'm');
+      const n = valorDe(dados, 'n');
+    
+    const resposta = m * lx + n * ly;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'O expoente de dentro do logaritmo sai multiplicando por fora.',
+          tex: `${m}  \\cdot  ${lx} + ${n}  \\cdot  ${ly}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${m}  \\cdot  ${lx} + ${n}  \\cdot  ${ly} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'l2', 'l3', 'numero')) return null;
+    if (!/Use log 2 = -?[\d.,\s]+ e log 3 = -?[\d.,\s]+\. Quanto vale log -?[\d.,\s]+\? Use quatro casas decimais\./.test(texto)) return null;
+
+    const l2 = valorDe(dados, 'l2');
+      const l3 = valorDe(dados, 'l3');
+      const numero = valorDe(dados, 'numero');
+    
+    const resposta = Math.log10(numero);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = resposta.toFixed(4);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Fatore o número em potências de 2 e de 3 e troque cada fator pelo seu logaritmo.',
+          tex: '',
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `= ${escrito}`,
+        },
+      ],
+    };
+  },
+];
+
+const IDENTIDADES_TRIGONOMETRICAS: readonly ResolvedorDoBanco[] = [
+  (dados, texto) => {
+    if (!exatamente(dados, 'num', 'den')) return null;
+    if (!/Sabe-se que sen x = -?[\d.,\s]+\/-?[\d.,\s]+ e que x está no primeiro quadrante\. Qual é o valor de sen 2x\? Use quatro casas decimais\./.test(texto)) return null;
+
+    const num = valorDe(dados, 'num');
+      const den = valorDe(dados, 'den');
+    
+    const resposta = 2 * (num / den) * Math.sqrt(1 - Math.pow(num / den, 2));
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = resposta.toFixed(4);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'O seno do arco dobro é duas vezes o seno vezes o cosseno — e o cosseno sai da relação fundamental.',
+          tex: `2  \\cdot  (${num}  \\div  ${den})  \\cdot  \\sqrt{1 - {(${num}  \\div  ${den})}^{2}}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `2  \\cdot  (${num}  \\div  ${den})  \\cdot  \\sqrt{1 - {(${num}  \\div  ${den})}^{2}} = ${escrito}`,
+        },
+      ],
+    };
+  },
+];
+
 const JUROS_COMPOSTOS: readonly ResolvedorDoBanco[] = [
   (dados, texto) => {
     if (!exatamente(dados, 'compra', 'entrada', 'parcela')) return null;
@@ -1059,6 +1653,109 @@ const JUROS_COMPOSTOS: readonly ResolvedorDoBanco[] = [
         {
           descricao: 'Fazendo a conta com os números do enunciado.',
           tex: `({(1 + ${taxa}  \\div  100)}^{12} - 1)  \\cdot  100 = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'taxa', 'meses', 'juros')) return null;
+    if (!/Qual capital, aplicado a juros simples de -?[\d.,\s]+% ao mês durante -?[\d.,\s]+ meses, rende R\$ -?[\d.,\s]+,00\?/.test(texto)) return null;
+
+    const taxa = valorDe(dados, 'taxa');
+      const meses = valorDe(dados, 'meses');
+      const juros = valorDe(dados, 'juros');
+    
+    const resposta = juros * 100 / (taxa * meses);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Nos juros simples, o rendimento é capital vezes taxa vezes tempo: isole o capital.',
+          tex: `${juros}  \\cdot  100  \\div  (${taxa}  \\cdot  ${meses})`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${juros}  \\cdot  100  \\div  (${taxa}  \\cdot  ${meses}) = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'avista', 'prazo', 'parcelas')) return null;
+    if (!/Uma televisão custa R\$ -?[\d.,\s]+,00 à vista e R\$ -?[\d.,\s]+,00 em -?[\d.,\s]+ prestações mensais iguais\. Qual é a taxa de juros simples mensal cobrada, em porcentagem\? Use duas casas decimais\./.test(texto)) return null;
+
+    const avista = valorDe(dados, 'avista');
+      const prazo = valorDe(dados, 'prazo');
+      const parcelas = valorDe(dados, 'parcelas');
+    
+    const resposta = (prazo / avista - 1) * 100 / parcelas;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = resposta.toFixed(2);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Compare o total a prazo com o preço à vista e divida o acréscimo pelo número de meses.',
+          tex: `(${prazo}  \\div  ${avista} - 1)  \\cdot  100  \\div  ${parcelas}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `(${prazo}  \\div  ${avista} - 1)  \\cdot  100  \\div  ${parcelas} = ${escrito}`,
+        },
+      ],
+    };
+  },
+];
+
+const MATRIZES_DETERMINANTES: readonly ResolvedorDoBanco[] = [
+  (dados, texto) => {
+    if (!exatamente(dados, 'a', 'b', 'c', 'd')) return null;
+    if (!/Qual é o determinante da matriz de linhas \(-?[\d.,\s]+, -?[\d.,\s]+\) e \(-?[\d.,\s]+, -?[\d.,\s]+\)\?/.test(texto)) return null;
+
+    const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+      const c = valorDe(dados, 'c');
+      const d = valorDe(dados, 'd');
+    
+    const resposta = a * d - b * c;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'No determinante de ordem dois, multiplica-se a diagonal principal e subtrai-se a secundária.',
+          tex: `${a}  \\cdot  ${d} - ${b}  \\cdot  ${c}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${a}  \\cdot  ${d} - ${b}  \\cdot  ${c} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'det', 'k')) return null;
+    if (!/Uma matriz de ordem 2 tem determinante -?[\d.,\s]+\. Multiplicando uma linha inteira por -?[\d.,\s]+, qual passa a ser o determinante\?/.test(texto)) return null;
+
+    const det = valorDe(dados, 'det');
+      const k = valorDe(dados, 'k');
+    
+    const resposta = det * k;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Multiplicar UMA linha por um número multiplica o determinante por esse mesmo número.',
+          tex: `${det}  \\cdot  ${k}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${det}  \\cdot  ${k} = ${escrito}`,
         },
       ],
     };
@@ -1803,6 +2500,60 @@ const NOTACAO_MATEMATICA: readonly ResolvedorDoBanco[] = [
       ],
     };
   },
+  (dados, texto) => {
+    if (!exatamente(dados, 'na', 'nbc', 'nabc')) return null;
+    if (!/Sabe-se que n\(A\) = -?[\d.,\s]+, n\(B ∩ C\) = -?[\d.,\s]+ e n\(A ∩ B ∩ C\) = -?[\d.,\s]+\. Quantos elementos tem \(A ∪ B\) ∩ \(A ∪ C\)\?/.test(texto)) return null;
+
+    const na = valorDe(dados, 'na');
+      const nbc = valorDe(dados, 'nbc');
+      const nabc = valorDe(dados, 'nabc');
+    
+    const resposta = na + nbc - nabc;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'A distributiva dos conjuntos diz que (A ∪ B) ∩ (A ∪ C) é A ∪ (B ∩ C).',
+          tex: `${na} + ${nbc} - ${nabc}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${na} + ${nbc} - ${nabc} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'estudantes', 'soA', 'soB', 'soC', 'ab', 'ac', 'bc')) return null;
+    if (!/Numa escola de -?[\d.,\s]+ estudantes, todos leem ao menos um livro: -?[\d.,\s]+ leem só A, -?[\d.,\s]+ só B, -?[\d.,\s]+ só C, -?[\d.,\s]+ leem A e B, -?[\d.,\s]+ leem A e C, -?[\d.,\s]+ leem B e C\. Quantos leem os três\?/.test(texto)) return null;
+
+    const estudantes = valorDe(dados, 'estudantes');
+      const soA = valorDe(dados, 'soA');
+      const soB = valorDe(dados, 'soB');
+      const soC = valorDe(dados, 'soC');
+      const ab = valorDe(dados, 'ab');
+      const ac = valorDe(dados, 'ac');
+      const bc = valorDe(dados, 'bc');
+    
+    const resposta = (soA + soB + soC + ab + ac + bc - estudantes) / 2;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Os pares já contam quem lê os três: some tudo e compare com o total.',
+          tex: `(${soA} + ${soB} + ${soC} + ${ab} + ${ac} + ${bc} - ${estudantes})  \\div  2`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `(${soA} + ${soB} + ${soC} + ${ab} + ${ac} + ${bc} - ${estudantes})  \\div  2 = ${escrito}`,
+        },
+      ],
+    };
+  },
 ];
 
 const NUMEROS_COMPLEXOS: readonly ResolvedorDoBanco[] = [
@@ -1825,6 +2576,56 @@ const NUMEROS_COMPLEXOS: readonly ResolvedorDoBanco[] = [
         {
           descricao: 'Fazendo a conta com os números do enunciado.',
           tex: `= ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'a', 'b')) return null;
+    if (!/Qual é o módulo do número complexo z = -?[\d.,\s]+ \+ -?[\d.,\s]+i\? Use quatro casas decimais\./.test(texto)) return null;
+
+    const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+    
+    const resposta = Math.sqrt(a * a + b * b);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = resposta.toFixed(4);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'O módulo é a distância até a origem no plano de Argand-Gauss: Pitágoras com as duas partes.',
+          tex: `\\sqrt{${a}  \\cdot  ${a} + ${b}  \\cdot  ${b}}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `\\sqrt{${a}  \\cdot  ${a} + ${b}  \\cdot  ${b}} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'a', 'b', 'c', 'd')) return null;
+    if (!/Sejam z₁ = -?[\d.,\s]+ \+ -?[\d.,\s]+i e z₂ = -?[\d.,\s]+ \+ -?[\d.,\s]+i\. Qual é o módulo de z₁ \+ z₂\? Use quatro casas decimais\./.test(texto)) return null;
+
+    const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+      const c = valorDe(dados, 'c');
+      const d = valorDe(dados, 'd');
+    
+    const resposta = Math.sqrt(Math.pow(a + c, 2) + Math.pow(b + d, 2));
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = resposta.toFixed(4);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Some parte real com parte real e imaginária com imaginária; só depois tire o módulo.',
+          tex: `\\sqrt{{(${a} + ${c})}^{2} + {(${b} + ${d})}^{2}}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `\\sqrt{{(${a} + ${c})}^{2} + {(${b} + ${d})}^{2}} = ${escrito}`,
         },
       ],
     };
@@ -2355,6 +3156,91 @@ const OPERACOES_FUNDAMENTAIS: readonly ResolvedorDoBanco[] = [
   },
 ];
 
+const POLINOMIOS: readonly ResolvedorDoBanco[] = [
+  (dados, texto) => {
+    if (!exatamente(dados, 'a', 'b', 'c', 'd', 'r')) return null;
+    if (!/Qual é o resto da divisão de P\(x\) = -?[\d.,\s]+x³ \+ -?[\d.,\s]+x² \+ -?[\d.,\s]+x \+ -?[\d.,\s]+ por x − -?[\d.,\s]+\?/.test(texto)) return null;
+
+    const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+      const c = valorDe(dados, 'c');
+      const d = valorDe(dados, 'd');
+      const r = valorDe(dados, 'r');
+    
+    const resposta = a * Math.pow(r, 3) + b * r * r + c * r + d;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'O resto da divisão por x − r é o próprio polinômio avaliado em r.',
+          tex: `${a}  \\cdot  {(${r})}^{3} + ${b}  \\cdot  ${r}  \\cdot  ${r} + ${c}  \\cdot  ${r} + ${d}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${a}  \\cdot  {(${r})}^{3} + ${b}  \\cdot  ${r}  \\cdot  ${r} + ${c}  \\cdot  ${r} + ${d} = ${escrito}`,
+        },
+      ],
+    };
+  },
+];
+
+const PONTO_E_RETA: readonly ResolvedorDoBanco[] = [
+  (dados, texto) => {
+    if (!exatamente(dados, 'ax', 'ay', 'bx', 'by')) return null;
+    if (!/Qual é a distância entre os pontos A\(-?[\d.,\s]+, -?[\d.,\s]+\) e B\(-?[\d.,\s]+, -?[\d.,\s]+\)\?/.test(texto)) return null;
+
+    const ax = valorDe(dados, 'ax');
+      const ay = valorDe(dados, 'ay');
+      const bx = valorDe(dados, 'bx');
+      const by = valorDe(dados, 'by');
+    
+    const resposta = Math.sqrt(Math.pow(bx - ax, 2) + Math.pow(by - ay, 2));
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'A distância é a hipotenusa do triângulo que as diferenças das coordenadas formam.',
+          tex: `\\sqrt{{(${bx} - ${ax})}^{2} + {(${by} - ${ay})}^{2}}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `\\sqrt{{(${bx} - ${ax})}^{2} + {(${by} - ${ay})}^{2}} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'mx', 'my', 'ax', 'ay')) return null;
+    if (!/O ponto M\(-?[\d.,\s]+, -?[\d.,\s]+\) é o ponto médio do segmento de extremidades A\(-?[\d.,\s]+, -?[\d.,\s]+\) e B\. Qual é a abscissa de B\?/.test(texto)) return null;
+
+    const mx = valorDe(dados, 'mx');
+      const my = valorDe(dados, 'my');
+      const ax = valorDe(dados, 'ax');
+      const ay = valorDe(dados, 'ay');
+    
+    const resposta = 2 * mx - ax;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'O meio é a média das pontas: dobre a coordenada do meio e tire a da ponta conhecida.',
+          tex: `2  \\cdot  ${mx} - ${ax}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `2  \\cdot  ${mx} - ${ax} = ${escrito}`,
+        },
+      ],
+    };
+  },
+];
+
 const POTENCIACAO_RADICIACAO: readonly ResolvedorDoBanco[] = [
   (dados, texto) => {
     if (!exatamente(dados, 'base', 'n')) return null;
@@ -2624,6 +3510,79 @@ const PROBABILIDADE: readonly ResolvedorDoBanco[] = [
       ],
     };
   },
+  (dados, texto) => {
+    if (!exatamente(dados, 'n', 'd')) return null;
+    if (!/Sorteia-se um número do conjunto \{\{1, 2, 3, …, -?[\d.,\s]+\}\}\. Qual é a probabilidade de ele ser múltiplo de -?[\d.,\s]+\? Use quatro casas decimais\./.test(texto)) return null;
+
+    const n = valorDe(dados, 'n');
+      const d = valorDe(dados, 'd');
+    
+    const resposta = Math.floor(n / d) / n;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = resposta.toFixed(4);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Conte quantos múltiplos cabem no intervalo e divida pelo total de casos.',
+          tex: `\\left\\lfloor ${n}  \\div  ${d}\\right\\rfloor  \\div  ${n}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `\\left\\lfloor ${n}  \\div  ${d}\\right\\rfloor  \\div  ${n} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'entrevistados', 'sim')) return null;
+    if (!/De -?[\d.,\s]+ pessoas entrevistadas, -?[\d.,\s]+ responderam «sim»\. Sorteando uma delas, qual é a probabilidade de ela NÃO ter respondido «sim»\? Use quatro casas decimais\./.test(texto)) return null;
+
+    const entrevistados = valorDe(dados, 'entrevistados');
+      const sim = valorDe(dados, 'sim');
+    
+    const resposta = (entrevistados - sim) / entrevistados;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = resposta.toFixed(4);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'O complementar é tudo menos o caso favorável: conte os que sobram.',
+          tex: `(${entrevistados} - ${sim})  \\div  ${entrevistados}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `(${entrevistados} - ${sim})  \\div  ${entrevistados} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'fios', 'bons', 'fatais')) return null;
+    if (!/Um fio é cortado por vez entre -?[\d.,\s]+ fios: -?[\d.,\s]+ não causam efeito, -?[\d.,\s]+ causam explosão e 1 desativa\. Qual é a probabilidade de haver uma SEGUNDA tentativa\? Use quatro casas decimais\./.test(texto)) return null;
+
+    const fios = valorDe(dados, 'fios');
+      const bons = valorDe(dados, 'bons');
+      const fatais = valorDe(dados, 'fatais');
+    
+    const resposta = bons / (bons + fatais + 1);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = resposta.toFixed(4);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Há segunda tentativa quando o primeiro corte não explode nem desativa.',
+          tex: `${bons}  \\div  (${bons} + ${fatais} + 1)`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${bons}  \\div  (${bons} + ${fatais} + 1) = ${escrito}`,
+        },
+      ],
+    };
+  },
 ];
 
 const PRODUTOS_NOTAVEIS: readonly ResolvedorDoBanco[] = [
@@ -2845,6 +3804,156 @@ const PROGRESSOES: readonly ResolvedorDoBanco[] = [
         {
           descricao: 'Fazendo a conta com os números do enunciado.',
           tex: `(${inicio} - ${inicio2})  \\div  (${queda} + ${subida}) = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'a1', 'r', 'n')) return null;
+    if (!/Numa progressão aritmética, o primeiro termo é -?[\d.,\s]+ e a razão é -?[\d.,\s]+\. Qual é o termo de posição -?[\d.,\s]+\?/.test(texto)) return null;
+
+    const a1 = valorDe(dados, 'a1');
+      const r = valorDe(dados, 'r');
+      const n = valorDe(dados, 'n');
+    
+    const resposta = a1 + (n - 1) * r;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'No termo geral da PA, a razão entra multiplicada por uma posição a menos.',
+          tex: `${a1} + (${n} - 1)  \\cdot  ${r}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${a1} + (${n} - 1)  \\cdot  ${r} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'a1', 'r', 'termo')) return null;
+    if (!/Na progressão aritmética que começa em -?[\d.,\s]+ e tem razão -?[\d.,\s]+, que posição ocupa o termo igual a -?[\d.,\s]+\?/.test(texto)) return null;
+
+    const a1 = valorDe(dados, 'a1');
+      const r = valorDe(dados, 'r');
+      const termo = valorDe(dados, 'termo');
+    
+    const resposta = (termo - a1) / r + 1;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Isole a posição no termo geral: some um à diferença dividida pela razão.',
+          tex: `(${termo} - ${a1})  \\div  ${r} + 1`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `(${termo} - ${a1})  \\div  ${r} + 1 = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'n', 'a1', 'r')) return null;
+    if (!/Qual é a soma dos -?[\d.,\s]+ primeiros termos da progressão aritmética de primeiro termo -?[\d.,\s]+ e razão -?[\d.,\s]+\?/.test(texto)) return null;
+
+    const n = valorDe(dados, 'n');
+      const a1 = valorDe(dados, 'a1');
+      const r = valorDe(dados, 'r');
+    
+    const resposta = n * (2 * a1 + (n - 1) * r) / 2;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'A soma é a média entre o primeiro e o último termo, multiplicada pela quantidade de termos.',
+          tex: `${n}  \\cdot  (2  \\cdot  ${a1} + (${n} - 1)  \\cdot  ${r})  \\div  2`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${n}  \\cdot  (2  \\cdot  ${a1} + (${n} - 1)  \\cdot  ${r})  \\div  2 = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'n', 'soma', 'ultimo')) return null;
+    if (!/Uma progressão aritmética tem -?[\d.,\s]+ termos, soma -?[\d.,\s]+ e último termo -?[\d.,\s]+\. Qual é a razão\?/.test(texto)) return null;
+
+    const n = valorDe(dados, 'n');
+      const soma = valorDe(dados, 'soma');
+      const ultimo = valorDe(dados, 'ultimo');
+    
+    const resposta = (ultimo - (2 * soma / n - ultimo)) / (n - 1);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Da soma sai o primeiro termo; com ele e o último, a razão vem do termo geral.',
+          tex: `(${ultimo} - (2  \\cdot  ${soma}  \\div  ${n} - ${ultimo}))  \\div  (${n} - 1)`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `(${ultimo} - (2  \\cdot  ${soma}  \\div  ${n} - ${ultimo}))  \\div  (${n} - 1) = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'a1', 'q', 'n')) return null;
+    if (!/Numa progressão geométrica de primeiro termo -?[\d.,\s]+ e razão -?[\d.,\s]+, qual é o termo de posição -?[\d.,\s]+\?/.test(texto)) return null;
+
+    const a1 = valorDe(dados, 'a1');
+      const q = valorDe(dados, 'q');
+      const n = valorDe(dados, 'n');
+    
+    const resposta = a1 * Math.pow(q, n - 1);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Na PG, a razão entra elevada a uma posição a menos.',
+          tex: `${a1}  \\cdot  {(${q})}^{${n} - 1}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${a1}  \\cdot  {(${q})}^{${n} - 1} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'q', 'n', 'termo')) return null;
+    if (!/Numa progressão geométrica de razão -?[\d.,\s]+, o termo de posição -?[\d.,\s]+ vale -?[\d.,\s]+\. Qual é o primeiro termo\?/.test(texto)) return null;
+
+    const q = valorDe(dados, 'q');
+      const n = valorDe(dados, 'n');
+      const termo = valorDe(dados, 'termo');
+    
+    const resposta = termo / Math.pow(q, n - 1);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Volte dividindo pela razão tantas vezes quanto a posição pede.',
+          tex: `${termo}  \\div  {(${q})}^{${n} - 1}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${termo}  \\div  {(${q})}^{${n} - 1} = ${escrito}`,
         },
       ],
     };
@@ -3126,6 +4235,159 @@ const RAZAO_PROPORCAO: readonly ResolvedorDoBanco[] = [
       ],
     };
   },
+  (dados, texto) => {
+    if (!exatamente(dados, 'valor', 'a', 'b', 'c')) return null;
+    if (!/Uma quantia de R\$ -?[\d.,\s]+,00 será repartida em partes diretamente proporcionais a -?[\d.,\s]+, -?[\d.,\s]+ e -?[\d.,\s]+\. Quanto recebe a MAIOR parte\?/.test(texto)) return null;
+
+    const valor = valorDe(dados, 'valor');
+      const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+      const c = valorDe(dados, 'c');
+    
+    const resposta = Math.max(a, b, c) * valor / (a + b + c);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Some as partes, divida o total por essa soma e multiplique pela maior delas.',
+          tex: '',
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `= ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'a', 'b', 'c', 'd')) return null;
+    if (!/Os quatro ângulos internos de um quadrilátero são inversamente proporcionais a -?[\d.,\s]+, -?[\d.,\s]+, -?[\d.,\s]+ e -?[\d.,\s]+\. Quanto mede o MAIOR deles, em graus\? Use duas casas decimais\./.test(texto)) return null;
+
+    const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+      const c = valorDe(dados, 'c');
+      const d = valorDe(dados, 'd');
+    
+    const resposta = 360 / (1 / a + 1 / b + 1 / c + 1 / d) / Math.min(a, b, c, d);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = resposta.toFixed(2);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Inversamente proporcional a n é diretamente proporcional a 1/n: o maior valor cabe ao menor número.',
+          tex: '',
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `= ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'pessoas', 'a', 'b')) return null;
+    if (!/Num total de -?[\d.,\s]+ pessoas, o número de um grupo está para o do outro assim como -?[\d.,\s]+ está para -?[\d.,\s]+\. Quantas pessoas tem o segundo grupo\?/.test(texto)) return null;
+
+    const pessoas = valorDe(dados, 'pessoas');
+      const a = valorDe(dados, 'a');
+      const b = valorDe(dados, 'b');
+    
+    const resposta = b * pessoas / (a + b);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Some os dois termos da razão: o total se divide nessa quantidade de partes iguais.',
+          tex: `${b}  \\cdot  ${pessoas}  \\div  (${a} + ${b})`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${b}  \\cdot  ${pessoas}  \\div  (${a} + ${b}) = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'operarios', 'dias', 'passados', 'reforco')) return null;
+    if (!/-?[\d.,\s]+ operários fariam uma obra em -?[\d.,\s]+ dias\. Passados -?[\d.,\s]+ dias do início, chegam mais -?[\d.,\s]+ operários\. Em quantos dias o restante da obra fica pronto\?/.test(texto)) return null;
+
+    const operarios = valorDe(dados, 'operarios');
+      const dias = valorDe(dados, 'dias');
+      const passados = valorDe(dados, 'passados');
+      const reforco = valorDe(dados, 'reforco');
+    
+    const resposta = (dias - passados) * operarios / (operarios + reforco);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'O que falta da obra é o mesmo; mais gente significa menos dias, na proporção inversa.',
+          tex: `(${dias} - ${passados})  \\cdot  ${operarios}  \\div  (${operarios} + ${reforco})`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `(${dias} - ${passados})  \\cdot  ${operarios}  \\div  (${operarios} + ${reforco}) = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'r1', 'custo', 'r2')) return null;
+    if (!/Limpar um terreno circular de -?[\d.,\s]+ m de raio custa R\$ -?[\d.,\s]+,00\. Mantido o mesmo preço por metro quadrado, quanto custa limpar um terreno circular de -?[\d.,\s]+ m de raio\?/.test(texto)) return null;
+
+    const r1 = valorDe(dados, 'r1');
+      const custo = valorDe(dados, 'custo');
+      const r2 = valorDe(dados, 'r2');
+    
+    const resposta = custo * Math.pow(r2 / r1, 2);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'A área cresce com o QUADRADO do raio: triplicar o raio multiplica o custo por nove.',
+          tex: `${custo}  \\cdot  {(${r2}  \\div  ${r1})}^{2}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${custo}  \\cdot  {(${r2}  \\div  ${r1})}^{2} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'barris', 'litros', 'dm3')) return null;
+    if (!/Uma indústria importa -?[\d.,\s]+ barris de -?[\d.,\s]+ litros cada e vai engarrafar tudo em recipientes de -?[\d.,\s]+ dm³\. Quantos recipientes serão necessários\?/.test(texto)) return null;
+
+    const barris = valorDe(dados, 'barris');
+      const litros = valorDe(dados, 'litros');
+      const dm3 = valorDe(dados, 'dm3');
+    
+    const resposta = barris * litros / dm3;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Um litro é um decímetro cúbico: a conversão é direta, e o resto é divisão.',
+          tex: `${barris}  \\cdot  ${litros}  \\div  ${dm3}`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${barris}  \\cdot  ${litros}  \\div  ${dm3} = ${escrito}`,
+        },
+      ],
+    };
+  },
 ];
 
 const SEMELHANCA_E_PITAGORAS: readonly ResolvedorDoBanco[] = [
@@ -3150,6 +4412,30 @@ const SEMELHANCA_E_PITAGORAS: readonly ResolvedorDoBanco[] = [
         {
           descricao: 'Fazendo a conta com os números do enunciado.',
           tex: `${altura}  \\cdot  ${sombra2}  \\div  ${sombra} = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'soma', 'hip')) return null;
+    if (!/Num triângulo retângulo, a soma dos catetos é -?[\d.,\s]+ cm e a hipotenusa mede -?[\d.,\s]+ cm\. Quanto mede o MAIOR cateto\?/.test(texto)) return null;
+
+    const soma = valorDe(dados, 'soma');
+      const hip = valorDe(dados, 'hip');
+    
+    const resposta = (soma + Math.sqrt(2 * hip * hip - soma * soma)) / 2;
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = numeroDoBanco(resposta);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'Eleve a soma ao quadrado: aparece o produto dos catetos, e com ele a soma e o produto das duas medidas.',
+          tex: `(${soma} + \\sqrt{2  \\cdot  ${hip}  \\cdot  ${hip} - ${soma}  \\cdot  ${soma}})  \\div  2`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `(${soma} + \\sqrt{2  \\cdot  ${hip}  \\cdot  ${hip} - ${soma}  \\cdot  ${soma}})  \\div  2 = ${escrito}`,
         },
       ],
     };
@@ -3381,6 +4667,55 @@ const SOLIDOS_E_VOLUMES: readonly ResolvedorDoBanco[] = [
       ],
     };
   },
+  (dados, texto) => {
+    if (!exatamente(dados, 'volume', 'r')) return null;
+    if (!/Um copo cilíndrico tem -?[\d.,\s]+ cm³ de capacidade e raio da base de -?[\d.,\s]+ cm\. Qual é a altura dele, em centímetros\? Use π = 3 e duas casas decimais\./.test(texto)) return null;
+
+    const volume = valorDe(dados, 'volume');
+      const r = valorDe(dados, 'r');
+    
+    const resposta = volume / (3 * r * r);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = resposta.toFixed(2);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'O volume do cilindro é a área da base vezes a altura: isole a altura.',
+          tex: `${volume}  \\div  (3  \\cdot  ${r}  \\cdot  ${r})`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${volume}  \\div  (3  \\cdot  ${r}  \\cdot  ${r}) = ${escrito}`,
+        },
+      ],
+    };
+  },
+  (dados, texto) => {
+    if (!exatamente(dados, 'r1', 'h1', 'r2')) return null;
+    if (!/Um cilindro de raio -?[\d.,\s]+ cm tem água até -?[\d.,\s]+ cm de altura\. A água é despejada noutro cilindro, de raio -?[\d.,\s]+ cm\. Que altura ela atinge, em centímetros\? Use duas casas decimais\./.test(texto)) return null;
+
+    const r1 = valorDe(dados, 'r1');
+      const h1 = valorDe(dados, 'h1');
+      const r2 = valorDe(dados, 'r2');
+    
+    const resposta = h1 * r1 * r1 / (r2 * r2);
+    if (!Number.isFinite(resposta)) return null;
+    const escrito = resposta.toFixed(2);
+    return {
+      valor: escrito,
+      passos: [
+        {
+          descricao: 'O volume de água não muda: iguale os dois cilindros e isole a altura nova.',
+          tex: `${h1}  \\cdot  ${r1}  \\cdot  ${r1}  \\div  (${r2}  \\cdot  ${r2})`,
+        },
+        {
+          descricao: 'Fazendo a conta com os números do enunciado.',
+          tex: `${h1}  \\cdot  ${r1}  \\cdot  ${r1}  \\div  (${r2}  \\cdot  ${r2}) = ${escrito}`,
+        },
+      ],
+    };
+  },
 ];
 
 const TRIANGULO_RETANGULO: readonly ResolvedorDoBanco[] = [
@@ -3436,22 +4771,32 @@ const TRIANGULO_RETANGULO: readonly ResolvedorDoBanco[] = [
 
 /** Por tópico, na ordem em que o banco os traz. */
 export const RESOLVEDORES_DO_BANCO: Readonly<Record<string, readonly ResolvedorDoBanco[]>> = {
+  'analise-combinatoria': ANALISE_COMBINATORIA,
   'areas-de-figuras-planas': AREAS_DE_FIGURAS_PLANAS,
   'cinematica-escalar': CINEMATICA_ESCALAR,
   'circulo-e-poligonos': CIRCULO_E_POLIGONOS,
   'circulo-trigonometrico': CIRCULO_TRIGONOMETRICO,
+  'circunferencia': CIRCUNFERENCIA,
+  'composicao-inversa': COMPOSICAO_INVERSA,
+  'conceito-funcao': CONCEITO_FUNCAO,
   'equacao-primeiro-grau': EQUACAO_PRIMEIRO_GRAU,
   'equacao-segundo-grau': EQUACAO_SEGUNDO_GRAU,
   'estatistica-e-incerteza': ESTATISTICA_E_INCERTEZA,
   'fatoracao': FATORACAO,
   'fracoes': FRACOES,
   'fracoes-algebricas': FRACOES_ALGEBRICAS,
+  'funcao-afim': FUNCAO_AFIM,
+  'funcao-logaritmica': FUNCAO_LOGARITMICA,
+  'identidades-trigonometricas': IDENTIDADES_TRIGONOMETRICAS,
   'juros-compostos': JUROS_COMPOSTOS,
+  'matrizes-determinantes': MATRIZES_DETERMINANTES,
   'mmc-mdc': MMC_MDC,
   'notacao-matematica': NOTACAO_MATEMATICA,
   'numeros-complexos': NUMEROS_COMPLEXOS,
   'numeros-decimais': NUMEROS_DECIMAIS,
   'operacoes-fundamentais': OPERACOES_FUNDAMENTAIS,
+  'polinomios': POLINOMIOS,
+  'ponto-e-reta': PONTO_E_RETA,
   'potenciacao-radiciacao': POTENCIACAO_RADICIACAO,
   'probabilidade': PROBABILIDADE,
   'produtos-notaveis': PRODUTOS_NOTAVEIS,

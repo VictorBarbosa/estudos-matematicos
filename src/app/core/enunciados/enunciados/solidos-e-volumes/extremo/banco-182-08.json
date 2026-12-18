@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Um cilindro de raio {dados-calculo.r1} cm tem água até {dados-calculo.h1} cm de altura. A água é despejada noutro cilindro, de raio {dados-calculo.r2} cm. Que altura ela atinge, em centímetros? Use duas casas decimais.",
+    "fr": "Un cylindre de rayon {dados-calculo.r1} cm contient de l’eau jusqu’à {dados-calculo.h1} cm. On la verse dans un autre cylindre, de rayon {dados-calculo.r2} cm. Quelle hauteur atteint-elle, en centimètres ? Avec deux décimales.",
+    "en": "A cylinder of radius {dados-calculo.r1} cm holds water up to {dados-calculo.h1} cm. The water is poured into another cylinder of radius {dados-calculo.r2} cm. What height does it reach, in centimetres? Use two decimal places."
+  },
+  "dados-calculo": {
+    "r1": "9",
+    "h1": "8",
+    "r2": "6",
+    "total": "18.00"
+  }
+}

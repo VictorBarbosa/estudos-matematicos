@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Qual é o menor valor real que pode entrar no domínio de f(x) = √(x + {dados-calculo.a})?",
+    "fr": "Quelle est la plus petite valeur réelle du domaine de f(x) = √(x + {dados-calculo.a}) ?",
+    "en": "What is the smallest real value in the domain of f(x) = √(x + {dados-calculo.a})?"
+  },
+  "dados-calculo": {
+    "a": "-3",
+    "total": "3"
+  }
+}

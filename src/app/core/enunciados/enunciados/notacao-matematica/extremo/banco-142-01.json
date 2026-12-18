@@ -1,0 +1,17 @@
+{
+  "enunciado": {
+    "br": "Numa escola de {dados-calculo.estudantes} estudantes, todos leem ao menos um livro: {dados-calculo.soA} leem só A, {dados-calculo.soB} só B, {dados-calculo.soC} só C, {dados-calculo.ab} leem A e B, {dados-calculo.ac} leem A e C, {dados-calculo.bc} leem B e C. Quantos leem os três?",
+    "fr": "Dans une école de {dados-calculo.estudantes} élèves, tous lisent au moins un livre : {dados-calculo.soA} ne lisent que A, {dados-calculo.soB} que B, {dados-calculo.soC} que C, {dados-calculo.ab} lisent A et B, {dados-calculo.ac} A et C, {dados-calculo.bc} B et C. Combien lisent les trois ?",
+    "en": "In a school of {dados-calculo.estudantes} students, all read at least one book: {dados-calculo.soA} read only A, {dados-calculo.soB} only B, {dados-calculo.soC} only C, {dados-calculo.ab} read A and B, {dados-calculo.ac} read A and C, {dados-calculo.bc} read B and C. How many read all three?"
+  },
+  "dados-calculo": {
+    "estudantes": "180",
+    "soA": "55",
+    "soB": "35",
+    "soC": "35",
+    "ab": "30",
+    "ac": "30",
+    "bc": "35",
+    "total": "20"
+  }
+}

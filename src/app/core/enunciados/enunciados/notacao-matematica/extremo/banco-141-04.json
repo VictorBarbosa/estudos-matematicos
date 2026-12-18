@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Sabe-se que n(A) = {dados-calculo.na}, n(B ∩ C) = {dados-calculo.nbc} e n(A ∩ B ∩ C) = {dados-calculo.nabc}. Quantos elementos tem (A ∪ B) ∩ (A ∪ C)?",
+    "fr": "On sait que n(A) = {dados-calculo.na}, n(B ∩ C) = {dados-calculo.nbc} et n(A ∩ B ∩ C) = {dados-calculo.nabc}. Combien d’éléments a (A ∪ B) ∩ (A ∪ C) ?",
+    "en": "We know that n(A) = {dados-calculo.na}, n(B ∩ C) = {dados-calculo.nbc} and n(A ∩ B ∩ C) = {dados-calculo.nabc}. How many elements does (A ∪ B) ∩ (A ∪ C) have?"
+  },
+  "dados-calculo": {
+    "na": "50",
+    "nbc": "17",
+    "nabc": "5",
+    "total": "62"
+  }
+}

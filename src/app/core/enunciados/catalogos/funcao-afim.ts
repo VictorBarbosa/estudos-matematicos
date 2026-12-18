@@ -36,6 +36,14 @@ import efuncaoAfimMedio12 from '@core/enunciados/enunciados/funcao-afim/medio/12
 import efuncaoAfimMedio13 from '@core/enunciados/enunciados/funcao-afim/medio/13.json';
 import efuncaoAfimMedio14 from '@core/enunciados/enunciados/funcao-afim/medio/14.json';
 import efuncaoAfimMedio15 from '@core/enunciados/enunciados/funcao-afim/medio/15.json';
+import efuncaoAfimMedioBanco14701 from '@core/enunciados/enunciados/funcao-afim/medio/banco-147-01.json';
+import efuncaoAfimMedioBanco14702 from '@core/enunciados/enunciados/funcao-afim/medio/banco-147-02.json';
+import efuncaoAfimMedioBanco14703 from '@core/enunciados/enunciados/funcao-afim/medio/banco-147-03.json';
+import efuncaoAfimMedioBanco14704 from '@core/enunciados/enunciados/funcao-afim/medio/banco-147-04.json';
+import efuncaoAfimMedioBanco14705 from '@core/enunciados/enunciados/funcao-afim/medio/banco-147-05.json';
+import efuncaoAfimMedioBanco14706 from '@core/enunciados/enunciados/funcao-afim/medio/banco-147-06.json';
+import efuncaoAfimMedioBanco14707 from '@core/enunciados/enunciados/funcao-afim/medio/banco-147-07.json';
+import efuncaoAfimMedioBanco14708 from '@core/enunciados/enunciados/funcao-afim/medio/banco-147-08.json';
 import efuncaoAfimDificil01 from '@core/enunciados/enunciados/funcao-afim/dificil/01.json';
 import efuncaoAfimDificil02 from '@core/enunciados/enunciados/funcao-afim/dificil/02.json';
 import efuncaoAfimDificil03 from '@core/enunciados/enunciados/funcao-afim/dificil/03.json';
@@ -51,6 +59,14 @@ import efuncaoAfimDificil12 from '@core/enunciados/enunciados/funcao-afim/difici
 import efuncaoAfimDificil13 from '@core/enunciados/enunciados/funcao-afim/dificil/13.json';
 import efuncaoAfimDificil14 from '@core/enunciados/enunciados/funcao-afim/dificil/14.json';
 import efuncaoAfimDificil15 from '@core/enunciados/enunciados/funcao-afim/dificil/15.json';
+import efuncaoAfimDificilBanco14801 from '@core/enunciados/enunciados/funcao-afim/dificil/banco-148-01.json';
+import efuncaoAfimDificilBanco14802 from '@core/enunciados/enunciados/funcao-afim/dificil/banco-148-02.json';
+import efuncaoAfimDificilBanco14803 from '@core/enunciados/enunciados/funcao-afim/dificil/banco-148-03.json';
+import efuncaoAfimDificilBanco14804 from '@core/enunciados/enunciados/funcao-afim/dificil/banco-148-04.json';
+import efuncaoAfimDificilBanco14805 from '@core/enunciados/enunciados/funcao-afim/dificil/banco-148-05.json';
+import efuncaoAfimDificilBanco14806 from '@core/enunciados/enunciados/funcao-afim/dificil/banco-148-06.json';
+import efuncaoAfimDificilBanco14807 from '@core/enunciados/enunciados/funcao-afim/dificil/banco-148-07.json';
+import efuncaoAfimDificilBanco14808 from '@core/enunciados/enunciados/funcao-afim/dificil/banco-148-08.json';
 import efuncaoAfimExtremo01 from '@core/enunciados/enunciados/funcao-afim/extremo/01.json';
 import efuncaoAfimExtremo02 from '@core/enunciados/enunciados/funcao-afim/extremo/02.json';
 import efuncaoAfimExtremo03 from '@core/enunciados/enunciados/funcao-afim/extremo/03.json';
@@ -103,6 +119,14 @@ export const ENTRADAS_DE_FUNCAO_AFIM: readonly EntradaDeEnunciado[] = [
   { topico: 'funcao-afim', nivel: 'medio', conteudo: efuncaoAfimMedio13 },
   { topico: 'funcao-afim', nivel: 'medio', conteudo: efuncaoAfimMedio14 },
   { topico: 'funcao-afim', nivel: 'medio', conteudo: efuncaoAfimMedio15 },
+  { topico: 'funcao-afim', nivel: 'medio', conteudo: efuncaoAfimMedioBanco14701 },
+  { topico: 'funcao-afim', nivel: 'medio', conteudo: efuncaoAfimMedioBanco14702 },
+  { topico: 'funcao-afim', nivel: 'medio', conteudo: efuncaoAfimMedioBanco14703 },
+  { topico: 'funcao-afim', nivel: 'medio', conteudo: efuncaoAfimMedioBanco14704 },
+  { topico: 'funcao-afim', nivel: 'medio', conteudo: efuncaoAfimMedioBanco14705 },
+  { topico: 'funcao-afim', nivel: 'medio', conteudo: efuncaoAfimMedioBanco14706 },
+  { topico: 'funcao-afim', nivel: 'medio', conteudo: efuncaoAfimMedioBanco14707 },
+  { topico: 'funcao-afim', nivel: 'medio', conteudo: efuncaoAfimMedioBanco14708 },
   { topico: 'funcao-afim', nivel: 'dificil', conteudo: efuncaoAfimDificil01 },
   { topico: 'funcao-afim', nivel: 'dificil', conteudo: efuncaoAfimDificil02 },
   { topico: 'funcao-afim', nivel: 'dificil', conteudo: efuncaoAfimDificil03 },
@@ -118,6 +142,14 @@ export const ENTRADAS_DE_FUNCAO_AFIM: readonly EntradaDeEnunciado[] = [
   { topico: 'funcao-afim', nivel: 'dificil', conteudo: efuncaoAfimDificil13 },
   { topico: 'funcao-afim', nivel: 'dificil', conteudo: efuncaoAfimDificil14 },
   { topico: 'funcao-afim', nivel: 'dificil', conteudo: efuncaoAfimDificil15 },
+  { topico: 'funcao-afim', nivel: 'dificil', conteudo: efuncaoAfimDificilBanco14801 },
+  { topico: 'funcao-afim', nivel: 'dificil', conteudo: efuncaoAfimDificilBanco14802 },
+  { topico: 'funcao-afim', nivel: 'dificil', conteudo: efuncaoAfimDificilBanco14803 },
+  { topico: 'funcao-afim', nivel: 'dificil', conteudo: efuncaoAfimDificilBanco14804 },
+  { topico: 'funcao-afim', nivel: 'dificil', conteudo: efuncaoAfimDificilBanco14805 },
+  { topico: 'funcao-afim', nivel: 'dificil', conteudo: efuncaoAfimDificilBanco14806 },
+  { topico: 'funcao-afim', nivel: 'dificil', conteudo: efuncaoAfimDificilBanco14807 },
+  { topico: 'funcao-afim', nivel: 'dificil', conteudo: efuncaoAfimDificilBanco14808 },
   { topico: 'funcao-afim', nivel: 'extremo', conteudo: efuncaoAfimExtremo01 },
   { topico: 'funcao-afim', nivel: 'extremo', conteudo: efuncaoAfimExtremo02 },
   { topico: 'funcao-afim', nivel: 'extremo', conteudo: efuncaoAfimExtremo03 },

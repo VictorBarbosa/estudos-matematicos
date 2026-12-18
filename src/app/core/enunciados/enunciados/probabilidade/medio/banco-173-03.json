@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Sorteia-se um número do conjunto {{1, 2, 3, …, {dados-calculo.n}}}. Qual é a probabilidade de ele ser múltiplo de {dados-calculo.d}? Use quatro casas decimais.",
+    "fr": "On tire un nombre de l’ensemble {{1, 2, 3, …, {dados-calculo.n}}}. Quelle est la probabilité qu’il soit multiple de {dados-calculo.d} ? Avec quatre décimales.",
+    "en": "A number is drawn from the set {{1, 2, 3, …, {dados-calculo.n}}}. What is the probability that it is a multiple of {dados-calculo.d}? Use four decimal places."
+  },
+  "dados-calculo": {
+    "n": "140",
+    "d": "2",
+    "total": "0.5000"
+  }
+}

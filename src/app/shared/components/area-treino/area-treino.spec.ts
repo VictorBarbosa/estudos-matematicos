@@ -78,6 +78,20 @@ describe('AreaTreino', () => {
   beforeEach(async () => {
     localStorage.clear();
 
+    /*
+     * O banco de enunciados fica de fora destes testes.
+     *
+     * Eles medem os contadores da área de treino com um gerador fixo, cuja
+     * resposta certa é conhecida. Com o banco ligado, um exercício em cada
+     * três vem do arquivo, com outra resposta — e o acerto que o teste digita
+     * vira erro. A falha aparecia só quando o tópico da trilha ganhava
+     * entradas no banco, o que é mudança de CONTEÚDO, não de comportamento.
+     */
+    localStorage.setItem(
+      'estudos-matematicos.configuracao.v1',
+      JSON.stringify({ banco: { umEmCada: 0 } }),
+    );
+
     await TestBed.configureTestingModule({
       imports: [AreaTreino],
       providers: [provideZonelessChangeDetection(), provideRouter([])],

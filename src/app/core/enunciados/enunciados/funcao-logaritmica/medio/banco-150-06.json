@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Sabendo que log x = {dados-calculo.lx} e log y = {dados-calculo.ly}, quanto vale log(x · y)?",
+    "fr": "Sachant que log x = {dados-calculo.lx} et log y = {dados-calculo.ly}, combien vaut log(x · y) ?",
+    "en": "Given that log x = {dados-calculo.lx} and log y = {dados-calculo.ly}, what is log(x · y)?"
+  },
+  "dados-calculo": {
+    "lx": "4",
+    "ly": "-7",
+    "total": "-3"
+  }
+}

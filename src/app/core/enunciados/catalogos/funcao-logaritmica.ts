@@ -36,6 +36,14 @@ import efuncaoLogaritmicaMedio12 from '@core/enunciados/enunciados/funcao-logari
 import efuncaoLogaritmicaMedio13 from '@core/enunciados/enunciados/funcao-logaritmica/medio/13.json';
 import efuncaoLogaritmicaMedio14 from '@core/enunciados/enunciados/funcao-logaritmica/medio/14.json';
 import efuncaoLogaritmicaMedio15 from '@core/enunciados/enunciados/funcao-logaritmica/medio/15.json';
+import efuncaoLogaritmicaMedioBanco15001 from '@core/enunciados/enunciados/funcao-logaritmica/medio/banco-150-01.json';
+import efuncaoLogaritmicaMedioBanco15002 from '@core/enunciados/enunciados/funcao-logaritmica/medio/banco-150-02.json';
+import efuncaoLogaritmicaMedioBanco15003 from '@core/enunciados/enunciados/funcao-logaritmica/medio/banco-150-03.json';
+import efuncaoLogaritmicaMedioBanco15004 from '@core/enunciados/enunciados/funcao-logaritmica/medio/banco-150-04.json';
+import efuncaoLogaritmicaMedioBanco15005 from '@core/enunciados/enunciados/funcao-logaritmica/medio/banco-150-05.json';
+import efuncaoLogaritmicaMedioBanco15006 from '@core/enunciados/enunciados/funcao-logaritmica/medio/banco-150-06.json';
+import efuncaoLogaritmicaMedioBanco15007 from '@core/enunciados/enunciados/funcao-logaritmica/medio/banco-150-07.json';
+import efuncaoLogaritmicaMedioBanco15008 from '@core/enunciados/enunciados/funcao-logaritmica/medio/banco-150-08.json';
 import efuncaoLogaritmicaDificil01 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/01.json';
 import efuncaoLogaritmicaDificil02 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/02.json';
 import efuncaoLogaritmicaDificil03 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/03.json';
@@ -51,6 +59,22 @@ import efuncaoLogaritmicaDificil12 from '@core/enunciados/enunciados/funcao-loga
 import efuncaoLogaritmicaDificil13 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/13.json';
 import efuncaoLogaritmicaDificil14 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/14.json';
 import efuncaoLogaritmicaDificil15 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/15.json';
+import efuncaoLogaritmicaDificilBanco15101 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-151-01.json';
+import efuncaoLogaritmicaDificilBanco15102 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-151-02.json';
+import efuncaoLogaritmicaDificilBanco15103 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-151-03.json';
+import efuncaoLogaritmicaDificilBanco15104 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-151-04.json';
+import efuncaoLogaritmicaDificilBanco15105 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-151-05.json';
+import efuncaoLogaritmicaDificilBanco15106 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-151-06.json';
+import efuncaoLogaritmicaDificilBanco15107 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-151-07.json';
+import efuncaoLogaritmicaDificilBanco15108 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-151-08.json';
+import efuncaoLogaritmicaDificilBanco15201 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-152-01.json';
+import efuncaoLogaritmicaDificilBanco15202 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-152-02.json';
+import efuncaoLogaritmicaDificilBanco15203 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-152-03.json';
+import efuncaoLogaritmicaDificilBanco15204 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-152-04.json';
+import efuncaoLogaritmicaDificilBanco15205 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-152-05.json';
+import efuncaoLogaritmicaDificilBanco15206 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-152-06.json';
+import efuncaoLogaritmicaDificilBanco15207 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-152-07.json';
+import efuncaoLogaritmicaDificilBanco15208 from '@core/enunciados/enunciados/funcao-logaritmica/dificil/banco-152-08.json';
 import efuncaoLogaritmicaExtremo01 from '@core/enunciados/enunciados/funcao-logaritmica/extremo/01.json';
 import efuncaoLogaritmicaExtremo02 from '@core/enunciados/enunciados/funcao-logaritmica/extremo/02.json';
 import efuncaoLogaritmicaExtremo03 from '@core/enunciados/enunciados/funcao-logaritmica/extremo/03.json';
@@ -102,6 +126,14 @@ export const ENTRADAS_DE_FUNCAO_LOGARITMICA: readonly EntradaDeEnunciado[] = [
   { topico: 'funcao-logaritmica', nivel: 'medio', conteudo: efuncaoLogaritmicaMedio13 },
   { topico: 'funcao-logaritmica', nivel: 'medio', conteudo: efuncaoLogaritmicaMedio14 },
   { topico: 'funcao-logaritmica', nivel: 'medio', conteudo: efuncaoLogaritmicaMedio15 },
+  { topico: 'funcao-logaritmica', nivel: 'medio', conteudo: efuncaoLogaritmicaMedioBanco15001 },
+  { topico: 'funcao-logaritmica', nivel: 'medio', conteudo: efuncaoLogaritmicaMedioBanco15002 },
+  { topico: 'funcao-logaritmica', nivel: 'medio', conteudo: efuncaoLogaritmicaMedioBanco15003 },
+  { topico: 'funcao-logaritmica', nivel: 'medio', conteudo: efuncaoLogaritmicaMedioBanco15004 },
+  { topico: 'funcao-logaritmica', nivel: 'medio', conteudo: efuncaoLogaritmicaMedioBanco15005 },
+  { topico: 'funcao-logaritmica', nivel: 'medio', conteudo: efuncaoLogaritmicaMedioBanco15006 },
+  { topico: 'funcao-logaritmica', nivel: 'medio', conteudo: efuncaoLogaritmicaMedioBanco15007 },
+  { topico: 'funcao-logaritmica', nivel: 'medio', conteudo: efuncaoLogaritmicaMedioBanco15008 },
   { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificil01 },
   { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificil02 },
   { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificil03 },
@@ -117,6 +149,22 @@ export const ENTRADAS_DE_FUNCAO_LOGARITMICA: readonly EntradaDeEnunciado[] = [
   { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificil13 },
   { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificil14 },
   { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificil15 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15101 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15102 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15103 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15104 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15105 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15106 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15107 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15108 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15201 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15202 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15203 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15204 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15205 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15206 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15207 },
+  { topico: 'funcao-logaritmica', nivel: 'dificil', conteudo: efuncaoLogaritmicaDificilBanco15208 },
   { topico: 'funcao-logaritmica', nivel: 'extremo', conteudo: efuncaoLogaritmicaExtremo01 },
   { topico: 'funcao-logaritmica', nivel: 'extremo', conteudo: efuncaoLogaritmicaExtremo02 },
   { topico: 'funcao-logaritmica', nivel: 'extremo', conteudo: efuncaoLogaritmicaExtremo03 },

@@ -21,6 +21,14 @@ import eprobabilidadeFacil12 from '@core/enunciados/enunciados/probabilidade/fac
 import eprobabilidadeFacil13 from '@core/enunciados/enunciados/probabilidade/facil/13.json';
 import eprobabilidadeFacil14 from '@core/enunciados/enunciados/probabilidade/facil/14.json';
 import eprobabilidadeFacil15 from '@core/enunciados/enunciados/probabilidade/facil/15.json';
+import eprobabilidadeFacilBanco17401 from '@core/enunciados/enunciados/probabilidade/facil/banco-174-01.json';
+import eprobabilidadeFacilBanco17402 from '@core/enunciados/enunciados/probabilidade/facil/banco-174-02.json';
+import eprobabilidadeFacilBanco17403 from '@core/enunciados/enunciados/probabilidade/facil/banco-174-03.json';
+import eprobabilidadeFacilBanco17404 from '@core/enunciados/enunciados/probabilidade/facil/banco-174-04.json';
+import eprobabilidadeFacilBanco17405 from '@core/enunciados/enunciados/probabilidade/facil/banco-174-05.json';
+import eprobabilidadeFacilBanco17406 from '@core/enunciados/enunciados/probabilidade/facil/banco-174-06.json';
+import eprobabilidadeFacilBanco17407 from '@core/enunciados/enunciados/probabilidade/facil/banco-174-07.json';
+import eprobabilidadeFacilBanco17408 from '@core/enunciados/enunciados/probabilidade/facil/banco-174-08.json';
 import eprobabilidadeMedio01 from '@core/enunciados/enunciados/probabilidade/medio/01.json';
 import eprobabilidadeMedio02 from '@core/enunciados/enunciados/probabilidade/medio/02.json';
 import eprobabilidadeMedio03 from '@core/enunciados/enunciados/probabilidade/medio/03.json';
@@ -36,6 +44,14 @@ import eprobabilidadeMedio12 from '@core/enunciados/enunciados/probabilidade/med
 import eprobabilidadeMedio13 from '@core/enunciados/enunciados/probabilidade/medio/13.json';
 import eprobabilidadeMedio14 from '@core/enunciados/enunciados/probabilidade/medio/14.json';
 import eprobabilidadeMedio15 from '@core/enunciados/enunciados/probabilidade/medio/15.json';
+import eprobabilidadeMedioBanco17301 from '@core/enunciados/enunciados/probabilidade/medio/banco-173-01.json';
+import eprobabilidadeMedioBanco17302 from '@core/enunciados/enunciados/probabilidade/medio/banco-173-02.json';
+import eprobabilidadeMedioBanco17303 from '@core/enunciados/enunciados/probabilidade/medio/banco-173-03.json';
+import eprobabilidadeMedioBanco17304 from '@core/enunciados/enunciados/probabilidade/medio/banco-173-04.json';
+import eprobabilidadeMedioBanco17305 from '@core/enunciados/enunciados/probabilidade/medio/banco-173-05.json';
+import eprobabilidadeMedioBanco17306 from '@core/enunciados/enunciados/probabilidade/medio/banco-173-06.json';
+import eprobabilidadeMedioBanco17307 from '@core/enunciados/enunciados/probabilidade/medio/banco-173-07.json';
+import eprobabilidadeMedioBanco17308 from '@core/enunciados/enunciados/probabilidade/medio/banco-173-08.json';
 import eprobabilidadeDificil01 from '@core/enunciados/enunciados/probabilidade/dificil/01.json';
 import eprobabilidadeDificil02 from '@core/enunciados/enunciados/probabilidade/dificil/02.json';
 import eprobabilidadeDificil03 from '@core/enunciados/enunciados/probabilidade/dificil/03.json';
@@ -67,6 +83,14 @@ import eprobabilidadeExtremo12 from '@core/enunciados/enunciados/probabilidade/e
 import eprobabilidadeExtremo13 from '@core/enunciados/enunciados/probabilidade/extremo/13.json';
 import eprobabilidadeExtremo14 from '@core/enunciados/enunciados/probabilidade/extremo/14.json';
 import eprobabilidadeExtremo15 from '@core/enunciados/enunciados/probabilidade/extremo/15.json';
+import eprobabilidadeExtremoBanco17501 from '@core/enunciados/enunciados/probabilidade/extremo/banco-175-01.json';
+import eprobabilidadeExtremoBanco17502 from '@core/enunciados/enunciados/probabilidade/extremo/banco-175-02.json';
+import eprobabilidadeExtremoBanco17503 from '@core/enunciados/enunciados/probabilidade/extremo/banco-175-03.json';
+import eprobabilidadeExtremoBanco17504 from '@core/enunciados/enunciados/probabilidade/extremo/banco-175-04.json';
+import eprobabilidadeExtremoBanco17505 from '@core/enunciados/enunciados/probabilidade/extremo/banco-175-05.json';
+import eprobabilidadeExtremoBanco17506 from '@core/enunciados/enunciados/probabilidade/extremo/banco-175-06.json';
+import eprobabilidadeExtremoBanco17507 from '@core/enunciados/enunciados/probabilidade/extremo/banco-175-07.json';
+import eprobabilidadeExtremoBanco17508 from '@core/enunciados/enunciados/probabilidade/extremo/banco-175-08.json';
 import eprobabilidadeMoldesForma1 from '@core/enunciados/enunciados/probabilidade/moldes/forma-1.json';
 import eprobabilidadeMoldesForma2 from '@core/enunciados/enunciados/probabilidade/moldes/forma-2.json';
 import eprobabilidadeMoldesForma3 from '@core/enunciados/enunciados/probabilidade/moldes/forma-3.json';
@@ -90,6 +114,14 @@ export const ENTRADAS_DE_PROBABILIDADE: readonly EntradaDeEnunciado[] = [
   { topico: 'probabilidade', nivel: 'facil', conteudo: eprobabilidadeFacil13 },
   { topico: 'probabilidade', nivel: 'facil', conteudo: eprobabilidadeFacil14 },
   { topico: 'probabilidade', nivel: 'facil', conteudo: eprobabilidadeFacil15 },
+  { topico: 'probabilidade', nivel: 'facil', conteudo: eprobabilidadeFacilBanco17401 },
+  { topico: 'probabilidade', nivel: 'facil', conteudo: eprobabilidadeFacilBanco17402 },
+  { topico: 'probabilidade', nivel: 'facil', conteudo: eprobabilidadeFacilBanco17403 },
+  { topico: 'probabilidade', nivel: 'facil', conteudo: eprobabilidadeFacilBanco17404 },
+  { topico: 'probabilidade', nivel: 'facil', conteudo: eprobabilidadeFacilBanco17405 },
+  { topico: 'probabilidade', nivel: 'facil', conteudo: eprobabilidadeFacilBanco17406 },
+  { topico: 'probabilidade', nivel: 'facil', conteudo: eprobabilidadeFacilBanco17407 },
+  { topico: 'probabilidade', nivel: 'facil', conteudo: eprobabilidadeFacilBanco17408 },
   { topico: 'probabilidade', nivel: 'medio', conteudo: eprobabilidadeMedio01 },
   { topico: 'probabilidade', nivel: 'medio', conteudo: eprobabilidadeMedio02 },
   { topico: 'probabilidade', nivel: 'medio', conteudo: eprobabilidadeMedio03 },
@@ -105,6 +137,14 @@ export const ENTRADAS_DE_PROBABILIDADE: readonly EntradaDeEnunciado[] = [
   { topico: 'probabilidade', nivel: 'medio', conteudo: eprobabilidadeMedio13 },
   { topico: 'probabilidade', nivel: 'medio', conteudo: eprobabilidadeMedio14 },
   { topico: 'probabilidade', nivel: 'medio', conteudo: eprobabilidadeMedio15 },
+  { topico: 'probabilidade', nivel: 'medio', conteudo: eprobabilidadeMedioBanco17301 },
+  { topico: 'probabilidade', nivel: 'medio', conteudo: eprobabilidadeMedioBanco17302 },
+  { topico: 'probabilidade', nivel: 'medio', conteudo: eprobabilidadeMedioBanco17303 },
+  { topico: 'probabilidade', nivel: 'medio', conteudo: eprobabilidadeMedioBanco17304 },
+  { topico: 'probabilidade', nivel: 'medio', conteudo: eprobabilidadeMedioBanco17305 },
+  { topico: 'probabilidade', nivel: 'medio', conteudo: eprobabilidadeMedioBanco17306 },
+  { topico: 'probabilidade', nivel: 'medio', conteudo: eprobabilidadeMedioBanco17307 },
+  { topico: 'probabilidade', nivel: 'medio', conteudo: eprobabilidadeMedioBanco17308 },
   { topico: 'probabilidade', nivel: 'dificil', conteudo: eprobabilidadeDificil01 },
   { topico: 'probabilidade', nivel: 'dificil', conteudo: eprobabilidadeDificil02 },
   { topico: 'probabilidade', nivel: 'dificil', conteudo: eprobabilidadeDificil03 },
@@ -136,6 +176,14 @@ export const ENTRADAS_DE_PROBABILIDADE: readonly EntradaDeEnunciado[] = [
   { topico: 'probabilidade', nivel: 'extremo', conteudo: eprobabilidadeExtremo13 },
   { topico: 'probabilidade', nivel: 'extremo', conteudo: eprobabilidadeExtremo14 },
   { topico: 'probabilidade', nivel: 'extremo', conteudo: eprobabilidadeExtremo15 },
+  { topico: 'probabilidade', nivel: 'extremo', conteudo: eprobabilidadeExtremoBanco17501 },
+  { topico: 'probabilidade', nivel: 'extremo', conteudo: eprobabilidadeExtremoBanco17502 },
+  { topico: 'probabilidade', nivel: 'extremo', conteudo: eprobabilidadeExtremoBanco17503 },
+  { topico: 'probabilidade', nivel: 'extremo', conteudo: eprobabilidadeExtremoBanco17504 },
+  { topico: 'probabilidade', nivel: 'extremo', conteudo: eprobabilidadeExtremoBanco17505 },
+  { topico: 'probabilidade', nivel: 'extremo', conteudo: eprobabilidadeExtremoBanco17506 },
+  { topico: 'probabilidade', nivel: 'extremo', conteudo: eprobabilidadeExtremoBanco17507 },
+  { topico: 'probabilidade', nivel: 'extremo', conteudo: eprobabilidadeExtremoBanco17508 },
   { topico: 'probabilidade', forma: 'forma-1', conteudo: eprobabilidadeMoldesForma1 },
   { topico: 'probabilidade', forma: 'forma-2', conteudo: eprobabilidadeMoldesForma2 },
   { topico: 'probabilidade', forma: 'forma-3', conteudo: eprobabilidadeMoldesForma3 },

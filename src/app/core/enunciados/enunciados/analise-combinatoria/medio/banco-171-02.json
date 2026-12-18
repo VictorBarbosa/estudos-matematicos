@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Num campeonato com {dados-calculo.n} times, cada time joga uma vez contra cada um dos outros. Quantos jogos são realizados?",
+    "fr": "Dans un championnat à {dados-calculo.n} équipes, chaque équipe joue une fois contre chacune des autres. Combien de matchs ?",
+    "en": "In a tournament with {dados-calculo.n} teams, each plays once against each of the others. How many matches are played?"
+  },
+  "dados-calculo": {
+    "n": "19",
+    "total": "171"
+  }
+}

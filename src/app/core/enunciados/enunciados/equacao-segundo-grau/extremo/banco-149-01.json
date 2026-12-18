@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Para transportar {dados-calculo.tijolos} tijolos em x viagens iguais, um pedreiro leva sempre a mesma quantidade. Levando {dados-calculo.menos} tijolos a menos por viagem, precisaria de {dados-calculo.extra} viagens a mais. Quanto vale x?",
+    "fr": "Pour transporter {dados-calculo.tijolos} briques en x voyages égaux, un maçon porte toujours la même quantité. Avec {dados-calculo.menos} briques de moins par voyage, il lui faudrait {dados-calculo.extra} voyages de plus. Combien vaut x ?",
+    "en": "To carry {dados-calculo.tijolos} bricks in x equal trips, a builder always takes the same load. Taking {dados-calculo.menos} bricks fewer per trip, he would need {dados-calculo.extra} more trips. What is x?"
+  },
+  "dados-calculo": {
+    "tijolos": "1872",
+    "menos": "3",
+    "extra": "4",
+    "total": "48"
+  }
+}

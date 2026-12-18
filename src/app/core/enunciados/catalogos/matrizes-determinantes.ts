@@ -21,6 +21,14 @@ import ematrizesDeterminantesFacil12 from '@core/enunciados/enunciados/matrizes-
 import ematrizesDeterminantesFacil13 from '@core/enunciados/enunciados/matrizes-determinantes/facil/13.json';
 import ematrizesDeterminantesFacil14 from '@core/enunciados/enunciados/matrizes-determinantes/facil/14.json';
 import ematrizesDeterminantesFacil15 from '@core/enunciados/enunciados/matrizes-determinantes/facil/15.json';
+import ematrizesDeterminantesFacilBanco16101 from '@core/enunciados/enunciados/matrizes-determinantes/facil/banco-161-01.json';
+import ematrizesDeterminantesFacilBanco16102 from '@core/enunciados/enunciados/matrizes-determinantes/facil/banco-161-02.json';
+import ematrizesDeterminantesFacilBanco16103 from '@core/enunciados/enunciados/matrizes-determinantes/facil/banco-161-03.json';
+import ematrizesDeterminantesFacilBanco16104 from '@core/enunciados/enunciados/matrizes-determinantes/facil/banco-161-04.json';
+import ematrizesDeterminantesFacilBanco16105 from '@core/enunciados/enunciados/matrizes-determinantes/facil/banco-161-05.json';
+import ematrizesDeterminantesFacilBanco16106 from '@core/enunciados/enunciados/matrizes-determinantes/facil/banco-161-06.json';
+import ematrizesDeterminantesFacilBanco16107 from '@core/enunciados/enunciados/matrizes-determinantes/facil/banco-161-07.json';
+import ematrizesDeterminantesFacilBanco16108 from '@core/enunciados/enunciados/matrizes-determinantes/facil/banco-161-08.json';
 import ematrizesDeterminantesMedio01 from '@core/enunciados/enunciados/matrizes-determinantes/medio/01.json';
 import ematrizesDeterminantesMedio02 from '@core/enunciados/enunciados/matrizes-determinantes/medio/02.json';
 import ematrizesDeterminantesMedio03 from '@core/enunciados/enunciados/matrizes-determinantes/medio/03.json';
@@ -51,6 +59,14 @@ import ematrizesDeterminantesDificil12 from '@core/enunciados/enunciados/matrize
 import ematrizesDeterminantesDificil13 from '@core/enunciados/enunciados/matrizes-determinantes/dificil/13.json';
 import ematrizesDeterminantesDificil14 from '@core/enunciados/enunciados/matrizes-determinantes/dificil/14.json';
 import ematrizesDeterminantesDificil15 from '@core/enunciados/enunciados/matrizes-determinantes/dificil/15.json';
+import ematrizesDeterminantesDificilBanco16201 from '@core/enunciados/enunciados/matrizes-determinantes/dificil/banco-162-01.json';
+import ematrizesDeterminantesDificilBanco16202 from '@core/enunciados/enunciados/matrizes-determinantes/dificil/banco-162-02.json';
+import ematrizesDeterminantesDificilBanco16203 from '@core/enunciados/enunciados/matrizes-determinantes/dificil/banco-162-03.json';
+import ematrizesDeterminantesDificilBanco16204 from '@core/enunciados/enunciados/matrizes-determinantes/dificil/banco-162-04.json';
+import ematrizesDeterminantesDificilBanco16205 from '@core/enunciados/enunciados/matrizes-determinantes/dificil/banco-162-05.json';
+import ematrizesDeterminantesDificilBanco16206 from '@core/enunciados/enunciados/matrizes-determinantes/dificil/banco-162-06.json';
+import ematrizesDeterminantesDificilBanco16207 from '@core/enunciados/enunciados/matrizes-determinantes/dificil/banco-162-07.json';
+import ematrizesDeterminantesDificilBanco16208 from '@core/enunciados/enunciados/matrizes-determinantes/dificil/banco-162-08.json';
 import ematrizesDeterminantesExtremo01 from '@core/enunciados/enunciados/matrizes-determinantes/extremo/01.json';
 import ematrizesDeterminantesExtremo02 from '@core/enunciados/enunciados/matrizes-determinantes/extremo/02.json';
 import ematrizesDeterminantesExtremo03 from '@core/enunciados/enunciados/matrizes-determinantes/extremo/03.json';
@@ -89,6 +105,14 @@ export const ENTRADAS_DE_MATRIZES_DETERMINANTES: readonly EntradaDeEnunciado[] =
   { topico: 'matrizes-determinantes', nivel: 'facil', conteudo: ematrizesDeterminantesFacil13 },
   { topico: 'matrizes-determinantes', nivel: 'facil', conteudo: ematrizesDeterminantesFacil14 },
   { topico: 'matrizes-determinantes', nivel: 'facil', conteudo: ematrizesDeterminantesFacil15 },
+  { topico: 'matrizes-determinantes', nivel: 'facil', conteudo: ematrizesDeterminantesFacilBanco16101 },
+  { topico: 'matrizes-determinantes', nivel: 'facil', conteudo: ematrizesDeterminantesFacilBanco16102 },
+  { topico: 'matrizes-determinantes', nivel: 'facil', conteudo: ematrizesDeterminantesFacilBanco16103 },
+  { topico: 'matrizes-determinantes', nivel: 'facil', conteudo: ematrizesDeterminantesFacilBanco16104 },
+  { topico: 'matrizes-determinantes', nivel: 'facil', conteudo: ematrizesDeterminantesFacilBanco16105 },
+  { topico: 'matrizes-determinantes', nivel: 'facil', conteudo: ematrizesDeterminantesFacilBanco16106 },
+  { topico: 'matrizes-determinantes', nivel: 'facil', conteudo: ematrizesDeterminantesFacilBanco16107 },
+  { topico: 'matrizes-determinantes', nivel: 'facil', conteudo: ematrizesDeterminantesFacilBanco16108 },
   { topico: 'matrizes-determinantes', nivel: 'medio', conteudo: ematrizesDeterminantesMedio01 },
   { topico: 'matrizes-determinantes', nivel: 'medio', conteudo: ematrizesDeterminantesMedio02 },
   { topico: 'matrizes-determinantes', nivel: 'medio', conteudo: ematrizesDeterminantesMedio03 },
@@ -119,6 +143,14 @@ export const ENTRADAS_DE_MATRIZES_DETERMINANTES: readonly EntradaDeEnunciado[] =
   { topico: 'matrizes-determinantes', nivel: 'dificil', conteudo: ematrizesDeterminantesDificil13 },
   { topico: 'matrizes-determinantes', nivel: 'dificil', conteudo: ematrizesDeterminantesDificil14 },
   { topico: 'matrizes-determinantes', nivel: 'dificil', conteudo: ematrizesDeterminantesDificil15 },
+  { topico: 'matrizes-determinantes', nivel: 'dificil', conteudo: ematrizesDeterminantesDificilBanco16201 },
+  { topico: 'matrizes-determinantes', nivel: 'dificil', conteudo: ematrizesDeterminantesDificilBanco16202 },
+  { topico: 'matrizes-determinantes', nivel: 'dificil', conteudo: ematrizesDeterminantesDificilBanco16203 },
+  { topico: 'matrizes-determinantes', nivel: 'dificil', conteudo: ematrizesDeterminantesDificilBanco16204 },
+  { topico: 'matrizes-determinantes', nivel: 'dificil', conteudo: ematrizesDeterminantesDificilBanco16205 },
+  { topico: 'matrizes-determinantes', nivel: 'dificil', conteudo: ematrizesDeterminantesDificilBanco16206 },
+  { topico: 'matrizes-determinantes', nivel: 'dificil', conteudo: ematrizesDeterminantesDificilBanco16207 },
+  { topico: 'matrizes-determinantes', nivel: 'dificil', conteudo: ematrizesDeterminantesDificilBanco16208 },
   { topico: 'matrizes-determinantes', nivel: 'extremo', conteudo: ematrizesDeterminantesExtremo01 },
   { topico: 'matrizes-determinantes', nivel: 'extremo', conteudo: ematrizesDeterminantesExtremo02 },
   { topico: 'matrizes-determinantes', nivel: 'extremo', conteudo: ematrizesDeterminantesExtremo03 },

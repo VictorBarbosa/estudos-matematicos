@@ -74,6 +74,14 @@ import esemelhancaEPitagorasExtremo12 from '@core/enunciados/enunciados/semelhan
 import esemelhancaEPitagorasExtremo13 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/extremo/13.json';
 import esemelhancaEPitagorasExtremo14 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/extremo/14.json';
 import esemelhancaEPitagorasExtremo15 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/extremo/15.json';
+import esemelhancaEPitagorasExtremoBanco16701 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/extremo/banco-167-01.json';
+import esemelhancaEPitagorasExtremoBanco16702 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/extremo/banco-167-02.json';
+import esemelhancaEPitagorasExtremoBanco16703 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/extremo/banco-167-03.json';
+import esemelhancaEPitagorasExtremoBanco16704 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/extremo/banco-167-04.json';
+import esemelhancaEPitagorasExtremoBanco16705 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/extremo/banco-167-05.json';
+import esemelhancaEPitagorasExtremoBanco16706 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/extremo/banco-167-06.json';
+import esemelhancaEPitagorasExtremoBanco16707 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/extremo/banco-167-07.json';
+import esemelhancaEPitagorasExtremoBanco16708 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/extremo/banco-167-08.json';
 import { EntradaDeEnunciado } from '@core/enunciados/models/entrada-de-enunciado';
 
 export const ENTRADAS_DE_SEMELHANCA_E_PITAGORAS: readonly EntradaDeEnunciado[] = [
@@ -145,4 +153,12 @@ export const ENTRADAS_DE_SEMELHANCA_E_PITAGORAS: readonly EntradaDeEnunciado[] =
   { topico: 'semelhanca-e-pitagoras', nivel: 'extremo', conteudo: esemelhancaEPitagorasExtremo13 },
   { topico: 'semelhanca-e-pitagoras', nivel: 'extremo', conteudo: esemelhancaEPitagorasExtremo14 },
   { topico: 'semelhanca-e-pitagoras', nivel: 'extremo', conteudo: esemelhancaEPitagorasExtremo15 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'extremo', conteudo: esemelhancaEPitagorasExtremoBanco16701 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'extremo', conteudo: esemelhancaEPitagorasExtremoBanco16702 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'extremo', conteudo: esemelhancaEPitagorasExtremoBanco16703 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'extremo', conteudo: esemelhancaEPitagorasExtremoBanco16704 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'extremo', conteudo: esemelhancaEPitagorasExtremoBanco16705 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'extremo', conteudo: esemelhancaEPitagorasExtremoBanco16706 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'extremo', conteudo: esemelhancaEPitagorasExtremoBanco16707 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'extremo', conteudo: esemelhancaEPitagorasExtremoBanco16708 },
 ];

@@ -74,6 +74,14 @@ import eequacaoSegundoGrauExtremo12 from '@core/enunciados/enunciados/equacao-se
 import eequacaoSegundoGrauExtremo13 from '@core/enunciados/enunciados/equacao-segundo-grau/extremo/13.json';
 import eequacaoSegundoGrauExtremo14 from '@core/enunciados/enunciados/equacao-segundo-grau/extremo/14.json';
 import eequacaoSegundoGrauExtremo15 from '@core/enunciados/enunciados/equacao-segundo-grau/extremo/15.json';
+import eequacaoSegundoGrauExtremoBanco14901 from '@core/enunciados/enunciados/equacao-segundo-grau/extremo/banco-149-01.json';
+import eequacaoSegundoGrauExtremoBanco14902 from '@core/enunciados/enunciados/equacao-segundo-grau/extremo/banco-149-02.json';
+import eequacaoSegundoGrauExtremoBanco14903 from '@core/enunciados/enunciados/equacao-segundo-grau/extremo/banco-149-03.json';
+import eequacaoSegundoGrauExtremoBanco14904 from '@core/enunciados/enunciados/equacao-segundo-grau/extremo/banco-149-04.json';
+import eequacaoSegundoGrauExtremoBanco14905 from '@core/enunciados/enunciados/equacao-segundo-grau/extremo/banco-149-05.json';
+import eequacaoSegundoGrauExtremoBanco14906 from '@core/enunciados/enunciados/equacao-segundo-grau/extremo/banco-149-06.json';
+import eequacaoSegundoGrauExtremoBanco14907 from '@core/enunciados/enunciados/equacao-segundo-grau/extremo/banco-149-07.json';
+import eequacaoSegundoGrauExtremoBanco14908 from '@core/enunciados/enunciados/equacao-segundo-grau/extremo/banco-149-08.json';
 import eequacaoSegundoGrauMoldesDiscriminanteSemRaizes from '@core/enunciados/enunciados/equacao-segundo-grau/moldes/discriminante-sem-raizes.json';
 import eequacaoSegundoGrauMoldesMaiorRaizBiquadrada from '@core/enunciados/enunciados/equacao-segundo-grau/moldes/maior-raiz-biquadrada.json';
 import eequacaoSegundoGrauMoldesMaiorRaiz from '@core/enunciados/enunciados/equacao-segundo-grau/moldes/maior-raiz.json';
@@ -154,6 +162,14 @@ export const ENTRADAS_DE_EQUACAO_SEGUNDO_GRAU: readonly EntradaDeEnunciado[] = [
   { topico: 'equacao-segundo-grau', nivel: 'extremo', conteudo: eequacaoSegundoGrauExtremo13 },
   { topico: 'equacao-segundo-grau', nivel: 'extremo', conteudo: eequacaoSegundoGrauExtremo14 },
   { topico: 'equacao-segundo-grau', nivel: 'extremo', conteudo: eequacaoSegundoGrauExtremo15 },
+  { topico: 'equacao-segundo-grau', nivel: 'extremo', conteudo: eequacaoSegundoGrauExtremoBanco14901 },
+  { topico: 'equacao-segundo-grau', nivel: 'extremo', conteudo: eequacaoSegundoGrauExtremoBanco14902 },
+  { topico: 'equacao-segundo-grau', nivel: 'extremo', conteudo: eequacaoSegundoGrauExtremoBanco14903 },
+  { topico: 'equacao-segundo-grau', nivel: 'extremo', conteudo: eequacaoSegundoGrauExtremoBanco14904 },
+  { topico: 'equacao-segundo-grau', nivel: 'extremo', conteudo: eequacaoSegundoGrauExtremoBanco14905 },
+  { topico: 'equacao-segundo-grau', nivel: 'extremo', conteudo: eequacaoSegundoGrauExtremoBanco14906 },
+  { topico: 'equacao-segundo-grau', nivel: 'extremo', conteudo: eequacaoSegundoGrauExtremoBanco14907 },
+  { topico: 'equacao-segundo-grau', nivel: 'extremo', conteudo: eequacaoSegundoGrauExtremoBanco14908 },
   { topico: 'equacao-segundo-grau', forma: 'discriminante-sem-raizes', conteudo: eequacaoSegundoGrauMoldesDiscriminanteSemRaizes },
   { topico: 'equacao-segundo-grau', forma: 'maior-raiz-biquadrada', conteudo: eequacaoSegundoGrauMoldesMaiorRaizBiquadrada },
   { topico: 'equacao-segundo-grau', forma: 'maior-raiz', conteudo: eequacaoSegundoGrauMoldesMaiorRaiz },

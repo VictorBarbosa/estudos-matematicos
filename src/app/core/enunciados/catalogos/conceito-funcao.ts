@@ -36,6 +36,14 @@ import econceitoFuncaoMedio12 from '@core/enunciados/enunciados/conceito-funcao/
 import econceitoFuncaoMedio13 from '@core/enunciados/enunciados/conceito-funcao/medio/13.json';
 import econceitoFuncaoMedio14 from '@core/enunciados/enunciados/conceito-funcao/medio/14.json';
 import econceitoFuncaoMedio15 from '@core/enunciados/enunciados/conceito-funcao/medio/15.json';
+import econceitoFuncaoMedioBanco14301 from '@core/enunciados/enunciados/conceito-funcao/medio/banco-143-01.json';
+import econceitoFuncaoMedioBanco14302 from '@core/enunciados/enunciados/conceito-funcao/medio/banco-143-02.json';
+import econceitoFuncaoMedioBanco14303 from '@core/enunciados/enunciados/conceito-funcao/medio/banco-143-03.json';
+import econceitoFuncaoMedioBanco14304 from '@core/enunciados/enunciados/conceito-funcao/medio/banco-143-04.json';
+import econceitoFuncaoMedioBanco14305 from '@core/enunciados/enunciados/conceito-funcao/medio/banco-143-05.json';
+import econceitoFuncaoMedioBanco14306 from '@core/enunciados/enunciados/conceito-funcao/medio/banco-143-06.json';
+import econceitoFuncaoMedioBanco14307 from '@core/enunciados/enunciados/conceito-funcao/medio/banco-143-07.json';
+import econceitoFuncaoMedioBanco14308 from '@core/enunciados/enunciados/conceito-funcao/medio/banco-143-08.json';
 import econceitoFuncaoDificil01 from '@core/enunciados/enunciados/conceito-funcao/dificil/01.json';
 import econceitoFuncaoDificil02 from '@core/enunciados/enunciados/conceito-funcao/dificil/02.json';
 import econceitoFuncaoDificil03 from '@core/enunciados/enunciados/conceito-funcao/dificil/03.json';
@@ -66,6 +74,14 @@ import econceitoFuncaoExtremo12 from '@core/enunciados/enunciados/conceito-funca
 import econceitoFuncaoExtremo13 from '@core/enunciados/enunciados/conceito-funcao/extremo/13.json';
 import econceitoFuncaoExtremo14 from '@core/enunciados/enunciados/conceito-funcao/extremo/14.json';
 import econceitoFuncaoExtremo15 from '@core/enunciados/enunciados/conceito-funcao/extremo/15.json';
+import econceitoFuncaoExtremoBanco14401 from '@core/enunciados/enunciados/conceito-funcao/extremo/banco-144-01.json';
+import econceitoFuncaoExtremoBanco14402 from '@core/enunciados/enunciados/conceito-funcao/extremo/banco-144-02.json';
+import econceitoFuncaoExtremoBanco14403 from '@core/enunciados/enunciados/conceito-funcao/extremo/banco-144-03.json';
+import econceitoFuncaoExtremoBanco14404 from '@core/enunciados/enunciados/conceito-funcao/extremo/banco-144-04.json';
+import econceitoFuncaoExtremoBanco14405 from '@core/enunciados/enunciados/conceito-funcao/extremo/banco-144-05.json';
+import econceitoFuncaoExtremoBanco14406 from '@core/enunciados/enunciados/conceito-funcao/extremo/banco-144-06.json';
+import econceitoFuncaoExtremoBanco14407 from '@core/enunciados/enunciados/conceito-funcao/extremo/banco-144-07.json';
+import econceitoFuncaoExtremoBanco14408 from '@core/enunciados/enunciados/conceito-funcao/extremo/banco-144-08.json';
 import econceitoFuncaoMoldesForma1 from '@core/enunciados/enunciados/conceito-funcao/moldes/forma-1.json';
 import econceitoFuncaoMoldesForma2 from '@core/enunciados/enunciados/conceito-funcao/moldes/forma-2.json';
 import econceitoFuncaoMoldesForma3 from '@core/enunciados/enunciados/conceito-funcao/moldes/forma-3.json';
@@ -102,6 +118,14 @@ export const ENTRADAS_DE_CONCEITO_FUNCAO: readonly EntradaDeEnunciado[] = [
   { topico: 'conceito-funcao', nivel: 'medio', conteudo: econceitoFuncaoMedio13 },
   { topico: 'conceito-funcao', nivel: 'medio', conteudo: econceitoFuncaoMedio14 },
   { topico: 'conceito-funcao', nivel: 'medio', conteudo: econceitoFuncaoMedio15 },
+  { topico: 'conceito-funcao', nivel: 'medio', conteudo: econceitoFuncaoMedioBanco14301 },
+  { topico: 'conceito-funcao', nivel: 'medio', conteudo: econceitoFuncaoMedioBanco14302 },
+  { topico: 'conceito-funcao', nivel: 'medio', conteudo: econceitoFuncaoMedioBanco14303 },
+  { topico: 'conceito-funcao', nivel: 'medio', conteudo: econceitoFuncaoMedioBanco14304 },
+  { topico: 'conceito-funcao', nivel: 'medio', conteudo: econceitoFuncaoMedioBanco14305 },
+  { topico: 'conceito-funcao', nivel: 'medio', conteudo: econceitoFuncaoMedioBanco14306 },
+  { topico: 'conceito-funcao', nivel: 'medio', conteudo: econceitoFuncaoMedioBanco14307 },
+  { topico: 'conceito-funcao', nivel: 'medio', conteudo: econceitoFuncaoMedioBanco14308 },
   { topico: 'conceito-funcao', nivel: 'dificil', conteudo: econceitoFuncaoDificil01 },
   { topico: 'conceito-funcao', nivel: 'dificil', conteudo: econceitoFuncaoDificil02 },
   { topico: 'conceito-funcao', nivel: 'dificil', conteudo: econceitoFuncaoDificil03 },
@@ -132,6 +156,14 @@ export const ENTRADAS_DE_CONCEITO_FUNCAO: readonly EntradaDeEnunciado[] = [
   { topico: 'conceito-funcao', nivel: 'extremo', conteudo: econceitoFuncaoExtremo13 },
   { topico: 'conceito-funcao', nivel: 'extremo', conteudo: econceitoFuncaoExtremo14 },
   { topico: 'conceito-funcao', nivel: 'extremo', conteudo: econceitoFuncaoExtremo15 },
+  { topico: 'conceito-funcao', nivel: 'extremo', conteudo: econceitoFuncaoExtremoBanco14401 },
+  { topico: 'conceito-funcao', nivel: 'extremo', conteudo: econceitoFuncaoExtremoBanco14402 },
+  { topico: 'conceito-funcao', nivel: 'extremo', conteudo: econceitoFuncaoExtremoBanco14403 },
+  { topico: 'conceito-funcao', nivel: 'extremo', conteudo: econceitoFuncaoExtremoBanco14404 },
+  { topico: 'conceito-funcao', nivel: 'extremo', conteudo: econceitoFuncaoExtremoBanco14405 },
+  { topico: 'conceito-funcao', nivel: 'extremo', conteudo: econceitoFuncaoExtremoBanco14406 },
+  { topico: 'conceito-funcao', nivel: 'extremo', conteudo: econceitoFuncaoExtremoBanco14407 },
+  { topico: 'conceito-funcao', nivel: 'extremo', conteudo: econceitoFuncaoExtremoBanco14408 },
   { topico: 'conceito-funcao', forma: 'forma-1', conteudo: econceitoFuncaoMoldesForma1 },
   { topico: 'conceito-funcao', forma: 'forma-2', conteudo: econceitoFuncaoMoldesForma2 },
   { topico: 'conceito-funcao', forma: 'forma-3', conteudo: econceitoFuncaoMoldesForma3 },

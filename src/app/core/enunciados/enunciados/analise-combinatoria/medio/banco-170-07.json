@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "De um grupo de {dados-calculo.n} pessoas, quantas comissões diferentes de {dados-calculo.p} pessoas podem ser formadas?",
+    "fr": "Dans un groupe de {dados-calculo.n} personnes, combien de commissions différentes de {dados-calculo.p} personnes peut-on former ?",
+    "en": "From a group of {dados-calculo.n} people, how many different committees of {dados-calculo.p} can be formed?"
+  },
+  "dados-calculo": {
+    "n": "9",
+    "p": "5",
+    "total": "126"
+  }
+}

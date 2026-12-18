@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Qual é o determinante da matriz de linhas ({dados-calculo.a}, {dados-calculo.b}) e ({dados-calculo.c}, {dados-calculo.d})?",
+    "fr": "Quel est le déterminant de la matrice de lignes ({dados-calculo.a}, {dados-calculo.b}) et ({dados-calculo.c}, {dados-calculo.d}) ?",
+    "en": "What is the determinant of the matrix with rows ({dados-calculo.a}, {dados-calculo.b}) and ({dados-calculo.c}, {dados-calculo.d})?"
+  },
+  "dados-calculo": {
+    "a": "6",
+    "b": "6",
+    "c": "-4",
+    "d": "3",
+    "total": "42"
+  }
+}

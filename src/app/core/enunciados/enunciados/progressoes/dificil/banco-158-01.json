@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Numa progressão geométrica de razão {dados-calculo.q}, o termo de posição {dados-calculo.n} vale {dados-calculo.termo}. Qual é o primeiro termo?",
+    "fr": "Dans une progression géométrique de raison {dados-calculo.q}, le terme de rang {dados-calculo.n} vaut {dados-calculo.termo}. Quel est le premier terme ?",
+    "en": "In a geometric progression with ratio {dados-calculo.q}, the term in position {dados-calculo.n} is {dados-calculo.termo}. What is the first term?"
+  },
+  "dados-calculo": {
+    "q": "3",
+    "n": "4",
+    "termo": "243",
+    "total": "9"
+  }
+}

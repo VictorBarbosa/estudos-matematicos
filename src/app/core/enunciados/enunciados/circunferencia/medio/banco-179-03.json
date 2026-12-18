@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Na circunferência (x − {dados-calculo.a})² + (y − {dados-calculo.b})² = {dados-calculo.r2}, o centro é C(a, b) e o raio é R. Quanto vale a + b + R?",
+    "fr": "Dans le cercle (x − {dados-calculo.a})² + (y − {dados-calculo.b})² = {dados-calculo.r2}, le centre est C(a, b) et le rayon R. Combien vaut a + b + R ?",
+    "en": "In the circle (x − {dados-calculo.a})² + (y − {dados-calculo.b})² = {dados-calculo.r2}, the centre is C(a, b) and the radius is R. How much is a + b + R?"
+  },
+  "dados-calculo": {
+    "a": "3",
+    "b": "4",
+    "r2": "64",
+    "total": "15"
+  }
+}

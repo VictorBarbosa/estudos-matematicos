@@ -3558,7 +3558,8 @@
       "pt": "Teste cada número pelos primos até a raiz quadrada dele.",
       "fr": "Testez chaque nombre par les premiers jusqu’à sa racine carrée.",
       "en": "Test each number against the primes up to its square root."
-    }
+    },
+    "respostaNoEnunciado": true
   },
   {
     "topico": "fracoes",
@@ -5437,6 +5438,2292 @@
       "pt": "Ponha o fator comum em evidência antes de substituir os valores.",
       "fr": "Mettez le facteur commun en évidence avant de remplacer les valeurs.",
       "en": "Factor out the common factor before putting the values in."
+    }
+  },
+  {
+    "topico": "razao-proporcao",
+    "forma": "partes-diretamente-proporcionais-maior",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Uma quantia de R$ {valor},00 será repartida em partes diretamente proporcionais a {a}, {b} e {c}. Quanto recebe a MAIOR parte?",
+    "traducoes": {
+      "fr": "Une somme de {valor} reais sera partagée en parts directement proportionnelles à {a}, {b} et {c}. Combien revient à la PLUS GRANDE part ?",
+      "en": "An amount of {valor} reais will be split into parts directly proportional to {a}, {b} and {c}. How much does the LARGEST share get?"
+    },
+    "variaveis": {
+      "a": {
+        "de": 2,
+        "ate": 40
+      },
+      "b": {
+        "de": 2,
+        "ate": 40
+      },
+      "c": {
+        "de": 2,
+        "ate": 40
+      },
+      "k": {
+        "de": 100,
+        "ate": 3000,
+        "passo": 100
+      }
+    },
+    "derivadas": {
+      "valor": "(a + b + c) * k"
+    },
+    "restricoes": [
+      "a !== b",
+      "b !== c",
+      "a !== c"
+    ],
+    "resposta": "Math.max(a, b, c) * k",
+    "respostaDoBanco": "Math.max(a, b, c) * valor / (a + b + c)",
+    "passo": {
+      "pt": "Some as partes, divida o total por essa soma e multiplique pela maior delas.",
+      "fr": "Additionnez les parts, divisez le total par cette somme et multipliez par la plus grande.",
+      "en": "Add the parts, divide the total by that sum and multiply by the largest one."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        11,
+        13
+      ]
+    }
+  },
+  {
+    "topico": "razao-proporcao",
+    "forma": "partes-inversamente-proporcionais",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "Os quatro ângulos internos de um quadrilátero são inversamente proporcionais a {a}, {b}, {c} e {d}. Quanto mede o MAIOR deles, em graus? Use duas casas decimais.",
+    "traducoes": {
+      "fr": "Les quatre angles intérieurs d’un quadrilatère sont inversement proportionnels à {a}, {b}, {c} et {d}. Combien mesure le PLUS GRAND, en degrés ? Avec deux décimales.",
+      "en": "The four interior angles of a quadrilateral are inversely proportional to {a}, {b}, {c} and {d}. How large is the BIGGEST one, in degrees? Use two decimal places."
+    },
+    "variaveis": {
+      "a": {
+        "de": 2,
+        "ate": 9
+      },
+      "b": {
+        "de": 2,
+        "ate": 9
+      },
+      "c": {
+        "de": 2,
+        "ate": 9
+      },
+      "d": {
+        "de": 2,
+        "ate": 9
+      }
+    },
+    "restricoes": [
+      "a !== b",
+      "a !== c",
+      "a !== d",
+      "b !== c",
+      "b !== d",
+      "c !== d"
+    ],
+    "resposta": "360 / (1 / a + 1 / b + 1 / c + 1 / d) / Math.min(a, b, c, d)",
+    "passo": {
+      "pt": "Inversamente proporcional a n é diretamente proporcional a 1/n: o maior valor cabe ao menor número.",
+      "fr": "Inversement proportionnel à n, c’est directement proportionnel à 1/n : la plus grande valeur revient au plus petit nombre.",
+      "en": "Inversely proportional to n means directly proportional to 1/n: the biggest value goes to the smallest number."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        14
+      ]
+    }
+  },
+  {
+    "topico": "razao-proporcao",
+    "forma": "razao-entre-dois-grupos",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Num total de {pessoas} pessoas, o número de um grupo está para o do outro assim como {a} está para {b}. Quantas pessoas tem o segundo grupo?",
+    "traducoes": {
+      "fr": "Sur un total de {pessoas} personnes, l’effectif d’un groupe est à celui de l’autre comme {a} est à {b}. Combien de personnes compte le second groupe ?",
+      "en": "Out of {pessoas} people, one group is to the other as {a} is to {b}. How many people are in the second group?"
+    },
+    "variaveis": {
+      "a": {
+        "de": 2,
+        "ate": 25
+      },
+      "b": {
+        "de": 1,
+        "ate": 20
+      },
+      "k": {
+        "de": 5,
+        "ate": 60
+      }
+    },
+    "derivadas": {
+      "pessoas": "(a + b) * k"
+    },
+    "restricoes": [
+      "a !== b"
+    ],
+    "resposta": "b * k",
+    "respostaDoBanco": "b * pessoas / (a + b)",
+    "passo": {
+      "pt": "Some os dois termos da razão: o total se divide nessa quantidade de partes iguais.",
+      "fr": "Additionnez les deux termes du rapport : le total se divise en autant de parts égales.",
+      "en": "Add the two terms of the ratio: the total splits into that many equal parts."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        12
+      ]
+    }
+  },
+  {
+    "topico": "razao-proporcao",
+    "forma": "obra-com-reforco-no-meio",
+    "dificuldade": "extremo",
+    "idioma": "pt-br",
+    "enunciado": "{operarios} operários fariam uma obra em {dias} dias. Passados {passados} dias do início, chegam mais {reforco} operários. Em quantos dias o restante da obra fica pronto?",
+    "traducoes": {
+      "fr": "{operarios} ouvriers feraient un chantier en {dias} jours. {passados} jours après le début, {reforco} ouvriers de plus arrivent. En combien de jours le reste est-il terminé ?",
+      "en": "{operarios} workers would do a job in {dias} days. {passados} days in, {reforco} more workers arrive. In how many days is the rest finished?"
+    },
+    "variaveis": {
+      "operarios": {
+        "de": 10,
+        "ate": 80,
+        "passo": 5
+      },
+      "dias": {
+        "de": 20,
+        "ate": 90,
+        "passo": 5
+      },
+      "passados": {
+        "de": 5,
+        "ate": 30,
+        "passo": 5
+      },
+      "reforco": {
+        "de": 5,
+        "ate": 50,
+        "passo": 5
+      }
+    },
+    "restricoes": [
+      "passados < dias",
+      "((dias - passados) * operarios) % (operarios + reforco) === 0"
+    ],
+    "resposta": "(dias - passados) * operarios / (operarios + reforco)",
+    "passo": {
+      "pt": "O que falta da obra é o mesmo; mais gente significa menos dias, na proporção inversa.",
+      "fr": "Ce qui reste du chantier ne change pas ; plus d’ouvriers, moins de jours, en proportion inverse.",
+      "en": "What is left of the job does not change; more workers means fewer days, in inverse proportion."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        16
+      ]
+    }
+  },
+  {
+    "topico": "razao-proporcao",
+    "forma": "custo-proporcional-a-area",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "Limpar um terreno circular de {r1} m de raio custa R$ {custo},00. Mantido o mesmo preço por metro quadrado, quanto custa limpar um terreno circular de {r2} m de raio?",
+    "traducoes": {
+      "fr": "Nettoyer un terrain circulaire de {r1} m de rayon coûte {custo} reais. Au même prix au mètre carré, combien coûte un terrain circulaire de {r2} m de rayon ?",
+      "en": "Clearing a circular plot of radius {r1} m costs {custo} reais. At the same price per square metre, how much does a circular plot of radius {r2} m cost?"
+    },
+    "variaveis": {
+      "r1": {
+        "de": 2,
+        "ate": 12
+      },
+      "fator": {
+        "de": 2,
+        "ate": 5
+      },
+      "custo": {
+        "de": 20,
+        "ate": 400,
+        "passo": 20
+      }
+    },
+    "derivadas": {
+      "r2": "r1 * fator"
+    },
+    "resposta": "custo * Math.pow(fator, 2)",
+    "respostaDoBanco": "custo * Math.pow(r2 / r1, 2)",
+    "passo": {
+      "pt": "A área cresce com o QUADRADO do raio: triplicar o raio multiplica o custo por nove.",
+      "fr": "L’aire croît comme le CARRÉ du rayon : tripler le rayon multiplie le coût par neuf.",
+      "en": "Area grows with the SQUARE of the radius: tripling the radius multiplies the cost by nine."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        17
+      ]
+    }
+  },
+  {
+    "topico": "razao-proporcao",
+    "forma": "conversao-de-unidade-em-recipientes",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Uma indústria importa {barris} barris de {litros} litros cada e vai engarrafar tudo em recipientes de {dm3} dm³. Quantos recipientes serão necessários?",
+    "traducoes": {
+      "fr": "Une usine importe {barris} barils de {litros} litres chacun et va tout embouteiller dans des récipients de {dm3} dm³. Combien de récipients faut-il ?",
+      "en": "A plant imports {barris} barrels of {litros} litres each and will bottle it all in {dm3} dm³ containers. How many containers are needed?"
+    },
+    "variaveis": {
+      "barris": {
+        "de": 5,
+        "ate": 50,
+        "passo": 5
+      },
+      "litros": {
+        "de": 100,
+        "ate": 250,
+        "passo": 10
+      },
+      "dm3": {
+        "escolher": [
+          0.5,
+          0.8,
+          1.25,
+          2
+        ]
+      }
+    },
+    "restricoes": [
+      "(barris * litros / dm3) % 1 === 0"
+    ],
+    "resposta": "barris * litros / dm3",
+    "passo": {
+      "pt": "Um litro é um decímetro cúbico: a conversão é direta, e o resto é divisão.",
+      "fr": "Un litre est un décimètre cube : la conversion est directe, et le reste est une division.",
+      "en": "A litre is a cubic decimetre: the conversion is direct, and the rest is division."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        15
+      ]
+    }
+  },
+  {
+    "topico": "notacao-matematica",
+    "forma": "uniao-com-intersecao-distribuida",
+    "dificuldade": "extremo",
+    "idioma": "pt-br",
+    "enunciado": "Sabe-se que n(A) = {na}, n(B ∩ C) = {nbc} e n(A ∩ B ∩ C) = {nabc}. Quantos elementos tem (A ∪ B) ∩ (A ∪ C)?",
+    "traducoes": {
+      "fr": "On sait que n(A) = {na}, n(B ∩ C) = {nbc} et n(A ∩ B ∩ C) = {nabc}. Combien d’éléments a (A ∪ B) ∩ (A ∪ C) ?",
+      "en": "We know that n(A) = {na}, n(B ∩ C) = {nbc} and n(A ∩ B ∩ C) = {nabc}. How many elements does (A ∪ B) ∩ (A ∪ C) have?"
+    },
+    "variaveis": {
+      "na": {
+        "de": 10,
+        "ate": 60
+      },
+      "nbc": {
+        "de": 3,
+        "ate": 20
+      },
+      "nabc": {
+        "de": 1,
+        "ate": 9
+      }
+    },
+    "restricoes": [
+      "nabc < nbc",
+      "nbc < na"
+    ],
+    "resposta": "na + nbc - nabc",
+    "passo": {
+      "pt": "A distributiva dos conjuntos diz que (A ∪ B) ∩ (A ∪ C) é A ∪ (B ∩ C).",
+      "fr": "La distributivité des ensembles dit que (A ∪ B) ∩ (A ∪ C) vaut A ∪ (B ∩ C).",
+      "en": "The distributive law for sets says (A ∪ B) ∩ (A ∪ C) is A ∪ (B ∩ C)."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        2
+      ]
+    }
+  },
+  {
+    "topico": "notacao-matematica",
+    "forma": "intersecao-dos-tres-por-venn",
+    "dificuldade": "extremo",
+    "idioma": "pt-br",
+    "enunciado": "Numa escola de {estudantes} estudantes, todos leem ao menos um livro: {soA} leem só A, {soB} só B, {soC} só C, {ab} leem A e B, {ac} leem A e C, {bc} leem B e C. Quantos leem os três?",
+    "traducoes": {
+      "fr": "Dans une école de {estudantes} élèves, tous lisent au moins un livre : {soA} ne lisent que A, {soB} que B, {soC} que C, {ab} lisent A et B, {ac} A et C, {bc} B et C. Combien lisent les trois ?",
+      "en": "In a school of {estudantes} students, all read at least one book: {soA} read only A, {soB} only B, {soC} only C, {ab} read A and B, {ac} read A and C, {bc} read B and C. How many read all three?"
+    },
+    "variaveis": {
+      "soA": {
+        "de": 20,
+        "ate": 60,
+        "passo": 5
+      },
+      "soB": {
+        "de": 20,
+        "ate": 60,
+        "passo": 5
+      },
+      "soC": {
+        "de": 20,
+        "ate": 60,
+        "passo": 5
+      },
+      "ab": {
+        "de": 10,
+        "ate": 40,
+        "passo": 5
+      },
+      "ac": {
+        "de": 10,
+        "ate": 40,
+        "passo": 5
+      },
+      "bc": {
+        "de": 10,
+        "ate": 40,
+        "passo": 5
+      },
+      "tres": {
+        "de": 5,
+        "ate": 25,
+        "passo": 5
+      }
+    },
+    "derivadas": {
+      "estudantes": "soA + soB + soC + ab + ac + bc - 2 * tres"
+    },
+    "resposta": "tres",
+    "respostaDoBanco": "(soA + soB + soC + ab + ac + bc - estudantes) / 2",
+    "passo": {
+      "pt": "Os pares já contam quem lê os três: some tudo e compare com o total.",
+      "fr": "Les paires comptent déjà ceux qui lisent les trois : additionnez tout et comparez au total.",
+      "en": "The pairs already count those who read all three: add everything and compare with the total."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        3
+      ]
+    }
+  },
+  {
+    "topico": "conceito-funcao",
+    "forma": "dominio-de-raiz-simples",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Qual é o menor valor real que pode entrar no domínio de f(x) = √(x + {a})?",
+    "traducoes": {
+      "fr": "Quelle est la plus petite valeur réelle du domaine de f(x) = √(x + {a}) ?",
+      "en": "What is the smallest real value in the domain of f(x) = √(x + {a})?"
+    },
+    "variaveis": {
+      "a": {
+        "de": -20,
+        "ate": 20
+      }
+    },
+    "restricoes": [
+      "a !== 0"
+    ],
+    "resposta": "-a",
+    "passo": {
+      "pt": "Dentro da raiz quadrada, só entra o que é maior ou igual a zero.",
+      "fr": "Sous une racine carrée, seul ce qui est positif ou nul est admis.",
+      "en": "Under a square root, only what is zero or greater is allowed."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        30
+      ]
+    }
+  },
+  {
+    "topico": "conceito-funcao",
+    "forma": "produto-dos-inteiros-do-dominio",
+    "dificuldade": "extremo",
+    "idioma": "pt-br",
+    "enunciado": "Considere f(x) = √(x − {a}) + √({b} − {c}x). Multiplique todos os valores INTEIROS do domínio de f. Qual é o produto?",
+    "traducoes": {
+      "fr": "Soit f(x) = √(x − {a}) + √({b} − {c}x). Multipliez toutes les valeurs ENTIÈRES du domaine de f. Quel est le produit ?",
+      "en": "Let f(x) = √(x − {a}) + √({b} − {c}x). Multiply every INTEGER value in the domain of f. What is the product?"
+    },
+    "variaveis": {
+      "a": {
+        "de": 1,
+        "ate": 5
+      },
+      "c": {
+        "de": 1,
+        "ate": 3
+      },
+      "largura": {
+        "de": 1,
+        "ate": 5
+      }
+    },
+    "resposta": "Array.from({length: largura + 1}, (_, i) => a + i).reduce((produto, x) => produto * x, 1)",
+    "passo": {
+      "pt": "Cada raiz impõe a sua condição; o domínio é a interseção das duas.",
+      "fr": "Chaque racine impose sa condition ; le domaine est l’intersection des deux.",
+      "en": "Each root sets its own condition; the domain is where both hold."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        32
+      ]
+    },
+    "derivadas": {
+      "b": "c * (a + largura)"
+    },
+    "respostaDoBanco": "Array.from({length: Math.floor(b / c) - a + 1}, (_, i) => a + i).reduce((produto, x) => produto * x, 1)"
+  },
+  {
+    "topico": "composicao-inversa",
+    "forma": "inversa-de-funcao-afim",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Seja f(x) = {a}x + {b} uma função invertível. Quanto vale f⁻¹({y})?",
+    "traducoes": {
+      "fr": "Soit f(x) = {a}x + {b} une fonction inversible. Combien vaut f⁻¹({y}) ?",
+      "en": "Let f(x) = {a}x + {b} be an invertible function. What is f⁻¹({y})?"
+    },
+    "variaveis": {
+      "a": {
+        "de": -9,
+        "ate": 9
+      },
+      "b": {
+        "de": -12,
+        "ate": 12
+      },
+      "x": {
+        "de": -8,
+        "ate": 8
+      }
+    },
+    "derivadas": {
+      "y": "a * x + b"
+    },
+    "restricoes": [
+      "a !== 0"
+    ],
+    "resposta": "x",
+    "respostaDoBanco": "(y - b) / a",
+    "passo": {
+      "pt": "A inversa desfaz a função: tire o termo independente e divida pelo coeficiente.",
+      "fr": "La réciproque défait la fonction : retirez le terme constant et divisez par le coefficient.",
+      "en": "The inverse undoes the function: take off the constant term and divide by the coefficient."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        46,
+        47
+      ]
+    }
+  },
+  {
+    "topico": "composicao-inversa",
+    "forma": "inversa-de-racional-simples",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "Seja f(x) = (x + {a}) / {b}, invertível. Quanto vale f⁻¹({y})?",
+    "traducoes": {
+      "fr": "Soit f(x) = (x + {a}) / {b}, inversible. Combien vaut f⁻¹({y}) ?",
+      "en": "Let f(x) = (x + {a}) / {b}, invertible. What is f⁻¹({y})?"
+    },
+    "variaveis": {
+      "a": {
+        "de": -9,
+        "ate": 9
+      },
+      "b": {
+        "de": 2,
+        "ate": 9
+      },
+      "y": {
+        "de": -6,
+        "ate": 9
+      }
+    },
+    "restricoes": [
+      "a !== 0"
+    ],
+    "resposta": "y * b - a",
+    "passo": {
+      "pt": "Troque f(x) por y, isole o x e devolva os nomes trocados.",
+      "fr": "Remplacez f(x) par y, isolez x, puis échangez les noms.",
+      "en": "Swap f(x) for y, isolate x, and swap the names back."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        42,
+        43,
+        45
+      ]
+    }
+  },
+  {
+    "topico": "funcao-afim",
+    "forma": "coeficiente-para-ser-crescente",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Para que f(x) = ({a}m − {b})x + {c} seja crescente em ℝ, o valor de m tem de ser maior que um certo número. Qual é esse número?",
+    "traducoes": {
+      "fr": "Pour que f(x) = ({a}m − {b})x + {c} soit croissante sur ℝ, m doit dépasser un certain nombre. Lequel ?",
+      "en": "For f(x) = ({a}m − {b})x + {c} to be increasing on ℝ, m must be greater than a certain number. Which one?"
+    },
+    "variaveis": {
+      "a": {
+        "de": 2,
+        "ate": 9
+      },
+      "b": {
+        "de": 2,
+        "ate": 30
+      },
+      "c": {
+        "de": -9,
+        "ate": 9
+      }
+    },
+    "restricoes": [
+      "(b / a) % 1 === 0"
+    ],
+    "resposta": "b / a",
+    "passo": {
+      "pt": "A função afim cresce quando o coeficiente de x é positivo.",
+      "fr": "Une fonction affine croît quand le coefficient de x est positif.",
+      "en": "An affine function increases when the coefficient of x is positive."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        51,
+        52
+      ]
+    }
+  },
+  {
+    "topico": "funcao-afim",
+    "forma": "quadrante-da-intersecao",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "As retas f(x) = {a}x + {b} e g(x) = {c}x + {d} se cruzam num ponto. Qual é a abscissa desse ponto?",
+    "traducoes": {
+      "fr": "Les droites f(x) = {a}x + {b} et g(x) = {c}x + {d} se coupent en un point. Quelle est son abscisse ?",
+      "en": "The lines f(x) = {a}x + {b} and g(x) = {c}x + {d} meet at a point. What is its abscissa?"
+    },
+    "variaveis": {
+      "a": {
+        "de": -8,
+        "ate": 8
+      },
+      "b": {
+        "de": -10,
+        "ate": 10
+      },
+      "c": {
+        "de": -8,
+        "ate": 8
+      },
+      "d": {
+        "de": -10,
+        "ate": 10
+      }
+    },
+    "restricoes": [
+      "a !== c",
+      "((d - b) % (a - c)) === 0"
+    ],
+    "resposta": "(d - b) / (a - c)",
+    "passo": {
+      "pt": "No cruzamento as duas valem o mesmo: iguale as expressões e resolva.",
+      "fr": "Au croisement les deux valent la même chose : égalez les expressions et résolvez.",
+      "en": "At the crossing both are equal: set the expressions equal and solve."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        56,
+        57
+      ]
+    }
+  },
+  {
+    "topico": "equacao-segundo-grau",
+    "forma": "viagens-com-carga-menor",
+    "dificuldade": "extremo",
+    "idioma": "pt-br",
+    "enunciado": "Para transportar {tijolos} tijolos em x viagens iguais, um pedreiro leva sempre a mesma quantidade. Levando {menos} tijolos a menos por viagem, precisaria de {extra} viagens a mais. Quanto vale x?",
+    "traducoes": {
+      "fr": "Pour transporter {tijolos} briques en x voyages égaux, un maçon porte toujours la même quantité. Avec {menos} briques de moins par voyage, il lui faudrait {extra} voyages de plus. Combien vaut x ?",
+      "en": "To carry {tijolos} bricks in x equal trips, a builder always takes the same load. Taking {menos} bricks fewer per trip, he would need {extra} more trips. What is x?"
+    },
+    "variaveis": {
+      "porViagem": {
+        "de": 6,
+        "ate": 40
+      },
+      "menos": {
+        "de": 1,
+        "ate": 6
+      },
+      "extra": {
+        "de": 1,
+        "ate": 4
+      }
+    },
+    "derivadas": {
+      "x": "extra * (porViagem - menos) / menos",
+      "tijolos": "extra * (porViagem - menos) / menos * porViagem"
+    },
+    "restricoes": [
+      "(extra * (porViagem - menos)) % menos === 0",
+      "porViagem > menos",
+      "extra * (porViagem - menos) / menos >= 2"
+    ],
+    "resposta": "x",
+    "respostaDoBanco": "(-extra + Math.sqrt(extra * extra + 4 * extra * tijolos / menos)) / 2",
+    "passo": {
+      "pt": "Chame de x o número de viagens: a carga por viagem é o total dividido por x.",
+      "fr": "Appelez x le nombre de voyages : la charge par voyage est le total divisé par x.",
+      "en": "Call x the number of trips: the load per trip is the total divided by x."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        63,
+        62
+      ]
+    }
+  },
+  {
+    "topico": "funcao-logaritmica",
+    "forma": "log-do-produto",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Sabendo que log x = {lx} e log y = {ly}, quanto vale log(x · y)?",
+    "traducoes": {
+      "fr": "Sachant que log x = {lx} et log y = {ly}, combien vaut log(x · y) ?",
+      "en": "Given that log x = {lx} and log y = {ly}, what is log(x · y)?"
+    },
+    "variaveis": {
+      "lx": {
+        "de": -8,
+        "ate": 12
+      },
+      "ly": {
+        "de": -8,
+        "ate": 12
+      }
+    },
+    "resposta": "lx + ly",
+    "passo": {
+      "pt": "O logaritmo de um produto é a soma dos logaritmos, na mesma base.",
+      "fr": "Le logarithme d’un produit est la somme des logarithmes, dans la même base.",
+      "en": "The logarithm of a product is the sum of the logarithms, in the same base."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        121,
+        123,
+        128
+      ]
+    }
+  },
+  {
+    "topico": "funcao-logaritmica",
+    "forma": "log-de-potencia-com-coeficientes",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "Se log x = {lx} e log y = {ly}, quanto vale {m}·log x + {n}·log y?",
+    "traducoes": {
+      "fr": "Si log x = {lx} et log y = {ly}, combien vaut {m}·log x + {n}·log y ?",
+      "en": "If log x = {lx} and log y = {ly}, how much is {m}·log x + {n}·log y?"
+    },
+    "variaveis": {
+      "lx": {
+        "de": -6,
+        "ate": 9
+      },
+      "ly": {
+        "de": -6,
+        "ate": 9
+      },
+      "m": {
+        "de": 2,
+        "ate": 6
+      },
+      "n": {
+        "de": 2,
+        "ate": 6
+      }
+    },
+    "resposta": "m * lx + n * ly",
+    "passo": {
+      "pt": "O expoente de dentro do logaritmo sai multiplicando por fora.",
+      "fr": "L’exposant à l’intérieur du logarithme sort en facteur.",
+      "en": "An exponent inside the logarithm comes out as a multiplier."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        128,
+        130,
+        131
+      ]
+    }
+  },
+  {
+    "topico": "funcao-logaritmica",
+    "forma": "log-por-aproximacoes",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "Use log 2 = {l2} e log 3 = {l3}. Quanto vale log {numero}? Use quatro casas decimais.",
+    "traducoes": {
+      "fr": "Utilisez log 2 = {l2} et log 3 = {l3}. Combien vaut log {numero} ? Avec quatre décimales.",
+      "en": "Use log 2 = {l2} and log 3 = {l3}. What is log {numero}? Use four decimal places."
+    },
+    "variaveis": {
+      "a": {
+        "de": 1,
+        "ate": 4
+      },
+      "b": {
+        "de": 0,
+        "ate": 3
+      }
+    },
+    "derivadas": {
+      "l2": "0.301",
+      "l3": "0.4771",
+      "numero": "Math.pow(2, a) * Math.pow(3, b)"
+    },
+    "restricoes": [
+      "a + b >= 1"
+    ],
+    "resposta": "a * 0.301 + b * 0.4771",
+    "respostaDoBanco": "Math.log10(numero)",
+    "nota": "A resposta é log do número; as aproximações do enunciado são o caminho, não o fim.",
+    "passo": {
+      "pt": "Fatore o número em potências de 2 e de 3 e troque cada fator pelo seu logaritmo.",
+      "fr": "Décomposez le nombre en puissances de 2 et de 3 et remplacez chaque facteur par son logarithme.",
+      "en": "Factor the number into powers of 2 and 3 and swap each factor for its logarithm."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        129
+      ]
+    }
+  },
+  {
+    "topico": "progressoes",
+    "forma": "termo-geral-da-pa",
+    "dificuldade": "facil",
+    "idioma": "pt-br",
+    "enunciado": "Numa progressão aritmética, o primeiro termo é {a1} e a razão é {r}. Qual é o termo de posição {n}?",
+    "traducoes": {
+      "fr": "Dans une progression arithmétique, le premier terme est {a1} et la raison {r}. Quel est le terme de rang {n} ?",
+      "en": "In an arithmetic progression the first term is {a1} and the common difference is {r}. What is the term in position {n}?"
+    },
+    "variaveis": {
+      "a1": {
+        "de": -20,
+        "ate": 40
+      },
+      "r": {
+        "de": -9,
+        "ate": 12
+      },
+      "n": {
+        "de": 4,
+        "ate": 40
+      }
+    },
+    "restricoes": [
+      "r !== 0"
+    ],
+    "resposta": "a1 + (n - 1) * r",
+    "passo": {
+      "pt": "No termo geral da PA, a razão entra multiplicada por uma posição a menos.",
+      "fr": "Dans le terme général d’une PA, la raison est multipliée par un rang de moins.",
+      "en": "In the general term of an AP, the difference is multiplied by one position less."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        305,
+        310
+      ]
+    }
+  },
+  {
+    "topico": "progressoes",
+    "forma": "posicao-de-um-termo-na-pa",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Na progressão aritmética que começa em {a1} e tem razão {r}, que posição ocupa o termo igual a {termo}?",
+    "traducoes": {
+      "fr": "Dans la progression arithmétique qui commence à {a1} et a pour raison {r}, quel rang occupe le terme {termo} ?",
+      "en": "In the arithmetic progression starting at {a1} with difference {r}, which position holds the term {termo}?"
+    },
+    "variaveis": {
+      "a1": {
+        "de": -30,
+        "ate": 40
+      },
+      "r": {
+        "de": -9,
+        "ate": 12
+      },
+      "n": {
+        "de": 5,
+        "ate": 40
+      }
+    },
+    "derivadas": {
+      "termo": "a1 + (n - 1) * r"
+    },
+    "restricoes": [
+      "r !== 0"
+    ],
+    "resposta": "n",
+    "respostaDoBanco": "(termo - a1) / r + 1",
+    "passo": {
+      "pt": "Isole a posição no termo geral: some um à diferença dividida pela razão.",
+      "fr": "Isolez le rang dans le terme général : ajoutez un à l’écart divisé par la raison.",
+      "en": "Isolate the position in the general term: add one to the gap divided by the difference."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        307,
+        304
+      ]
+    }
+  },
+  {
+    "topico": "progressoes",
+    "forma": "soma-dos-termos-da-pa",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Qual é a soma dos {n} primeiros termos da progressão aritmética de primeiro termo {a1} e razão {r}?",
+    "traducoes": {
+      "fr": "Quelle est la somme des {n} premiers termes de la progression arithmétique de premier terme {a1} et de raison {r} ?",
+      "en": "What is the sum of the first {n} terms of the arithmetic progression with first term {a1} and difference {r}?"
+    },
+    "variaveis": {
+      "a1": {
+        "de": -20,
+        "ate": 40
+      },
+      "r": {
+        "de": -8,
+        "ate": 12
+      },
+      "n": {
+        "de": 5,
+        "ate": 40
+      }
+    },
+    "restricoes": [
+      "r !== 0"
+    ],
+    "resposta": "n * (2 * a1 + (n - 1) * r) / 2",
+    "passo": {
+      "pt": "A soma é a média entre o primeiro e o último termo, multiplicada pela quantidade de termos.",
+      "fr": "La somme est la moyenne du premier et du dernier terme, multipliée par le nombre de termes.",
+      "en": "The sum is the average of the first and last term, times how many terms there are."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        312,
+        315
+      ]
+    }
+  },
+  {
+    "topico": "progressoes",
+    "forma": "razao-pela-soma-e-ultimo",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "Uma progressão aritmética tem {n} termos, soma {soma} e último termo {ultimo}. Qual é a razão?",
+    "traducoes": {
+      "fr": "Une progression arithmétique a {n} termes, une somme de {soma} et un dernier terme {ultimo}. Quelle est la raison ?",
+      "en": "An arithmetic progression has {n} terms, sum {soma} and last term {ultimo}. What is the common difference?"
+    },
+    "variaveis": {
+      "n": {
+        "de": 4,
+        "ate": 12
+      },
+      "a1": {
+        "de": -10,
+        "ate": 30
+      },
+      "r": {
+        "de": 1,
+        "ate": 12
+      }
+    },
+    "derivadas": {
+      "ultimo": "a1 + (n - 1) * r",
+      "soma": "n * (a1 + (a1 + (n - 1) * r)) / 2"
+    },
+    "resposta": "r",
+    "respostaDoBanco": "(ultimo - (2 * soma / n - ultimo)) / (n - 1)",
+    "passo": {
+      "pt": "Da soma sai o primeiro termo; com ele e o último, a razão vem do termo geral.",
+      "fr": "La somme donne le premier terme ; avec lui et le dernier, la raison vient du terme général.",
+      "en": "The sum gives the first term; with it and the last one, the difference comes from the general term."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        314,
+        316
+      ]
+    }
+  },
+  {
+    "topico": "progressoes",
+    "forma": "termo-geral-da-pg",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Numa progressão geométrica de primeiro termo {a1} e razão {q}, qual é o termo de posição {n}?",
+    "traducoes": {
+      "fr": "Dans une progression géométrique de premier terme {a1} et de raison {q}, quel est le terme de rang {n} ?",
+      "en": "In a geometric progression with first term {a1} and ratio {q}, what is the term in position {n}?"
+    },
+    "variaveis": {
+      "a1": {
+        "de": 1,
+        "ate": 12
+      },
+      "q": {
+        "escolher": [
+          2,
+          3,
+          4,
+          5,
+          -2,
+          -3
+        ]
+      },
+      "n": {
+        "de": 3,
+        "ate": 8
+      }
+    },
+    "resposta": "a1 * Math.pow(q, n - 1)",
+    "nota": "Com razão negativa os termos alternam de sinal — é o que o enunciado chama de PG alternante.",
+    "passo": {
+      "pt": "Na PG, a razão entra elevada a uma posição a menos.",
+      "fr": "Dans une PG, la raison est élevée à un rang de moins.",
+      "en": "In a GP, the ratio is raised to one position less."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        321,
+        322,
+        325
+      ]
+    }
+  },
+  {
+    "topico": "progressoes",
+    "forma": "primeiro-termo-pela-posicao",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "Numa progressão geométrica de razão {q}, o termo de posição {n} vale {termo}. Qual é o primeiro termo?",
+    "traducoes": {
+      "fr": "Dans une progression géométrique de raison {q}, le terme de rang {n} vaut {termo}. Quel est le premier terme ?",
+      "en": "In a geometric progression with ratio {q}, the term in position {n} is {termo}. What is the first term?"
+    },
+    "variaveis": {
+      "a1": {
+        "de": 1,
+        "ate": 15
+      },
+      "q": {
+        "escolher": [
+          2,
+          3,
+          4,
+          6,
+          -2,
+          -3
+        ]
+      },
+      "n": {
+        "de": 3,
+        "ate": 6
+      }
+    },
+    "derivadas": {
+      "termo": "a1 * Math.pow(q, n - 1)"
+    },
+    "resposta": "a1",
+    "respostaDoBanco": "termo / Math.pow(q, n - 1)",
+    "passo": {
+      "pt": "Volte dividindo pela razão tantas vezes quanto a posição pede.",
+      "fr": "Revenez en divisant par la raison autant de fois que le rang l’exige.",
+      "en": "Go back by dividing by the ratio as many times as the position asks."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        322,
+        323,
+        326
+      ]
+    }
+  },
+  {
+    "topico": "juros-compostos",
+    "forma": "capital-por-juros-simples",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Qual capital, aplicado a juros simples de {taxa}% ao mês durante {meses} meses, rende R$ {juros},00?",
+    "traducoes": {
+      "fr": "Quel capital, placé à intérêts simples de {taxa} % par mois pendant {meses} mois, rapporte {juros} reais ?",
+      "en": "What principal, at {taxa}% simple interest per month for {meses} months, earns {juros} reais?"
+    },
+    "variaveis": {
+      "taxa": {
+        "escolher": [
+          1,
+          2,
+          2.5,
+          3,
+          4,
+          5
+        ]
+      },
+      "meses": {
+        "de": 2,
+        "ate": 24
+      },
+      "capital": {
+        "de": 500,
+        "ate": 20000,
+        "passo": 500
+      }
+    },
+    "derivadas": {
+      "juros": "capital * taxa / 100 * meses"
+    },
+    "restricoes": [
+      "(capital * taxa / 100 * meses) % 1 === 0"
+    ],
+    "resposta": "capital",
+    "respostaDoBanco": "juros * 100 / (taxa * meses)",
+    "passo": {
+      "pt": "Nos juros simples, o rendimento é capital vezes taxa vezes tempo: isole o capital.",
+      "fr": "En intérêts simples, le gain est capital fois taux fois temps : isolez le capital.",
+      "en": "In simple interest, earnings are principal times rate times time: isolate the principal."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        339
+      ]
+    }
+  },
+  {
+    "topico": "juros-compostos",
+    "forma": "taxa-do-parcelamento",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "Uma televisão custa R$ {avista},00 à vista e R$ {prazo},00 em {parcelas} prestações mensais iguais. Qual é a taxa de juros simples mensal cobrada, em porcentagem? Use duas casas decimais.",
+    "traducoes": {
+      "fr": "Une télévision coûte {avista} reais comptant et {prazo} reais en {parcelas} mensualités égales. Quel est le taux d’intérêt simple mensuel, en pourcentage ? Avec deux décimales.",
+      "en": "A television costs {avista} reais cash or {prazo} reais in {parcelas} equal monthly instalments. What monthly simple interest rate is charged, as a percentage? Use two decimal places."
+    },
+    "variaveis": {
+      "avista": {
+        "de": 300,
+        "ate": 3000,
+        "passo": 50
+      },
+      "parcelas": {
+        "de": 3,
+        "ate": 12
+      },
+      "acrescimo": {
+        "de": 50,
+        "ate": 600,
+        "passo": 50
+      }
+    },
+    "derivadas": {
+      "prazo": "avista + acrescimo"
+    },
+    "resposta": "(prazo / avista - 1) * 100 / parcelas",
+    "passo": {
+      "pt": "Compare o total a prazo com o preço à vista e divida o acréscimo pelo número de meses.",
+      "fr": "Comparez le total à crédit au prix comptant et divisez le supplément par le nombre de mois.",
+      "en": "Compare the instalment total with the cash price and divide the extra by the number of months."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        341
+      ]
+    }
+  },
+  {
+    "topico": "matrizes-determinantes",
+    "forma": "determinante-de-ordem-dois",
+    "dificuldade": "facil",
+    "idioma": "pt-br",
+    "enunciado": "Qual é o determinante da matriz de linhas ({a}, {b}) e ({c}, {d})?",
+    "traducoes": {
+      "fr": "Quel est le déterminant de la matrice de lignes ({a}, {b}) et ({c}, {d}) ?",
+      "en": "What is the determinant of the matrix with rows ({a}, {b}) and ({c}, {d})?"
+    },
+    "variaveis": {
+      "a": {
+        "de": -9,
+        "ate": 9
+      },
+      "b": {
+        "de": -9,
+        "ate": 9
+      },
+      "c": {
+        "de": -9,
+        "ate": 9
+      },
+      "d": {
+        "de": -9,
+        "ate": 9
+      }
+    },
+    "resposta": "a * d - b * c",
+    "passo": {
+      "pt": "No determinante de ordem dois, multiplica-se a diagonal principal e subtrai-se a secundária.",
+      "fr": "Dans un déterminant d’ordre deux, on multiplie la diagonale principale et on soustrait la secondaire.",
+      "en": "In a 2×2 determinant you multiply the main diagonal and subtract the other one."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        363,
+        365
+      ]
+    }
+  },
+  {
+    "topico": "matrizes-determinantes",
+    "forma": "determinante-com-linha-multiplicada",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "Uma matriz de ordem 2 tem determinante {det}. Multiplicando uma linha inteira por {k}, qual passa a ser o determinante?",
+    "traducoes": {
+      "fr": "Une matrice d’ordre 2 a un déterminant de {det}. En multipliant une ligne entière par {k}, que devient le déterminant ?",
+      "en": "A 2×2 matrix has determinant {det}. Multiplying one whole row by {k}, what does the determinant become?"
+    },
+    "variaveis": {
+      "det": {
+        "de": -30,
+        "ate": 30
+      },
+      "k": {
+        "de": -6,
+        "ate": 8
+      }
+    },
+    "restricoes": [
+      "det !== 0",
+      "k !== 0",
+      "k !== 1"
+    ],
+    "resposta": "det * k",
+    "passo": {
+      "pt": "Multiplicar UMA linha por um número multiplica o determinante por esse mesmo número.",
+      "fr": "Multiplier UNE ligne par un nombre multiplie le déterminant par ce même nombre.",
+      "en": "Multiplying ONE row by a number multiplies the determinant by that same number."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        364
+      ]
+    }
+  },
+  {
+    "topico": "ponto-e-reta",
+    "forma": "distancia-entre-dois-pontos",
+    "dificuldade": "facil",
+    "idioma": "pt-br",
+    "enunciado": "Qual é a distância entre os pontos A({ax}, {ay}) e B({bx}, {by})?",
+    "traducoes": {
+      "fr": "Quelle est la distance entre les points A({ax}, {ay}) et B({bx}, {by}) ?",
+      "en": "What is the distance between the points A({ax}, {ay}) and B({bx}, {by})?"
+    },
+    "variaveis": {
+      "ax": {
+        "de": -8,
+        "ate": 8
+      },
+      "ay": {
+        "de": -8,
+        "ate": 8
+      },
+      "k": {
+        "de": 1,
+        "ate": 3
+      },
+      "terno": {
+        "escolher": [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            6,
+            8,
+            10
+          ],
+          [
+            5,
+            12,
+            13
+          ],
+          [
+            8,
+            15,
+            17
+          ]
+        ]
+      }
+    },
+    "derivadas": {
+      "bx": "ax + k * terno[0]",
+      "by": "ay + k * terno[1]"
+    },
+    "resposta": "k * terno[2]",
+    "respostaDoBanco": "Math.sqrt(Math.pow(bx - ax, 2) + Math.pow(by - ay, 2))",
+    "passo": {
+      "pt": "A distância é a hipotenusa do triângulo que as diferenças das coordenadas formam.",
+      "fr": "La distance est l’hypoténuse du triangle formé par les différences des coordonnées.",
+      "en": "The distance is the hypotenuse of the triangle the coordinate differences make."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        582,
+        583,
+        586
+      ]
+    }
+  },
+  {
+    "topico": "ponto-e-reta",
+    "forma": "ponto-medio-coordenada-que-falta",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "O ponto M({mx}, {my}) é o ponto médio do segmento de extremidades A({ax}, {ay}) e B. Qual é a abscissa de B?",
+    "traducoes": {
+      "fr": "Le point M({mx}, {my}) est le milieu du segment d’extrémités A({ax}, {ay}) et B. Quelle est l’abscisse de B ?",
+      "en": "The point M({mx}, {my}) is the midpoint of the segment with ends A({ax}, {ay}) and B. What is the abscissa of B?"
+    },
+    "variaveis": {
+      "ax": {
+        "de": -9,
+        "ate": 9
+      },
+      "ay": {
+        "de": -9,
+        "ate": 9
+      },
+      "bx": {
+        "de": -9,
+        "ate": 9
+      },
+      "by": {
+        "de": -9,
+        "ate": 9
+      }
+    },
+    "derivadas": {
+      "mx": "(ax + bx) / 2",
+      "my": "(ay + by) / 2"
+    },
+    "restricoes": [
+      "(ax + bx) % 2 === 0",
+      "(ay + by) % 2 === 0"
+    ],
+    "resposta": "bx",
+    "respostaDoBanco": "2 * mx - ax",
+    "passo": {
+      "pt": "O meio é a média das pontas: dobre a coordenada do meio e tire a da ponta conhecida.",
+      "fr": "Le milieu est la moyenne des extrémités : doublez la coordonnée du milieu et retirez celle connue.",
+      "en": "The midpoint is the average of the ends: double the midpoint’s coordinate and take off the known end."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        595,
+        596,
+        597,
+        598
+      ]
+    }
+  },
+  {
+    "topico": "areas-de-figuras-planas",
+    "forma": "area-por-heron",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "Os lados de um triângulo medem {a} cm, {b} cm e {c} cm. Qual é a área, em cm²? Use quatro casas decimais.",
+    "traducoes": {
+      "fr": "Les côtés d’un triangle mesurent {a} cm, {b} cm et {c} cm. Quelle est son aire, en cm² ? Avec quatre décimales.",
+      "en": "A triangle has sides {a} cm, {b} cm and {c} cm. What is its area, in cm²? Use four decimal places."
+    },
+    "variaveis": {
+      "a": {
+        "de": 4,
+        "ate": 15
+      },
+      "b": {
+        "de": 4,
+        "ate": 15
+      },
+      "c": {
+        "de": 4,
+        "ate": 15
+      }
+    },
+    "restricoes": [
+      "a + b > c",
+      "a + c > b",
+      "b + c > a"
+    ],
+    "resposta": "Math.sqrt((a + b + c) / 2 * ((a + b + c) / 2 - a) * ((a + b + c) / 2 - b) * ((a + b + c) / 2 - c))",
+    "passo": {
+      "pt": "Com os três lados e sem altura nenhuma, a área sai pela fórmula de Heron.",
+      "fr": "Avec les trois côtés et aucune hauteur, l’aire vient de la formule de Héron.",
+      "en": "With the three sides and no height, the area comes from Heron’s formula."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        182
+      ]
+    }
+  },
+  {
+    "topico": "areas-de-figuras-planas",
+    "forma": "diagonal-que-compensa-no-losango",
+    "dificuldade": "extremo",
+    "idioma": "pt-br",
+    "enunciado": "Um losango tem diagonais de {d1} cm e {d2} cm. Se a diagonal maior diminuir {queda} cm, de quanto a menor precisa aumentar para a área não mudar? Use quatro casas decimais.",
+    "traducoes": {
+      "fr": "Un losange a des diagonales de {d1} cm et {d2} cm. Si la grande diagonale diminue de {queda} cm, de combien la petite doit-elle augmenter pour que l’aire ne change pas ? Avec quatre décimales.",
+      "en": "A rhombus has diagonals of {d1} cm and {d2} cm. If the longer one shrinks by {queda} cm, by how much must the shorter grow so the area stays the same? Use four decimal places."
+    },
+    "variaveis": {
+      "d1": {
+        "de": 20,
+        "ate": 60,
+        "passo": 3
+      },
+      "d2": {
+        "de": 10,
+        "ate": 40,
+        "passo": 3
+      },
+      "queda": {
+        "de": 2,
+        "ate": 8
+      }
+    },
+    "restricoes": [
+      "d1 > d2",
+      "d1 - queda > 0"
+    ],
+    "resposta": "d1 * d2 / (d1 - queda) - d2",
+    "passo": {
+      "pt": "A área do losango é o produto das diagonais dividido por dois: mantenha o produto.",
+      "fr": "L’aire du losange est le produit des diagonales divisé par deux : gardez le produit.",
+      "en": "A rhombus’s area is the product of the diagonals halved: keep the product fixed."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        181
+      ]
+    }
+  },
+  {
+    "topico": "semelhanca-e-pitagoras",
+    "forma": "catetos-pela-hipotenusa-e-soma",
+    "dificuldade": "extremo",
+    "idioma": "pt-br",
+    "enunciado": "Num triângulo retângulo, a soma dos catetos é {soma} cm e a hipotenusa mede {hip} cm. Quanto mede o MAIOR cateto?",
+    "traducoes": {
+      "fr": "Dans un triangle rectangle, la somme des côtés est {soma} cm et l’hypoténuse mesure {hip} cm. Combien mesure le PLUS GRAND côté ?",
+      "en": "In a right triangle the legs add up to {soma} cm and the hypotenuse is {hip} cm. How long is the LONGER leg?"
+    },
+    "variaveis": {
+      "k": {
+        "de": 1,
+        "ate": 5
+      },
+      "terno": {
+        "escolher": [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            5,
+            12,
+            13
+          ],
+          [
+            8,
+            15,
+            17
+          ],
+          [
+            7,
+            24,
+            25
+          ],
+          [
+            20,
+            21,
+            29
+          ]
+        ]
+      }
+    },
+    "derivadas": {
+      "soma": "k * (terno[0] + terno[1])",
+      "hip": "k * terno[2]"
+    },
+    "resposta": "k * Math.max(terno[0], terno[1])",
+    "respostaDoBanco": "(soma + Math.sqrt(2 * hip * hip - soma * soma)) / 2",
+    "passo": {
+      "pt": "Eleve a soma ao quadrado: aparece o produto dos catetos, e com ele a soma e o produto das duas medidas.",
+      "fr": "Élevez la somme au carré : le produit des côtés apparaît, et avec lui la somme et le produit des deux mesures.",
+      "en": "Square the sum: the product of the legs shows up, and with it the sum and product of the two lengths."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        186
+      ]
+    }
+  },
+  {
+    "topico": "analise-combinatoria",
+    "forma": "anagramas-de-letras-distintas",
+    "dificuldade": "facil",
+    "idioma": "pt-br",
+    "enunciado": "Quantos anagramas diferentes tem uma palavra de {n} letras, todas distintas?",
+    "traducoes": {
+      "fr": "Combien d’anagrammes différents a un mot de {n} lettres, toutes distinctes ?",
+      "en": "How many different anagrams does a word of {n} distinct letters have?"
+    },
+    "variaveis": {
+      "n": {
+        "de": 3,
+        "ate": 9
+      }
+    },
+    "resposta": "Array.from({length: n}, (_, i) => i + 1).reduce((produto, i) => produto * i, 1)",
+    "passo": {
+      "pt": "Com todas as letras distintas, o número de anagramas é o fatorial da quantidade de letras.",
+      "fr": "Avec toutes les lettres distinctes, le nombre d’anagrammes est la factorielle du nombre de lettres.",
+      "en": "With all letters distinct, the number of anagrams is the factorial of how many letters there are."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        477,
+        487
+      ]
+    }
+  },
+  {
+    "topico": "analise-combinatoria",
+    "forma": "anagramas-comecando-por-vogal",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "Uma palavra tem {n} letras distintas, das quais {vogais} são vogais. Quantos anagramas dela começam por vogal?",
+    "traducoes": {
+      "fr": "Un mot a {n} lettres distinctes, dont {vogais} voyelles. Combien de ses anagrammes commencent par une voyelle ?",
+      "en": "A word has {n} distinct letters, {vogais} of them vowels. How many of its anagrams start with a vowel?"
+    },
+    "variaveis": {
+      "n": {
+        "de": 4,
+        "ate": 8
+      },
+      "vogais": {
+        "de": 2,
+        "ate": 4
+      }
+    },
+    "restricoes": [
+      "vogais < n"
+    ],
+    "resposta": "vogais * Array.from({length: n - 1}, (_, i) => i + 1).reduce((produto, i) => produto * i, 1)",
+    "passo": {
+      "pt": "Fixe a primeira letra entre as vogais e permute livremente as que sobram.",
+      "fr": "Fixez la première lettre parmi les voyelles et permutez librement les autres.",
+      "en": "Fix the first letter among the vowels and permute the rest freely."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        482,
+        483
+      ]
+    }
+  },
+  {
+    "topico": "analise-combinatoria",
+    "forma": "combinacao-simples",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "De um grupo de {n} pessoas, quantas comissões diferentes de {p} pessoas podem ser formadas?",
+    "traducoes": {
+      "fr": "Dans un groupe de {n} personnes, combien de commissions différentes de {p} personnes peut-on former ?",
+      "en": "From a group of {n} people, how many different committees of {p} can be formed?"
+    },
+    "variaveis": {
+      "n": {
+        "de": 5,
+        "ate": 12
+      },
+      "p": {
+        "de": 2,
+        "ate": 5
+      }
+    },
+    "restricoes": [
+      "p < n"
+    ],
+    "resposta": "Array.from({length: p}, (_, i) => (n - i) / (i + 1)).reduce((produto, fator) => produto * fator, 1)",
+    "passo": {
+      "pt": "A ordem não importa: é combinação, e cada escolha repetida se divide pelas permutações dela.",
+      "fr": "L’ordre n’importe pas : c’est une combinaison, et chaque choix répété se divise par ses permutations.",
+      "en": "Order does not matter: it is a combination, and each repeated choice is divided by its permutations."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        497,
+        498,
+        500
+      ]
+    }
+  },
+  {
+    "topico": "analise-combinatoria",
+    "forma": "jogos-de-todos-contra-todos",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Num campeonato com {n} times, cada time joga uma vez contra cada um dos outros. Quantos jogos são realizados?",
+    "traducoes": {
+      "fr": "Dans un championnat à {n} équipes, chaque équipe joue une fois contre chacune des autres. Combien de matchs ?",
+      "en": "In a tournament with {n} teams, each plays once against each of the others. How many matches are played?"
+    },
+    "variaveis": {
+      "n": {
+        "de": 4,
+        "ate": 20
+      }
+    },
+    "resposta": "n * (n - 1) / 2",
+    "passo": {
+      "pt": "Cada jogo junta dois times, e a ordem não importa: é a combinação de dois a dois.",
+      "fr": "Chaque match réunit deux équipes, et l’ordre n’importe pas : c’est la combinaison deux à deux.",
+      "en": "Each match pairs two teams, and order does not matter: it is the two-at-a-time combination."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        501,
+        500
+      ]
+    }
+  },
+  {
+    "topico": "analise-combinatoria",
+    "forma": "comissoes-com-presencas-obrigatorias",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "De {n} pessoas, {p} serão escolhidas para uma comissão. Duas delas têm presença garantida. Quantas comissões podem ser formadas?",
+    "traducoes": {
+      "fr": "Parmi {n} personnes, {p} seront choisies pour une commission. Deux d’entre elles y sont assurées. Combien de commissions peut-on former ?",
+      "en": "From {n} people, {p} will be chosen for a committee. Two of them are guaranteed a place. How many committees are possible?"
+    },
+    "variaveis": {
+      "n": {
+        "de": 6,
+        "ate": 12
+      },
+      "p": {
+        "de": 3,
+        "ate": 6
+      }
+    },
+    "restricoes": [
+      "p < n",
+      "p > 2"
+    ],
+    "resposta": "Array.from({length: p - 2}, (_, i) => (n - 2 - i) / (i + 1)).reduce((produto, fator) => produto * fator, 1)",
+    "passo": {
+      "pt": "Quem já está dentro não se escolhe: sobram menos vagas e menos candidatos.",
+      "fr": "Ceux qui sont déjà dedans ne se choisissent pas : il reste moins de places et moins de candidats.",
+      "en": "Those already in are not chosen: fewer seats and fewer candidates remain."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        499
+      ]
+    }
+  },
+  {
+    "topico": "probabilidade",
+    "forma": "multiplos-num-intervalo",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Sorteia-se um número do conjunto {{1, 2, 3, …, {n}}}. Qual é a probabilidade de ele ser múltiplo de {d}? Use quatro casas decimais.",
+    "traducoes": {
+      "fr": "On tire un nombre de l’ensemble {{1, 2, 3, …, {n}}}. Quelle est la probabilité qu’il soit multiple de {d} ? Avec quatre décimales.",
+      "en": "A number is drawn from the set {{1, 2, 3, …, {n}}}. What is the probability that it is a multiple of {d}? Use four decimal places."
+    },
+    "variaveis": {
+      "n": {
+        "de": 20,
+        "ate": 200,
+        "passo": 10
+      },
+      "d": {
+        "de": 2,
+        "ate": 9
+      }
+    },
+    "resposta": "Math.floor(n / d) / n",
+    "passo": {
+      "pt": "Conte quantos múltiplos cabem no intervalo e divida pelo total de casos.",
+      "fr": "Comptez combien de multiples tiennent dans l’intervalle et divisez par le nombre total de cas.",
+      "en": "Count how many multiples fit in the range and divide by the total number of cases."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        506
+      ]
+    }
+  },
+  {
+    "topico": "probabilidade",
+    "forma": "complementar-de-uma-pesquisa",
+    "dificuldade": "facil",
+    "idioma": "pt-br",
+    "enunciado": "De {entrevistados} pessoas entrevistadas, {sim} responderam «sim». Sorteando uma delas, qual é a probabilidade de ela NÃO ter respondido «sim»? Use quatro casas decimais.",
+    "traducoes": {
+      "fr": "Sur {entrevistados} personnes interrogées, {sim} ont répondu « oui ». En tirant l’une d’elles au sort, quelle est la probabilité qu’elle n’ait PAS répondu « oui » ? Avec quatre décimales.",
+      "en": "Of {entrevistados} people surveyed, {sim} said «yes». Drawing one at random, what is the probability that they did NOT say «yes»? Use four decimal places."
+    },
+    "variaveis": {
+      "entrevistados": {
+        "de": 50,
+        "ate": 400,
+        "passo": 2
+      },
+      "sim": {
+        "de": 10,
+        "ate": 120,
+        "passo": 2
+      }
+    },
+    "restricoes": [
+      "sim < entrevistados"
+    ],
+    "resposta": "(entrevistados - sim) / entrevistados",
+    "passo": {
+      "pt": "O complementar é tudo menos o caso favorável: conte os que sobram.",
+      "fr": "Le complémentaire, c’est tout sauf le cas favorable : comptez ceux qui restent.",
+      "en": "The complement is everything but the favourable case: count what is left."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        508,
+        509
+      ]
+    }
+  },
+  {
+    "topico": "probabilidade",
+    "forma": "duas-chances-seguidas",
+    "dificuldade": "extremo",
+    "idioma": "pt-br",
+    "enunciado": "Um fio é cortado por vez entre {fios} fios: {bons} não causam efeito, {fatais} causam explosão e 1 desativa. Qual é a probabilidade de haver uma SEGUNDA tentativa? Use quatro casas decimais.",
+    "traducoes": {
+      "fr": "On coupe un fil à la fois parmi {fios} : {bons} sont sans effet, {fatais} font exploser et 1 désamorce. Quelle est la probabilité d’avoir une DEUXIÈME tentative ? Avec quatre décimales.",
+      "en": "One wire is cut at a time out of {fios}: {bons} do nothing, {fatais} cause an explosion and 1 defuses. What is the probability of getting a SECOND try? Use four decimal places."
+    },
+    "variaveis": {
+      "bons": {
+        "de": 1,
+        "ate": 5
+      },
+      "fatais": {
+        "de": 3,
+        "ate": 9
+      }
+    },
+    "derivadas": {
+      "fios": "bons + fatais + 1"
+    },
+    "resposta": "bons / (bons + fatais + 1)",
+    "passo": {
+      "pt": "Há segunda tentativa quando o primeiro corte não explode nem desativa.",
+      "fr": "Il y a une deuxième tentative quand le premier fil n’explose ni ne désamorce.",
+      "en": "There is a second try when the first cut neither explodes nor defuses."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        505
+      ]
+    }
+  },
+  {
+    "topico": "estatistica-e-incerteza",
+    "forma": "media-ponderada-por-grupos",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Num grupo há {q1} pessoas de {v1} anos, {q2} de {v2} anos e {q3} de {v3} anos. Qual é a média de idade? Use quatro casas decimais.",
+    "traducoes": {
+      "fr": "Dans un groupe il y a {q1} personnes de {v1} ans, {q2} de {v2} ans et {q3} de {v3} ans. Quelle est la moyenne d’âge ? Avec quatre décimales.",
+      "en": "A group has {q1} people aged {v1}, {q2} aged {v2} and {q3} aged {v3}. What is the mean age? Use four decimal places."
+    },
+    "variaveis": {
+      "q1": {
+        "de": 2,
+        "ate": 20
+      },
+      "v1": {
+        "de": 12,
+        "ate": 60
+      },
+      "q2": {
+        "de": 2,
+        "ate": 20
+      },
+      "v2": {
+        "de": 12,
+        "ate": 60
+      },
+      "q3": {
+        "de": 2,
+        "ate": 20
+      },
+      "v3": {
+        "de": 12,
+        "ate": 60
+      }
+    },
+    "resposta": "(q1 * v1 + q2 * v2 + q3 * v3) / (q1 + q2 + q3)",
+    "passo": {
+      "pt": "Cada valor pesa quantas vezes ele aparece: some os produtos e divida pelo total de pessoas.",
+      "fr": "Chaque valeur pèse autant de fois qu’elle apparaît : additionnez les produits et divisez par le total.",
+      "en": "Each value weighs as often as it appears: add the products and divide by the total count."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        556
+      ]
+    }
+  },
+  {
+    "topico": "estatistica-e-incerteza",
+    "forma": "media-do-subgrupo-que-falta",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "Num concurso, {n1} candidatos de um grupo e {n2} de outro fizeram a mesma prova. A média geral foi {geral} e a média do primeiro grupo foi {m1}. Qual foi a média do segundo grupo? Use quatro casas decimais.",
+    "traducoes": {
+      "fr": "À un concours, {n1} candidats d’un groupe et {n2} d’un autre ont passé la même épreuve. La moyenne générale est {geral} et celle du premier groupe {m1}. Quelle est la moyenne du second ? Avec quatre décimales.",
+      "en": "In a selection, {n1} candidates from one group and {n2} from another sat the same exam. The overall mean was {geral} and the first group’s mean was {m1}. What was the second group’s mean? Use four decimal places."
+    },
+    "variaveis": {
+      "n1": {
+        "de": 50,
+        "ate": 600,
+        "passo": 50
+      },
+      "n2": {
+        "de": 50,
+        "ate": 300,
+        "passo": 50
+      },
+      "geral": {
+        "de": 3,
+        "ate": 8
+      },
+      "m1": {
+        "escolher": [
+          3.5,
+          3.8,
+          4.2,
+          5.5,
+          6.4
+        ]
+      }
+    },
+    "resposta": "(geral * (n1 + n2) - m1 * n1) / n2",
+    "passo": {
+      "pt": "A média geral é a soma de todas as notas dividida por todos: recupere a soma que falta.",
+      "fr": "La moyenne générale est la somme de toutes les notes divisée par tous : retrouvez la somme manquante.",
+      "en": "The overall mean is the sum of all marks over everyone: recover the missing sum."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        562,
+        563
+      ]
+    }
+  },
+  {
+    "topico": "estatistica-e-incerteza",
+    "forma": "mediana-de-lista-impar",
+    "dificuldade": "facil",
+    "idioma": "pt-br",
+    "enunciado": "Qual é a mediana dos valores {a}, {b}, {c}, {d}, {f}?",
+    "traducoes": {
+      "fr": "Quelle est la médiane des valeurs {a}, {b}, {c}, {d}, {f} ?",
+      "en": "What is the median of the values {a}, {b}, {c}, {d}, {f}?"
+    },
+    "variaveis": {
+      "a": {
+        "de": 1,
+        "ate": 60
+      },
+      "b": {
+        "de": 1,
+        "ate": 60
+      },
+      "c": {
+        "de": 1,
+        "ate": 60
+      },
+      "d": {
+        "de": 1,
+        "ate": 60
+      },
+      "f": {
+        "de": 1,
+        "ate": 60
+      }
+    },
+    "resposta": "[a, b, c, d, f].sort((x, y) => x - y)[2]",
+    "passo": {
+      "pt": "Ordene os valores: com uma quantidade ímpar, a mediana é o do meio.",
+      "fr": "Ordonnez les valeurs : avec un effectif impair, la médiane est celle du milieu.",
+      "en": "Sort the values: with an odd count, the median is the middle one."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        565,
+        566
+      ]
+    },
+    "respostaNoEnunciado": true
+  },
+  {
+    "topico": "circunferencia",
+    "forma": "centro-e-raio-pela-equacao-reduzida",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Na circunferência (x − {a})² + (y − {b})² = {r2}, o centro é C(a, b) e o raio é R. Quanto vale a + b + R?",
+    "traducoes": {
+      "fr": "Dans le cercle (x − {a})² + (y − {b})² = {r2}, le centre est C(a, b) et le rayon R. Combien vaut a + b + R ?",
+      "en": "In the circle (x − {a})² + (y − {b})² = {r2}, the centre is C(a, b) and the radius is R. How much is a + b + R?"
+    },
+    "variaveis": {
+      "a": {
+        "de": -8,
+        "ate": 9
+      },
+      "b": {
+        "de": -8,
+        "ate": 9
+      },
+      "r": {
+        "de": 2,
+        "ate": 9
+      }
+    },
+    "derivadas": {
+      "r2": "r * r"
+    },
+    "resposta": "a + b + r",
+    "respostaDoBanco": "a + b + Math.sqrt(r2)",
+    "passo": {
+      "pt": "O centro sai dos parênteses com o sinal trocado, e o raio é a raiz do número da direita.",
+      "fr": "Le centre sort des parenthèses avec le signe opposé, et le rayon est la racine du nombre de droite.",
+      "en": "The centre comes out of the parentheses with the opposite sign, and the radius is the root of the number on the right."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        646,
+        650
+      ]
+    }
+  },
+  {
+    "topico": "circunferencia",
+    "forma": "coeficiente-da-equacao-geral",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "A circunferência x² + y² − mx − {d}y − c = 0 tem centro C({a}, {b}) e raio {r}. Quanto vale m + c?",
+    "traducoes": {
+      "fr": "Le cercle x² + y² − mx − {d}y − c = 0 a pour centre C({a}, {b}) et pour rayon {r}. Combien vaut m + c ?",
+      "en": "The circle x² + y² − mx − {d}y − c = 0 has centre C({a}, {b}) and radius {r}. How much is m + c?"
+    },
+    "variaveis": {
+      "a": {
+        "de": 1,
+        "ate": 8
+      },
+      "b": {
+        "de": 1,
+        "ate": 8
+      },
+      "r": {
+        "de": 2,
+        "ate": 9
+      }
+    },
+    "derivadas": {
+      "d": "2 * b"
+    },
+    "resposta": "2 * a + (r * r - a * a - b * b)",
+    "passo": {
+      "pt": "Na equação geral, os coeficientes de x e de y são menos o dobro das coordenadas do centro.",
+      "fr": "Dans l’équation générale, les coefficients de x et de y valent moins le double des coordonnées du centre.",
+      "en": "In the general equation, the x and y coefficients are minus twice the centre’s coordinates."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        649,
+        651
+      ]
+    }
+  },
+  {
+    "topico": "solidos-e-volumes",
+    "forma": "altura-do-copo-cilindrico",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Um copo cilíndrico tem {volume} cm³ de capacidade e raio da base de {r} cm. Qual é a altura dele, em centímetros? Use π = 3 e duas casas decimais.",
+    "traducoes": {
+      "fr": "Un verre cylindrique a une capacité de {volume} cm³ et un rayon de base de {r} cm. Quelle est sa hauteur, en centimètres ? Utilisez π = 3 et deux décimales.",
+      "en": "A cylindrical glass holds {volume} cm³ and its base radius is {r} cm. How tall is it, in centimetres? Use π = 3 and two decimal places."
+    },
+    "variaveis": {
+      "volume": {
+        "de": 100,
+        "ate": 600,
+        "passo": 50
+      },
+      "r": {
+        "de": 2,
+        "ate": 6
+      }
+    },
+    "resposta": "volume / (3 * r * r)",
+    "passo": {
+      "pt": "O volume do cilindro é a área da base vezes a altura: isole a altura.",
+      "fr": "Le volume du cylindre est l’aire de la base fois la hauteur : isolez la hauteur.",
+      "en": "A cylinder’s volume is base area times height: isolate the height."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        429,
+        428
+      ]
+    }
+  },
+  {
+    "topico": "solidos-e-volumes",
+    "forma": "agua-passada-para-outro-cilindro",
+    "dificuldade": "extremo",
+    "idioma": "pt-br",
+    "enunciado": "Um cilindro de raio {r1} cm tem água até {h1} cm de altura. A água é despejada noutro cilindro, de raio {r2} cm. Que altura ela atinge, em centímetros? Use duas casas decimais.",
+    "traducoes": {
+      "fr": "Un cylindre de rayon {r1} cm contient de l’eau jusqu’à {h1} cm. On la verse dans un autre cylindre, de rayon {r2} cm. Quelle hauteur atteint-elle, en centimètres ? Avec deux décimales.",
+      "en": "A cylinder of radius {r1} cm holds water up to {h1} cm. The water is poured into another cylinder of radius {r2} cm. What height does it reach, in centimetres? Use two decimal places."
+    },
+    "variaveis": {
+      "r1": {
+        "de": 3,
+        "ate": 12
+      },
+      "h1": {
+        "de": 4,
+        "ate": 20
+      },
+      "r2": {
+        "de": 2,
+        "ate": 10
+      }
+    },
+    "restricoes": [
+      "r1 !== r2"
+    ],
+    "resposta": "h1 * r1 * r1 / (r2 * r2)",
+    "passo": {
+      "pt": "O volume de água não muda: iguale os dois cilindros e isole a altura nova.",
+      "fr": "Le volume d’eau ne change pas : égalez les deux cylindres et isolez la nouvelle hauteur.",
+      "en": "The volume of water does not change: equate the two cylinders and isolate the new height."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        430
+      ]
+    }
+  },
+  {
+    "topico": "identidades-trigonometricas",
+    "forma": "seno-do-arco-dobro",
+    "dificuldade": "dificil",
+    "idioma": "pt-br",
+    "enunciado": "Sabe-se que sen x = {num}/{den} e que x está no primeiro quadrante. Qual é o valor de sen 2x? Use quatro casas decimais.",
+    "traducoes": {
+      "fr": "On sait que sin x = {num}/{den} et que x est dans le premier quadrant. Quelle est la valeur de sin 2x ? Avec quatre décimales.",
+      "en": "We know that sin x = {num}/{den} and that x is in the first quadrant. What is sin 2x? Use four decimal places."
+    },
+    "variaveis": {
+      "terno": {
+        "escolher": [
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            7,
+            25
+          ],
+          [
+            20,
+            29
+          ]
+        ]
+      }
+    },
+    "derivadas": {
+      "num": "terno[0]",
+      "den": "terno[1]"
+    },
+    "resposta": "2 * (num / den) * Math.sqrt(1 - Math.pow(num / den, 2))",
+    "passo": {
+      "pt": "O seno do arco dobro é duas vezes o seno vezes o cosseno — e o cosseno sai da relação fundamental.",
+      "fr": "Le sinus de l’arc double vaut deux fois le sinus fois le cosinus — et le cosinus vient de la relation fondamentale.",
+      "en": "The sine of the double angle is twice sine times cosine — and the cosine comes from the fundamental identity."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        708,
+        709,
+        711
+      ]
+    }
+  },
+  {
+    "topico": "numeros-complexos",
+    "forma": "modulo-de-um-complexo",
+    "dificuldade": "facil",
+    "idioma": "pt-br",
+    "enunciado": "Qual é o módulo do número complexo z = {a} + {b}i? Use quatro casas decimais.",
+    "traducoes": {
+      "fr": "Quel est le module du nombre complexe z = {a} + {b}i ? Avec quatre décimales.",
+      "en": "What is the modulus of the complex number z = {a} + {b}i? Use four decimal places."
+    },
+    "variaveis": {
+      "a": {
+        "de": -12,
+        "ate": 12
+      },
+      "b": {
+        "de": -12,
+        "ate": 12
+      }
+    },
+    "restricoes": [
+      "a !== 0",
+      "b !== 0"
+    ],
+    "resposta": "Math.sqrt(a * a + b * b)",
+    "passo": {
+      "pt": "O módulo é a distância até a origem no plano de Argand-Gauss: Pitágoras com as duas partes.",
+      "fr": "Le module est la distance à l’origine dans le plan d’Argand-Gauss : Pythagore avec les deux parties.",
+      "en": "The modulus is the distance to the origin in the Argand plane: Pythagoras with the two parts."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        749,
+        752
+      ]
+    }
+  },
+  {
+    "topico": "numeros-complexos",
+    "forma": "modulo-da-soma",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Sejam z₁ = {a} + {b}i e z₂ = {c} + {d}i. Qual é o módulo de z₁ + z₂? Use quatro casas decimais.",
+    "traducoes": {
+      "fr": "Soient z₁ = {a} + {b}i et z₂ = {c} + {d}i. Quel est le module de z₁ + z₂ ? Avec quatre décimales.",
+      "en": "Let z₁ = {a} + {b}i and z₂ = {c} + {d}i. What is the modulus of z₁ + z₂? Use four decimal places."
+    },
+    "variaveis": {
+      "a": {
+        "de": -9,
+        "ate": 9
+      },
+      "b": {
+        "de": -9,
+        "ate": 9
+      },
+      "c": {
+        "de": -9,
+        "ate": 9
+      },
+      "d": {
+        "de": -9,
+        "ate": 9
+      }
+    },
+    "restricoes": [
+      "a + c !== 0 || b + d !== 0"
+    ],
+    "resposta": "Math.sqrt(Math.pow(a + c, 2) + Math.pow(b + d, 2))",
+    "passo": {
+      "pt": "Some parte real com parte real e imaginária com imaginária; só depois tire o módulo.",
+      "fr": "Additionnez partie réelle avec partie réelle et imaginaire avec imaginaire ; le module vient après.",
+      "en": "Add real to real and imaginary to imaginary; take the modulus only afterwards."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        751
+      ]
+    }
+  },
+  {
+    "topico": "polinomios",
+    "forma": "resto-pelo-teorema-do-resto",
+    "dificuldade": "medio",
+    "idioma": "pt-br",
+    "enunciado": "Qual é o resto da divisão de P(x) = {a}x³ + {b}x² + {c}x + {d} por x − {r}?",
+    "traducoes": {
+      "fr": "Quel est le reste de la division de P(x) = {a}x³ + {b}x² + {c}x + {d} par x − {r} ?",
+      "en": "What is the remainder when P(x) = {a}x³ + {b}x² + {c}x + {d} is divided by x − {r}?"
+    },
+    "variaveis": {
+      "a": {
+        "de": -5,
+        "ate": 6
+      },
+      "b": {
+        "de": -8,
+        "ate": 9
+      },
+      "c": {
+        "de": -9,
+        "ate": 9
+      },
+      "d": {
+        "de": -12,
+        "ate": 12
+      },
+      "r": {
+        "de": -4,
+        "ate": 5
+      }
+    },
+    "restricoes": [
+      "a !== 0"
+    ],
+    "resposta": "a * Math.pow(r, 3) + b * r * r + c * r + d",
+    "passo": {
+      "pt": "O resto da divisão por x − r é o próprio polinômio avaliado em r.",
+      "fr": "Le reste de la division par x − r est le polynôme évalué en r.",
+      "en": "The remainder on division by x − r is the polynomial evaluated at r."
+    },
+    "cobre": {
+      "livro": "ESA/EEAR — questões por assunto",
+      "exercicios": [
+        771,
+        774,
+        772
+      ]
     }
   }
 ]

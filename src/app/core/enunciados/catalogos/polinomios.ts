@@ -36,6 +36,14 @@ import epolinomiosMedio12 from '@core/enunciados/enunciados/polinomios/medio/12.
 import epolinomiosMedio13 from '@core/enunciados/enunciados/polinomios/medio/13.json';
 import epolinomiosMedio14 from '@core/enunciados/enunciados/polinomios/medio/14.json';
 import epolinomiosMedio15 from '@core/enunciados/enunciados/polinomios/medio/15.json';
+import epolinomiosMedioBanco18601 from '@core/enunciados/enunciados/polinomios/medio/banco-186-01.json';
+import epolinomiosMedioBanco18602 from '@core/enunciados/enunciados/polinomios/medio/banco-186-02.json';
+import epolinomiosMedioBanco18603 from '@core/enunciados/enunciados/polinomios/medio/banco-186-03.json';
+import epolinomiosMedioBanco18604 from '@core/enunciados/enunciados/polinomios/medio/banco-186-04.json';
+import epolinomiosMedioBanco18605 from '@core/enunciados/enunciados/polinomios/medio/banco-186-05.json';
+import epolinomiosMedioBanco18606 from '@core/enunciados/enunciados/polinomios/medio/banco-186-06.json';
+import epolinomiosMedioBanco18607 from '@core/enunciados/enunciados/polinomios/medio/banco-186-07.json';
+import epolinomiosMedioBanco18608 from '@core/enunciados/enunciados/polinomios/medio/banco-186-08.json';
 import epolinomiosDificil01 from '@core/enunciados/enunciados/polinomios/dificil/01.json';
 import epolinomiosDificil02 from '@core/enunciados/enunciados/polinomios/dificil/02.json';
 import epolinomiosDificil03 from '@core/enunciados/enunciados/polinomios/dificil/03.json';
@@ -103,6 +111,14 @@ export const ENTRADAS_DE_POLINOMIOS: readonly EntradaDeEnunciado[] = [
   { topico: 'polinomios', nivel: 'medio', conteudo: epolinomiosMedio13 },
   { topico: 'polinomios', nivel: 'medio', conteudo: epolinomiosMedio14 },
   { topico: 'polinomios', nivel: 'medio', conteudo: epolinomiosMedio15 },
+  { topico: 'polinomios', nivel: 'medio', conteudo: epolinomiosMedioBanco18601 },
+  { topico: 'polinomios', nivel: 'medio', conteudo: epolinomiosMedioBanco18602 },
+  { topico: 'polinomios', nivel: 'medio', conteudo: epolinomiosMedioBanco18603 },
+  { topico: 'polinomios', nivel: 'medio', conteudo: epolinomiosMedioBanco18604 },
+  { topico: 'polinomios', nivel: 'medio', conteudo: epolinomiosMedioBanco18605 },
+  { topico: 'polinomios', nivel: 'medio', conteudo: epolinomiosMedioBanco18606 },
+  { topico: 'polinomios', nivel: 'medio', conteudo: epolinomiosMedioBanco18607 },
+  { topico: 'polinomios', nivel: 'medio', conteudo: epolinomiosMedioBanco18608 },
   { topico: 'polinomios', nivel: 'dificil', conteudo: epolinomiosDificil01 },
   { topico: 'polinomios', nivel: 'dificil', conteudo: epolinomiosDificil02 },
   { topico: 'polinomios', nivel: 'dificil', conteudo: epolinomiosDificil03 },

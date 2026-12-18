@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Num concurso, {dados-calculo.n1} candidatos de um grupo e {dados-calculo.n2} de outro fizeram a mesma prova. A média geral foi {dados-calculo.geral} e a média do primeiro grupo foi {dados-calculo.m1}. Qual foi a média do segundo grupo? Use quatro casas decimais.",
+    "fr": "À un concours, {dados-calculo.n1} candidats d’un groupe et {dados-calculo.n2} d’un autre ont passé la même épreuve. La moyenne générale est {dados-calculo.geral} et celle du premier groupe {dados-calculo.m1}. Quelle est la moyenne du second ? Avec quatre décimales.",
+    "en": "In a selection, {dados-calculo.n1} candidates from one group and {dados-calculo.n2} from another sat the same exam. The overall mean was {dados-calculo.geral} and the first group’s mean was {dados-calculo.m1}. What was the second group’s mean? Use four decimal places."
+  },
+  "dados-calculo": {
+    "n1": "300",
+    "n2": "50",
+    "geral": "7",
+    "m1": "6.4",
+    "total": "10.6000"
+  }
+}

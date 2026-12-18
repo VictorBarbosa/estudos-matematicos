@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Uma palavra tem {dados-calculo.n} letras distintas, das quais {dados-calculo.vogais} são vogais. Quantos anagramas dela começam por vogal?",
+    "fr": "Un mot a {dados-calculo.n} lettres distinctes, dont {dados-calculo.vogais} voyelles. Combien de ses anagrammes commencent par une voyelle ?",
+    "en": "A word has {dados-calculo.n} distinct letters, {dados-calculo.vogais} of them vowels. How many of its anagrams start with a vowel?"
+  },
+  "dados-calculo": {
+    "n": "8",
+    "vogais": "2",
+    "total": "10080"
+  }
+}

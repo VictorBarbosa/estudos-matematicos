@@ -140,6 +140,16 @@ const paraEscrever = [];
 
 for (const [indice, entrada] of banco.entries()) {
   const citados = [...new Set(citadosEm(entrada.enunciado))];
+
+  /*
+   * `total` é a chave que o banco usa para guardar a RESPOSTA. Uma lacuna com
+   * esse nome põe a resposta no enunciado, e o guarda do banco acusa cada
+   * arquivo gerado — oito de uma vez, por molde. Melhor recusar aqui.
+   */
+  if (citados.includes('total')) {
+    throw new Error(`${entrada.forma}: a lacuna {total} colide com a chave da resposta`);
+  }
+
   const casas = casasPedidas(entrada.enunciado);
   const rng = criarRng((indice + 1) * 7919);
 
@@ -167,8 +177,14 @@ for (const [indice, entrada] of banco.entries()) {
       if (SO_INTEIRO.includes(entrada.topico) && !Number.isInteger(resposta)) continue;
 
       const total = escreverNumero(resposta, casas);
-      // A resposta no meio do enunciado entregaria o exercício.
-      if (Object.values(dados).includes(total)) continue;
+
+      /*
+       * A resposta no meio do enunciado entregaria o exercício — salvo quando
+       * ELA É um dos dados, como na mediana: ali o trabalho é justamente
+       * escolher qual dos valores dados é o certo, e recusar essas instâncias
+       * descartaria o tipo inteiro.
+       */
+      if (entrada.respostaNoEnunciado !== true && Object.values(dados).includes(total)) continue;
 
       const assinatura = JSON.stringify(dados);
       if (vistos.has(assinatura)) continue;

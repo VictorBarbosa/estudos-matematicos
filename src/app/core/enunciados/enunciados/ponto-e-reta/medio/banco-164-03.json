@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "O ponto M({dados-calculo.mx}, {dados-calculo.my}) é o ponto médio do segmento de extremidades A({dados-calculo.ax}, {dados-calculo.ay}) e B. Qual é a abscissa de B?",
+    "fr": "Le point M({dados-calculo.mx}, {dados-calculo.my}) est le milieu du segment d’extrémités A({dados-calculo.ax}, {dados-calculo.ay}) et B. Quelle est l’abscisse de B ?",
+    "en": "The point M({dados-calculo.mx}, {dados-calculo.my}) is the midpoint of the segment with ends A({dados-calculo.ax}, {dados-calculo.ay}) and B. What is the abscissa of B?"
+  },
+  "dados-calculo": {
+    "mx": "7",
+    "my": "-3",
+    "ax": "6",
+    "ay": "-4",
+    "total": "8"
+  }
+}

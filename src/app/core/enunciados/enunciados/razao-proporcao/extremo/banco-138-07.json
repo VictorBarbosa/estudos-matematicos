@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "{dados-calculo.operarios} operários fariam uma obra em {dados-calculo.dias} dias. Passados {dados-calculo.passados} dias do início, chegam mais {dados-calculo.reforco} operários. Em quantos dias o restante da obra fica pronto?",
+    "fr": "{dados-calculo.operarios} ouvriers feraient un chantier en {dados-calculo.dias} jours. {dados-calculo.passados} jours après le début, {dados-calculo.reforco} ouvriers de plus arrivent. En combien de jours le reste est-il terminé ?",
+    "en": "{dados-calculo.operarios} workers would do a job in {dados-calculo.dias} days. {dados-calculo.passados} days in, {dados-calculo.reforco} more workers arrive. In how many days is the rest finished?"
+  },
+  "dados-calculo": {
+    "operarios": "25",
+    "dias": "40",
+    "passados": "10",
+    "reforco": "25",
+    "total": "15"
+  }
+}

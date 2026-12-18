@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Para que f(x) = ({dados-calculo.a}m − {dados-calculo.b})x + {dados-calculo.c} seja crescente em ℝ, o valor de m tem de ser maior que um certo número. Qual é esse número?",
+    "fr": "Pour que f(x) = ({dados-calculo.a}m − {dados-calculo.b})x + {dados-calculo.c} soit croissante sur ℝ, m doit dépasser un certain nombre. Lequel ?",
+    "en": "For f(x) = ({dados-calculo.a}m − {dados-calculo.b})x + {dados-calculo.c} to be increasing on ℝ, m must be greater than a certain number. Which one?"
+  },
+  "dados-calculo": {
+    "a": "4",
+    "b": "8",
+    "c": "6",
+    "total": "2"
+  }
+}

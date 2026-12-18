@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Os lados de um triângulo medem {dados-calculo.a} cm, {dados-calculo.b} cm e {dados-calculo.c} cm. Qual é a área, em cm²? Use quatro casas decimais.",
+    "fr": "Les côtés d’un triangle mesurent {dados-calculo.a} cm, {dados-calculo.b} cm et {dados-calculo.c} cm. Quelle est son aire, en cm² ? Avec quatre décimales.",
+    "en": "A triangle has sides {dados-calculo.a} cm, {dados-calculo.b} cm and {dados-calculo.c} cm. What is its area, in cm²? Use four decimal places."
+  },
+  "dados-calculo": {
+    "a": "7",
+    "b": "13",
+    "c": "11",
+    "total": "38.4992"
+  }
+}

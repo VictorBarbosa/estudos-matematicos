@@ -21,6 +21,14 @@ import enumerosComplexosFacil12 from '@core/enunciados/enunciados/numeros-comple
 import enumerosComplexosFacil13 from '@core/enunciados/enunciados/numeros-complexos/facil/13.json';
 import enumerosComplexosFacil14 from '@core/enunciados/enunciados/numeros-complexos/facil/14.json';
 import enumerosComplexosFacil15 from '@core/enunciados/enunciados/numeros-complexos/facil/15.json';
+import enumerosComplexosFacilBanco18401 from '@core/enunciados/enunciados/numeros-complexos/facil/banco-184-01.json';
+import enumerosComplexosFacilBanco18402 from '@core/enunciados/enunciados/numeros-complexos/facil/banco-184-02.json';
+import enumerosComplexosFacilBanco18403 from '@core/enunciados/enunciados/numeros-complexos/facil/banco-184-03.json';
+import enumerosComplexosFacilBanco18404 from '@core/enunciados/enunciados/numeros-complexos/facil/banco-184-04.json';
+import enumerosComplexosFacilBanco18405 from '@core/enunciados/enunciados/numeros-complexos/facil/banco-184-05.json';
+import enumerosComplexosFacilBanco18406 from '@core/enunciados/enunciados/numeros-complexos/facil/banco-184-06.json';
+import enumerosComplexosFacilBanco18407 from '@core/enunciados/enunciados/numeros-complexos/facil/banco-184-07.json';
+import enumerosComplexosFacilBanco18408 from '@core/enunciados/enunciados/numeros-complexos/facil/banco-184-08.json';
 import enumerosComplexosMedio01 from '@core/enunciados/enunciados/numeros-complexos/medio/01.json';
 import enumerosComplexosMedio02 from '@core/enunciados/enunciados/numeros-complexos/medio/02.json';
 import enumerosComplexosMedio03 from '@core/enunciados/enunciados/numeros-complexos/medio/03.json';
@@ -44,6 +52,14 @@ import enumerosComplexosMedioBanco04605 from '@core/enunciados/enunciados/numero
 import enumerosComplexosMedioBanco04606 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-046-06.json';
 import enumerosComplexosMedioBanco04607 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-046-07.json';
 import enumerosComplexosMedioBanco04608 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-046-08.json';
+import enumerosComplexosMedioBanco18501 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-185-01.json';
+import enumerosComplexosMedioBanco18502 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-185-02.json';
+import enumerosComplexosMedioBanco18503 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-185-03.json';
+import enumerosComplexosMedioBanco18504 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-185-04.json';
+import enumerosComplexosMedioBanco18505 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-185-05.json';
+import enumerosComplexosMedioBanco18506 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-185-06.json';
+import enumerosComplexosMedioBanco18507 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-185-07.json';
+import enumerosComplexosMedioBanco18508 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-185-08.json';
 import enumerosComplexosDificil01 from '@core/enunciados/enunciados/numeros-complexos/dificil/01.json';
 import enumerosComplexosDificil02 from '@core/enunciados/enunciados/numeros-complexos/dificil/02.json';
 import enumerosComplexosDificil03 from '@core/enunciados/enunciados/numeros-complexos/dificil/03.json';
@@ -97,6 +113,14 @@ export const ENTRADAS_DE_NUMEROS_COMPLEXOS: readonly EntradaDeEnunciado[] = [
   { topico: 'numeros-complexos', nivel: 'facil', conteudo: enumerosComplexosFacil13 },
   { topico: 'numeros-complexos', nivel: 'facil', conteudo: enumerosComplexosFacil14 },
   { topico: 'numeros-complexos', nivel: 'facil', conteudo: enumerosComplexosFacil15 },
+  { topico: 'numeros-complexos', nivel: 'facil', conteudo: enumerosComplexosFacilBanco18401 },
+  { topico: 'numeros-complexos', nivel: 'facil', conteudo: enumerosComplexosFacilBanco18402 },
+  { topico: 'numeros-complexos', nivel: 'facil', conteudo: enumerosComplexosFacilBanco18403 },
+  { topico: 'numeros-complexos', nivel: 'facil', conteudo: enumerosComplexosFacilBanco18404 },
+  { topico: 'numeros-complexos', nivel: 'facil', conteudo: enumerosComplexosFacilBanco18405 },
+  { topico: 'numeros-complexos', nivel: 'facil', conteudo: enumerosComplexosFacilBanco18406 },
+  { topico: 'numeros-complexos', nivel: 'facil', conteudo: enumerosComplexosFacilBanco18407 },
+  { topico: 'numeros-complexos', nivel: 'facil', conteudo: enumerosComplexosFacilBanco18408 },
   { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedio01 },
   { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedio02 },
   { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedio03 },
@@ -120,6 +144,14 @@ export const ENTRADAS_DE_NUMEROS_COMPLEXOS: readonly EntradaDeEnunciado[] = [
   { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco04606 },
   { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco04607 },
   { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco04608 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco18501 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco18502 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco18503 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco18504 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco18505 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco18506 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco18507 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco18508 },
   { topico: 'numeros-complexos', nivel: 'dificil', conteudo: enumerosComplexosDificil01 },
   { topico: 'numeros-complexos', nivel: 'dificil', conteudo: enumerosComplexosDificil02 },
   { topico: 'numeros-complexos', nivel: 'dificil', conteudo: enumerosComplexosDificil03 },

@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Um fio é cortado por vez entre {dados-calculo.fios} fios: {dados-calculo.bons} não causam efeito, {dados-calculo.fatais} causam explosão e 1 desativa. Qual é a probabilidade de haver uma SEGUNDA tentativa? Use quatro casas decimais.",
+    "fr": "On coupe un fil à la fois parmi {dados-calculo.fios} : {dados-calculo.bons} sont sans effet, {dados-calculo.fatais} font exploser et 1 désamorce. Quelle est la probabilité d’avoir une DEUXIÈME tentative ? Avec quatre décimales.",
+    "en": "One wire is cut at a time out of {dados-calculo.fios}: {dados-calculo.bons} do nothing, {dados-calculo.fatais} cause an explosion and 1 defuses. What is the probability of getting a SECOND try? Use four decimal places."
+  },
+  "dados-calculo": {
+    "fios": "11",
+    "bons": "1",
+    "fatais": "9",
+    "total": "0.0909"
+  }
+}

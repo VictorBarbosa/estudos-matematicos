@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Qual é a distância entre os pontos A({dados-calculo.ax}, {dados-calculo.ay}) e B({dados-calculo.bx}, {dados-calculo.by})?",
+    "fr": "Quelle est la distance entre les points A({dados-calculo.ax}, {dados-calculo.ay}) et B({dados-calculo.bx}, {dados-calculo.by}) ?",
+    "en": "What is the distance between the points A({dados-calculo.ax}, {dados-calculo.ay}) and B({dados-calculo.bx}, {dados-calculo.by})?"
+  },
+  "dados-calculo": {
+    "ax": "-3",
+    "ay": "7",
+    "bx": "7",
+    "by": "31",
+    "total": "26"
+  }
+}
