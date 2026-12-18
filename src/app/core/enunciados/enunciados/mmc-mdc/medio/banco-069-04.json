@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Qual é o maior fator primo de {dados-calculo.n}?",
+    "fr": "Quel est le plus grand facteur premier de {dados-calculo.n} ?",
+    "en": "What is the largest prime factor of {dados-calculo.n}?"
+  },
+  "dados-calculo": {
+    "n": "1704",
+    "total": "71"
+  }
+}

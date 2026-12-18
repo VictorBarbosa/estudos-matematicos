@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Alguém saiu com certa quantia e entrou em {dados-calculo.lojas} lojas. Em cada uma gastou {dados-calculo.num}/{dados-calculo.den} do que tinha ao entrar. Se sobraram R$ {dados-calculo.sobra},00, com quanto ela saiu de casa?",
+    "fr": "Quelqu’un sort avec une certaine somme et entre dans {dados-calculo.lojas} magasins. Dans chacun il dépense {dados-calculo.num}/{dados-calculo.den} de ce qu’il a en entrant. S’il lui reste {dados-calculo.sobra} reais, avec combien était-il parti ?",
+    "en": "Someone goes out with some money and enters {dados-calculo.lojas} shops. In each one they spend {dados-calculo.num}/{dados-calculo.den} of what they have on entering. If {dados-calculo.sobra} reais are left, how much did they start with?"
+  },
+  "dados-calculo": {
+    "lojas": "2",
+    "num": "2",
+    "den": "3",
+    "sobra": "8",
+    "total": "72"
+  }
+}

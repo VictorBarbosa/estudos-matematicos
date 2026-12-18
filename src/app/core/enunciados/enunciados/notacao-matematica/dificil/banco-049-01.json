@@ -1,0 +1,10 @@
+{
+  "enunciado": {
+    "br": "Considere P = { {0}, 0, ∅, {∅} } e as afirmações: (I) {0} ∈ P; (II) {0} ⊂ P; (III) ∅ ∈ P; (IV) {∅} ⊂ P. Quantas delas são verdadeiras?",
+    "fr": "Soit P = { {0}, 0, ∅, {∅} } et les affirmations : (I) {0} ∈ P ; (II) {0} ⊂ P ; (III) ∅ ∈ P ; (IV) {∅} ⊂ P. Combien sont vraies ?",
+    "en": "Let P = { {0}, 0, ∅, {∅} } and the claims: (I) {0} ∈ P; (II) {0} ⊂ P; (III) ∅ ∈ P; (IV) {∅} ⊂ P. How many are true?"
+  },
+  "dados-calculo": {
+    "total": "4"
+  }
+}

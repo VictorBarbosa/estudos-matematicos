@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Três rolos de fio medem {dados-calculo.a}, {dados-calculo.b} e {dados-calculo.c} metros. Eles serão cortados em pedaços iguais, do maior tamanho possível, sem sobrar fio. Quanto mede cada pedaço?",
+    "fr": "Trois rouleaux de fil mesurent {dados-calculo.a}, {dados-calculo.b} et {dados-calculo.c} mètres. Ils seront coupés en morceaux égaux, aussi longs que possible, sans reste. Combien mesure chaque morceau ?",
+    "en": "Three rolls of wire are {dados-calculo.a}, {dados-calculo.b} and {dados-calculo.c} metres long. They will be cut into equal pieces, as long as possible, with nothing left over. How long is each piece?"
+  },
+  "dados-calculo": {
+    "a": "100",
+    "b": "100",
+    "c": "160",
+    "total": "20"
+  }
+}

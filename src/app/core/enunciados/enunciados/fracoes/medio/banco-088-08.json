@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Num concurso, {dados-calculo.na}/{dados-calculo.da} dos aprovados são mulheres e, entre elas, {dados-calculo.nb}/{dados-calculo.db} nasceram na capital. Que fração do total de aprovados são mulheres nascidas na capital? Responda em decimal.",
+    "fr": "À un concours, {dados-calculo.na}/{dados-calculo.da} des admis sont des femmes et, parmi elles, {dados-calculo.nb}/{dados-calculo.db} sont nées dans la capitale. Quelle fraction du total des admis cela représente-t-il ? Répondez en décimal.",
+    "en": "In a selection, {dados-calculo.na}/{dados-calculo.da} of those admitted are women and, among them, {dados-calculo.nb}/{dados-calculo.db} were born in the capital. What fraction of all those admitted is that? Answer as a decimal."
+  },
+  "dados-calculo": {
+    "na": "1",
+    "da": "4",
+    "nb": "4",
+    "db": "7",
+    "total": "0.1429"
+  }
+}

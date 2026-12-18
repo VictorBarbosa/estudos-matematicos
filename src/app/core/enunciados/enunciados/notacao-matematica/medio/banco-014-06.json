@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Numa academia, {dados-calculo.a} alunos fazem musculação, {dados-calculo.b} fazem pilates e {dados-calculo.ambos} fazem as duas coisas. Quantos fazem APENAS uma das duas modalidades?",
+    "fr": "Dans une salle de sport, {dados-calculo.a} élèves font de la musculation, {dados-calculo.b} font du pilates et {dados-calculo.ambos} font les deux. Combien n’en font QU’UNE des deux ?",
+    "en": "At a gym, {dados-calculo.a} students do weights, {dados-calculo.b} do pilates and {dados-calculo.ambos} do both. How many do ONLY one of the two?"
+  },
+  "dados-calculo": {
+    "a": "88",
+    "b": "69",
+    "ambos": "14",
+    "total": "129"
+  }
+}

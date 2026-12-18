@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Uma empresa tinha R$ {dados-calculo.orcamento},00 de orçamento e usou {dados-calculo.num}/{dados-calculo.den} dele na compra de equipamentos. Quanto sobrou?",
+    "fr": "Une entreprise disposait de {dados-calculo.orcamento} reais de budget et en a utilisé {dados-calculo.num}/{dados-calculo.den} pour acheter du matériel. Combien reste-t-il ?",
+    "en": "A company had a budget of {dados-calculo.orcamento} reais and spent {dados-calculo.num}/{dados-calculo.den} of it on equipment. How much is left?"
+  },
+  "dados-calculo": {
+    "orcamento": "15000",
+    "num": "3",
+    "den": "6",
+    "total": "7500"
+  }
+}

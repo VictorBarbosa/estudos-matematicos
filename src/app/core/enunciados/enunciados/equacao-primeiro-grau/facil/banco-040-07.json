@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Uma agência cobra C = {dados-calculo.a}x + {dados-calculo.b} reais por uma viagem com x passageiros. Para um grupo de {dados-calculo.x} pessoas, quanto custa?",
+    "fr": "Une agence facture C = {dados-calculo.a}x + {dados-calculo.b} reais pour un voyage à x passagers. Pour un groupe de {dados-calculo.x} personnes, combien cela coûte-t-il ?",
+    "en": "An agency charges C = {dados-calculo.a}x + {dados-calculo.b} reais for a trip with x passengers. For a group of {dados-calculo.x} people, how much does it cost?"
+  },
+  "dados-calculo": {
+    "a": "40",
+    "b": "500",
+    "x": "35",
+    "total": "1900"
+  }
+}

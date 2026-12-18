@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Um capital de R$ {dados-calculo.capital},00 aplicado a juros simples por {dados-calculo.meses} meses rendeu R$ {dados-calculo.juros},00. Qual foi a taxa mensal, em porcentagem?",
+    "fr": "Un capital de {dados-calculo.capital} reais placé à intérêts simples pendant {dados-calculo.meses} mois a rapporté {dados-calculo.juros} reais. Quel était le taux mensuel, en pourcentage ?",
+    "en": "A principal of {dados-calculo.capital} reais at simple interest for {dados-calculo.meses} months earned {dados-calculo.juros} reais. What was the monthly rate, as a percentage?"
+  },
+  "dados-calculo": {
+    "capital": "18000",
+    "meses": "4",
+    "juros": "1800",
+    "total": "2.5"
+  }
+}

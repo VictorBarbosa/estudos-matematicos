@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "João tem {dados-calculo.a} figurinhas e Pedro tem {dados-calculo.b}. Quantas João precisa dar a Pedro para que Pedro fique com exatamente {dados-calculo.folga} a mais que João?",
+    "fr": "João a {dados-calculo.a} images et Pedro en a {dados-calculo.b}. Combien João doit-il en donner à Pedro pour que Pedro en ait exactement {dados-calculo.folga} de plus que João ?",
+    "en": "João has {dados-calculo.a} stickers and Pedro has {dados-calculo.b}. How many must João give Pedro so that Pedro ends up with exactly {dados-calculo.folga} more than João?"
+  },
+  "dados-calculo": {
+    "a": "197",
+    "b": "115",
+    "folga": "30",
+    "total": "56"
+  }
+}

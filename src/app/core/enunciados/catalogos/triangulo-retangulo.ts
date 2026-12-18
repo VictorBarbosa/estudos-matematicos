@@ -10,10 +10,26 @@ import etrianguloRetanguloFacil01 from '@core/enunciados/enunciados/triangulo-re
 import etrianguloRetanguloFacil02 from '@core/enunciados/enunciados/triangulo-retangulo/facil/02.json';
 import etrianguloRetanguloFacil03 from '@core/enunciados/enunciados/triangulo-retangulo/facil/03.json';
 import etrianguloRetanguloFacil04 from '@core/enunciados/enunciados/triangulo-retangulo/facil/04.json';
+import etrianguloRetanguloFacilBanco03701 from '@core/enunciados/enunciados/triangulo-retangulo/facil/banco-037-01.json';
+import etrianguloRetanguloFacilBanco03702 from '@core/enunciados/enunciados/triangulo-retangulo/facil/banco-037-02.json';
+import etrianguloRetanguloFacilBanco03703 from '@core/enunciados/enunciados/triangulo-retangulo/facil/banco-037-03.json';
+import etrianguloRetanguloFacilBanco03704 from '@core/enunciados/enunciados/triangulo-retangulo/facil/banco-037-04.json';
+import etrianguloRetanguloFacilBanco03705 from '@core/enunciados/enunciados/triangulo-retangulo/facil/banco-037-05.json';
+import etrianguloRetanguloFacilBanco03706 from '@core/enunciados/enunciados/triangulo-retangulo/facil/banco-037-06.json';
+import etrianguloRetanguloFacilBanco03707 from '@core/enunciados/enunciados/triangulo-retangulo/facil/banco-037-07.json';
+import etrianguloRetanguloFacilBanco03708 from '@core/enunciados/enunciados/triangulo-retangulo/facil/banco-037-08.json';
 import etrianguloRetanguloMedio01 from '@core/enunciados/enunciados/triangulo-retangulo/medio/01.json';
 import etrianguloRetanguloMedio02 from '@core/enunciados/enunciados/triangulo-retangulo/medio/02.json';
 import etrianguloRetanguloMedio03 from '@core/enunciados/enunciados/triangulo-retangulo/medio/03.json';
 import etrianguloRetanguloMedio04 from '@core/enunciados/enunciados/triangulo-retangulo/medio/04.json';
+import etrianguloRetanguloMedioBanco03601 from '@core/enunciados/enunciados/triangulo-retangulo/medio/banco-036-01.json';
+import etrianguloRetanguloMedioBanco03602 from '@core/enunciados/enunciados/triangulo-retangulo/medio/banco-036-02.json';
+import etrianguloRetanguloMedioBanco03603 from '@core/enunciados/enunciados/triangulo-retangulo/medio/banco-036-03.json';
+import etrianguloRetanguloMedioBanco03604 from '@core/enunciados/enunciados/triangulo-retangulo/medio/banco-036-04.json';
+import etrianguloRetanguloMedioBanco03605 from '@core/enunciados/enunciados/triangulo-retangulo/medio/banco-036-05.json';
+import etrianguloRetanguloMedioBanco03606 from '@core/enunciados/enunciados/triangulo-retangulo/medio/banco-036-06.json';
+import etrianguloRetanguloMedioBanco03607 from '@core/enunciados/enunciados/triangulo-retangulo/medio/banco-036-07.json';
+import etrianguloRetanguloMedioBanco03608 from '@core/enunciados/enunciados/triangulo-retangulo/medio/banco-036-08.json';
 import etrianguloRetanguloDificil01 from '@core/enunciados/enunciados/triangulo-retangulo/dificil/01.json';
 import etrianguloRetanguloDificil02 from '@core/enunciados/enunciados/triangulo-retangulo/dificil/02.json';
 import etrianguloRetanguloDificil03 from '@core/enunciados/enunciados/triangulo-retangulo/dificil/03.json';
@@ -75,10 +91,26 @@ export const ENTRADAS_DE_TRIANGULO_RETANGULO: readonly EntradaDeEnunciado[] = [
   { topico: 'triangulo-retangulo', nivel: 'facil', conteudo: etrianguloRetanguloFacil02 },
   { topico: 'triangulo-retangulo', nivel: 'facil', conteudo: etrianguloRetanguloFacil03 },
   { topico: 'triangulo-retangulo', nivel: 'facil', conteudo: etrianguloRetanguloFacil04 },
+  { topico: 'triangulo-retangulo', nivel: 'facil', conteudo: etrianguloRetanguloFacilBanco03701 },
+  { topico: 'triangulo-retangulo', nivel: 'facil', conteudo: etrianguloRetanguloFacilBanco03702 },
+  { topico: 'triangulo-retangulo', nivel: 'facil', conteudo: etrianguloRetanguloFacilBanco03703 },
+  { topico: 'triangulo-retangulo', nivel: 'facil', conteudo: etrianguloRetanguloFacilBanco03704 },
+  { topico: 'triangulo-retangulo', nivel: 'facil', conteudo: etrianguloRetanguloFacilBanco03705 },
+  { topico: 'triangulo-retangulo', nivel: 'facil', conteudo: etrianguloRetanguloFacilBanco03706 },
+  { topico: 'triangulo-retangulo', nivel: 'facil', conteudo: etrianguloRetanguloFacilBanco03707 },
+  { topico: 'triangulo-retangulo', nivel: 'facil', conteudo: etrianguloRetanguloFacilBanco03708 },
   { topico: 'triangulo-retangulo', nivel: 'medio', conteudo: etrianguloRetanguloMedio01 },
   { topico: 'triangulo-retangulo', nivel: 'medio', conteudo: etrianguloRetanguloMedio02 },
   { topico: 'triangulo-retangulo', nivel: 'medio', conteudo: etrianguloRetanguloMedio03 },
   { topico: 'triangulo-retangulo', nivel: 'medio', conteudo: etrianguloRetanguloMedio04 },
+  { topico: 'triangulo-retangulo', nivel: 'medio', conteudo: etrianguloRetanguloMedioBanco03601 },
+  { topico: 'triangulo-retangulo', nivel: 'medio', conteudo: etrianguloRetanguloMedioBanco03602 },
+  { topico: 'triangulo-retangulo', nivel: 'medio', conteudo: etrianguloRetanguloMedioBanco03603 },
+  { topico: 'triangulo-retangulo', nivel: 'medio', conteudo: etrianguloRetanguloMedioBanco03604 },
+  { topico: 'triangulo-retangulo', nivel: 'medio', conteudo: etrianguloRetanguloMedioBanco03605 },
+  { topico: 'triangulo-retangulo', nivel: 'medio', conteudo: etrianguloRetanguloMedioBanco03606 },
+  { topico: 'triangulo-retangulo', nivel: 'medio', conteudo: etrianguloRetanguloMedioBanco03607 },
+  { topico: 'triangulo-retangulo', nivel: 'medio', conteudo: etrianguloRetanguloMedioBanco03608 },
   { topico: 'triangulo-retangulo', nivel: 'dificil', conteudo: etrianguloRetanguloDificil01 },
   { topico: 'triangulo-retangulo', nivel: 'dificil', conteudo: etrianguloRetanguloDificil02 },
   { topico: 'triangulo-retangulo', nivel: 'dificil', conteudo: etrianguloRetanguloDificil03 },

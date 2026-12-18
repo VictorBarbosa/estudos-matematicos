@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Um número multiplicado por {dados-calculo.potencia} resulta em {dados-calculo.produto}. Qual é esse número?",
+    "fr": "Un nombre multiplié par {dados-calculo.potencia} donne {dados-calculo.produto}. Quel est ce nombre ?",
+    "en": "A number multiplied by {dados-calculo.potencia} gives {dados-calculo.produto}. Which number is it?"
+  },
+  "dados-calculo": {
+    "potencia": "100",
+    "produto": "64",
+    "total": "0.64"
+  }
+}

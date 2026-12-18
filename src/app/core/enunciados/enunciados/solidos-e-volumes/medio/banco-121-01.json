@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Um cilindro tem raio de base {dados-calculo.r} cm e altura {dados-calculo.h} cm. Qual é o volume, em cm³? Use π = 3,14 e duas casas decimais.",
+    "fr": "Un cylindre a un rayon de base de {dados-calculo.r} cm et une hauteur de {dados-calculo.h} cm. Quel est son volume, en cm³ ? Utilisez π = 3,14 et deux décimales.",
+    "en": "A cylinder has base radius {dados-calculo.r} cm and height {dados-calculo.h} cm. What is its volume, in cm³? Use π = 3.14 and two decimal places."
+  },
+  "dados-calculo": {
+    "r": "3",
+    "h": "15",
+    "total": "423.90"
+  }
+}

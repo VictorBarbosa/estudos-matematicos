@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Uma mãe teve um filho aos {dados-calculo.idadeParto} anos. Hoje a idade do filho é {dados-calculo.num}/{dados-calculo.den} da idade dela. Qual é a soma das duas idades atuais?",
+    "fr": "Une mère a eu un enfant à {dados-calculo.idadeParto} ans. Aujourd’hui l’âge de l’enfant vaut {dados-calculo.num}/{dados-calculo.den} de celui de la mère. Quelle est la somme des deux âges actuels ?",
+    "en": "A mother had a child at {dados-calculo.idadeParto}. Today the child’s age is {dados-calculo.num}/{dados-calculo.den} of hers. What is the sum of their present ages?"
+  },
+  "dados-calculo": {
+    "idadeParto": "50",
+    "num": "2",
+    "den": "6",
+    "total": "100"
+  }
+}

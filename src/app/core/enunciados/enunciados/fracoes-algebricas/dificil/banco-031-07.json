@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Simplifique (a² − b²)(a + b) / (a − b) e calcule o resultado para a = {dados-calculo.a} e b = {dados-calculo.b}.",
+    "fr": "Simplifiez (a² − b²)(a + b) / (a − b), puis calculez le résultat pour a = {dados-calculo.a} et b = {dados-calculo.b}.",
+    "en": "Simplify (a² − b²)(a + b) / (a − b) and work out the result for a = {dados-calculo.a} and b = {dados-calculo.b}."
+  },
+  "dados-calculo": {
+    "a": "-6",
+    "b": "-5",
+    "total": "121"
+  }
+}

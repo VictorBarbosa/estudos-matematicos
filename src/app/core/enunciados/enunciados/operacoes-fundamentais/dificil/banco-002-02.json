@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Numa divisão de números naturais, o quociente e o resto são ambos iguais a {dados-calculo.k}. Qual é o menor dividendo possível?",
+    "fr": "Dans une division de nombres naturels, le quotient et le reste valent tous deux {dados-calculo.k}. Quel est le plus petit dividende possible ?",
+    "en": "In a division of natural numbers the quotient and the remainder are both {dados-calculo.k}. What is the smallest possible dividend?"
+  },
+  "dados-calculo": {
+    "k": "9",
+    "total": "99"
+  }
+}

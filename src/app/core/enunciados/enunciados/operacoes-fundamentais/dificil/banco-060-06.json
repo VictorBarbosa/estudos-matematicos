@@ -1,0 +1,21 @@
+{
+  "enunciado": {
+    "br": "Calcule {[({dados-calculo.a} · {dados-calculo.b} + {dados-calculo.c}) ÷ {dados-calculo.d} + ({dados-calculo.e} + {dados-calculo.f} ÷ {dados-calculo.g}) · {dados-calculo.h}] · 2 − ({dados-calculo.i} − {dados-calculo.j}) ÷ {dados-calculo.k}} · 2.",
+    "fr": "Calculez {[({dados-calculo.a} · {dados-calculo.b} + {dados-calculo.c}) ÷ {dados-calculo.d} + ({dados-calculo.e} + {dados-calculo.f} ÷ {dados-calculo.g}) · {dados-calculo.h}] · 2 − ({dados-calculo.i} − {dados-calculo.j}) ÷ {dados-calculo.k}} · 2.",
+    "en": "Work out {[({dados-calculo.a} · {dados-calculo.b} + {dados-calculo.c}) ÷ {dados-calculo.d} + ({dados-calculo.e} + {dados-calculo.f} ÷ {dados-calculo.g}) · {dados-calculo.h}] · 2 − ({dados-calculo.i} − {dados-calculo.j}) ÷ {dados-calculo.k}} · 2."
+  },
+  "dados-calculo": {
+    "a": "2",
+    "b": "9",
+    "c": "3",
+    "d": "7",
+    "e": "3",
+    "f": "20",
+    "g": "4",
+    "h": "3",
+    "i": "22",
+    "j": "2",
+    "k": "4",
+    "total": "98"
+  }
+}

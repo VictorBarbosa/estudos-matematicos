@@ -36,6 +36,14 @@ import eequacaoSegundoGrauMedio12 from '@core/enunciados/enunciados/equacao-segu
 import eequacaoSegundoGrauMedio13 from '@core/enunciados/enunciados/equacao-segundo-grau/medio/13.json';
 import eequacaoSegundoGrauMedio14 from '@core/enunciados/enunciados/equacao-segundo-grau/medio/14.json';
 import eequacaoSegundoGrauMedio15 from '@core/enunciados/enunciados/equacao-segundo-grau/medio/15.json';
+import eequacaoSegundoGrauMedioBanco04201 from '@core/enunciados/enunciados/equacao-segundo-grau/medio/banco-042-01.json';
+import eequacaoSegundoGrauMedioBanco04202 from '@core/enunciados/enunciados/equacao-segundo-grau/medio/banco-042-02.json';
+import eequacaoSegundoGrauMedioBanco04203 from '@core/enunciados/enunciados/equacao-segundo-grau/medio/banco-042-03.json';
+import eequacaoSegundoGrauMedioBanco04204 from '@core/enunciados/enunciados/equacao-segundo-grau/medio/banco-042-04.json';
+import eequacaoSegundoGrauMedioBanco04205 from '@core/enunciados/enunciados/equacao-segundo-grau/medio/banco-042-05.json';
+import eequacaoSegundoGrauMedioBanco04206 from '@core/enunciados/enunciados/equacao-segundo-grau/medio/banco-042-06.json';
+import eequacaoSegundoGrauMedioBanco04207 from '@core/enunciados/enunciados/equacao-segundo-grau/medio/banco-042-07.json';
+import eequacaoSegundoGrauMedioBanco04208 from '@core/enunciados/enunciados/equacao-segundo-grau/medio/banco-042-08.json';
 import eequacaoSegundoGrauDificil01 from '@core/enunciados/enunciados/equacao-segundo-grau/dificil/01.json';
 import eequacaoSegundoGrauDificil02 from '@core/enunciados/enunciados/equacao-segundo-grau/dificil/02.json';
 import eequacaoSegundoGrauDificil03 from '@core/enunciados/enunciados/equacao-segundo-grau/dificil/03.json';
@@ -108,6 +116,14 @@ export const ENTRADAS_DE_EQUACAO_SEGUNDO_GRAU: readonly EntradaDeEnunciado[] = [
   { topico: 'equacao-segundo-grau', nivel: 'medio', conteudo: eequacaoSegundoGrauMedio13 },
   { topico: 'equacao-segundo-grau', nivel: 'medio', conteudo: eequacaoSegundoGrauMedio14 },
   { topico: 'equacao-segundo-grau', nivel: 'medio', conteudo: eequacaoSegundoGrauMedio15 },
+  { topico: 'equacao-segundo-grau', nivel: 'medio', conteudo: eequacaoSegundoGrauMedioBanco04201 },
+  { topico: 'equacao-segundo-grau', nivel: 'medio', conteudo: eequacaoSegundoGrauMedioBanco04202 },
+  { topico: 'equacao-segundo-grau', nivel: 'medio', conteudo: eequacaoSegundoGrauMedioBanco04203 },
+  { topico: 'equacao-segundo-grau', nivel: 'medio', conteudo: eequacaoSegundoGrauMedioBanco04204 },
+  { topico: 'equacao-segundo-grau', nivel: 'medio', conteudo: eequacaoSegundoGrauMedioBanco04205 },
+  { topico: 'equacao-segundo-grau', nivel: 'medio', conteudo: eequacaoSegundoGrauMedioBanco04206 },
+  { topico: 'equacao-segundo-grau', nivel: 'medio', conteudo: eequacaoSegundoGrauMedioBanco04207 },
+  { topico: 'equacao-segundo-grau', nivel: 'medio', conteudo: eequacaoSegundoGrauMedioBanco04208 },
   { topico: 'equacao-segundo-grau', nivel: 'dificil', conteudo: eequacaoSegundoGrauDificil01 },
   { topico: 'equacao-segundo-grau', nivel: 'dificil', conteudo: eequacaoSegundoGrauDificil02 },
   { topico: 'equacao-segundo-grau', nivel: 'dificil', conteudo: eequacaoSegundoGrauDificil03 },

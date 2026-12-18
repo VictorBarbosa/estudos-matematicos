@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Um cilindro reto tem raio {dados-calculo.r} e altura {dados-calculo.h}. Dividindo a área TOTAL pela área LATERAL, que número se obtém? Use quatro casas decimais.",
+    "fr": "Un cylindre droit a un rayon {dados-calculo.r} et une hauteur {dados-calculo.h}. En divisant l’aire TOTALE par l’aire LATÉRALE, quel nombre obtient-on ? Avec quatre décimales.",
+    "en": "A right cylinder has radius {dados-calculo.r} and height {dados-calculo.h}. Dividing the TOTAL area by the LATERAL area, what number do you get?"
+  },
+  "dados-calculo": {
+    "r": "8",
+    "h": "13",
+    "total": "1.6154"
+  }
+}

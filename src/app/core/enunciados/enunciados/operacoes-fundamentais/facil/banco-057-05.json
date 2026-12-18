@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Um auditório tem {dados-calculo.fileiras} fileiras com o mesmo número de poltronas e {dados-calculo.poltronas} poltronas ao todo. Quantas poltronas há em cada fileira?",
+    "fr": "Une salle a {dados-calculo.fileiras} rangées comptant le même nombre de sièges et {dados-calculo.poltronas} sièges en tout. Combien de sièges par rangée ?",
+    "en": "An auditorium has {dados-calculo.fileiras} rows with the same number of seats and {dados-calculo.poltronas} seats in all. How many seats are in each row?"
+  },
+  "dados-calculo": {
+    "fileiras": "33",
+    "poltronas": "264",
+    "total": "8"
+  }
+}

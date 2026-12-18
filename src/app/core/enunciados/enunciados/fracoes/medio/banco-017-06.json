@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Um tanque está com {dados-calculo.na}/{dados-calculo.da} da sua capacidade cheio de água. Retira-se {dados-calculo.nb}/{dados-calculo.db} da água que está lá dentro. Que fração da capacidade TOTAL do tanque ainda tem água? Responda em decimal.",
+    "fr": "Un réservoir est rempli aux {dados-calculo.na}/{dados-calculo.da} de sa capacité. On retire {dados-calculo.nb}/{dados-calculo.db} de l’eau qui s’y trouve. Quelle fraction de la capacité TOTALE contient encore de l’eau ? Répondez en décimal.",
+    "en": "A tank is filled to {dados-calculo.na}/{dados-calculo.da} of its capacity. Then {dados-calculo.nb}/{dados-calculo.db} of the water inside is drained. What fraction of the TOTAL capacity still holds water? Answer as a decimal."
+  },
+  "dados-calculo": {
+    "na": "2",
+    "da": "4",
+    "nb": "1",
+    "db": "2",
+    "total": "0.25"
+  }
+}

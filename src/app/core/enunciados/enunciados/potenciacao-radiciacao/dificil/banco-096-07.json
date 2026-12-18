@@ -1,0 +1,15 @@
+{
+  "enunciado": {
+    "br": "Considere: (I) {dados-calculo.a}^{dados-calculo.m} · {dados-calculo.a}^{dados-calculo.n} = {dados-calculo.a}^{dados-calculo.soma}; (II) ({dados-calculo.a}^{dados-calculo.m})^{dados-calculo.n} = {dados-calculo.a}^{dados-calculo.produto}; (III) {dados-calculo.a}^0 = 0; (IV) {dados-calculo.a}^{-m} = 1/{dados-calculo.a}^{dados-calculo.m}. Quantas são verdadeiras?",
+    "fr": "Considérez : (I) {dados-calculo.a}^{dados-calculo.m} · {dados-calculo.a}^{dados-calculo.n} = {dados-calculo.a}^{dados-calculo.soma} ; (II) ({dados-calculo.a}^{dados-calculo.m})^{dados-calculo.n} = {dados-calculo.a}^{dados-calculo.produto} ; (III) {dados-calculo.a}^0 = 0 ; (IV) {dados-calculo.a}^{-m} = 1/{dados-calculo.a}^{dados-calculo.m}. Combien sont vraies ?",
+    "en": "Consider: (I) {dados-calculo.a}^{dados-calculo.m} · {dados-calculo.a}^{dados-calculo.n} = {dados-calculo.a}^{dados-calculo.soma}; (II) ({dados-calculo.a}^{dados-calculo.m})^{dados-calculo.n} = {dados-calculo.a}^{dados-calculo.produto}; (III) {dados-calculo.a}^0 = 0; (IV) {dados-calculo.a}^{-m} = 1/{dados-calculo.a}^{dados-calculo.m}. How many are true?"
+  },
+  "dados-calculo": {
+    "a": "4",
+    "m": "5",
+    "n": "2",
+    "soma": "7",
+    "produto": "10",
+    "total": "3"
+  }
+}

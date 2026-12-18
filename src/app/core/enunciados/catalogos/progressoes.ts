@@ -51,6 +51,14 @@ import eprogressoesDificil12 from '@core/enunciados/enunciados/progressoes/dific
 import eprogressoesDificil13 from '@core/enunciados/enunciados/progressoes/dificil/13.json';
 import eprogressoesDificil14 from '@core/enunciados/enunciados/progressoes/dificil/14.json';
 import eprogressoesDificil15 from '@core/enunciados/enunciados/progressoes/dificil/15.json';
+import eprogressoesDificilBanco08501 from '@core/enunciados/enunciados/progressoes/dificil/banco-085-01.json';
+import eprogressoesDificilBanco08502 from '@core/enunciados/enunciados/progressoes/dificil/banco-085-02.json';
+import eprogressoesDificilBanco08503 from '@core/enunciados/enunciados/progressoes/dificil/banco-085-03.json';
+import eprogressoesDificilBanco08504 from '@core/enunciados/enunciados/progressoes/dificil/banco-085-04.json';
+import eprogressoesDificilBanco08505 from '@core/enunciados/enunciados/progressoes/dificil/banco-085-05.json';
+import eprogressoesDificilBanco08506 from '@core/enunciados/enunciados/progressoes/dificil/banco-085-06.json';
+import eprogressoesDificilBanco08507 from '@core/enunciados/enunciados/progressoes/dificil/banco-085-07.json';
+import eprogressoesDificilBanco08508 from '@core/enunciados/enunciados/progressoes/dificil/banco-085-08.json';
 import eprogressoesExtremo01 from '@core/enunciados/enunciados/progressoes/extremo/01.json';
 import eprogressoesExtremo02 from '@core/enunciados/enunciados/progressoes/extremo/02.json';
 import eprogressoesExtremo03 from '@core/enunciados/enunciados/progressoes/extremo/03.json';
@@ -120,6 +128,14 @@ export const ENTRADAS_DE_PROGRESSOES: readonly EntradaDeEnunciado[] = [
   { topico: 'progressoes', nivel: 'dificil', conteudo: eprogressoesDificil13 },
   { topico: 'progressoes', nivel: 'dificil', conteudo: eprogressoesDificil14 },
   { topico: 'progressoes', nivel: 'dificil', conteudo: eprogressoesDificil15 },
+  { topico: 'progressoes', nivel: 'dificil', conteudo: eprogressoesDificilBanco08501 },
+  { topico: 'progressoes', nivel: 'dificil', conteudo: eprogressoesDificilBanco08502 },
+  { topico: 'progressoes', nivel: 'dificil', conteudo: eprogressoesDificilBanco08503 },
+  { topico: 'progressoes', nivel: 'dificil', conteudo: eprogressoesDificilBanco08504 },
+  { topico: 'progressoes', nivel: 'dificil', conteudo: eprogressoesDificilBanco08505 },
+  { topico: 'progressoes', nivel: 'dificil', conteudo: eprogressoesDificilBanco08506 },
+  { topico: 'progressoes', nivel: 'dificil', conteudo: eprogressoesDificilBanco08507 },
+  { topico: 'progressoes', nivel: 'dificil', conteudo: eprogressoesDificilBanco08508 },
   { topico: 'progressoes', nivel: 'extremo', conteudo: eprogressoesExtremo01 },
   { topico: 'progressoes', nivel: 'extremo', conteudo: eprogressoesExtremo02 },
   { topico: 'progressoes', nivel: 'extremo', conteudo: eprogressoesExtremo03 },

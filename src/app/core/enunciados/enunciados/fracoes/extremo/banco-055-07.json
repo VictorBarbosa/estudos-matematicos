@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "A expressão {dados-calculo.a} − {dados-calculo.b} + {dados-calculo.c}/{dados-calculo.d} vale, na forma de fração irredutível, p/q. Qual é o dobro de p + q?",
+    "fr": "L’expression {dados-calculo.a} − {dados-calculo.b} + {dados-calculo.c}/{dados-calculo.d} vaut, sous forme de fraction irréductible, p/q. Quel est le double de p + q ?",
+    "en": "The expression {dados-calculo.a} − {dados-calculo.b} + {dados-calculo.c}/{dados-calculo.d} equals, as a fraction in lowest terms, p/q. What is twice p + q?"
+  },
+  "dados-calculo": {
+    "a": "39",
+    "b": "2",
+    "c": "3",
+    "d": "7",
+    "total": "538"
+  }
+}

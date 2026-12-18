@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Um conjunto A tem {dados-calculo.a} elementos, um conjunto B tem {dados-calculo.b} elementos e {dados-calculo.ambos} elementos estão nos dois. Quantos elementos tem A ∪ B?",
+    "fr": "Un ensemble A a {dados-calculo.a} éléments, un ensemble B en a {dados-calculo.b}, et {dados-calculo.ambos} éléments sont dans les deux. Combien d’éléments a A ∪ B ?",
+    "en": "A set A has {dados-calculo.a} elements, a set B has {dados-calculo.b}, and {dados-calculo.ambos} elements are in both. How many elements does A ∪ B have?"
+  },
+  "dados-calculo": {
+    "a": "11",
+    "b": "15",
+    "ambos": "3",
+    "total": "23"
+  }
+}

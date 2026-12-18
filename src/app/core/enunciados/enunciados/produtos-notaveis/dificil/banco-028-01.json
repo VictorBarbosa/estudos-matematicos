@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Sabe-se que a + b = {dados-calculo.s} e que a · b = {dados-calculo.p}. Qual é o valor de a² + b²?",
+    "fr": "On sait que a + b = {dados-calculo.s} et que a · b = {dados-calculo.p}. Quelle est la valeur de a² + b² ?",
+    "en": "We know that a + b = {dados-calculo.s} and a · b = {dados-calculo.p}. What is the value of a² + b²?"
+  },
+  "dados-calculo": {
+    "s": "-12",
+    "p": "4",
+    "total": "136"
+  }
+}

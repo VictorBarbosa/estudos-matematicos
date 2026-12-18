@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Num universo de {dados-calculo.u} elementos, sabe-se que A tem {dados-calculo.a} elementos, B tem {dados-calculo.b} e a interseção tem {dados-calculo.inter}. Quantos elementos estão fora de A ∪ B?",
+    "fr": "Dans un univers de {dados-calculo.u} éléments, A en a {dados-calculo.a}, B en a {dados-calculo.b} et l’intersection en a {dados-calculo.inter}. Combien d’éléments sont hors de A ∪ B ?",
+    "en": "In a universe of {dados-calculo.u} elements, A has {dados-calculo.a}, B has {dados-calculo.b} and the intersection has {dados-calculo.inter}. How many elements are outside A ∪ B?"
+  },
+  "dados-calculo": {
+    "u": "81",
+    "a": "36",
+    "b": "31",
+    "inter": "8",
+    "total": "22"
+  }
+}

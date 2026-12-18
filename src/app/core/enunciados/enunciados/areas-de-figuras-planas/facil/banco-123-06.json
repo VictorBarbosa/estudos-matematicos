@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Um quadrado tem perímetro de {dados-calculo.perimetro} metros. Qual é a área dele, em metros quadrados?",
+    "fr": "Un carré a un périmètre de {dados-calculo.perimetro} mètres. Quelle est son aire, en mètres carrés ?",
+    "en": "A square has a perimeter of {dados-calculo.perimetro} metres. What is its area, in square metres?"
+  },
+  "dados-calculo": {
+    "perimetro": "72",
+    "total": "324"
+  }
+}

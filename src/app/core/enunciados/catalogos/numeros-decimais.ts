@@ -21,6 +21,22 @@ import enumerosDecimaisFacil12 from '@core/enunciados/enunciados/numeros-decimai
 import enumerosDecimaisFacil13 from '@core/enunciados/enunciados/numeros-decimais/facil/13.json';
 import enumerosDecimaisFacil14 from '@core/enunciados/enunciados/numeros-decimais/facil/14.json';
 import enumerosDecimaisFacil15 from '@core/enunciados/enunciados/numeros-decimais/facil/15.json';
+import enumerosDecimaisFacilBanco00801 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-008-01.json';
+import enumerosDecimaisFacilBanco00802 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-008-02.json';
+import enumerosDecimaisFacilBanco00803 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-008-03.json';
+import enumerosDecimaisFacilBanco00804 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-008-04.json';
+import enumerosDecimaisFacilBanco00805 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-008-05.json';
+import enumerosDecimaisFacilBanco00806 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-008-06.json';
+import enumerosDecimaisFacilBanco00807 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-008-07.json';
+import enumerosDecimaisFacilBanco00808 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-008-08.json';
+import enumerosDecimaisFacilBanco06301 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-063-01.json';
+import enumerosDecimaisFacilBanco06302 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-063-02.json';
+import enumerosDecimaisFacilBanco06303 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-063-03.json';
+import enumerosDecimaisFacilBanco06304 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-063-04.json';
+import enumerosDecimaisFacilBanco06305 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-063-05.json';
+import enumerosDecimaisFacilBanco06306 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-063-06.json';
+import enumerosDecimaisFacilBanco06307 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-063-07.json';
+import enumerosDecimaisFacilBanco06308 from '@core/enunciados/enunciados/numeros-decimais/facil/banco-063-08.json';
 import enumerosDecimaisMedio01 from '@core/enunciados/enunciados/numeros-decimais/medio/01.json';
 import enumerosDecimaisMedio02 from '@core/enunciados/enunciados/numeros-decimais/medio/02.json';
 import enumerosDecimaisMedio03 from '@core/enunciados/enunciados/numeros-decimais/medio/03.json';
@@ -36,6 +52,14 @@ import enumerosDecimaisMedio12 from '@core/enunciados/enunciados/numeros-decimai
 import enumerosDecimaisMedio13 from '@core/enunciados/enunciados/numeros-decimais/medio/13.json';
 import enumerosDecimaisMedio14 from '@core/enunciados/enunciados/numeros-decimais/medio/14.json';
 import enumerosDecimaisMedio15 from '@core/enunciados/enunciados/numeros-decimais/medio/15.json';
+import enumerosDecimaisMedioBanco00901 from '@core/enunciados/enunciados/numeros-decimais/medio/banco-009-01.json';
+import enumerosDecimaisMedioBanco00902 from '@core/enunciados/enunciados/numeros-decimais/medio/banco-009-02.json';
+import enumerosDecimaisMedioBanco00903 from '@core/enunciados/enunciados/numeros-decimais/medio/banco-009-03.json';
+import enumerosDecimaisMedioBanco00904 from '@core/enunciados/enunciados/numeros-decimais/medio/banco-009-04.json';
+import enumerosDecimaisMedioBanco00905 from '@core/enunciados/enunciados/numeros-decimais/medio/banco-009-05.json';
+import enumerosDecimaisMedioBanco00906 from '@core/enunciados/enunciados/numeros-decimais/medio/banco-009-06.json';
+import enumerosDecimaisMedioBanco00907 from '@core/enunciados/enunciados/numeros-decimais/medio/banco-009-07.json';
+import enumerosDecimaisMedioBanco00908 from '@core/enunciados/enunciados/numeros-decimais/medio/banco-009-08.json';
 import enumerosDecimaisDificil01 from '@core/enunciados/enunciados/numeros-decimais/dificil/01.json';
 import enumerosDecimaisDificil02 from '@core/enunciados/enunciados/numeros-decimais/dificil/02.json';
 import enumerosDecimaisDificil03 from '@core/enunciados/enunciados/numeros-decimais/dificil/03.json';
@@ -87,6 +111,22 @@ export const ENTRADAS_DE_NUMEROS_DECIMAIS: readonly EntradaDeEnunciado[] = [
   { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacil13 },
   { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacil14 },
   { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacil15 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco00801 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco00802 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco00803 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco00804 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco00805 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco00806 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco00807 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco00808 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco06301 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco06302 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco06303 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco06304 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco06305 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco06306 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco06307 },
+  { topico: 'numeros-decimais', nivel: 'facil', conteudo: enumerosDecimaisFacilBanco06308 },
   { topico: 'numeros-decimais', nivel: 'medio', conteudo: enumerosDecimaisMedio01 },
   { topico: 'numeros-decimais', nivel: 'medio', conteudo: enumerosDecimaisMedio02 },
   { topico: 'numeros-decimais', nivel: 'medio', conteudo: enumerosDecimaisMedio03 },
@@ -102,6 +142,14 @@ export const ENTRADAS_DE_NUMEROS_DECIMAIS: readonly EntradaDeEnunciado[] = [
   { topico: 'numeros-decimais', nivel: 'medio', conteudo: enumerosDecimaisMedio13 },
   { topico: 'numeros-decimais', nivel: 'medio', conteudo: enumerosDecimaisMedio14 },
   { topico: 'numeros-decimais', nivel: 'medio', conteudo: enumerosDecimaisMedio15 },
+  { topico: 'numeros-decimais', nivel: 'medio', conteudo: enumerosDecimaisMedioBanco00901 },
+  { topico: 'numeros-decimais', nivel: 'medio', conteudo: enumerosDecimaisMedioBanco00902 },
+  { topico: 'numeros-decimais', nivel: 'medio', conteudo: enumerosDecimaisMedioBanco00903 },
+  { topico: 'numeros-decimais', nivel: 'medio', conteudo: enumerosDecimaisMedioBanco00904 },
+  { topico: 'numeros-decimais', nivel: 'medio', conteudo: enumerosDecimaisMedioBanco00905 },
+  { topico: 'numeros-decimais', nivel: 'medio', conteudo: enumerosDecimaisMedioBanco00906 },
+  { topico: 'numeros-decimais', nivel: 'medio', conteudo: enumerosDecimaisMedioBanco00907 },
+  { topico: 'numeros-decimais', nivel: 'medio', conteudo: enumerosDecimaisMedioBanco00908 },
   { topico: 'numeros-decimais', nivel: 'dificil', conteudo: enumerosDecimaisDificil01 },
   { topico: 'numeros-decimais', nivel: 'dificil', conteudo: enumerosDecimaisDificil02 },
   { topico: 'numeros-decimais', nivel: 'dificil', conteudo: enumerosDecimaisDificil03 },

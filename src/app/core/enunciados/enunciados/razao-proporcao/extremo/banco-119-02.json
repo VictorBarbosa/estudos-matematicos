@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Três números a, b e c somam {dados-calculo.soma} e são tais que {dados-calculo.x}ab = {dados-calculo.y}ac = {dados-calculo.z}bc. Quanto vale a?",
+    "fr": "Trois nombres a, b et c ont pour somme {dados-calculo.soma} et vérifient {dados-calculo.x}ab = {dados-calculo.y}ac = {dados-calculo.z}bc. Combien vaut a ?",
+    "en": "Three numbers a, b and c add up to {dados-calculo.soma} and satisfy {dados-calculo.x}ab = {dados-calculo.y}ac = {dados-calculo.z}bc. How much is a?"
+  },
+  "dados-calculo": {
+    "soma": "170",
+    "x": "10",
+    "y": "4",
+    "z": "3",
+    "total": "30"
+  }
+}

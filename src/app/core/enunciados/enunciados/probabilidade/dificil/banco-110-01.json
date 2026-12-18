@@ -1,0 +1,10 @@
+{
+  "enunciado": {
+    "br": "Um dado tem nas faces os números −2, −1/2, 1/2, 3/4, 2 e 3. Lança-se duas vezes e multiplicam-se os resultados. Quantos valores distintos esse produto pode assumir?",
+    "fr": "Un dé porte sur ses faces −2, −1/2, 1/2, 3/4, 2 et 3. On le lance deux fois et on multiplie les résultats. Combien de valeurs distinctes ce produit peut-il prendre ?",
+    "en": "A die has −2, −1/2, 1/2, 3/4, 2 and 3 on its faces. It is rolled twice and the results are multiplied. How many distinct values can that product take?"
+  },
+  "dados-calculo": {
+    "total": "15"
+  }
+}

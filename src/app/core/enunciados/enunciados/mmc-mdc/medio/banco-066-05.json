@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Quantos divisores positivos tem o número {dados-calculo.n}?",
+    "fr": "Combien de diviseurs positifs a le nombre {dados-calculo.n} ?",
+    "en": "How many positive divisors does the number {dados-calculo.n} have?"
+  },
+  "dados-calculo": {
+    "n": "331",
+    "total": "2"
+  }
+}

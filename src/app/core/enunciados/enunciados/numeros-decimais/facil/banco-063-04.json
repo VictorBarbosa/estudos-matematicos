@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Calcule {dados-calculo.a} × {dados-calculo.b}.",
+    "fr": "Calculez {dados-calculo.a} × {dados-calculo.b}.",
+    "en": "Work out {dados-calculo.a} × {dados-calculo.b}."
+  },
+  "dados-calculo": {
+    "a": "4.5",
+    "b": "9.2",
+    "total": "41.4"
+  }
+}

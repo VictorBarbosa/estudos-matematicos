@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Qual é o resto da divisão de {dados-calculo.n} por 3?",
+    "fr": "Quel est le reste de la division de {dados-calculo.n} par 3 ?",
+    "en": "What is the remainder of {dados-calculo.n} divided by 3?"
+  },
+  "dados-calculo": {
+    "n": "616",
+    "total": "1"
+  }
+}

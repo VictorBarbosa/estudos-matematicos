@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Duas esferas de raios {dados-calculo.r1} cm e {dados-calculo.r2} cm são derretidas e viram uma só. Qual é o raio da nova esfera, em centímetros? Use quatro casas decimais.",
+    "fr": "Deux sphères de rayons {dados-calculo.r1} cm et {dados-calculo.r2} cm sont fondues en une seule. Quel est le rayon de la nouvelle sphère, en centimètres ? Avec quatre décimales.",
+    "en": "Two spheres of radii {dados-calculo.r1} cm and {dados-calculo.r2} cm are melted into one. What is the new sphere’s radius, in centimetres? Use four decimal places."
+  },
+  "dados-calculo": {
+    "r1": "2",
+    "r2": "5",
+    "total": "5.1045"
+  }
+}

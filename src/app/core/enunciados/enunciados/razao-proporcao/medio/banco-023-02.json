@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Com {dados-calculo.taxa}% de desconto, um produto sai por R$ {dados-calculo.pago},00. Qual era o preço antes do desconto?",
+    "fr": "Avec {dados-calculo.taxa} % de remise, un produit coûte {dados-calculo.pago} reais. Quel était le prix avant la remise ?",
+    "en": "With a {dados-calculo.taxa}% discount a product costs {dados-calculo.pago} reais. What was the price before the discount?"
+  },
+  "dados-calculo": {
+    "taxa": "10",
+    "pago": "198",
+    "total": "220"
+  }
+}

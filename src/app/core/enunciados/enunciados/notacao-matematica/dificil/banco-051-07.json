@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Dois conjuntos finitos são tais que A ∪ B tem {dados-calculo.uniao} elementos e A ∩ B tem {dados-calculo.inter}. No mínimo, quantos elementos tem A − B?",
+    "fr": "Deux ensembles finis sont tels que A ∪ B a {dados-calculo.uniao} éléments et A ∩ B en a {dados-calculo.inter}. Au minimum, combien d’éléments a A − B ?",
+    "en": "Two finite sets satisfy: A ∪ B has {dados-calculo.uniao} elements and A ∩ B has {dados-calculo.inter}. At the least, how many elements does A − B have?"
+  },
+  "dados-calculo": {
+    "uniao": "5",
+    "inter": "2",
+    "total": "0"
+  }
+}

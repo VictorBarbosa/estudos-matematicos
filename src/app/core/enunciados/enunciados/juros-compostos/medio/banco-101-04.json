@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Alguém recebeu certa quantia, gastou {dados-calculo.gasto}% dela e depositou {dados-calculo.deposito}% do que sobrou. Que porcentagem da quantia original ficou com a pessoa?",
+    "fr": "Quelqu’un a reçu une somme, en a dépensé {dados-calculo.gasto} % et a déposé {dados-calculo.deposito} % de ce qui restait. Quel pourcentage de la somme initiale lui reste-t-il ?",
+    "en": "Someone received an amount, spent {dados-calculo.gasto}% of it and deposited {dados-calculo.deposito}% of what was left. What percentage of the original amount stayed with them?"
+  },
+  "dados-calculo": {
+    "gasto": "20",
+    "deposito": "30",
+    "total": "56"
+  }
+}

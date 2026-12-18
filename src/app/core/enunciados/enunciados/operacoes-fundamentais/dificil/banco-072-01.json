@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "No número {dados-calculo.a}{dados-calculo.b}k{dados-calculo.c}, o k é um algarismo. Qual é o menor valor de k que torna o número divisível por 9?",
+    "fr": "Dans le nombre {dados-calculo.a}{dados-calculo.b}k{dados-calculo.c}, k est un chiffre. Quelle est la plus petite valeur de k rendant le nombre divisible par 9 ?",
+    "en": "In the number {dados-calculo.a}{dados-calculo.b}k{dados-calculo.c}, k is a digit. What is the smallest k that makes the number divisible by 9?"
+  },
+  "dados-calculo": {
+    "a": "4",
+    "b": "7",
+    "c": "7",
+    "total": "0"
+  }
+}

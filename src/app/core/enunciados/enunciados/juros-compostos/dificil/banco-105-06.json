@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Uma taxa de {dados-calculo.taxa}% ao mês, em juros compostos, equivale a que taxa anual? Responda em porcentagem, com duas casas decimais.",
+    "fr": "Un taux de {dados-calculo.taxa} % par mois, en intérêts composés, équivaut à quel taux annuel ? Répondez en pourcentage, avec deux décimales.",
+    "en": "A rate of {dados-calculo.taxa}% per month, compounded, is equivalent to what annual rate? Answer as a percentage, to two decimal places."
+  },
+  "dados-calculo": {
+    "taxa": "2.5",
+    "total": "34.49"
+  }
+}

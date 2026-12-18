@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Um caixa eletrônico tem notas de 20, 50, 100 e 200 reais. Para sacar R$ {dados-calculo.valor},00 com o MENOR número de notas, quantas notas saem?",
+    "fr": "Un distributeur a des billets de 20, 50, 100 et 200 reais. Pour retirer {dados-calculo.valor} reais avec le MOINS de billets possible, combien de billets sortent ?",
+    "en": "A cash machine has 20, 50, 100 and 200 real notes. To withdraw {dados-calculo.valor} reais with the FEWEST notes, how many notes come out?"
+  },
+  "dados-calculo": {
+    "valor": "1720",
+    "total": "10"
+  }
+}

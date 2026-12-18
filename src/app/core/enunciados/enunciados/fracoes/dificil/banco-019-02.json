@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Na ida ao trabalho, alguém percorre {dados-calculo.na}/{dados-calculo.da} do caminho de ônibus e o resto a pé; na volta, percorre {dados-calculo.nb}/{dados-calculo.db} de ônibus e o resto a pé. Que fração do caminho de ida e volta foi feita a pé? Responda em decimal.",
+    "fr": "À l’aller, quelqu’un fait {dados-calculo.na}/{dados-calculo.da} du trajet en bus et le reste à pied ; au retour, {dados-calculo.nb}/{dados-calculo.db} en bus et le reste à pied. Quelle fraction de l’aller-retour a été faite à pied ? Répondez en décimal.",
+    "en": "On the way to work someone covers {dados-calculo.na}/{dados-calculo.da} of the route by bus and the rest on foot; on the way back, {dados-calculo.nb}/{dados-calculo.db} by bus and the rest on foot. What fraction of the round trip was on foot? Answer as a decimal."
+  },
+  "dados-calculo": {
+    "na": "2",
+    "da": "3",
+    "nb": "3",
+    "db": "4",
+    "total": "0.2917"
+  }
+}

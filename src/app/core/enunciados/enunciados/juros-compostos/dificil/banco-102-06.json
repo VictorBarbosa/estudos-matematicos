@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Uma cidade tinha {dados-calculo.inicial} habitantes e cresce {dados-calculo.taxa}% ao ano. Quantos habitantes terá depois de {dados-calculo.anos} anos? Responda o inteiro mais próximo.",
+    "fr": "Une ville comptait {dados-calculo.inicial} habitants et croît de {dados-calculo.taxa} % par an. Combien d’habitants aura-t-elle après {dados-calculo.anos} ans ? Donnez l’entier le plus proche.",
+    "en": "A town had {dados-calculo.inicial} inhabitants and grows {dados-calculo.taxa}% a year. How many will it have after {dados-calculo.anos} years? Give the nearest whole number."
+  },
+  "dados-calculo": {
+    "inicial": "490000",
+    "taxa": "3",
+    "anos": "8",
+    "total": "620717"
+  }
+}

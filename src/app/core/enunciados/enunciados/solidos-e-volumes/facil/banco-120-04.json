@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Um prisma reto tem {dados-calculo.altura} cm de altura e base retangular de {dados-calculo.a} cm por {dados-calculo.b} cm. Qual é o volume, em cm³?",
+    "fr": "Un prisme droit a {dados-calculo.altura} cm de hauteur et une base rectangulaire de {dados-calculo.a} cm sur {dados-calculo.b} cm. Quel est son volume, en cm³ ?",
+    "en": "A right prism is {dados-calculo.altura} cm tall with a rectangular base {dados-calculo.a} cm by {dados-calculo.b} cm. What is its volume, in cm³?"
+  },
+  "dados-calculo": {
+    "altura": "13",
+    "a": "20",
+    "b": "16",
+    "total": "4160"
+  }
+}

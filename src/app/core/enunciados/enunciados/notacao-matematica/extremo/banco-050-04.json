@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Sejam três conjuntos com n(A ∪ B ∪ C) = {dados-calculo.uniao}, n(A − (B ∪ C)) = {dados-calculo.soA}, n(B − (A ∪ C)) = {dados-calculo.soB} e n(C − (A ∪ B)) = {dados-calculo.soC}. Quantos elementos estão em pelo menos duas das três partes?",
+    "fr": "Soient trois ensembles avec n(A ∪ B ∪ C) = {dados-calculo.uniao}, n(A − (B ∪ C)) = {dados-calculo.soA}, n(B − (A ∪ C)) = {dados-calculo.soB} et n(C − (A ∪ B)) = {dados-calculo.soC}. Combien d’éléments sont dans au moins deux des trois ?",
+    "en": "Three sets satisfy n(A ∪ B ∪ C) = {dados-calculo.uniao}, n(A − (B ∪ C)) = {dados-calculo.soA}, n(B − (A ∪ C)) = {dados-calculo.soB} and n(C − (A ∪ B)) = {dados-calculo.soC}. How many elements are in at least two of the three?"
+  },
+  "dados-calculo": {
+    "uniao": "130",
+    "soA": "15",
+    "soB": "35",
+    "soC": "20",
+    "total": "60"
+  }
+}

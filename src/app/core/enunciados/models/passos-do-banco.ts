@@ -14,6 +14,7 @@ import {
   LIMITANTE_E_RENDIMENTO,
 } from '@core/enunciados/models/resolvedores-estequiometria';
 import { BALANCEAMENTO } from '@core/enunciados/models/resolvedores-balanceamento';
+import { RESOLVEDORES_DO_BANCO } from '@core/enunciados/models/resolvedores-do-banco';
 
 /**
  * Os passos de resolução das perguntas do banco.
@@ -1028,7 +1029,7 @@ const SOLIDOS: readonly Resolvedor[] = [
  * responde. Por isso as formas mais específicas vêm antes das genéricas, e as
  * que compartilham chaves se separam pelo texto da pergunta.
  */
-const POR_TOPICO: Readonly<Record<string, readonly Resolvedor[]>> = {
+const ESCRITOS_A_MAO: Readonly<Record<string, readonly Resolvedor[]>> = {
   'razao-proporcao': RAZAO,
   'operacoes-fundamentais': OPERACOES,
   'areas-de-figuras-planas': AREAS,
@@ -1068,6 +1069,24 @@ const POR_TOPICO: Readonly<Record<string, readonly Resolvedor[]>> = {
     (resolvedor) => (_dados: DadosDoBanco, texto: string) => resolvedor(texto),
   ),
 };
+
+/**
+ * Os escritos à mão primeiro, os do banco de moldes depois.
+ *
+ * A ordem é a precedência: um resolvedor à mão foi escrito para uma forma
+ * específica e conhece o texto dela; os do banco reconhecem pelas chaves e
+ * pelo formato do enunciado, e servem ao que o banco gerou. Se os dois
+ * reconhecessem a mesma pergunta — o que não acontece hoje, porque as chaves
+ * diferem —, quem responderia seria o mais específico.
+ */
+const POR_TOPICO: Readonly<Record<string, readonly Resolvedor[]>> = Object.fromEntries(
+  [...new Set([...Object.keys(ESCRITOS_A_MAO), ...Object.keys(RESOLVEDORES_DO_BANCO)])].map(
+    (topico) => [
+      topico,
+      [...(ESCRITOS_A_MAO[topico] ?? []), ...(RESOLVEDORES_DO_BANCO[topico] ?? [])],
+    ],
+  ),
+);
 
 /**
  * Os passos de uma entrada do banco, ou `null` quando a forma não é conhecida.

@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Sabendo que x · y = {dados-calculo.p} e x − y = {dados-calculo.d}, qual é o valor de x²y − xy²?",
+    "fr": "Sachant que x · y = {dados-calculo.p} et x − y = {dados-calculo.d}, quelle est la valeur de x²y − xy² ?",
+    "en": "Given that x · y = {dados-calculo.p} and x − y = {dados-calculo.d}, what is the value of x²y − xy²?"
+  },
+  "dados-calculo": {
+    "p": "21",
+    "d": "3",
+    "total": "63"
+  }
+}

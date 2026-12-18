@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Fatore ax + ay + bx + by por agrupamento e calcule o valor da expressão para a = {dados-calculo.a}, b = {dados-calculo.b}, x = {dados-calculo.x} e y = {dados-calculo.y}.",
+    "fr": "Factorisez ax + ay + bx + by par groupement, puis calculez la valeur de l’expression pour a = {dados-calculo.a}, b = {dados-calculo.b}, x = {dados-calculo.x} et y = {dados-calculo.y}.",
+    "en": "Factor ax + ay + bx + by by grouping, then work out the value of the expression for a = {dados-calculo.a}, b = {dados-calculo.b}, x = {dados-calculo.x} and y = {dados-calculo.y}."
+  },
+  "dados-calculo": {
+    "a": "2",
+    "b": "3",
+    "x": "-2",
+    "y": "1",
+    "total": "-5"
+  }
+}

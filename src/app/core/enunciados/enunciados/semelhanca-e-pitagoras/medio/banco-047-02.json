@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Um poste de {dados-calculo.altura} metros projeta uma sombra de {dados-calculo.sombra} metros. No mesmo instante, uma pessoa projeta uma sombra de {dados-calculo.sombra2} metros. Qual é a altura da pessoa, em metros?",
+    "fr": "Un poteau de {dados-calculo.altura} mètres projette une ombre de {dados-calculo.sombra} mètres. Au même instant, une personne projette une ombre de {dados-calculo.sombra2} mètres. Quelle est la taille de la personne, en mètres ?",
+    "en": "A {dados-calculo.altura}-metre pole casts a {dados-calculo.sombra}-metre shadow. At the same moment a person casts a {dados-calculo.sombra2}-metre shadow. How tall is the person, in metres?"
+  },
+  "dados-calculo": {
+    "altura": "7",
+    "sombra": "5",
+    "sombra2": "0.8",
+    "total": "1.12"
+  }
+}

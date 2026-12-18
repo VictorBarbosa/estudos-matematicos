@@ -1,0 +1,16 @@
+{
+  "enunciado": {
+    "br": "O máximo divisor comum de P = 2^{dados-calculo.pa} · 3^{dados-calculo.pb} e Q = 2^{dados-calculo.qa} · 3^{dados-calculo.qb} é 2^{dados-calculo.ea} · 3^{dados-calculo.eb}. Quanto vale ea + eb?",
+    "fr": "Le plus grand commun diviseur de P = 2^{dados-calculo.pa} · 3^{dados-calculo.pb} et Q = 2^{dados-calculo.qa} · 3^{dados-calculo.qb} est 2^{dados-calculo.ea} · 3^{dados-calculo.eb}. Combien vaut ea + eb ?",
+    "en": "The greatest common divisor of P = 2^{dados-calculo.pa} · 3^{dados-calculo.pb} and Q = 2^{dados-calculo.qa} · 3^{dados-calculo.qb} is 2^{dados-calculo.ea} · 3^{dados-calculo.eb}. How much is ea + eb?"
+  },
+  "dados-calculo": {
+    "pa": "2",
+    "pb": "5",
+    "qa": "3",
+    "qb": "5",
+    "ea": "2",
+    "eb": "5",
+    "total": "7"
+  }
+}

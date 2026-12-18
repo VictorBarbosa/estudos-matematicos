@@ -25294,5 +25294,537 @@
   "Como as diferenças são elevadas ao quadrado, a ordem dos pontos não importa.": {
     "fr": "Comme les différences sont élevées au carré, l’ordre des points n’a pas d’importance.",
     "en": "Since the differences are squared, the order of the points does not matter."
+  },
+  "O dividendo é divisor vezes quociente, mais o resto; e o maior resto possível é o divisor menos um.": {
+    "fr": "Le dividende est le diviseur fois le quotient, plus le reste ; et le plus grand reste possible est le diviseur moins un.",
+    "en": "The dividend is divisor times quotient, plus the remainder; and the largest possible remainder is the divisor minus one."
+  },
+  "O resto é menor que o divisor, então o menor divisor possível é o resto mais um.": {
+    "fr": "Le reste est plus petit que le diviseur : le plus petit diviseur possible est donc le reste plus un.",
+    "en": "The remainder is smaller than the divisor, so the smallest possible divisor is the remainder plus one."
+  },
+  "Faça a subtração e olhe só a última casa.": {
+    "fr": "Faites la soustraction et ne regardez que le dernier chiffre.",
+    "en": "Do the subtraction and look only at the last digit."
+  },
+  "Tire a diferença do total e divida por dois: sobra a parte menor.": {
+    "fr": "Retirez la différence du total et divisez par deux : il reste la plus petite part.",
+    "en": "Take the difference away from the total and halve it: what is left is the smaller share."
+  },
+  "Cada tipo rende quantidade vezes preço, e o gasto é a soma das duas parcelas.": {
+    "fr": "Chaque type donne quantité fois prix, et la dépense est la somme des deux.",
+    "en": "Each kind gives quantity times price, and the spend is the sum of the two parts."
+  },
+  "Some o que já foi feito e tire da meta.": {
+    "fr": "Additionnez ce qui est déjà fait et retirez-le de l’objectif.",
+    "en": "Add up what has been done and take it from the target."
+  },
+  "Aplique uma operação de cada vez, na ordem em que o enunciado as diz.": {
+    "fr": "Appliquez une opération à la fois, dans l’ordre où l’énoncé les donne.",
+    "en": "Apply one operation at a time, in the order the statement gives them."
+  },
+  "Para desfazer a multiplicação, divida pela mesma potência de dez: a vírgula anda para a esquerda.": {
+    "fr": "Pour défaire la multiplication, divisez par la même puissance de dix : la virgule recule.",
+    "en": "To undo the multiplication, divide by the same power of ten: the decimal point moves left."
+  },
+  "Faça a subtração em litros e depois multiplique por mil.": {
+    "fr": "Faites la soustraction en litres, puis multipliez par mille.",
+    "en": "Subtract in litres and then multiply by a thousand."
+  },
+  "O maior pedaço igual que não deixa sobra é o máximo divisor comum.": {
+    "fr": "Le plus grand morceau égal sans reste est le plus grand commun diviseur.",
+    "en": "The largest equal piece that leaves nothing over is the greatest common divisor."
+  },
+  "Divida o comprimento total pelo tamanho do pedaço, que é o máximo divisor comum.": {
+    "fr": "Divisez la longueur totale par la taille du morceau, qui est le plus grand commun diviseur.",
+    "en": "Divide the total length by the piece size, which is the greatest common divisor."
+  },
+  "O produto de dois números é sempre o mmc vezes o mdc.": {
+    "fr": "Le produit de deux nombres vaut toujours le ppcm fois le pgcd.",
+    "en": "The product of two numbers is always the lcm times the gcd."
+  },
+  "Dois ciclos voltam a coincidir no mínimo múltiplo comum dos períodos.": {
+    "fr": "Deux cycles coïncident de nouveau au plus petit commun multiple des périodes.",
+    "en": "Two cycles meet again at the least common multiple of the periods."
+  },
+  "Quem faz as duas está contado duas vezes: tire a interseção uma vez de cada lado.": {
+    "fr": "Ceux qui font les deux sont comptés deux fois : retirez l’intersection de chaque côté.",
+    "en": "Those in both are counted twice: take the intersection off each side."
+  },
+  "Some os dois e tire a interseção, que foi contada duas vezes.": {
+    "fr": "Additionnez les deux et retirez l’intersection, comptée deux fois.",
+    "en": "Add the two and take away the intersection, which was counted twice."
+  },
+  "Da união, tire a interseção e a parte que só está no primeiro.": {
+    "fr": "De la réunion, retirez l’intersection et la part qui n’est que dans le premier.",
+    "en": "From the union, take away the intersection and the part that is only in the first."
+  },
+  "Fração de uma fração se obtém multiplicando as duas.": {
+    "fr": "Une fraction d’une fraction s’obtient en multipliant les deux.",
+    "en": "A fraction of a fraction comes from multiplying the two."
+  },
+  "Cada etapa deixa uma fração do que havia antes; multiplique as frações que sobram.": {
+    "fr": "Chaque étape laisse une fraction de ce qu’il y avait ; multipliez les fractions qui restent.",
+    "en": "Each stage leaves a fraction of what was there; multiply the surviving fractions."
+  },
+  "Some as duas partes a pé e divida por dois trechos.": {
+    "fr": "Additionnez les deux parts à pied et divisez par les deux trajets.",
+    "en": "Add the two walking parts and divide by the two legs of the trip."
+  },
+  "Somar a mesma potência tantas vezes quanto a base sobe o expoente em um.": {
+    "fr": "Additionner la même puissance autant de fois que la base augmente l’exposant de un.",
+    "en": "Adding the same power as many times as the base raises the exponent by one."
+  },
+  "Escreva tudo na mesma base e subtraia os expoentes.": {
+    "fr": "Écrivez tout dans la même base et soustrayez les exposants.",
+    "en": "Write everything in the same base and subtract the exponents."
+  },
+  "Procure os quadrados perfeitos vizinhos do número.": {
+    "fr": "Cherchez les carrés parfaits voisins du nombre.",
+    "en": "Look for the perfect squares either side of the number."
+  },
+  "O preço pago é o original vezes o complemento do desconto; volte dividindo.": {
+    "fr": "Le prix payé est l’original fois le complément de la remise ; revenez en divisant.",
+    "en": "The price paid is the original times the complement of the discount; go back by dividing."
+  },
+  "Aumentos e descontos se aplicam em sequência, cada um sobre o valor do momento.": {
+    "fr": "Hausses et remises s’appliquent l’une après l’autre, chacune sur la valeur du moment.",
+    "en": "Rises and discounts apply in sequence, each on the value of the moment."
+  },
+  "A parte que não é a porcentagem dada é o complemento dela até cem por cento.": {
+    "fr": "La part qui n’est pas le pourcentage donné en est le complément jusqu’à cent pour cent.",
+    "en": "The part that is not the given percentage is its complement up to one hundred per cent."
+  },
+  "Compare a parcela com o saldo devedor: a razão menos um é a taxa.": {
+    "fr": "Comparez la mensualité au solde dû : le rapport moins un donne le taux.",
+    "en": "Compare the instalment with the outstanding balance: the ratio minus one is the rate."
+  },
+  "A expressão é o quadrado da soma: some antes de elevar.": {
+    "fr": "L’expression est le carré de la somme : additionnez avant d’élever.",
+    "en": "The expression is the square of the sum: add before squaring."
+  },
+  "Eleve a soma ao quadrado e tire duas vezes o produto.": {
+    "fr": "Élevez la somme au carré et retirez deux fois le produit.",
+    "en": "Square the sum and take away twice the product."
+  },
+  "Expanda os dois termos: tudo que tem x se cancela.": {
+    "fr": "Développez les deux termes : tout ce qui contient x s’annule.",
+    "en": "Expand both terms: everything with x cancels."
+  },
+  "Agrupe dois a dois e ponha o fator comum em evidência.": {
+    "fr": "Groupez deux à deux et mettez le facteur commun en évidence.",
+    "en": "Group them two by two and factor out what is common."
+  },
+  "A diferença de quadrados abre em soma vezes diferença, e o fator repetido cancela.": {
+    "fr": "La différence de carrés se factorise en somme fois différence, et le facteur répété s’annule.",
+    "en": "The difference of squares opens into sum times difference, and the repeated factor cancels."
+  },
+  "Escreva um lado em função do outro, ache o lado pela área e some o perímetro.": {
+    "fr": "Exprimez un côté en fonction de l’autre, trouvez-le par l’aire, puis faites le périmètre.",
+    "en": "Write one side in terms of the other, find it from the area, then add up the perimeter."
+  },
+  "Calcule o perímetro e multiplique pelo número de voltas.": {
+    "fr": "Calculez le périmètre et multipliez par le nombre de tours.",
+    "en": "Work out the perimeter and multiply by the number of turns."
+  },
+  "Meia circunferência tem metade da área do círculo inteiro.": {
+    "fr": "Un demi-disque a la moitié de l’aire du disque entier.",
+    "en": "A half disc has half the area of the whole circle."
+  },
+  "Iguale os dois volumes e isole o raio pedido.": {
+    "fr": "Égalez les deux volumes et isolez le rayon demandé.",
+    "en": "Set the two volumes equal and isolate the radius asked for."
+  },
+  "No triângulo retângulo, o seno do ângulo é o cateto oposto sobre a hipotenusa.": {
+    "fr": "Dans le triangle rectangle, le sinus de l’angle est le côté opposé sur l’hypoténuse.",
+    "en": "In a right triangle, the sine of the angle is the opposite side over the hypotenuse."
+  },
+  "Pitágoras: some os quadrados dos catetos e tire a raiz.": {
+    "fr": "Pythagore : additionnez les carrés des côtés et prenez la racine.",
+    "en": "Pythagoras: add the squares of the legs and take the root."
+  },
+  "Pela relação fundamental, o cosseno sai do seno — e o quadrante dá o sinal.": {
+    "fr": "Par la relation fondamentale, le cosinus vient du sinus — et le quadrant donne le signe.",
+    "en": "From the fundamental identity the cosine follows from the sine — and the quadrant gives the sign."
+  },
+  "Meia volta é π radianos, e também 180 graus: a conversão sai dessa igualdade.": {
+    "fr": "Un demi-tour vaut π radians, et aussi 180 degrés : la conversion vient de cette égalité.",
+    "en": "Half a turn is π radians, and also 180 degrees: the conversion comes from that equality."
+  },
+  "Substitua o valor na fórmula e respeite a ordem das operações.": {
+    "fr": "Remplacez la valeur dans la formule et respectez l’ordre des opérations.",
+    "en": "Put the value into the formula and respect the order of operations."
+  },
+  "O que sobra é o complemento da fração gasta.": {
+    "fr": "Ce qui reste est le complément de la fraction dépensée.",
+    "en": "What is left is the complement of the fraction spent."
+  },
+  "Escreva um lado em função do outro e substitua na área.": {
+    "fr": "Exprimez un côté en fonction de l’autre et remplacez dans l’aire.",
+    "en": "Write one side in terms of the other and substitute into the area."
+  },
+  "Cada tipo rende quantidade vezes preço, e o total é a soma.": {
+    "fr": "Chaque type donne quantité fois prix, et le total est la somme.",
+    "en": "Each kind gives quantity times price, and the total is the sum."
+  },
+  "Divida o estoque pelo consumo por unidade de tempo.": {
+    "fr": "Divisez le stock par la consommation par unité de temps.",
+    "en": "Divide the stock by the consumption per unit of time."
+  },
+  "Ache primeiro a distância, depois o tempo de cada ritmo.": {
+    "fr": "Trouvez d’abord la distance, puis le temps de chaque rythme.",
+    "en": "Find the distance first, then the time at each pace."
+  },
+  "As potências de i se repetem de quatro em quatro: divida o expoente por quatro e olhe o resto.": {
+    "fr": "Les puissances de i se répètent tous les quatre : divisez l’exposant par quatre et regardez le reste.",
+    "en": "Powers of i repeat every four: divide the exponent by four and look at the remainder."
+  },
+  "Os triângulos são semelhantes: a razão entre altura e sombra é a mesma nos dois.": {
+    "fr": "Les triangles sont semblables : le rapport hauteur sur ombre est le même des deux côtés.",
+    "en": "The triangles are similar: the height-to-shadow ratio is the same for both."
+  },
+  "Monte a união primeiro e só depois retire os elementos do terceiro conjunto.": {
+    "fr": "Formez d’abord la réunion et retirez ensuite les éléments du troisième ensemble.",
+    "en": "Build the union first and only then remove the third set’s elements."
+  },
+  "Teste uma afirmação de cada vez, separando pertinência de inclusão.": {
+    "fr": "Testez une affirmation à la fois, en séparant appartenance et inclusion.",
+    "en": "Test one claim at a time, keeping membership apart from inclusion."
+  },
+  "Tire da união as três partes exclusivas: o que sobra está em pelo menos duas.": {
+    "fr": "Retirez de la réunion les trois parts exclusives : ce qui reste est dans au moins deux.",
+    "en": "Take the three exclusive parts off the union: what is left lies in at least two."
+  },
+  "Nada obriga o primeiro conjunto a ter elemento fora do segundo.": {
+    "fr": "Rien n’oblige le premier ensemble à avoir un élément hors du second.",
+    "en": "Nothing forces the first set to have an element outside the second."
+  },
+  "Monte todos os produtos e conte os valores diferentes, não os pares.": {
+    "fr": "Formez tous les produits et comptez les valeurs distinctes, pas les couples.",
+    "en": "Form every product and count the distinct values, not the pairs."
+  },
+  "Quem está fora da união é o universo menos a união.": {
+    "fr": "Ce qui est hors de la réunion, c’est l’univers moins la réunion.",
+    "en": "What lies outside the union is the universe minus the union."
+  },
+  "Escreva cada número misto como fração única antes de dividir.": {
+    "fr": "Écrivez chaque nombre mixte en une seule fraction avant de diviser.",
+    "en": "Write each mixed number as a single fraction before dividing."
+  },
+  "Reduza a fração ao menor termo antes de somar numerador e denominador.": {
+    "fr": "Réduisez la fraction avant d’additionner numérateur et dénominateur.",
+    "en": "Put the fraction in lowest terms before adding numerator and denominator."
+  },
+  "Some tudo antes de dividir: o que chegou depois também entra no total.": {
+    "fr": "Additionnez tout avant de diviser : ce qui est arrivé après entre aussi dans le total.",
+    "en": "Add everything before dividing: what arrived later goes into the total too."
+  },
+  "Em um arranjo retangular, o total é o produto das duas contagens.": {
+    "fr": "Dans une disposition rectangulaire, le total est le produit des deux comptages.",
+    "en": "In a rectangular arrangement, the total is the product of the two counts."
+  },
+  "O total é a parcela vezes o número de parcelas.": {
+    "fr": "Le total est la mensualité fois le nombre de mensualités.",
+    "en": "The total is the instalment times the number of instalments."
+  },
+  "Uma dezena vale dez unidades: converta antes de somar.": {
+    "fr": "Une dizaine vaut dix unités : convertissez avant d’additionner.",
+    "en": "A ten is worth ten units: convert before adding."
+  },
+  "Resolva de dentro para fora: parênteses, colchetes e chaves, nessa ordem.": {
+    "fr": "Résolvez de l’intérieur vers l’extérieur : parenthèses, crochets, accolades.",
+    "en": "Work from the inside out: parentheses, brackets, braces, in that order."
+  },
+  "Cada unidade que passa de um para o outro muda a diferença em duas.": {
+    "fr": "Chaque unité qui passe de l’un à l’autre change la différence de deux.",
+    "en": "Every unit moved from one to the other changes the gap by two."
+  },
+  "A diferença de idades não muda com o tempo: use-a para montar a equação.": {
+    "fr": "L’écart d’âge ne change pas avec le temps : servez-vous-en pour poser l’équation.",
+    "en": "The age gap does not change over time: use it to set up the equation."
+  },
+  "Multiplique como se fossem inteiros e conte as casas decimais dos dois fatores.": {
+    "fr": "Multipliez comme des entiers et comptez les décimales des deux facteurs.",
+    "en": "Multiply as if they were whole numbers and count the decimal places of both factors."
+  },
+  "Some o que já foi percorrido e tire do percurso inteiro.": {
+    "fr": "Additionnez ce qui a déjà été parcouru et retirez-le du trajet entier.",
+    "en": "Add what has been covered and take it from the whole route."
+  },
+  "Fatore em primos: a soma dos divisores sai do produto das somas de cada potência.": {
+    "fr": "Décomposez en facteurs premiers : la somme des diviseurs vient du produit des sommes de chaque puissance.",
+    "en": "Factor into primes: the sum of divisors comes from the product of the sums of each power."
+  },
+  "Fatore em primos e multiplique os expoentes somados de um.": {
+    "fr": "Décomposez en facteurs premiers et multipliez les exposants augmentés de un.",
+    "en": "Factor into primes and multiply the exponents each raised by one."
+  },
+  "Conte todos os divisores e tire os que são primos.": {
+    "fr": "Comptez tous les diviseurs et retirez ceux qui sont premiers.",
+    "en": "Count every divisor and take away the prime ones."
+  },
+  "Fatore até o fim e conte os primos distintos, sem repetir.": {
+    "fr": "Décomposez jusqu’au bout et comptez les premiers distincts, sans répéter.",
+    "en": "Factor all the way and count the distinct primes, without repeats."
+  },
+  "Divida pelos primos em ordem; o último que sobra é o maior fator.": {
+    "fr": "Divisez par les premiers dans l’ordre ; le dernier qui reste est le plus grand facteur.",
+    "en": "Divide by the primes in order; the last one left is the largest factor."
+  },
+  "Fatore e some os primos distintos, cada um uma vez só.": {
+    "fr": "Décomposez et additionnez les premiers distincts, chacun une seule fois.",
+    "en": "Factor and add the distinct primes, each one only once."
+  },
+  "O resto da divisão por três é o mesmo resto da soma dos algarismos.": {
+    "fr": "Le reste de la division par trois est celui de la somme des chiffres.",
+    "en": "The remainder on division by three is the same as that of the digit sum."
+  },
+  "Um número é divisível por nove quando a soma dos algarismos também é.": {
+    "fr": "Un nombre est divisible par neuf quand la somme de ses chiffres l’est aussi.",
+    "en": "A number is divisible by nine when its digit sum is too."
+  },
+  "Divida as pontas pelo passo e conte os múltiplos de uma à outra.": {
+    "fr": "Divisez les extrémités par le pas et comptez les multiples de l’une à l’autre.",
+    "en": "Divide the ends by the step and count the multiples from one to the other."
+  },
+  "Ache primeiro o máximo divisor comum; só depois mexa nos algarismos dele.": {
+    "fr": "Trouvez d’abord le plus grand commun diviseur ; ne touchez à ses chiffres qu’ensuite.",
+    "en": "Find the greatest common divisor first; only then work on its digits."
+  },
+  "Calcule as duas peças separadas antes de montar a expressão.": {
+    "fr": "Calculez les deux morceaux séparément avant de monter l’expression.",
+    "en": "Work out the two pieces separately before putting the expression together."
+  },
+  "Fatore os dois números uma vez e leia dali o mmc e o mdc.": {
+    "fr": "Décomposez les deux nombres une fois et lisez-y le ppcm et le pgcd.",
+    "en": "Factor both numbers once and read the lcm and the gcd from it."
+  },
+  "Como o produto dos dois é mmc vezes mdc, o que falta sai por divisão.": {
+    "fr": "Comme le produit des deux vaut ppcm fois pgcd, celui qui manque sort par division.",
+    "en": "Since the product of the two is lcm times gcd, the missing one comes out by division."
+  },
+  "Com três períodos, o encontro é o mínimo múltiplo comum dos três.": {
+    "fr": "Avec trois périodes, la rencontre est le plus petit commun multiple des trois.",
+    "en": "With three periods, the meeting is the least common multiple of all three."
+  },
+  "O maior espaçamento que fecha nos cantos é o máximo divisor comum dos lados.": {
+    "fr": "Le plus grand espacement qui tombe juste aux coins est le pgcd des côtés.",
+    "en": "The largest spacing that lands on the corners is the gcd of the sides."
+  },
+  "Chame o resultado comum de k: os dois números viram múltiplos de k.": {
+    "fr": "Appelez k le résultat commun : les deux nombres deviennent des multiples de k.",
+    "en": "Call the common result k: both numbers become multiples of k."
+  },
+  "O produto dividido pelo mmc devolve o mdc.": {
+    "fr": "Le produit divisé par le ppcm redonne le pgcd.",
+    "en": "The product divided by the lcm gives back the gcd."
+  },
+  "Comece pela maior nota e desça: é o que dá menos cédulas.": {
+    "fr": "Commencez par le plus gros billet et descendez : c’est ce qui en donne le moins.",
+    "en": "Start from the largest note and work down: that gives the fewest."
+  },
+  "Use uma pista de cada vez para fixar um algarismo.": {
+    "fr": "Utilisez un indice à la fois pour fixer un chiffre.",
+    "en": "Use one clue at a time to pin down one digit."
+  },
+  "No mdc, cada primo entra com o MENOR dos expoentes.": {
+    "fr": "Dans le pgcd, chaque premier entre avec le PLUS PETIT des exposants.",
+    "en": "In the gcd, each prime comes in with the SMALLER exponent."
+  },
+  "A cada minuto a distância entre eles cai pela soma dos dois passos.": {
+    "fr": "Chaque minute, l’écart entre eux diminue de la somme des deux pas.",
+    "en": "Each minute the gap between them closes by the sum of the two steps."
+  },
+  "Conte os valores do parâmetro que caem dentro do intervalo.": {
+    "fr": "Comptez les valeurs du paramètre qui tombent dans l’intervalle.",
+    "en": "Count the parameter values that land inside the interval."
+  },
+  "Teste cada número pelos primos até a raiz quadrada dele.": {
+    "fr": "Testez chaque nombre par les premiers jusqu’à sa racine carrée.",
+    "en": "Test each number against the primes up to its square root."
+  },
+  "O que sobra de cada retirada é o complemento da fração retirada.": {
+    "fr": "Ce qui reste après chaque prélèvement est le complément de la fraction prise.",
+    "en": "What is left after each removal is the complement of the fraction taken."
+  },
+  "Cada etapa deixa a mesma fração do anterior: é uma potência.": {
+    "fr": "Chaque étape laisse la même fraction de la précédente : c’est une puissance.",
+    "en": "Each stage leaves the same fraction of the one before: that is a power."
+  },
+  "Some as partes da razão e divida o total por essa soma.": {
+    "fr": "Additionnez les parts du rapport et divisez le total par cette somme.",
+    "en": "Add the parts of the ratio and divide the total by that sum."
+  },
+  "Escreva as duas quantidades em partes da mesma razão antes de repartir o peso.": {
+    "fr": "Exprimez les deux quantités en parts du même rapport avant de répartir le poids.",
+    "en": "Write both amounts as parts of the same ratio before splitting the weight."
+  },
+  "Entre zero e um a ordem se inverte: elevar ao quadrado diminui, e a raiz aumenta.": {
+    "fr": "Entre zéro et un l’ordre s’inverse : élever au carré diminue, et la racine augmente.",
+    "en": "Between zero and one the order flips: squaring shrinks, and the root grows."
+  },
+  "Três vezes uma potência de três é a mesma potência com o expoente somado de um.": {
+    "fr": "Trois fois une puissance de trois, c’est la même puissance avec l’exposant augmenté de un.",
+    "en": "Three times a power of three is the same power with the exponent raised by one."
+  },
+  "A torre de potências não é associativa: calcule o expoente de cima primeiro.": {
+    "fr": "La tour de puissances n’est pas associative : calculez d’abord l’exposant du haut.",
+    "en": "A power tower is not associative: work out the upper exponent first."
+  },
+  "Confira cada propriedade com a definição, não de memória.": {
+    "fr": "Vérifiez chaque propriété avec la définition, pas de mémoire.",
+    "en": "Check each property against the definition, not from memory."
+  },
+  "Subtraia as duas expressões: o que é igual nas duas se cancela.": {
+    "fr": "Soustrayez les deux expressions : ce qui est commun s’annule.",
+    "en": "Subtract the two expressions: whatever they share cancels."
+  },
+  "Ponha a menor potência em evidência antes de dividir.": {
+    "fr": "Mettez la plus petite puissance en facteur avant de diviser.",
+    "en": "Factor out the smallest power before dividing."
+  },
+  "Dividir potências da mesma base é subtrair os expoentes.": {
+    "fr": "Diviser des puissances de même base, c’est soustraire les exposants.",
+    "en": "Dividing powers of the same base means subtracting the exponents."
+  },
+  "O desconto incide sobre um valor maior: nunca volta ao preço inicial.": {
+    "fr": "La remise porte sur une valeur plus grande : on ne revient jamais au prix de départ.",
+    "en": "The discount falls on a bigger value: it never returns to the starting price."
+  },
+  "Multiplique os complementos: cada etapa deixa uma fração da anterior.": {
+    "fr": "Multipliez les compléments : chaque étape laisse une fraction de la précédente.",
+    "en": "Multiply the complements: each stage leaves a fraction of the one before."
+  },
+  "Crescimento percentual repetido é potência, não multiplicação pelo número de anos.": {
+    "fr": "Une croissance en pourcentage répétée est une puissance, pas une multiplication par le nombre d’années.",
+    "en": "Repeated percentage growth is a power, not a multiplication by the number of years."
+  },
+  "Nos juros simples, o rendimento é capital vezes taxa vezes tempo.": {
+    "fr": "En intérêts simples, le gain est capital fois taux fois temps.",
+    "en": "In simple interest, the earnings are principal times rate times time."
+  },
+  "Nos juros compostos, cada período multiplica o montante pelo mesmo fator.": {
+    "fr": "En intérêts composés, chaque période multiplie le montant par le même facteur.",
+    "en": "In compound interest, each period multiplies the amount by the same factor."
+  },
+  "A taxa equivalente sai da potência do fator mensal, não da multiplicação por doze.": {
+    "fr": "Le taux équivalent vient de la puissance du facteur mensuel, pas d’une multiplication par douze.",
+    "en": "The equivalent rate comes from the power of the monthly factor, not from multiplying by twelve."
+  },
+  "Variação percentual é a razão entre o novo e o antigo, menos um.": {
+    "fr": "La variation en pourcentage est le rapport entre le nouveau et l’ancien, moins un.",
+    "en": "A percentage change is the ratio of new to old, minus one."
+  },
+  "Lucro sobre o custo soma ao custo; sobre a venda, desconta do preço.": {
+    "fr": "Un bénéfice sur le coût s’ajoute au coût ; sur la vente, il se retire du prix.",
+    "en": "Profit on cost adds to the cost; on the sale, it comes off the price."
+  },
+  "Trate uma grandeza de cada vez, decidindo se ela é direta ou inversa.": {
+    "fr": "Traitez une grandeur à la fois, en décidant si elle est directe ou inverse.",
+    "en": "Handle one quantity at a time, deciding whether it is direct or inverse."
+  },
+  "Converta cada porcentagem em quantidade antes de comparar.": {
+    "fr": "Convertissez chaque pourcentage en quantité avant de comparer.",
+    "en": "Turn each percentage into a count before comparing."
+  },
+  "Monte todos os produtos possíveis e conte os valores distintos.": {
+    "fr": "Formez tous les produits possibles et comptez les valeurs distinctes.",
+    "en": "Form every possible product and count the distinct values."
+  },
+  "Fatore o numerador: o fator do denominador cancela e sobra uma expressão simples.": {
+    "fr": "Factorisez le numérateur : le facteur du dénominateur s’annule et il reste une expression simple.",
+    "en": "Factor the numerator: the denominator’s factor cancels and a simple expression is left."
+  },
+  "Fatore o trinômio e a diferença de quadrados; o fator comum cancela.": {
+    "fr": "Factorisez le trinôme et la différence de carrés ; le facteur commun s’annule.",
+    "en": "Factor the trinomial and the difference of squares; the common factor cancels."
+  },
+  "Com a diferença igual a um, a diferença de quadrados é a soma dos dois.": {
+    "fr": "Quand la différence vaut un, la différence des carrés est la somme des deux.",
+    "en": "When the difference is one, the difference of squares is the sum of the two."
+  },
+  "No quadrado da diferença, o termo do meio é menos duas vezes o produto.": {
+    "fr": "Dans le carré de la différence, le terme du milieu vaut moins deux fois le produit.",
+    "en": "In the square of a difference, the middle term is minus twice the product."
+  },
+  "Ponha o produto em evidência: sobra a diferença entre os dois.": {
+    "fr": "Mettez le produit en évidence : il reste la différence entre les deux.",
+    "en": "Factor out the product: what is left is the difference between the two."
+  },
+  "Do cubo da soma, tire três vezes o produto pela soma.": {
+    "fr": "Du cube de la somme, retirez trois fois le produit par la somme.",
+    "en": "From the cube of the sum, take three times the product times the sum."
+  },
+  "A diferença de quadrados é a soma vezes a diferença: dividindo, acha-se a diferença.": {
+    "fr": "La différence de carrés est la somme fois la différence : en divisant, on trouve la différence.",
+    "en": "The difference of squares is the sum times the difference: dividing gives the difference."
+  },
+  "As duas escritas são a mesma expressão: reconheça antes de calcular.": {
+    "fr": "Les deux écritures sont la même expression : reconnaissez-la avant de calculer.",
+    "en": "The two writings are the same expression: recognise it before computing."
+  },
+  "Os coeficientes são proporcionais aos valores trocados: leia a proporção antes de resolver.": {
+    "fr": "Les coefficients sont proportionnels aux valeurs échangées : lisez la proportion avant de résoudre.",
+    "en": "The coefficients are proportional to the swapped values: read the proportion before solving."
+  },
+  "Volume do prisma é a área da base vezes a altura.": {
+    "fr": "Le volume d’un prisme est l’aire de la base fois la hauteur.",
+    "en": "A prism’s volume is the base area times the height."
+  },
+  "Volume do cilindro é a área do círculo da base vezes a altura.": {
+    "fr": "Le volume d’un cylindre est l’aire du cercle de base fois la hauteur.",
+    "en": "A cylinder’s volume is the base circle’s area times the height."
+  },
+  "O volume cresce com o cubo do fator de aumento.": {
+    "fr": "Le volume croît comme le cube du facteur d’augmentation.",
+    "en": "Volume grows with the cube of the scale factor."
+  },
+  "O lado é o perímetro dividido por quatro.": {
+    "fr": "Le côté est le périmètre divisé par quatre.",
+    "en": "The side is the perimeter divided by four."
+  },
+  "A diagonal é a hipotenusa: use Pitágoras com o lado conhecido.": {
+    "fr": "La diagonale est l’hypoténuse : utilisez Pythagore avec le côté connu.",
+    "en": "The diagonal is the hypotenuse: use Pythagoras with the known side."
+  },
+  "Do semiperímetro, tire o lado conhecido para achar o outro.": {
+    "fr": "Du demi-périmètre, retirez le côté connu pour trouver l’autre.",
+    "en": "From half the perimeter, take the known side to find the other."
+  },
+  "A área entre dois círculos é a diferença das duas áreas.": {
+    "fr": "L’aire entre deux cercles est la différence des deux aires.",
+    "en": "The area between two circles is the difference of the two areas."
+  },
+  "Um quarto de volta cobre um quarto da área do círculo de raio igual à corda.": {
+    "fr": "Un quart de tour couvre le quart de l’aire du cercle de rayon égal à la corde.",
+    "en": "A quarter turn covers a quarter of the area of the circle whose radius is the rope."
+  },
+  "Os volumes se somam: o raio novo é a raiz cúbica da soma dos cubos.": {
+    "fr": "Les volumes s’additionnent : le nouveau rayon est la racine cubique de la somme des cubes.",
+    "en": "The volumes add up: the new radius is the cube root of the sum of the cubes."
+  },
+  "O cone é um terço do cilindro de mesma base e mesma altura.": {
+    "fr": "Le cône vaut un tiers du cylindre de même base et même hauteur.",
+    "en": "A cone is one third of the cylinder with the same base and height."
+  },
+  "Calcule a área necessária, divida pela área da placa e arredonde para cima.": {
+    "fr": "Calculez l’aire nécessaire, divisez par l’aire d’une plaque et arrondissez au-dessus.",
+    "en": "Work out the area needed, divide by the board’s area and round up."
+  },
+  "Some as áreas dos triângulos iguais em que a figura se divide.": {
+    "fr": "Additionnez les aires des triangles égaux qui composent la figure.",
+    "en": "Add the areas of the equal triangles the figure splits into."
+  },
+  "O maior círculo tem diâmetro igual ao lado: tire a área dele da área do quadrado.": {
+    "fr": "Le plus grand cercle a un diamètre égal au côté : retirez son aire de celle du carré.",
+    "en": "The largest circle has diameter equal to the side: take its area off the square’s."
+  },
+  "A área total é a lateral mais as duas tampas.": {
+    "fr": "L’aire totale est l’aire latérale plus les deux disques.",
+    "en": "The total area is the lateral area plus the two lids."
+  },
+  "Ponha o fator comum em evidência antes de substituir os valores.": {
+    "fr": "Mettez le facteur commun en évidence avant de remplacer les valeurs.",
+    "en": "Factor out the common factor before putting the values in."
   }
 }

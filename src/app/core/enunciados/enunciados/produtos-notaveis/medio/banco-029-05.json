@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "A expressão (x + {dados-calculo.a})² − x(x + {dados-calculo.b}) é a mesma para todo x. Que número ela vale quando x = {dados-calculo.teste}?",
+    "fr": "L’expression (x + {dados-calculo.a})² − x(x + {dados-calculo.b}) est la même pour tout x. Que vaut-elle quand x = {dados-calculo.teste} ?",
+    "en": "The expression (x + {dados-calculo.a})² − x(x + {dados-calculo.b}) is the same for every x. What is its value when x = {dados-calculo.teste}?"
+  },
+  "dados-calculo": {
+    "a": "4",
+    "b": "8",
+    "teste": "4",
+    "total": "16"
+  }
+}

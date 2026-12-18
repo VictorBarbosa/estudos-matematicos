@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "A conta de três amigos deu R$ {dados-calculo.conta},00. Um quarto amigo chegou depois e consumiu R$ {dados-calculo.extra},00. Dividindo o total igualmente entre os quatro, quanto paga cada um?",
+    "fr": "L’addition de trois amis s’élève à {dados-calculo.conta} reais. Un quatrième est arrivé après et a consommé {dados-calculo.extra} reais. En partageant le total également entre les quatre, combien paie chacun ?",
+    "en": "The bill for three friends came to {dados-calculo.conta} reais. A fourth arrived later and had {dados-calculo.extra} reais’ worth. Splitting the total equally among the four, how much does each pay?"
+  },
+  "dados-calculo": {
+    "conta": "276",
+    "extra": "16",
+    "total": "73"
+  }
+}

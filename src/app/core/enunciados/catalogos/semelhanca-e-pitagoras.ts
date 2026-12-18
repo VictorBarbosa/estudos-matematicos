@@ -36,6 +36,14 @@ import esemelhancaEPitagorasMedio12 from '@core/enunciados/enunciados/semelhanca
 import esemelhancaEPitagorasMedio13 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/medio/13.json';
 import esemelhancaEPitagorasMedio14 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/medio/14.json';
 import esemelhancaEPitagorasMedio15 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/medio/15.json';
+import esemelhancaEPitagorasMedioBanco04701 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/medio/banco-047-01.json';
+import esemelhancaEPitagorasMedioBanco04702 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/medio/banco-047-02.json';
+import esemelhancaEPitagorasMedioBanco04703 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/medio/banco-047-03.json';
+import esemelhancaEPitagorasMedioBanco04704 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/medio/banco-047-04.json';
+import esemelhancaEPitagorasMedioBanco04705 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/medio/banco-047-05.json';
+import esemelhancaEPitagorasMedioBanco04706 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/medio/banco-047-06.json';
+import esemelhancaEPitagorasMedioBanco04707 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/medio/banco-047-07.json';
+import esemelhancaEPitagorasMedioBanco04708 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/medio/banco-047-08.json';
 import esemelhancaEPitagorasDificil01 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/dificil/01.json';
 import esemelhancaEPitagorasDificil02 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/dificil/02.json';
 import esemelhancaEPitagorasDificil03 from '@core/enunciados/enunciados/semelhanca-e-pitagoras/dificil/03.json';
@@ -99,6 +107,14 @@ export const ENTRADAS_DE_SEMELHANCA_E_PITAGORAS: readonly EntradaDeEnunciado[] =
   { topico: 'semelhanca-e-pitagoras', nivel: 'medio', conteudo: esemelhancaEPitagorasMedio13 },
   { topico: 'semelhanca-e-pitagoras', nivel: 'medio', conteudo: esemelhancaEPitagorasMedio14 },
   { topico: 'semelhanca-e-pitagoras', nivel: 'medio', conteudo: esemelhancaEPitagorasMedio15 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'medio', conteudo: esemelhancaEPitagorasMedioBanco04701 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'medio', conteudo: esemelhancaEPitagorasMedioBanco04702 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'medio', conteudo: esemelhancaEPitagorasMedioBanco04703 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'medio', conteudo: esemelhancaEPitagorasMedioBanco04704 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'medio', conteudo: esemelhancaEPitagorasMedioBanco04705 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'medio', conteudo: esemelhancaEPitagorasMedioBanco04706 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'medio', conteudo: esemelhancaEPitagorasMedioBanco04707 },
+  { topico: 'semelhanca-e-pitagoras', nivel: 'medio', conteudo: esemelhancaEPitagorasMedioBanco04708 },
   { topico: 'semelhanca-e-pitagoras', nivel: 'dificil', conteudo: esemelhancaEPitagorasDificil01 },
   { topico: 'semelhanca-e-pitagoras', nivel: 'dificil', conteudo: esemelhancaEPitagorasDificil02 },
   { topico: 'semelhanca-e-pitagoras', nivel: 'dificil', conteudo: esemelhancaEPitagorasDificil03 },

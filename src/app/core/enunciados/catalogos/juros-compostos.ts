@@ -36,6 +36,30 @@ import ejurosCompostosMedio12 from '@core/enunciados/enunciados/juros-compostos/
 import ejurosCompostosMedio13 from '@core/enunciados/enunciados/juros-compostos/medio/13.json';
 import ejurosCompostosMedio14 from '@core/enunciados/enunciados/juros-compostos/medio/14.json';
 import ejurosCompostosMedio15 from '@core/enunciados/enunciados/juros-compostos/medio/15.json';
+import ejurosCompostosMedioBanco10101 from '@core/enunciados/enunciados/juros-compostos/medio/banco-101-01.json';
+import ejurosCompostosMedioBanco10102 from '@core/enunciados/enunciados/juros-compostos/medio/banco-101-02.json';
+import ejurosCompostosMedioBanco10103 from '@core/enunciados/enunciados/juros-compostos/medio/banco-101-03.json';
+import ejurosCompostosMedioBanco10104 from '@core/enunciados/enunciados/juros-compostos/medio/banco-101-04.json';
+import ejurosCompostosMedioBanco10105 from '@core/enunciados/enunciados/juros-compostos/medio/banco-101-05.json';
+import ejurosCompostosMedioBanco10106 from '@core/enunciados/enunciados/juros-compostos/medio/banco-101-06.json';
+import ejurosCompostosMedioBanco10107 from '@core/enunciados/enunciados/juros-compostos/medio/banco-101-07.json';
+import ejurosCompostosMedioBanco10108 from '@core/enunciados/enunciados/juros-compostos/medio/banco-101-08.json';
+import ejurosCompostosMedioBanco10301 from '@core/enunciados/enunciados/juros-compostos/medio/banco-103-01.json';
+import ejurosCompostosMedioBanco10302 from '@core/enunciados/enunciados/juros-compostos/medio/banco-103-02.json';
+import ejurosCompostosMedioBanco10303 from '@core/enunciados/enunciados/juros-compostos/medio/banco-103-03.json';
+import ejurosCompostosMedioBanco10304 from '@core/enunciados/enunciados/juros-compostos/medio/banco-103-04.json';
+import ejurosCompostosMedioBanco10305 from '@core/enunciados/enunciados/juros-compostos/medio/banco-103-05.json';
+import ejurosCompostosMedioBanco10306 from '@core/enunciados/enunciados/juros-compostos/medio/banco-103-06.json';
+import ejurosCompostosMedioBanco10307 from '@core/enunciados/enunciados/juros-compostos/medio/banco-103-07.json';
+import ejurosCompostosMedioBanco10308 from '@core/enunciados/enunciados/juros-compostos/medio/banco-103-08.json';
+import ejurosCompostosMedioBanco10401 from '@core/enunciados/enunciados/juros-compostos/medio/banco-104-01.json';
+import ejurosCompostosMedioBanco10402 from '@core/enunciados/enunciados/juros-compostos/medio/banco-104-02.json';
+import ejurosCompostosMedioBanco10403 from '@core/enunciados/enunciados/juros-compostos/medio/banco-104-03.json';
+import ejurosCompostosMedioBanco10404 from '@core/enunciados/enunciados/juros-compostos/medio/banco-104-04.json';
+import ejurosCompostosMedioBanco10405 from '@core/enunciados/enunciados/juros-compostos/medio/banco-104-05.json';
+import ejurosCompostosMedioBanco10406 from '@core/enunciados/enunciados/juros-compostos/medio/banco-104-06.json';
+import ejurosCompostosMedioBanco10407 from '@core/enunciados/enunciados/juros-compostos/medio/banco-104-07.json';
+import ejurosCompostosMedioBanco10408 from '@core/enunciados/enunciados/juros-compostos/medio/banco-104-08.json';
 import ejurosCompostosDificil01 from '@core/enunciados/enunciados/juros-compostos/dificil/01.json';
 import ejurosCompostosDificil02 from '@core/enunciados/enunciados/juros-compostos/dificil/02.json';
 import ejurosCompostosDificil03 from '@core/enunciados/enunciados/juros-compostos/dificil/03.json';
@@ -51,6 +75,36 @@ import ejurosCompostosDificil12 from '@core/enunciados/enunciados/juros-composto
 import ejurosCompostosDificil13 from '@core/enunciados/enunciados/juros-compostos/dificil/13.json';
 import ejurosCompostosDificil14 from '@core/enunciados/enunciados/juros-compostos/dificil/14.json';
 import ejurosCompostosDificil15 from '@core/enunciados/enunciados/juros-compostos/dificil/15.json';
+import ejurosCompostosDificilBanco02601 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-026-01.json';
+import ejurosCompostosDificilBanco02602 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-026-02.json';
+import ejurosCompostosDificilBanco02603 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-026-03.json';
+import ejurosCompostosDificilBanco02604 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-026-04.json';
+import ejurosCompostosDificilBanco02605 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-026-05.json';
+import ejurosCompostosDificilBanco02606 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-026-06.json';
+import ejurosCompostosDificilBanco02607 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-026-07.json';
+import ejurosCompostosDificilBanco02608 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-026-08.json';
+import ejurosCompostosDificilBanco10001 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-100-01.json';
+import ejurosCompostosDificilBanco10002 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-100-02.json';
+import ejurosCompostosDificilBanco10003 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-100-03.json';
+import ejurosCompostosDificilBanco10004 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-100-04.json';
+import ejurosCompostosDificilBanco10005 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-100-05.json';
+import ejurosCompostosDificilBanco10006 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-100-06.json';
+import ejurosCompostosDificilBanco10007 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-100-07.json';
+import ejurosCompostosDificilBanco10008 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-100-08.json';
+import ejurosCompostosDificilBanco10201 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-102-01.json';
+import ejurosCompostosDificilBanco10202 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-102-02.json';
+import ejurosCompostosDificilBanco10203 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-102-03.json';
+import ejurosCompostosDificilBanco10204 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-102-04.json';
+import ejurosCompostosDificilBanco10205 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-102-05.json';
+import ejurosCompostosDificilBanco10206 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-102-06.json';
+import ejurosCompostosDificilBanco10207 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-102-07.json';
+import ejurosCompostosDificilBanco10208 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-102-08.json';
+import ejurosCompostosDificilBanco10501 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-105-01.json';
+import ejurosCompostosDificilBanco10502 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-105-02.json';
+import ejurosCompostosDificilBanco10503 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-105-03.json';
+import ejurosCompostosDificilBanco10504 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-105-04.json';
+import ejurosCompostosDificilBanco10505 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-105-05.json';
+import ejurosCompostosDificilBanco10506 from '@core/enunciados/enunciados/juros-compostos/dificil/banco-105-06.json';
 import ejurosCompostosExtremo01 from '@core/enunciados/enunciados/juros-compostos/extremo/01.json';
 import ejurosCompostosExtremo02 from '@core/enunciados/enunciados/juros-compostos/extremo/02.json';
 import ejurosCompostosExtremo03 from '@core/enunciados/enunciados/juros-compostos/extremo/03.json';
@@ -108,6 +162,30 @@ export const ENTRADAS_DE_JUROS_COMPOSTOS: readonly EntradaDeEnunciado[] = [
   { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedio13 },
   { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedio14 },
   { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedio15 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10101 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10102 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10103 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10104 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10105 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10106 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10107 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10108 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10301 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10302 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10303 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10304 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10305 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10306 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10307 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10308 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10401 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10402 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10403 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10404 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10405 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10406 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10407 },
+  { topico: 'juros-compostos', nivel: 'medio', conteudo: ejurosCompostosMedioBanco10408 },
   { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificil01 },
   { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificil02 },
   { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificil03 },
@@ -123,6 +201,36 @@ export const ENTRADAS_DE_JUROS_COMPOSTOS: readonly EntradaDeEnunciado[] = [
   { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificil13 },
   { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificil14 },
   { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificil15 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco02601 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco02602 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco02603 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco02604 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco02605 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco02606 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco02607 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco02608 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10001 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10002 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10003 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10004 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10005 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10006 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10007 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10008 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10201 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10202 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10203 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10204 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10205 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10206 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10207 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10208 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10501 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10502 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10503 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10504 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10505 },
+  { topico: 'juros-compostos', nivel: 'dificil', conteudo: ejurosCompostosDificilBanco10506 },
   { topico: 'juros-compostos', nivel: 'extremo', conteudo: ejurosCompostosExtremo01 },
   { topico: 'juros-compostos', nivel: 'extremo', conteudo: ejurosCompostosExtremo02 },
   { topico: 'juros-compostos', nivel: 'extremo', conteudo: ejurosCompostosExtremo03 },

@@ -17,7 +17,8 @@
     "test:cobertura": "ng test --watch=true --coverage",
     "verificar:geradores": "node scripts/verificar-geradores.mjs && node scripts/verificar-moldes.mjs && node scripts/verificar-palavras-injetadas.mjs",
     "verificar:pwa": "npm run build:pages && node scripts/verificar-pwa.mjs",
-    "watch": "ng build --watch --configuration development"
+    "watch": "ng build --watch --configuration development",
+    "banco:materializar": "node scripts/materializar-banco.mjs"
   },
   "private": true,
   "packageManager": "npm@12.2.1",

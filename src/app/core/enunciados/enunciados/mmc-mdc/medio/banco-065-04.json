@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Qual é a soma de todos os divisores positivos de {dados-calculo.n}?",
+    "fr": "Quelle est la somme de tous les diviseurs positifs de {dados-calculo.n} ?",
+    "en": "What is the sum of all positive divisors of {dados-calculo.n}?"
+  },
+  "dados-calculo": {
+    "n": "86",
+    "total": "132"
+  }
+}

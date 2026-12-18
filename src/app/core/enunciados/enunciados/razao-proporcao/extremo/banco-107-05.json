@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Um produto custa R$ {dados-calculo.custo},00 e é vendido com lucro de {dados-calculo.lucro}% sobre o CUSTO. Qual é o preço de venda?",
+    "fr": "Un produit coûte {dados-calculo.custo} reais et est vendu avec un bénéfice de {dados-calculo.lucro} % sur le COÛT. Quel est le prix de vente ?",
+    "en": "A product costs {dados-calculo.custo} reais and is sold at a {dados-calculo.lucro}% profit on COST. What is the selling price?"
+  },
+  "dados-calculo": {
+    "custo": "1200",
+    "lucro": "50",
+    "total": "1800"
+  }
+}

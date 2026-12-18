@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Um preço de R$ {dados-calculo.preco},00 sofre um aumento de {dados-calculo.alta}% e, depois, um desconto de {dados-calculo.baixa}% sobre o novo valor. Qual é o preço final?",
+    "fr": "Un prix de {dados-calculo.preco} reais augmente de {dados-calculo.alta} %, puis subit une remise de {dados-calculo.baixa} % sur le nouveau montant. Quel est le prix final ?",
+    "en": "A price of {dados-calculo.preco} reais rises by {dados-calculo.alta}% and then gets a {dados-calculo.baixa}% discount on the new amount. What is the final price?"
+  },
+  "dados-calculo": {
+    "preco": "2600",
+    "alta": "10",
+    "baixa": "20",
+    "total": "2288"
+  }
+}

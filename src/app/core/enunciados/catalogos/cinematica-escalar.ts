@@ -50,6 +50,14 @@ import ecinematicaEscalarMedio19 from '@core/enunciados/enunciados/cinematica-es
 import ecinematicaEscalarMedio20 from '@core/enunciados/enunciados/cinematica-escalar/medio/20.json';
 import ecinematicaEscalarMedio21 from '@core/enunciados/enunciados/cinematica-escalar/medio/21.json';
 import ecinematicaEscalarMedio22 from '@core/enunciados/enunciados/cinematica-escalar/medio/22.json';
+import ecinematicaEscalarMedioBanco06401 from '@core/enunciados/enunciados/cinematica-escalar/medio/banco-064-01.json';
+import ecinematicaEscalarMedioBanco06402 from '@core/enunciados/enunciados/cinematica-escalar/medio/banco-064-02.json';
+import ecinematicaEscalarMedioBanco06403 from '@core/enunciados/enunciados/cinematica-escalar/medio/banco-064-03.json';
+import ecinematicaEscalarMedioBanco06404 from '@core/enunciados/enunciados/cinematica-escalar/medio/banco-064-04.json';
+import ecinematicaEscalarMedioBanco06405 from '@core/enunciados/enunciados/cinematica-escalar/medio/banco-064-05.json';
+import ecinematicaEscalarMedioBanco06406 from '@core/enunciados/enunciados/cinematica-escalar/medio/banco-064-06.json';
+import ecinematicaEscalarMedioBanco06407 from '@core/enunciados/enunciados/cinematica-escalar/medio/banco-064-07.json';
+import ecinematicaEscalarMedioBanco06408 from '@core/enunciados/enunciados/cinematica-escalar/medio/banco-064-08.json';
 import ecinematicaEscalarDificil01 from '@core/enunciados/enunciados/cinematica-escalar/dificil/01.json';
 import ecinematicaEscalarDificil02 from '@core/enunciados/enunciados/cinematica-escalar/dificil/02.json';
 import ecinematicaEscalarDificil03 from '@core/enunciados/enunciados/cinematica-escalar/dificil/03.json';
@@ -146,6 +154,14 @@ export const ENTRADAS_DE_CINEMATICA_ESCALAR: readonly EntradaDeEnunciado[] = [
   { topico: 'cinematica-escalar', nivel: 'medio', conteudo: ecinematicaEscalarMedio20 },
   { topico: 'cinematica-escalar', nivel: 'medio', conteudo: ecinematicaEscalarMedio21 },
   { topico: 'cinematica-escalar', nivel: 'medio', conteudo: ecinematicaEscalarMedio22 },
+  { topico: 'cinematica-escalar', nivel: 'medio', conteudo: ecinematicaEscalarMedioBanco06401 },
+  { topico: 'cinematica-escalar', nivel: 'medio', conteudo: ecinematicaEscalarMedioBanco06402 },
+  { topico: 'cinematica-escalar', nivel: 'medio', conteudo: ecinematicaEscalarMedioBanco06403 },
+  { topico: 'cinematica-escalar', nivel: 'medio', conteudo: ecinematicaEscalarMedioBanco06404 },
+  { topico: 'cinematica-escalar', nivel: 'medio', conteudo: ecinematicaEscalarMedioBanco06405 },
+  { topico: 'cinematica-escalar', nivel: 'medio', conteudo: ecinematicaEscalarMedioBanco06406 },
+  { topico: 'cinematica-escalar', nivel: 'medio', conteudo: ecinematicaEscalarMedioBanco06407 },
+  { topico: 'cinematica-escalar', nivel: 'medio', conteudo: ecinematicaEscalarMedioBanco06408 },
   { topico: 'cinematica-escalar', nivel: 'dificil', conteudo: ecinematicaEscalarDificil01 },
   { topico: 'cinematica-escalar', nivel: 'dificil', conteudo: ecinematicaEscalarDificil02 },
   { topico: 'cinematica-escalar', nivel: 'dificil', conteudo: ecinematicaEscalarDificil03 },

@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Sabe-se que a/b + b/a = {dados-calculo.k}. Qual é o valor de (a² − a·b + b²)/(a · b)?",
+    "fr": "On sait que a/b + b/a = {dados-calculo.k}. Quelle est la valeur de (a² − a·b + b²)/(a · b) ?",
+    "en": "We know that a/b + b/a = {dados-calculo.k}. What is the value of (a² − a·b + b²)/(a · b)?"
+  },
+  "dados-calculo": {
+    "k": "4",
+    "total": "3"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Uma banca vendeu {dados-calculo.a} picolés na segunda, {dados-calculo.b} na terça e {dados-calculo.c} na quarta. Quantos ainda faltam para chegar a {dados-calculo.meta}?",
+    "fr": "Un kiosque a vendu {dados-calculo.a} glaces lundi, {dados-calculo.b} mardi et {dados-calculo.c} mercredi. Combien en manque-t-il encore pour atteindre {dados-calculo.meta} ?",
+    "en": "A stand sold {dados-calculo.a} ice lollies on Monday, {dados-calculo.b} on Tuesday and {dados-calculo.c} on Wednesday. How many are still missing to reach {dados-calculo.meta}?"
+  },
+  "dados-calculo": {
+    "a": "88",
+    "b": "122",
+    "c": "83",
+    "meta": "550",
+    "total": "257"
+  }
+}

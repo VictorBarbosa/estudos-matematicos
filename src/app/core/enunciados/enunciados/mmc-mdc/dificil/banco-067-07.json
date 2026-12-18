@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Quantos divisores positivos de {dados-calculo.n} NÃO são primos?",
+    "fr": "Combien de diviseurs positifs de {dados-calculo.n} ne sont PAS premiers ?",
+    "en": "How many positive divisors of {dados-calculo.n} are NOT prime?"
+  },
+  "dados-calculo": {
+    "n": "2817",
+    "total": "4"
+  }
+}

@@ -36,6 +36,14 @@ import eestatisticaEIncertezaMedio12 from '@core/enunciados/enunciados/estatisti
 import eestatisticaEIncertezaMedio13 from '@core/enunciados/enunciados/estatistica-e-incerteza/medio/13.json';
 import eestatisticaEIncertezaMedio14 from '@core/enunciados/enunciados/estatistica-e-incerteza/medio/14.json';
 import eestatisticaEIncertezaMedio15 from '@core/enunciados/enunciados/estatistica-e-incerteza/medio/15.json';
+import eestatisticaEIncertezaMedioBanco10901 from '@core/enunciados/enunciados/estatistica-e-incerteza/medio/banco-109-01.json';
+import eestatisticaEIncertezaMedioBanco10902 from '@core/enunciados/enunciados/estatistica-e-incerteza/medio/banco-109-02.json';
+import eestatisticaEIncertezaMedioBanco10903 from '@core/enunciados/enunciados/estatistica-e-incerteza/medio/banco-109-03.json';
+import eestatisticaEIncertezaMedioBanco10904 from '@core/enunciados/enunciados/estatistica-e-incerteza/medio/banco-109-04.json';
+import eestatisticaEIncertezaMedioBanco10905 from '@core/enunciados/enunciados/estatistica-e-incerteza/medio/banco-109-05.json';
+import eestatisticaEIncertezaMedioBanco10906 from '@core/enunciados/enunciados/estatistica-e-incerteza/medio/banco-109-06.json';
+import eestatisticaEIncertezaMedioBanco10907 from '@core/enunciados/enunciados/estatistica-e-incerteza/medio/banco-109-07.json';
+import eestatisticaEIncertezaMedioBanco10908 from '@core/enunciados/enunciados/estatistica-e-incerteza/medio/banco-109-08.json';
 import eestatisticaEIncertezaDificil01 from '@core/enunciados/enunciados/estatistica-e-incerteza/dificil/01.json';
 import eestatisticaEIncertezaDificil02 from '@core/enunciados/enunciados/estatistica-e-incerteza/dificil/02.json';
 import eestatisticaEIncertezaDificil03 from '@core/enunciados/enunciados/estatistica-e-incerteza/dificil/03.json';
@@ -103,6 +111,14 @@ export const ENTRADAS_DE_ESTATISTICA_E_INCERTEZA: readonly EntradaDeEnunciado[] 
   { topico: 'estatistica-e-incerteza', nivel: 'medio', conteudo: eestatisticaEIncertezaMedio13 },
   { topico: 'estatistica-e-incerteza', nivel: 'medio', conteudo: eestatisticaEIncertezaMedio14 },
   { topico: 'estatistica-e-incerteza', nivel: 'medio', conteudo: eestatisticaEIncertezaMedio15 },
+  { topico: 'estatistica-e-incerteza', nivel: 'medio', conteudo: eestatisticaEIncertezaMedioBanco10901 },
+  { topico: 'estatistica-e-incerteza', nivel: 'medio', conteudo: eestatisticaEIncertezaMedioBanco10902 },
+  { topico: 'estatistica-e-incerteza', nivel: 'medio', conteudo: eestatisticaEIncertezaMedioBanco10903 },
+  { topico: 'estatistica-e-incerteza', nivel: 'medio', conteudo: eestatisticaEIncertezaMedioBanco10904 },
+  { topico: 'estatistica-e-incerteza', nivel: 'medio', conteudo: eestatisticaEIncertezaMedioBanco10905 },
+  { topico: 'estatistica-e-incerteza', nivel: 'medio', conteudo: eestatisticaEIncertezaMedioBanco10906 },
+  { topico: 'estatistica-e-incerteza', nivel: 'medio', conteudo: eestatisticaEIncertezaMedioBanco10907 },
+  { topico: 'estatistica-e-incerteza', nivel: 'medio', conteudo: eestatisticaEIncertezaMedioBanco10908 },
   { topico: 'estatistica-e-incerteza', nivel: 'dificil', conteudo: eestatisticaEIncertezaDificil01 },
   { topico: 'estatistica-e-incerteza', nivel: 'dificil', conteudo: eestatisticaEIncertezaDificil02 },
   { topico: 'estatistica-e-incerteza', nivel: 'dificil', conteudo: eestatisticaEIncertezaDificil03 },

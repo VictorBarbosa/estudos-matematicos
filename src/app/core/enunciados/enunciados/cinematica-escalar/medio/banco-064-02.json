@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Um robô percorre um trajeto reto de {dados-calculo.percurso} metros. Na primeira hora ele andou {dados-calculo.primeira} metros e na segunda, {dados-calculo.segunda}. Quantos metros ainda faltam?",
+    "fr": "Un robot parcourt un trajet droit de {dados-calculo.percurso} mètres. La première heure il a fait {dados-calculo.primeira} mètres et la deuxième {dados-calculo.segunda}. Combien de mètres reste-t-il ?",
+    "en": "A robot travels a straight {dados-calculo.percurso}-metre route. In the first hour it covered {dados-calculo.primeira} metres and in the second {dados-calculo.segunda}. How many metres are left?"
+  },
+  "dados-calculo": {
+    "percurso": "160",
+    "primeira": "26",
+    "segunda": "19",
+    "total": "115"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Sabe-se que sen x = {dados-calculo.num}/{dados-calculo.den} e que x está no primeiro quadrante. Qual é o valor de cos x? Use quatro casas decimais.",
+    "fr": "On sait que sin x = {dados-calculo.num}/{dados-calculo.den} et que x est dans le premier quadrant. Quelle est la valeur de cos x ? Avec quatre décimales.",
+    "en": "We know that sin x = {dados-calculo.num}/{dados-calculo.den} and that x is in the first quadrant. What is cos x? Use four decimal places."
+  },
+  "dados-calculo": {
+    "num": "3",
+    "den": "5",
+    "total": "0.8000"
+  }
+}

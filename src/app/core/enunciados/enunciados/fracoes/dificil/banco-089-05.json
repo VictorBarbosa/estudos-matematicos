@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Numa região, {dados-calculo.na}/{dados-calculo.da} da área é plantada com café e {dados-calculo.nb}/{dados-calculo.db} do RESTANTE com milho. O que sobra é mandioca. Que fração da área total é mandioca? Responda em decimal.",
+    "fr": "Dans une région, {dados-calculo.na}/{dados-calculo.da} de la surface est plantée en café et {dados-calculo.nb}/{dados-calculo.db} du RESTE en maïs. Ce qui reste est du manioc. Quelle fraction de la surface totale est en manioc ? Répondez en décimal.",
+    "en": "In a region, {dados-calculo.na}/{dados-calculo.da} of the land grows coffee and {dados-calculo.nb}/{dados-calculo.db} of what is LEFT grows maize. The rest is cassava. What fraction of the whole area is cassava? Answer as a decimal."
+  },
+  "dados-calculo": {
+    "na": "1",
+    "da": "7",
+    "nb": "1",
+    "db": "4",
+    "total": "0.6429"
+  }
+}

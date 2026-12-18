@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Três barras de ferro medem {dados-calculo.a}, {dados-calculo.b} e {dados-calculo.c} metros. Elas serão cortadas em pedaços iguais, do maior tamanho possível, sem sobra. Quantos pedaços saem ao todo?",
+    "fr": "Trois barres de fer mesurent {dados-calculo.a}, {dados-calculo.b} et {dados-calculo.c} mètres. Elles seront coupées en morceaux égaux, aussi longs que possible, sans reste. Combien de morceaux obtient-on en tout ?",
+    "en": "Three iron bars are {dados-calculo.a}, {dados-calculo.b} and {dados-calculo.c} metres long. They will be cut into equal pieces, as long as possible, with no leftovers. How many pieces come out altogether?"
+  },
+  "dados-calculo": {
+    "a": "72",
+    "b": "81",
+    "c": "90",
+    "total": "27"
+  }
+}

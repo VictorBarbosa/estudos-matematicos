@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Um retângulo tem área de {dados-calculo.area} m² e o comprimento vale {dados-calculo.num}/{dados-calculo.den} da largura. Quanto mede a largura, em metros?",
+    "fr": "Un rectangle a une aire de {dados-calculo.area} m² et sa longueur vaut {dados-calculo.num}/{dados-calculo.den} de sa largeur. Combien mesure la largeur, en mètres ?",
+    "en": "A rectangle has an area of {dados-calculo.area} m² and its length is {dados-calculo.num}/{dados-calculo.den} of its width. How wide is it, in metres?"
+  },
+  "dados-calculo": {
+    "area": "200",
+    "num": "2",
+    "den": "4",
+    "total": "20"
+  }
+}

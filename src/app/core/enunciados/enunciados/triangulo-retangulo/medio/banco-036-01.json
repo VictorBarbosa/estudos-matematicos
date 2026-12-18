@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Uma rampa deve vencer um desnível de {dados-calculo.altura} metros com inclinação de {dados-calculo.angulo}° em relação ao chão. Qual é o comprimento da rampa, em metros? Use duas casas decimais.",
+    "fr": "Une rampe doit franchir une dénivellation de {dados-calculo.altura} mètres avec une inclinaison de {dados-calculo.angulo}° par rapport au sol. Quelle est la longueur de la rampe, en mètres ? Avec deux décimales.",
+    "en": "A ramp must climb {dados-calculo.altura} metres with an incline of {dados-calculo.angulo}° to the ground. How long is the ramp, in metres? Use two decimal places."
+  },
+  "dados-calculo": {
+    "altura": "2.5",
+    "angulo": "15",
+    "total": "9.66"
+  }
+}

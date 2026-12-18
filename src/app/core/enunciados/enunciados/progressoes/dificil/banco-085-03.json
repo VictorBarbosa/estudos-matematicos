@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Um contador começa em {dados-calculo.inicio} e diminui {dados-calculo.queda} a cada minuto. Outro começa em {dados-calculo.inicio2} e aumenta {dados-calculo.subida} a cada minuto. Depois de quantos minutos eles marcam o mesmo valor?",
+    "fr": "Un compteur part de {dados-calculo.inicio} et baisse de {dados-calculo.queda} chaque minute. Un autre part de {dados-calculo.inicio2} et monte de {dados-calculo.subida} chaque minute. Au bout de combien de minutes marquent-ils la même valeur ?",
+    "en": "One counter starts at {dados-calculo.inicio} and falls by {dados-calculo.queda} each minute. Another starts at {dados-calculo.inicio2} and rises by {dados-calculo.subida} each minute. After how many minutes do they show the same value?"
+  },
+  "dados-calculo": {
+    "inicio": "134",
+    "queda": "3",
+    "inicio2": "13",
+    "subida": "8",
+    "total": "11"
+  }
+}

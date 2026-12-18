@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "A soma {dados-calculo.base}^{dados-calculo.n} + {dados-calculo.base}^{dados-calculo.n} + ... + {dados-calculo.base}^{dados-calculo.n}, com {dados-calculo.base} parcelas iguais, é igual a {dados-calculo.base} elevado a qual expoente?",
+    "fr": "La somme {dados-calculo.base}^{dados-calculo.n} + {dados-calculo.base}^{dados-calculo.n} + ... + {dados-calculo.base}^{dados-calculo.n}, avec {dados-calculo.base} termes identiques, vaut {dados-calculo.base} élevé à quel exposant ?",
+    "en": "The sum {dados-calculo.base}^{dados-calculo.n} + {dados-calculo.base}^{dados-calculo.n} + ... + {dados-calculo.base}^{dados-calculo.n}, with {dados-calculo.base} equal terms, equals {dados-calculo.base} raised to which exponent?"
+  },
+  "dados-calculo": {
+    "base": "4",
+    "n": "11",
+    "total": "12"
+  }
+}

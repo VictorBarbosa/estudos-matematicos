@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Uma compra de R$ {dados-calculo.compra},00 foi paga em duas vezes: R$ {dados-calculo.entrada},00 na hora e R$ {dados-calculo.parcela},00 um mês depois. Qual foi a taxa de juros mensal cobrada sobre o saldo, em porcentagem?",
+    "fr": "Un achat de {dados-calculo.compra} reais a été payé en deux fois : {dados-calculo.entrada} reais au comptant et {dados-calculo.parcela} reais un mois plus tard. Quel taux d’intérêt mensuel a été appliqué au solde, en pourcentage ?",
+    "en": "A purchase of {dados-calculo.compra} reais was paid in two parts: {dados-calculo.entrada} reais up front and {dados-calculo.parcela} reais a month later. What monthly interest rate was charged on the balance, as a percentage?"
+  },
+  "dados-calculo": {
+    "compra": "200",
+    "entrada": "100",
+    "parcela": "120",
+    "total": "20"
+  }
+}

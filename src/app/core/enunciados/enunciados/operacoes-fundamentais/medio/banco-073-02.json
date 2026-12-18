@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "As casas de um lado da rua são numeradas com os múltiplos de {dados-calculo.passo}. A primeira é a de número {dados-calculo.primeira} e a última é a de número {dados-calculo.ultima}. Quantas casas há nesse lado?",
+    "fr": "Les maisons d’un côté de la rue portent les multiples de {dados-calculo.passo}. La première est la {dados-calculo.primeira} et la dernière la {dados-calculo.ultima}. Combien y a-t-il de maisons de ce côté ?",
+    "en": "The houses on one side of the street are numbered with the multiples of {dados-calculo.passo}. The first is number {dados-calculo.primeira} and the last is number {dados-calculo.ultima}. How many houses are on that side?"
+  },
+  "dados-calculo": {
+    "passo": "8",
+    "primeira": "64",
+    "ultima": "200",
+    "total": "18"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Seja a = {dados-calculo.a}. Entre a, a² e √a, qual é o MAIOR? Responda 1 para a, 2 para a² e 3 para √a.",
+    "fr": "Soit a = {dados-calculo.a}. Entre a, a² et √a, lequel est le PLUS GRAND ? Répondez 1 pour a, 2 pour a² et 3 pour √a.",
+    "en": "Let a = {dados-calculo.a}. Among a, a² and √a, which is the LARGEST? Answer 1 for a, 2 for a² and 3 for √a."
+  },
+  "dados-calculo": {
+    "a": "0.6",
+    "total": "3"
+  }
+}

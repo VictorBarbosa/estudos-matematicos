@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Dois números naturais têm mínimo múltiplo comum {dados-calculo.m} e produto {dados-calculo.prod}. Qual é o máximo divisor comum deles?",
+    "fr": "Deux nombres naturels ont pour plus petit commun multiple {dados-calculo.m} et pour produit {dados-calculo.prod}. Quel est leur plus grand commun diviseur ?",
+    "en": "Two natural numbers have least common multiple {dados-calculo.m} and product {dados-calculo.prod}. What is their greatest common divisor?"
+  },
+  "dados-calculo": {
+    "m": "490",
+    "prod": "490",
+    "total": "1"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Um cavalo é amarrado no canto de uma área gramada por uma corda de {dados-calculo.corda} m e só pode girar um quarto de volta. Que área ele alcança, em m²? Use π = 3,14 e duas casas decimais.",
+    "fr": "Un cheval est attaché au coin d’une pelouse par une corde de {dados-calculo.corda} m et ne peut tourner que d’un quart de tour. Quelle aire atteint-il, en m² ? Utilisez π = 3,14 et deux décimales.",
+    "en": "A horse is tied at the corner of a lawn with a {dados-calculo.corda} m rope and can only swing a quarter turn. What area does it reach, in m²? Use π = 3.14 and two decimal places."
+  },
+  "dados-calculo": {
+    "corda": "12",
+    "total": "113.04"
+  }
+}

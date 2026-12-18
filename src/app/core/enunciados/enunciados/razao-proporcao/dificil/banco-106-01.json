@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Um refrigerante tinha {dados-calculo.antes}% de suco natural e passou a ter {dados-calculo.depois}%. De quanto foi o aumento percentual da quantidade de suco? Use duas casas decimais.",
+    "fr": "Une boisson contenait {dados-calculo.antes} % de jus naturel et en contient désormais {dados-calculo.depois} %. Quelle a été l’augmentation en pourcentage de la quantité de jus ? Avec deux décimales.",
+    "en": "A soft drink had {dados-calculo.antes}% natural juice and now has {dados-calculo.depois}%. By what percentage did the amount of juice rise? Use two decimal places."
+  },
+  "dados-calculo": {
+    "antes": "7.5",
+    "depois": "15",
+    "total": "100.00"
+  }
+}

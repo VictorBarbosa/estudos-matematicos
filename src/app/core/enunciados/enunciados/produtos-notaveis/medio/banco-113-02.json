@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Calcule {dados-calculo.a}² − {dados-calculo.b}².",
+    "fr": "Calculez {dados-calculo.a}² − {dados-calculo.b}².",
+    "en": "Work out {dados-calculo.a}² − {dados-calculo.b}²."
+  },
+  "dados-calculo": {
+    "a": "90088",
+    "b": "90087",
+    "total": "180175"
+  }
+}

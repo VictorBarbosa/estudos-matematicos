@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Some todos os fatores primos distintos de {dados-calculo.n}. Qual é o resultado?",
+    "fr": "Additionnez tous les facteurs premiers distincts de {dados-calculo.n}. Quel est le résultat ?",
+    "en": "Add up all the distinct prime factors of {dados-calculo.n}. What is the result?"
+  },
+  "dados-calculo": {
+    "n": "828",
+    "total": "28"
+  }
+}

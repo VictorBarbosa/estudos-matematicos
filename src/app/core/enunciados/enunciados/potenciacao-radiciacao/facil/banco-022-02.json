@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "A raiz quadrada de {dados-calculo.n} está entre dois números naturais consecutivos. Qual é o MENOR deles?",
+    "fr": "La racine carrée de {dados-calculo.n} est comprise entre deux entiers naturels consécutifs. Quel est le PLUS PETIT des deux ?",
+    "en": "The square root of {dados-calculo.n} lies between two consecutive natural numbers. Which is the SMALLER of the two?"
+  },
+  "dados-calculo": {
+    "n": "50",
+    "total": "7"
+  }
+}

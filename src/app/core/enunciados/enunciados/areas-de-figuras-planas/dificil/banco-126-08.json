@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Duas circunferências têm o mesmo centro, uma de raio {dados-calculo.r} cm e outra de raio {dados-calculo.R} cm. Qual é a área entre elas, em cm²? Use π = 3,14 e duas casas decimais.",
+    "fr": "Deux cercles ont le même centre, l’un de rayon {dados-calculo.r} cm et l’autre de rayon {dados-calculo.R} cm. Quelle est l’aire entre les deux, en cm² ? Utilisez π = 3,14 et deux décimales.",
+    "en": "Two circles share a centre, one of radius {dados-calculo.r} cm and the other of radius {dados-calculo.R} cm. What is the area between them, in cm²? Use π = 3.14 and two decimal places."
+  },
+  "dados-calculo": {
+    "r": "9",
+    "R": "27",
+    "total": "2034.72"
+  }
+}

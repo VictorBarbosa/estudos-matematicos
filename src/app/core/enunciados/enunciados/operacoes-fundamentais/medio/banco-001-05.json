@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Numa divisão de números naturais, o divisor é {dados-calculo.d} e o quociente é {dados-calculo.q}. Se o resto é o maior possível, qual é o dividendo?",
+    "fr": "Dans une division de nombres naturels, le diviseur est {dados-calculo.d} et le quotient est {dados-calculo.q}. Si le reste est le plus grand possible, quel est le dividende ?",
+    "en": "In a division of natural numbers the divisor is {dados-calculo.d} and the quotient is {dados-calculo.q}. If the remainder is as large as possible, what is the dividend?"
+  },
+  "dados-calculo": {
+    "d": "11",
+    "q": "10",
+    "total": "120"
+  }
+}

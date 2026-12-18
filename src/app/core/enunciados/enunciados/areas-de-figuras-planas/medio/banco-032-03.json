@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Um retângulo tem {dados-calculo.area} cm² de área e um dos lados mede o triplo do outro. Quanto mede o perímetro desse retângulo, em centímetros?",
+    "fr": "Un rectangle a une aire de {dados-calculo.area} cm² et l’un de ses côtés vaut le triple de l’autre. Combien mesure son périmètre, en centimètres ?",
+    "en": "A rectangle has an area of {dados-calculo.area} cm² and one side is three times the other. What is its perimeter, in centimetres?"
+  },
+  "dados-calculo": {
+    "area": "432",
+    "total": "96"
+  }
+}

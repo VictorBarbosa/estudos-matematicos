@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Sejam a = {dados-calculo.base}^{dados-calculo.n} e b = {dados-calculo.base}^{dados-calculo.m}. O quociente b ÷ a é {dados-calculo.base} elevado a qual expoente?",
+    "fr": "Soient a = {dados-calculo.base}^{dados-calculo.n} et b = {dados-calculo.base}^{dados-calculo.m}. Le quotient b ÷ a vaut {dados-calculo.base} élevé à quel exposant ?",
+    "en": "Let a = {dados-calculo.base}^{dados-calculo.n} and b = {dados-calculo.base}^{dados-calculo.m}. The quotient b ÷ a is {dados-calculo.base} raised to which exponent?"
+  },
+  "dados-calculo": {
+    "base": "11",
+    "n": "7",
+    "m": "11",
+    "total": "4"
+  }
+}

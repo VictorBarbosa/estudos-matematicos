@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Dois números têm máximo divisor comum {dados-calculo.d} e mínimo múltiplo comum {dados-calculo.m}. Qual é o produto dos dois números?",
+    "fr": "Deux nombres ont pour plus grand commun diviseur {dados-calculo.d} et pour plus petit commun multiple {dados-calculo.m}. Quel est le produit de ces deux nombres ?",
+    "en": "Two numbers have greatest common divisor {dados-calculo.d} and least common multiple {dados-calculo.m}. What is the product of the two numbers?"
+  },
+  "dados-calculo": {
+    "d": "11",
+    "m": "176",
+    "total": "1936"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Uma garrafa tem {dados-calculo.litros} litros de suco. Depois que se bebe {dados-calculo.fracao} de litro, quantos mililitros sobram?",
+    "fr": "Une bouteille contient {dados-calculo.litros} litres de jus. Après avoir bu {dados-calculo.fracao} de litre, combien de millilitres reste-t-il ?",
+    "en": "A bottle holds {dados-calculo.litros} litres of juice. After drinking {dados-calculo.fracao} of a litre, how many millilitres are left?"
+  },
+  "dados-calculo": {
+    "litros": "1.5",
+    "fracao": "0.25",
+    "total": "1250"
+  }
+}

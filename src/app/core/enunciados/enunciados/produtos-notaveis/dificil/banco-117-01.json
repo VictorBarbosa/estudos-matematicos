@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Dois números x e y satisfazem x + y = {dados-calculo.s} e x² − y² = {dados-calculo.dq}. Quanto vale x?",
+    "fr": "Deux nombres x et y vérifient x + y = {dados-calculo.s} et x² − y² = {dados-calculo.dq}. Combien vaut x ?",
+    "en": "Two numbers x and y satisfy x + y = {dados-calculo.s} and x² − y² = {dados-calculo.dq}. How much is x?"
+  },
+  "dados-calculo": {
+    "s": "8",
+    "dq": "32",
+    "total": "6"
+  }
+}

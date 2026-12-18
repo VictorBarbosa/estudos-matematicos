@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Dois ônibus saem juntos de um terminal. Um volta a cada {dados-calculo.a} minutos e o outro a cada {dados-calculo.b} minutos. Depois de quantos minutos eles saem juntos de novo?",
+    "fr": "Deux bus partent ensemble d’un terminal. L’un revient toutes les {dados-calculo.a} minutes et l’autre toutes les {dados-calculo.b} minutes. Au bout de combien de minutes repartent-ils ensemble ?",
+    "en": "Two buses leave a terminal together. One comes back every {dados-calculo.a} minutes and the other every {dados-calculo.b} minutes. After how many minutes do they leave together again?"
+  },
+  "dados-calculo": {
+    "a": "24",
+    "b": "33",
+    "total": "264"
+  }
+}

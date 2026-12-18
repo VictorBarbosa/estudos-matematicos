@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Expandindo ({dados-calculo.a}x − {dados-calculo.b}y)², qual é o coeficiente do termo em xy?",
+    "fr": "En développant ({dados-calculo.a}x − {dados-calculo.b}y)², quel est le coefficient du terme en xy ?",
+    "en": "Expanding ({dados-calculo.a}x − {dados-calculo.b}y)², what is the coefficient of the xy term?"
+  },
+  "dados-calculo": {
+    "a": "9",
+    "b": "7",
+    "total": "-126"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "As divisões de x por {dados-calculo.p} e de y por {dados-calculo.q} são exatas e dão o mesmo resultado. Sabendo que o mínimo múltiplo comum de x e y é {dados-calculo.m}, quanto vale x + y?",
+    "fr": "Les divisions de x par {dados-calculo.p} et de y par {dados-calculo.q} sont exactes et donnent le même résultat. Sachant que le plus petit commun multiple de x et y est {dados-calculo.m}, combien vaut x + y ?",
+    "en": "Dividing x by {dados-calculo.p} and y by {dados-calculo.q} is exact and gives the same result. Given that the least common multiple of x and y is {dados-calculo.m}, how much is x + y?"
+  },
+  "dados-calculo": {
+    "p": "4",
+    "q": "6",
+    "m": "108",
+    "total": "90"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Uma festa levou {dados-calculo.n} garrafas de refrigerante a R$ {dados-calculo.preco},00 cada e {dados-calculo.m} bandejas de salgado a R$ {dados-calculo.preco2},00 cada. Quanto se gastou ao todo?",
+    "fr": "Une fête a demandé {dados-calculo.n} bouteilles de soda à {dados-calculo.preco} reais chacune et {dados-calculo.m} plateaux de salé à {dados-calculo.preco2} reais chacun. Combien a-t-on dépensé en tout ?",
+    "en": "A party took {dados-calculo.n} bottles of soda at {dados-calculo.preco} reais each and {dados-calculo.m} trays of savouries at {dados-calculo.preco2} reais each. How much was spent altogether?"
+  },
+  "dados-calculo": {
+    "n": "5",
+    "preco": "6",
+    "m": "8",
+    "preco2": "55",
+    "total": "470"
+  }
+}

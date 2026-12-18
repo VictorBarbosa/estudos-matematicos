@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Quantos números primos distintos dividem {dados-calculo.n}?",
+    "fr": "Combien de nombres premiers distincts divisent {dados-calculo.n} ?",
+    "en": "How many distinct prime numbers divide {dados-calculo.n}?"
+  },
+  "dados-calculo": {
+    "n": "2613",
+    "total": "3"
+  }
+}

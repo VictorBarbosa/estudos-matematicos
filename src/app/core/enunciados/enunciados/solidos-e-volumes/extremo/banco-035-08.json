@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Um cilindro e um cone têm o mesmo volume, e a altura do cilindro é {dados-calculo.razao} vez(es) a do cone. Se o raio do cilindro é {dados-calculo.raio}, qual é o raio do cone?",
+    "fr": "Un cylindre et un cône ont le même volume, et la hauteur du cylindre vaut {dados-calculo.razao} fois celle du cône. Si le rayon du cylindre est {dados-calculo.raio}, quel est le rayon du cône ?",
+    "en": "A cylinder and a cone have the same volume, and the cylinder’s height is {dados-calculo.razao} times the cone’s. If the cylinder’s radius is {dados-calculo.raio}, what is the cone’s radius?"
+  },
+  "dados-calculo": {
+    "razao": "12",
+    "raio": "6",
+    "total": "36"
+  }
+}

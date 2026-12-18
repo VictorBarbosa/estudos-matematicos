@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Um preço sobe {dados-calculo.taxa}% e, em seguida, cai {dados-calculo.taxa}%. Em relação ao preço inicial de R$ {dados-calculo.preco},00, qual é o preço final?",
+    "fr": "Un prix augmente de {dados-calculo.taxa} %, puis baisse de {dados-calculo.taxa} %. Par rapport au prix initial de {dados-calculo.preco} reais, quel est le prix final ?",
+    "en": "A price rises by {dados-calculo.taxa}% and then falls by {dados-calculo.taxa}%. Starting from {dados-calculo.preco} reais, what is the final price?"
+  },
+  "dados-calculo": {
+    "taxa": "15",
+    "preco": "2600",
+    "total": "2541.5"
+  }
+}

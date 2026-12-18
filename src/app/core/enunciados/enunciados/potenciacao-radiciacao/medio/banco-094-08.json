@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "O triplo de 3^{dados-calculo.n} é igual a 3 elevado a qual expoente?",
+    "fr": "Le triple de 3^{dados-calculo.n} vaut 3 élevé à quel exposant ?",
+    "en": "Three times 3^{dados-calculo.n} equals 3 raised to which exponent?"
+  },
+  "dados-calculo": {
+    "n": "14",
+    "total": "15"
+  }
+}

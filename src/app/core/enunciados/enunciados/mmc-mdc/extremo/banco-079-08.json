@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Uma praça retangular mede {dados-calculo.a} m por {dados-calculo.b} m. Serão colocados postes igualmente espaçados ao longo do contorno, um em cada canto, com a maior distância possível entre eles. Quantos postes serão?",
+    "fr": "Une place rectangulaire mesure {dados-calculo.a} m sur {dados-calculo.b} m. On placera des poteaux également espacés le long du contour, un à chaque coin, avec la plus grande distance possible entre eux. Combien de poteaux ?",
+    "en": "A rectangular square is {dados-calculo.a} m by {dados-calculo.b} m. Equally spaced posts will go along the border, one at each corner, as far apart as possible. How many posts will there be?"
+  },
+  "dados-calculo": {
+    "a": "130",
+    "b": "60",
+    "total": "38"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Sejam A = {dados-calculo.ai} − 1/{dados-calculo.ad} e B = {dados-calculo.bi} + 1/{dados-calculo.bd}. Qual é o valor de A ÷ B? Responda em decimal, com quatro casas.",
+    "fr": "Soient A = {dados-calculo.ai} − 1/{dados-calculo.ad} et B = {dados-calculo.bi} + 1/{dados-calculo.bd}. Quelle est la valeur de A ÷ B ? Répondez en décimal, à quatre décimales.",
+    "en": "Let A = {dados-calculo.ai} − 1/{dados-calculo.ad} and B = {dados-calculo.bi} + 1/{dados-calculo.bd}. What is A ÷ B? Answer as a decimal, to four places."
+  },
+  "dados-calculo": {
+    "ai": "4",
+    "ad": "7",
+    "bi": "5",
+    "bd": "3",
+    "total": "0.7232"
+  }
+}

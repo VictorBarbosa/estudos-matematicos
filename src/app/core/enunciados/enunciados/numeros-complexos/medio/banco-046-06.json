@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Sabendo que i² = −1, qual é a parte real de i^{dados-calculo.n}?",
+    "fr": "Sachant que i² = −1, quelle est la partie réelle de i^{dados-calculo.n} ?",
+    "en": "Given that i² = −1, what is the real part of i^{dados-calculo.n}?"
+  },
+  "dados-calculo": {
+    "n": "607",
+    "total": "0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "De uma chapa quadrada de lado {dados-calculo.lado} cm recorta-se o maior círculo possível. Que área de chapa sobra, em cm²? Use π = 3,14 e duas casas decimais.",
+    "fr": "D’une plaque carrée de côté {dados-calculo.lado} cm on découpe le plus grand cercle possible. Quelle aire de plaque reste-t-il, en cm² ? Utilisez π = 3,14 et deux décimales.",
+    "en": "From a square sheet of side {dados-calculo.lado} cm the largest possible circle is cut out. How much sheet is left, in cm²? Use π = 3.14 and two decimal places."
+  },
+  "dados-calculo": {
+    "lado": "14",
+    "total": "42.14"
+  }
+}

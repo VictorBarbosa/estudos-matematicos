@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Em quanto a expressão {dados-calculo.a} + 3 · ({dados-calculo.b} − {dados-calculo.c}) supera a expressão {dados-calculo.a} + 3 · ({dados-calculo.c} − {dados-calculo.b})?",
+    "fr": "De combien l’expression {dados-calculo.a} + 3 · ({dados-calculo.b} − {dados-calculo.c}) dépasse-t-elle l’expression {dados-calculo.a} + 3 · ({dados-calculo.c} − {dados-calculo.b}) ?",
+    "en": "By how much does {dados-calculo.a} + 3 · ({dados-calculo.b} − {dados-calculo.c}) exceed {dados-calculo.a} + 3 · ({dados-calculo.c} − {dados-calculo.b})?"
+  },
+  "dados-calculo": {
+    "a": "5",
+    "b": "20",
+    "c": "1",
+    "total": "114"
+  }
+}

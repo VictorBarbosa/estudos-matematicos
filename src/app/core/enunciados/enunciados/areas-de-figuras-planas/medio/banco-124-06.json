@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Um retângulo tem diagonal de {dados-calculo.diagonal} cm e base de {dados-calculo.base} cm. Quanto mede a altura, em centímetros?",
+    "fr": "Un rectangle a une diagonale de {dados-calculo.diagonal} cm et une base de {dados-calculo.base} cm. Combien mesure la hauteur, en centimètres ?",
+    "en": "A rectangle has a {dados-calculo.diagonal} cm diagonal and a {dados-calculo.base} cm base. How tall is it, in centimetres?"
+  },
+  "dados-calculo": {
+    "diagonal": "34",
+    "base": "30",
+    "total": "16"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Duas tartarugas saem juntas para um lago. A primeira anda {dados-calculo.v1} metros por dia e leva {dados-calculo.d1} dias. A segunda anda {dados-calculo.v2} metros por dia. Quantos dias a mais ela leva?",
+    "fr": "Deux tortues partent ensemble vers un lac. La première parcourt {dados-calculo.v1} mètres par jour et met {dados-calculo.d1} jours. La seconde parcourt {dados-calculo.v2} mètres par jour. Combien de jours de plus lui faut-il ?",
+    "en": "Two turtles set off together for a lake. The first walks {dados-calculo.v1} metres a day and takes {dados-calculo.d1} days. The second walks {dados-calculo.v2} metres a day. How many more days does it take?"
+  },
+  "dados-calculo": {
+    "v1": "50",
+    "d1": "18",
+    "v2": "20",
+    "total": "27"
+  }
+}

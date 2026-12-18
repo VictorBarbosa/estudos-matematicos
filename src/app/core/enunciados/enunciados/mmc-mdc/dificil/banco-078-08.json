@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Três plantonistas trabalham a cada {dados-calculo.a} dias, a cada {dados-calculo.b} dias e a cada {dados-calculo.c} dias. Hoje os três estão de plantão juntos. Daqui a quantos dias isso se repete?",
+    "fr": "Trois médecins sont de garde tous les {dados-calculo.a} jours, tous les {dados-calculo.b} jours et tous les {dados-calculo.c} jours. Aujourd’hui ils sont de garde ensemble. Dans combien de jours cela se reproduit-il ?",
+    "en": "Three doctors are on duty every {dados-calculo.a} days, every {dados-calculo.b} days and every {dados-calculo.c} days. Today all three are on duty together. In how many days does that happen again?"
+  },
+  "dados-calculo": {
+    "a": "12",
+    "b": "7",
+    "c": "7",
+    "total": "84"
+  }
+}

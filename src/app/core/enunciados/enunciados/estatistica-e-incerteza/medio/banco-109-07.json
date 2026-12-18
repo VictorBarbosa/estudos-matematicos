@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Numa prova de {dados-calculo.questoes} questões, A acertou {dados-calculo.pa}% e B acertou {dados-calculo.pb}%. Quantas questões A acertou a mais que B?",
+    "fr": "À une épreuve de {dados-calculo.questoes} questions, A a réussi {dados-calculo.pa} % et B {dados-calculo.pb} %. Combien de questions A a-t-il réussies de plus que B ?",
+    "en": "In a test with {dados-calculo.questoes} questions, A got {dados-calculo.pa}% right and B got {dados-calculo.pb}%. How many more questions did A get right than B?"
+  },
+  "dados-calculo": {
+    "questoes": "40",
+    "pa": "90",
+    "pb": "60",
+    "total": "12"
+  }
+}

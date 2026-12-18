@@ -36,6 +36,14 @@ import ecirculoEPoligonosMedio12 from '@core/enunciados/enunciados/circulo-e-pol
 import ecirculoEPoligonosMedio13 from '@core/enunciados/enunciados/circulo-e-poligonos/medio/13.json';
 import ecirculoEPoligonosMedio14 from '@core/enunciados/enunciados/circulo-e-poligonos/medio/14.json';
 import ecirculoEPoligonosMedio15 from '@core/enunciados/enunciados/circulo-e-poligonos/medio/15.json';
+import ecirculoEPoligonosMedioBanco13101 from '@core/enunciados/enunciados/circulo-e-poligonos/medio/banco-131-01.json';
+import ecirculoEPoligonosMedioBanco13102 from '@core/enunciados/enunciados/circulo-e-poligonos/medio/banco-131-02.json';
+import ecirculoEPoligonosMedioBanco13103 from '@core/enunciados/enunciados/circulo-e-poligonos/medio/banco-131-03.json';
+import ecirculoEPoligonosMedioBanco13104 from '@core/enunciados/enunciados/circulo-e-poligonos/medio/banco-131-04.json';
+import ecirculoEPoligonosMedioBanco13105 from '@core/enunciados/enunciados/circulo-e-poligonos/medio/banco-131-05.json';
+import ecirculoEPoligonosMedioBanco13106 from '@core/enunciados/enunciados/circulo-e-poligonos/medio/banco-131-06.json';
+import ecirculoEPoligonosMedioBanco13107 from '@core/enunciados/enunciados/circulo-e-poligonos/medio/banco-131-07.json';
+import ecirculoEPoligonosMedioBanco13108 from '@core/enunciados/enunciados/circulo-e-poligonos/medio/banco-131-08.json';
 import ecirculoEPoligonosDificil01 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/01.json';
 import ecirculoEPoligonosDificil02 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/02.json';
 import ecirculoEPoligonosDificil03 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/03.json';
@@ -51,6 +59,22 @@ import ecirculoEPoligonosDificil12 from '@core/enunciados/enunciados/circulo-e-p
 import ecirculoEPoligonosDificil13 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/13.json';
 import ecirculoEPoligonosDificil14 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/14.json';
 import ecirculoEPoligonosDificil15 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/15.json';
+import ecirculoEPoligonosDificilBanco03401 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-034-01.json';
+import ecirculoEPoligonosDificilBanco03402 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-034-02.json';
+import ecirculoEPoligonosDificilBanco03403 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-034-03.json';
+import ecirculoEPoligonosDificilBanco03404 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-034-04.json';
+import ecirculoEPoligonosDificilBanco03405 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-034-05.json';
+import ecirculoEPoligonosDificilBanco03406 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-034-06.json';
+import ecirculoEPoligonosDificilBanco03407 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-034-07.json';
+import ecirculoEPoligonosDificilBanco03408 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-034-08.json';
+import ecirculoEPoligonosDificilBanco12701 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-127-01.json';
+import ecirculoEPoligonosDificilBanco12702 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-127-02.json';
+import ecirculoEPoligonosDificilBanco12703 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-127-03.json';
+import ecirculoEPoligonosDificilBanco12704 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-127-04.json';
+import ecirculoEPoligonosDificilBanco12705 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-127-05.json';
+import ecirculoEPoligonosDificilBanco12706 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-127-06.json';
+import ecirculoEPoligonosDificilBanco12707 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-127-07.json';
+import ecirculoEPoligonosDificilBanco12708 from '@core/enunciados/enunciados/circulo-e-poligonos/dificil/banco-127-08.json';
 import ecirculoEPoligonosExtremo01 from '@core/enunciados/enunciados/circulo-e-poligonos/extremo/01.json';
 import ecirculoEPoligonosExtremo02 from '@core/enunciados/enunciados/circulo-e-poligonos/extremo/02.json';
 import ecirculoEPoligonosExtremo03 from '@core/enunciados/enunciados/circulo-e-poligonos/extremo/03.json';
@@ -108,6 +132,14 @@ export const ENTRADAS_DE_CIRCULO_E_POLIGONOS: readonly EntradaDeEnunciado[] = [
   { topico: 'circulo-e-poligonos', nivel: 'medio', conteudo: ecirculoEPoligonosMedio13 },
   { topico: 'circulo-e-poligonos', nivel: 'medio', conteudo: ecirculoEPoligonosMedio14 },
   { topico: 'circulo-e-poligonos', nivel: 'medio', conteudo: ecirculoEPoligonosMedio15 },
+  { topico: 'circulo-e-poligonos', nivel: 'medio', conteudo: ecirculoEPoligonosMedioBanco13101 },
+  { topico: 'circulo-e-poligonos', nivel: 'medio', conteudo: ecirculoEPoligonosMedioBanco13102 },
+  { topico: 'circulo-e-poligonos', nivel: 'medio', conteudo: ecirculoEPoligonosMedioBanco13103 },
+  { topico: 'circulo-e-poligonos', nivel: 'medio', conteudo: ecirculoEPoligonosMedioBanco13104 },
+  { topico: 'circulo-e-poligonos', nivel: 'medio', conteudo: ecirculoEPoligonosMedioBanco13105 },
+  { topico: 'circulo-e-poligonos', nivel: 'medio', conteudo: ecirculoEPoligonosMedioBanco13106 },
+  { topico: 'circulo-e-poligonos', nivel: 'medio', conteudo: ecirculoEPoligonosMedioBanco13107 },
+  { topico: 'circulo-e-poligonos', nivel: 'medio', conteudo: ecirculoEPoligonosMedioBanco13108 },
   { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificil01 },
   { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificil02 },
   { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificil03 },
@@ -123,6 +155,22 @@ export const ENTRADAS_DE_CIRCULO_E_POLIGONOS: readonly EntradaDeEnunciado[] = [
   { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificil13 },
   { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificil14 },
   { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificil15 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco03401 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco03402 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco03403 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco03404 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco03405 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco03406 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco03407 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco03408 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco12701 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco12702 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco12703 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco12704 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco12705 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco12706 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco12707 },
+  { topico: 'circulo-e-poligonos', nivel: 'dificil', conteudo: ecirculoEPoligonosDificilBanco12708 },
   { topico: 'circulo-e-poligonos', nivel: 'extremo', conteudo: ecirculoEPoligonosExtremo01 },
   { topico: 'circulo-e-poligonos', nivel: 'extremo', conteudo: ecirculoEPoligonosExtremo02 },
   { topico: 'circulo-e-poligonos', nivel: 'extremo', conteudo: ecirculoEPoligonosExtremo03 },

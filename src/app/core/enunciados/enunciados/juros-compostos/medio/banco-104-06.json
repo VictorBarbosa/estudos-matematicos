@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Um capital de R$ {dados-calculo.capital},00 foi aplicado a juros compostos de {dados-calculo.taxa}% ao período, por {dados-calculo.periodos} períodos. Qual é o montante? Use duas casas decimais.",
+    "fr": "Un capital de {dados-calculo.capital} reais a été placé à intérêts composés de {dados-calculo.taxa} % par période, pendant {dados-calculo.periodos} périodes. Quel est le montant ? Avec deux décimales.",
+    "en": "A principal of {dados-calculo.capital} reais was invested at {dados-calculo.taxa}% compound interest per period, for {dados-calculo.periodos} periods. What is the final amount? Use two decimal places."
+  },
+  "dados-calculo": {
+    "capital": "12000",
+    "taxa": "4.5",
+    "periodos": "11",
+    "total": "19474.24"
+  }
+}

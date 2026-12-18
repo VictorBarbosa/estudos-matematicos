@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Um terreno retangular tem {dados-calculo.comprimento} metros de comprimento e {dados-calculo.largura} de largura. Quantos metros de arame são necessários para cercá-lo com {dados-calculo.voltas} voltas?",
+    "fr": "Un terrain rectangulaire mesure {dados-calculo.comprimento} mètres de long et {dados-calculo.largura} de large. Combien de mètres de fil faut-il pour l’entourer de {dados-calculo.voltas} tours ?",
+    "en": "A rectangular plot is {dados-calculo.comprimento} metres long and {dados-calculo.largura} wide. How many metres of wire are needed to fence it with {dados-calculo.voltas} turns?"
+  },
+  "dados-calculo": {
+    "comprimento": "110",
+    "largura": "110",
+    "voltas": "3",
+    "total": "1320"
+  }
+}

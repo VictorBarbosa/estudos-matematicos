@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Simplifique (x² − {dados-calculo.s}x + {dados-calculo.p})/(x² − {dados-calculo.q}) e calcule o resultado para x = {dados-calculo.x}. Use quatro casas decimais.",
+    "fr": "Simplifiez (x² − {dados-calculo.s}x + {dados-calculo.p})/(x² − {dados-calculo.q}), puis calculez le résultat pour x = {dados-calculo.x}. Avec quatre décimales.",
+    "en": "Simplify (x² − {dados-calculo.s}x + {dados-calculo.p})/(x² − {dados-calculo.q}) and work it out for x = {dados-calculo.x}. Use four decimal places."
+  },
+  "dados-calculo": {
+    "s": "8",
+    "p": "15",
+    "q": "9",
+    "x": "31",
+    "total": "0.7647"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Uma praça em forma de semicírculo tem {dados-calculo.diametro} metros de diâmetro. Com uma ocupação média de {dados-calculo.pessoas} pessoas por metro quadrado, quantas pessoas cabem nela? Use π = 3,14 e responda o inteiro mais próximo.",
+    "fr": "Une place en demi-cercle a {dados-calculo.diametro} mètres de diamètre. Avec une occupation moyenne de {dados-calculo.pessoas} personnes par mètre carré, combien de personnes y tiennent ? Utilisez π = 3,14 et donnez l’entier le plus proche.",
+    "en": "A semicircular square is {dados-calculo.diametro} metres across. With an average of {dados-calculo.pessoas} people per square metre, how many people fit in it? Use π = 3.14 and give the nearest whole number."
+  },
+  "dados-calculo": {
+    "diametro": "220",
+    "pessoas": "3",
+    "total": "56991"
+  }
+}

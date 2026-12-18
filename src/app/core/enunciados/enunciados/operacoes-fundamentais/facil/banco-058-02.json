@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Um imóvel foi financiado em {dados-calculo.n} parcelas fixas de R$ {dados-calculo.parcela},00. Quanto custou o imóvel?",
+    "fr": "Un bien a été financé en {dados-calculo.n} mensualités fixes de {dados-calculo.parcela} reais. Combien a coûté le bien ?",
+    "en": "A property was financed in {dados-calculo.n} fixed instalments of {dados-calculo.parcela} reais. How much did it cost?"
+  },
+  "dados-calculo": {
+    "n": "168",
+    "parcela": "424",
+    "total": "71232"
+  }
+}

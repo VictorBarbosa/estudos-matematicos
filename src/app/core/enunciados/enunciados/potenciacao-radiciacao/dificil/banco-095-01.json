@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Qual é a diferença entre 2^({dados-calculo.a}^{dados-calculo.b}) e (2^{dados-calculo.a})^{dados-calculo.b}?",
+    "fr": "Quelle est la différence entre 2^({dados-calculo.a}^{dados-calculo.b}) et (2^{dados-calculo.a})^{dados-calculo.b} ?",
+    "en": "What is the difference between 2^({dados-calculo.a}^{dados-calculo.b}) and (2^{dados-calculo.a})^{dados-calculo.b}?"
+  },
+  "dados-calculo": {
+    "a": "3",
+    "b": "3",
+    "total": "134217216"
+  }
+}

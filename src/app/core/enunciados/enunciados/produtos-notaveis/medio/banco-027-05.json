@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Calcule o valor de {dados-calculo.a}² + 2 · {dados-calculo.a} · {dados-calculo.b} + {dados-calculo.b}².",
+    "fr": "Calculez la valeur de {dados-calculo.a}² + 2 · {dados-calculo.a} · {dados-calculo.b} + {dados-calculo.b}².",
+    "en": "Work out the value of {dados-calculo.a}² + 2 · {dados-calculo.a} · {dados-calculo.b} + {dados-calculo.b}²."
+  },
+  "dados-calculo": {
+    "a": "24",
+    "b": "10",
+    "total": "1156"
+  }
+}

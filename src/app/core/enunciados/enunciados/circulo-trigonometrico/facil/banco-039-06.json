@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Quantos graus tem um ângulo de {dados-calculo.rad} radiano(s)? Use duas casas decimais.",
+    "fr": "Combien de degrés fait un angle de {dados-calculo.rad} radian(s) ? Avec deux décimales.",
+    "en": "How many degrees are in an angle of {dados-calculo.rad} radian(s)? Use two decimal places."
+  },
+  "dados-calculo": {
+    "rad": "6",
+    "total": "343.77"
+  }
+}

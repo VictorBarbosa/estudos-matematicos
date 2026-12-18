@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Duas pessoas têm juntas R$ {dados-calculo.soma},00. Uma delas tem R$ {dados-calculo.diferenca},00 a mais que a outra. Quanto tem a que tem menos?",
+    "fr": "Deux personnes ont ensemble {dados-calculo.soma} reais. L’une a {dados-calculo.diferenca} reais de plus que l’autre. Combien a celle qui en a le moins ?",
+    "en": "Two people have {dados-calculo.soma} reais between them. One has {dados-calculo.diferenca} reais more than the other. How much does the one with less have?"
+  },
+  "dados-calculo": {
+    "soma": "1950",
+    "diferenca": "900",
+    "total": "525"
+  }
+}

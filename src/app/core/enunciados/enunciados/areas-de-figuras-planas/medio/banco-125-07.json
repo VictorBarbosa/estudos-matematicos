@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Um retângulo tem perímetro de {dados-calculo.perimetro} m e um dos lados mede {dados-calculo.lado} m. Qual é a área, em metros quadrados?",
+    "fr": "Un rectangle a un périmètre de {dados-calculo.perimetro} m et l’un de ses côtés mesure {dados-calculo.lado} m. Quelle est son aire, en mètres carrés ?",
+    "en": "A rectangle has a perimeter of {dados-calculo.perimetro} m and one side is {dados-calculo.lado} m. What is its area, in square metres?"
+  },
+  "dados-calculo": {
+    "perimetro": "50",
+    "lado": "2",
+    "total": "46"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Calcule ({dados-calculo.b} + {dados-calculo.b}³ + {dados-calculo.b}⁵) ÷ {dados-calculo.b}.",
+    "fr": "Calculez ({dados-calculo.b} + {dados-calculo.b}³ + {dados-calculo.b}⁵) ÷ {dados-calculo.b}.",
+    "en": "Work out ({dados-calculo.b} + {dados-calculo.b}³ + {dados-calculo.b}⁵) ÷ {dados-calculo.b}."
+  },
+  "dados-calculo": {
+    "b": "7",
+    "total": "2451"
+  }
+}

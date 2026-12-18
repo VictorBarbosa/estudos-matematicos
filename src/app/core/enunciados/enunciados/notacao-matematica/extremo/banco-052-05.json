@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Sejam A = {1, 2, ..., {dados-calculo.n}} e B = {−1, −2, ..., −{dados-calculo.n}}. Quantos elementos distintos tem o conjunto dos produtos x · y, com x em A e y em B?",
+    "fr": "Soient A = {1, 2, ..., {dados-calculo.n}} et B = {−1, −2, ..., −{dados-calculo.n}}. Combien d’éléments distincts a l’ensemble des produits x · y, avec x dans A et y dans B ?",
+    "en": "Let A = {1, 2, ..., {dados-calculo.n}} and B = {−1, −2, ..., −{dados-calculo.n}}. How many distinct elements does the set of products x · y have, with x in A and y in B?"
+  },
+  "dados-calculo": {
+    "n": "4",
+    "total": "9"
+  }
+}

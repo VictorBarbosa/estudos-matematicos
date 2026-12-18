@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Um número é {dados-calculo.a}. O mínimo múltiplo comum dele com um segundo número é {dados-calculo.m} e o máximo divisor comum é {dados-calculo.d}. Qual é o segundo número?",
+    "fr": "Un nombre est {dados-calculo.a}. Le plus petit commun multiple avec un second nombre est {dados-calculo.m} et le plus grand commun diviseur est {dados-calculo.d}. Quel est le second nombre ?",
+    "en": "One number is {dados-calculo.a}. Its least common multiple with a second number is {dados-calculo.m} and their greatest common divisor is {dados-calculo.d}. What is the second number?"
+  },
+  "dados-calculo": {
+    "a": "36",
+    "m": "1044",
+    "d": "3",
+    "total": "87"
+  }
+}

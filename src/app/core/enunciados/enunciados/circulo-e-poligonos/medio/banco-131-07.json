@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Um pentágono regular se divide em 5 triângulos iguais de base {dados-calculo.base} cm e altura {dados-calculo.altura} cm. Qual é a área do pentágono, em cm²?",
+    "fr": "Un pentagone régulier se divise en 5 triangles égaux de base {dados-calculo.base} cm et de hauteur {dados-calculo.altura} cm. Quelle est l’aire du pentagone, en cm² ?",
+    "en": "A regular pentagon splits into 5 equal triangles with base {dados-calculo.base} cm and height {dados-calculo.altura} cm. What is the pentagon’s area, in cm²?"
+  },
+  "dados-calculo": {
+    "base": "8",
+    "altura": "11",
+    "total": "220"
+  }
+}

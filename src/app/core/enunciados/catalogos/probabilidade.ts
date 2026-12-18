@@ -51,6 +51,7 @@ import eprobabilidadeDificil12 from '@core/enunciados/enunciados/probabilidade/d
 import eprobabilidadeDificil13 from '@core/enunciados/enunciados/probabilidade/dificil/13.json';
 import eprobabilidadeDificil14 from '@core/enunciados/enunciados/probabilidade/dificil/14.json';
 import eprobabilidadeDificil15 from '@core/enunciados/enunciados/probabilidade/dificil/15.json';
+import eprobabilidadeDificilBanco11001 from '@core/enunciados/enunciados/probabilidade/dificil/banco-110-01.json';
 import eprobabilidadeExtremo01 from '@core/enunciados/enunciados/probabilidade/extremo/01.json';
 import eprobabilidadeExtremo02 from '@core/enunciados/enunciados/probabilidade/extremo/02.json';
 import eprobabilidadeExtremo03 from '@core/enunciados/enunciados/probabilidade/extremo/03.json';
@@ -119,6 +120,7 @@ export const ENTRADAS_DE_PROBABILIDADE: readonly EntradaDeEnunciado[] = [
   { topico: 'probabilidade', nivel: 'dificil', conteudo: eprobabilidadeDificil13 },
   { topico: 'probabilidade', nivel: 'dificil', conteudo: eprobabilidadeDificil14 },
   { topico: 'probabilidade', nivel: 'dificil', conteudo: eprobabilidadeDificil15 },
+  { topico: 'probabilidade', nivel: 'dificil', conteudo: eprobabilidadeDificilBanco11001 },
   { topico: 'probabilidade', nivel: 'extremo', conteudo: eprobabilidadeExtremo01 },
   { topico: 'probabilidade', nivel: 'extremo', conteudo: eprobabilidadeExtremo02 },
   { topico: 'probabilidade', nivel: 'extremo', conteudo: eprobabilidadeExtremo03 },

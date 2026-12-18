@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Um trabalho de {dados-calculo.revistas} revistas foi dividido entre três pessoas em partes proporcionais a {dados-calculo.a}, {dados-calculo.b} e {dados-calculo.c}. Quantas revistas coube à primeira?",
+    "fr": "Un travail de {dados-calculo.revistas} magazines a été partagé entre trois personnes proportionnellement à {dados-calculo.a}, {dados-calculo.b} et {dados-calculo.c}. Combien de magazines pour la première ?",
+    "en": "A job of {dados-calculo.revistas} magazines was split among three people in parts proportional to {dados-calculo.a}, {dados-calculo.b} and {dados-calculo.c}. How many magazines went to the first?"
+  },
+  "dados-calculo": {
+    "revistas": "231",
+    "a": "4",
+    "b": "3",
+    "c": "4",
+    "total": "84"
+  }
+}

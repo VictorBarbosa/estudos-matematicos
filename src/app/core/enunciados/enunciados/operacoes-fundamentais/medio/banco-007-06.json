@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Tome o número {dados-calculo.x}. Calcule a metade dele, depois o triplo do resultado, e por fim o dobro disso. Que número você obtém?",
+    "fr": "Prenez le nombre {dados-calculo.x}. Calculez-en la moitié, puis le triple du résultat, et enfin le double de cela. Quel nombre obtenez-vous ?",
+    "en": "Take the number {dados-calculo.x}. Halve it, then triple the result, and finally double that. Which number do you get?"
+  },
+  "dados-calculo": {
+    "x": "44",
+    "total": "132"
+  }
+}

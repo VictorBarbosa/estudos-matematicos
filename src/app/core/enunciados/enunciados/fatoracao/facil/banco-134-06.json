@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Fatorando m·a² − m·b² + m·a·b, o fator comum é m. Quanto vale a expressão para m = {dados-calculo.m}, a = {dados-calculo.a} e b = {dados-calculo.b}?",
+    "fr": "En factorisant m·a² − m·b² + m·a·b, le facteur commun est m. Combien vaut l’expression pour m = {dados-calculo.m}, a = {dados-calculo.a} et b = {dados-calculo.b} ?",
+    "en": "Factoring m·a² − m·b² + m·a·b, the common factor is m. What is the value for m = {dados-calculo.m}, a = {dados-calculo.a} and b = {dados-calculo.b}?"
+  },
+  "dados-calculo": {
+    "m": "4",
+    "a": "2",
+    "b": "8",
+    "total": "-176"
+  }
+}

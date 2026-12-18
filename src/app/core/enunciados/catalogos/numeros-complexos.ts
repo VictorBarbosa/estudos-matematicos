@@ -36,6 +36,14 @@ import enumerosComplexosMedio12 from '@core/enunciados/enunciados/numeros-comple
 import enumerosComplexosMedio13 from '@core/enunciados/enunciados/numeros-complexos/medio/13.json';
 import enumerosComplexosMedio14 from '@core/enunciados/enunciados/numeros-complexos/medio/14.json';
 import enumerosComplexosMedio15 from '@core/enunciados/enunciados/numeros-complexos/medio/15.json';
+import enumerosComplexosMedioBanco04601 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-046-01.json';
+import enumerosComplexosMedioBanco04602 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-046-02.json';
+import enumerosComplexosMedioBanco04603 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-046-03.json';
+import enumerosComplexosMedioBanco04604 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-046-04.json';
+import enumerosComplexosMedioBanco04605 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-046-05.json';
+import enumerosComplexosMedioBanco04606 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-046-06.json';
+import enumerosComplexosMedioBanco04607 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-046-07.json';
+import enumerosComplexosMedioBanco04608 from '@core/enunciados/enunciados/numeros-complexos/medio/banco-046-08.json';
 import enumerosComplexosDificil01 from '@core/enunciados/enunciados/numeros-complexos/dificil/01.json';
 import enumerosComplexosDificil02 from '@core/enunciados/enunciados/numeros-complexos/dificil/02.json';
 import enumerosComplexosDificil03 from '@core/enunciados/enunciados/numeros-complexos/dificil/03.json';
@@ -104,6 +112,14 @@ export const ENTRADAS_DE_NUMEROS_COMPLEXOS: readonly EntradaDeEnunciado[] = [
   { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedio13 },
   { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedio14 },
   { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedio15 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco04601 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco04602 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco04603 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco04604 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco04605 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco04606 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco04607 },
+  { topico: 'numeros-complexos', nivel: 'medio', conteudo: enumerosComplexosMedioBanco04608 },
   { topico: 'numeros-complexos', nivel: 'dificil', conteudo: enumerosComplexosDificil01 },
   { topico: 'numeros-complexos', nivel: 'dificil', conteudo: enumerosComplexosDificil02 },
   { topico: 'numeros-complexos', nivel: 'dificil', conteudo: enumerosComplexosDificil03 },

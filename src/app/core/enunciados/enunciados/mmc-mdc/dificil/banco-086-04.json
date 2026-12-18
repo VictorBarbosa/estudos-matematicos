@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Um número é «de Hilbert» quando é da forma 4n + 1, com n natural. Quantos números de Hilbert existem entre {dados-calculo.de} e {dados-calculo.ate}?",
+    "fr": "Un nombre est « de Hilbert » s’il s’écrit 4n + 1, avec n entier naturel. Combien de nombres de Hilbert y a-t-il entre {dados-calculo.de} et {dados-calculo.ate} ?",
+    "en": "A number is a «Hilbert number» when it has the form 4n + 1, with n a natural number. How many Hilbert numbers are there between {dados-calculo.de} and {dados-calculo.ate}?"
+  },
+  "dados-calculo": {
+    "de": "42",
+    "ate": "74",
+    "total": "8"
+  }
+}

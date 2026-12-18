@@ -1,0 +1,11 @@
+{
+  "enunciado": {
+    "br": "Todas as arestas de um cubo aumentam {dados-calculo.taxa}%. Em quantos por cento o volume aumenta? Use duas casas decimais.",
+    "fr": "Toutes les arêtes d’un cube augmentent de {dados-calculo.taxa} %. De combien de pour cent le volume augmente-t-il ? Avec deux décimales.",
+    "en": "Every edge of a cube grows by {dados-calculo.taxa}%. By what percentage does the volume grow? Use two decimal places."
+  },
+  "dados-calculo": {
+    "taxa": "25",
+    "total": "95.31"
+  }
+}

@@ -18,6 +18,11 @@ import esenoCossenoTangenteDificil01 from '@core/enunciados/enunciados/seno-coss
 import esenoCossenoTangenteDificil02 from '@core/enunciados/enunciados/seno-cosseno-tangente/dificil/02.json';
 import esenoCossenoTangenteDificil03 from '@core/enunciados/enunciados/seno-cosseno-tangente/dificil/03.json';
 import esenoCossenoTangenteDificil04 from '@core/enunciados/enunciados/seno-cosseno-tangente/dificil/04.json';
+import esenoCossenoTangenteDificilBanco03801 from '@core/enunciados/enunciados/seno-cosseno-tangente/dificil/banco-038-01.json';
+import esenoCossenoTangenteDificilBanco03802 from '@core/enunciados/enunciados/seno-cosseno-tangente/dificil/banco-038-02.json';
+import esenoCossenoTangenteDificilBanco03803 from '@core/enunciados/enunciados/seno-cosseno-tangente/dificil/banco-038-03.json';
+import esenoCossenoTangenteDificilBanco03804 from '@core/enunciados/enunciados/seno-cosseno-tangente/dificil/banco-038-04.json';
+import esenoCossenoTangenteDificilBanco03805 from '@core/enunciados/enunciados/seno-cosseno-tangente/dificil/banco-038-05.json';
 import esenoCossenoTangenteExtremo01 from '@core/enunciados/enunciados/seno-cosseno-tangente/extremo/01.json';
 import esenoCossenoTangenteExtremo02 from '@core/enunciados/enunciados/seno-cosseno-tangente/extremo/02.json';
 import esenoCossenoTangenteExtremo03 from '@core/enunciados/enunciados/seno-cosseno-tangente/extremo/03.json';
@@ -40,6 +45,11 @@ export const ENTRADAS_DE_SENO_COSSENO_TANGENTE: readonly EntradaDeEnunciado[] = 
   { topico: 'seno-cosseno-tangente', nivel: 'dificil', conteudo: esenoCossenoTangenteDificil02 },
   { topico: 'seno-cosseno-tangente', nivel: 'dificil', conteudo: esenoCossenoTangenteDificil03 },
   { topico: 'seno-cosseno-tangente', nivel: 'dificil', conteudo: esenoCossenoTangenteDificil04 },
+  { topico: 'seno-cosseno-tangente', nivel: 'dificil', conteudo: esenoCossenoTangenteDificilBanco03801 },
+  { topico: 'seno-cosseno-tangente', nivel: 'dificil', conteudo: esenoCossenoTangenteDificilBanco03802 },
+  { topico: 'seno-cosseno-tangente', nivel: 'dificil', conteudo: esenoCossenoTangenteDificilBanco03803 },
+  { topico: 'seno-cosseno-tangente', nivel: 'dificil', conteudo: esenoCossenoTangenteDificilBanco03804 },
+  { topico: 'seno-cosseno-tangente', nivel: 'dificil', conteudo: esenoCossenoTangenteDificilBanco03805 },
   { topico: 'seno-cosseno-tangente', nivel: 'extremo', conteudo: esenoCossenoTangenteExtremo01 },
   { topico: 'seno-cosseno-tangente', nivel: 'extremo', conteudo: esenoCossenoTangenteExtremo02 },
   { topico: 'seno-cosseno-tangente', nivel: 'extremo', conteudo: esenoCossenoTangenteExtremo03 },

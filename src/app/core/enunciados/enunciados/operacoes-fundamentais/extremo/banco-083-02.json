@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Um número ímpar de três algarismos está entre {dados-calculo.de} e {dados-calculo.ate}, a soma dos seus algarismos é {dados-calculo.soma} e o algarismo das dezenas é {dados-calculo.dezena}. Que número é esse?",
+    "fr": "Un nombre impair à trois chiffres est entre {dados-calculo.de} et {dados-calculo.ate}, la somme de ses chiffres vaut {dados-calculo.soma} et le chiffre des dizaines est {dados-calculo.dezena}. Quel est ce nombre ?",
+    "en": "A three-digit odd number lies between {dados-calculo.de} and {dados-calculo.ate}, its digits add up to {dados-calculo.soma} and its tens digit is {dados-calculo.dezena}. Which number is it?"
+  },
+  "dados-calculo": {
+    "de": "700",
+    "ate": "799",
+    "soma": "18",
+    "dezena": "8",
+    "total": "783"
+  }
+}

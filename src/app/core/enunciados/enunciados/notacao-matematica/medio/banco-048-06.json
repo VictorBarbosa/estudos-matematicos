@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Em A = {2, 4, 6, 8, 10}, B = {4, 6, 8, {dados-calculo.b1}, {dados-calculo.b2}} e C = {1, 4, 7, 10, 13}, quantos elementos tem (A ∪ B) − C?",
+    "fr": "Avec A = {2, 4, 6, 8, 10}, B = {4, 6, 8, {dados-calculo.b1}, {dados-calculo.b2}} et C = {1, 4, 7, 10, 13}, combien d’éléments a (A ∪ B) − C ?",
+    "en": "With A = {2, 4, 6, 8, 10}, B = {4, 6, 8, {dados-calculo.b1}, {dados-calculo.b2}} and C = {1, 4, 7, 10, 13}, how many elements does (A ∪ B) − C have?"
+  },
+  "dados-calculo": {
+    "b1": "14",
+    "b2": "24",
+    "total": "6"
+  }
+}

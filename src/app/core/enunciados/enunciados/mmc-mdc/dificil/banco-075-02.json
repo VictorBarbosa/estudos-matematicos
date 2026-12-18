@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Seja A o mínimo múltiplo comum de {dados-calculo.a1} e {dados-calculo.a2}, e B o máximo divisor comum de {dados-calculo.b1} e {dados-calculo.b2}. Quanto vale 3 · A ÷ B?",
+    "fr": "Soit A le plus petit commun multiple de {dados-calculo.a1} et {dados-calculo.a2}, et B le plus grand commun diviseur de {dados-calculo.b1} et {dados-calculo.b2}. Combien vaut 3 · A ÷ B ?",
+    "en": "Let A be the least common multiple of {dados-calculo.a1} and {dados-calculo.a2}, and B the greatest common divisor of {dados-calculo.b1} and {dados-calculo.b2}. How much is 3 · A ÷ B?"
+  },
+  "dados-calculo": {
+    "a1": "25",
+    "a2": "15",
+    "b1": "21",
+    "b2": "50",
+    "total": "225"
+  }
+}

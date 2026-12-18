@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Serão reformadas {dados-calculo.pecas} carteiras, e cada uma consome {dados-calculo.porPeca} m² de MDF. As placas têm {dados-calculo.pa} m por {dados-calculo.pb} m. Quantas placas inteiras são necessárias?",
+    "fr": "On va rénover {dados-calculo.pecas} pupitres, chacun consommant {dados-calculo.porPeca} m² de MDF. Les plaques mesurent {dados-calculo.pa} m sur {dados-calculo.pb} m. Combien de plaques entières faut-il ?",
+    "en": "{dados-calculo.pecas} desks will be refurbished, each using {dados-calculo.porPeca} m² of MDF. The boards are {dados-calculo.pa} m by {dados-calculo.pb} m. How many whole boards are needed?"
+  },
+  "dados-calculo": {
+    "pecas": "180",
+    "porPeca": "0.75",
+    "pa": "2.4",
+    "pb": "1.5",
+    "total": "38"
+  }
+}

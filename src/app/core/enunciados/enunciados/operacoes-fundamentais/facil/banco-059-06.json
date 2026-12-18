@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Quanto vale {dados-calculo.unidades} unidades somadas com {dados-calculo.dezenas} dezenas?",
+    "fr": "Combien font {dados-calculo.unidades} unités ajoutées à {dados-calculo.dezenas} dizaines ?",
+    "en": "How much is {dados-calculo.unidades} units plus {dados-calculo.dezenas} tens?"
+  },
+  "dados-calculo": {
+    "unidades": "23",
+    "dezenas": "37",
+    "total": "393"
+  }
+}

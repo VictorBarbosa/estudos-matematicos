@@ -1,0 +1,15 @@
+{
+  "enunciado": {
+    "br": "Uma máquina, funcionando {dados-calculo.h1} horas por dia, leva {dados-calculo.d1} dias para produzir {dados-calculo.p1} peças. Quantos dias leva para produzir {dados-calculo.p2} peças funcionando {dados-calculo.h2} horas por dia?",
+    "fr": "Une machine, fonctionnant {dados-calculo.h1} heures par jour, met {dados-calculo.d1} jours pour produire {dados-calculo.p1} pièces. Combien de jours met-elle pour produire {dados-calculo.p2} pièces en fonctionnant {dados-calculo.h2} heures par jour ?",
+    "en": "A machine working {dados-calculo.h1} hours a day takes {dados-calculo.d1} days to make {dados-calculo.p1} parts. How many days does it take to make {dados-calculo.p2} parts working {dados-calculo.h2} hours a day?"
+  },
+  "dados-calculo": {
+    "h1": "10",
+    "d1": "5",
+    "p1": "2600",
+    "p2": "13000",
+    "h2": "9",
+    "total": "27.7778"
+  }
+}

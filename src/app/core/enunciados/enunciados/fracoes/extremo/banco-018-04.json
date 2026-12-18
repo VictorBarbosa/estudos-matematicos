@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Num curso, 1/{dados-calculo.a} dos inscritos desistiu no primeiro mês e, no segundo, 1/{dados-calculo.b} dos que restavam. Se {dados-calculo.concluiram} pessoas concluíram o curso, quantas se inscreveram?",
+    "fr": "Dans une formation, 1/{dados-calculo.a} des inscrits a abandonné le premier mois et, le deuxième, 1/{dados-calculo.b} de ceux qui restaient. Si {dados-calculo.concluiram} personnes l’ont terminée, combien s’étaient inscrites ?",
+    "en": "In a course, 1/{dados-calculo.a} of those enrolled dropped out in the first month and, in the second, 1/{dados-calculo.b} of those remaining. If {dados-calculo.concluiram} people finished, how many had enrolled?"
+  },
+  "dados-calculo": {
+    "a": "5",
+    "b": "6",
+    "concluiram": "60",
+    "total": "90"
+  }
+}

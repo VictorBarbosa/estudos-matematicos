@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Calcule o máximo divisor comum de {dados-calculo.a}, {dados-calculo.b} e {dados-calculo.c} e depois multiplique os algarismos do resultado. Que número você obtém?",
+    "fr": "Calculez le plus grand commun diviseur de {dados-calculo.a}, {dados-calculo.b} et {dados-calculo.c}, puis multipliez les chiffres du résultat. Quel nombre obtenez-vous ?",
+    "en": "Work out the greatest common divisor of {dados-calculo.a}, {dados-calculo.b} and {dados-calculo.c}, then multiply the digits of the result. Which number do you get?"
+  },
+  "dados-calculo": {
+    "a": "126",
+    "b": "336",
+    "c": "252",
+    "total": "8"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Um canteiro tem a forma de um triângulo retângulo de catetos {dados-calculo.a} m e {dados-calculo.b} m. Quanto mede a hipotenusa, em metros?",
+    "fr": "Un massif a la forme d’un triangle rectangle de côtés {dados-calculo.a} m et {dados-calculo.b} m. Combien mesure l’hypoténuse, en mètres ?",
+    "en": "A flower bed is a right triangle with legs {dados-calculo.a} m and {dados-calculo.b} m. How long is the hypotenuse, in metres?"
+  },
+  "dados-calculo": {
+    "a": "7",
+    "b": "24",
+    "total": "25"
+  }
+}

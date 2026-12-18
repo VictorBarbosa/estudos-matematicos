@@ -1,0 +1,15 @@
+{
+  "enunciado": {
+    "br": "Na lista {dados-calculo.a}, {dados-calculo.b}, {dados-calculo.c}, {dados-calculo.d} e {dados-calculo.f}, quantos números são primos?",
+    "fr": "Dans la liste {dados-calculo.a}, {dados-calculo.b}, {dados-calculo.c}, {dados-calculo.d} et {dados-calculo.f}, combien de nombres sont premiers ?",
+    "en": "In the list {dados-calculo.a}, {dados-calculo.b}, {dados-calculo.c}, {dados-calculo.d} and {dados-calculo.f}, how many numbers are prime?"
+  },
+  "dados-calculo": {
+    "a": "42",
+    "b": "64",
+    "c": "82",
+    "d": "32",
+    "f": "3",
+    "total": "1"
+  }
+}

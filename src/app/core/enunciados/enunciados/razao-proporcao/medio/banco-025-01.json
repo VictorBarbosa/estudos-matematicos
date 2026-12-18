@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Numa turma, {dados-calculo.taxa}% são meninas e {dados-calculo.meninos} são meninos. Quantos alunos tem a turma?",
+    "fr": "Dans une classe, {dados-calculo.taxa} % sont des filles et {dados-calculo.meninos} sont des garçons. Combien d’élèves compte la classe ?",
+    "en": "In a class, {dados-calculo.taxa}% are girls and {dados-calculo.meninos} are boys. How many students are in the class?"
+  },
+  "dados-calculo": {
+    "taxa": "35",
+    "meninos": "91",
+    "total": "140"
+  }
+}

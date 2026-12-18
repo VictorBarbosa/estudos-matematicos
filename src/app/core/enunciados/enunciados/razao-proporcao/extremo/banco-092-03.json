@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Uma embalagem de {dados-calculo.peso} kg traz uma mistura de A e B, em que a quantidade de A é {dados-calculo.num}/{dados-calculo.den} da de B. Quantos quilos há de A? Use quatro casas decimais.",
+    "fr": "Un emballage de {dados-calculo.peso} kg contient un mélange de A et B, où la quantité de A vaut {dados-calculo.num}/{dados-calculo.den} de celle de B. Combien de kilos de A ? Avec quatre décimales.",
+    "en": "A {dados-calculo.peso} kg package holds a mix of A and B, where the amount of A is {dados-calculo.num}/{dados-calculo.den} of the amount of B. How many kilos of A are there? Use four decimal places."
+  },
+  "dados-calculo": {
+    "peso": "1",
+    "num": "2",
+    "den": "5",
+    "total": "0.2857"
+  }
+}

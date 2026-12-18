@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Sejam a + b = {dados-calculo.s} e a · b = {dados-calculo.p}. Qual é o valor de a³ + b³?",
+    "fr": "Soient a + b = {dados-calculo.s} et a · b = {dados-calculo.p}. Quelle est la valeur de a³ + b³ ?",
+    "en": "Let a + b = {dados-calculo.s} and a · b = {dados-calculo.p}. What is the value of a³ + b³?"
+  },
+  "dados-calculo": {
+    "s": "-6",
+    "p": "14",
+    "total": "36"
+  }
+}

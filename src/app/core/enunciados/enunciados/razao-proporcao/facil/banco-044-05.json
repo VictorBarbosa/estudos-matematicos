@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Uma máquina consome {dados-calculo.taxa} litros de óleo por hora. Com um estoque de {dados-calculo.estoque} litros, por quantas horas ela funciona?",
+    "fr": "Une machine consomme {dados-calculo.taxa} litres d’huile par heure. Avec un stock de {dados-calculo.estoque} litres, pendant combien d’heures fonctionne-t-elle ?",
+    "en": "A machine uses {dados-calculo.taxa} litres of oil per hour. With a stock of {dados-calculo.estoque} litres, for how many hours does it run?"
+  },
+  "dados-calculo": {
+    "taxa": "20",
+    "estoque": "2400",
+    "total": "120"
+  }
+}

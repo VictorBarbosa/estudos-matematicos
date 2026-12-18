@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Sabe-se que A ∪ B tem {dados-calculo.uniao} elementos, A ∩ B tem {dados-calculo.inter} e A − B tem {dados-calculo.so_a}. Quantos elementos tem B − A?",
+    "fr": "On sait que A ∪ B a {dados-calculo.uniao} éléments, A ∩ B en a {dados-calculo.inter} et A − B en a {dados-calculo.so_a}. Combien d’éléments a B − A ?",
+    "en": "We know that A ∪ B has {dados-calculo.uniao} elements, A ∩ B has {dados-calculo.inter} and A − B has {dados-calculo.so_a}. How many elements does B − A have?"
+  },
+  "dados-calculo": {
+    "uniao": "8",
+    "inter": "2",
+    "so_a": "1",
+    "total": "5"
+  }
+}

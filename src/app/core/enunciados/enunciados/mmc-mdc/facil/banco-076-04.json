@@ -1,0 +1,12 @@
+{
+  "enunciado": {
+    "br": "Sejam A = {dados-calculo.a} e B = {dados-calculo.b}. Quanto vale mmc(A, B) + mdc(A, B)?",
+    "fr": "Soient A = {dados-calculo.a} et B = {dados-calculo.b}. Combien vaut ppcm(A, B) + pgcd(A, B) ?",
+    "en": "Let A = {dados-calculo.a} and B = {dados-calculo.b}. How much is lcm(A, B) + gcd(A, B)?"
+  },
+  "dados-calculo": {
+    "a": "78",
+    "b": "51",
+    "total": "1329"
+  }
+}

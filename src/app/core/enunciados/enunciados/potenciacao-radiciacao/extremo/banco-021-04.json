@@ -1,0 +1,13 @@
+{
+  "enunciado": {
+    "br": "Seja N = {dados-calculo.base}^{dados-calculo.n}. Escrevendo N / {dados-calculo.divisor} como uma potência de 2, qual é o expoente?",
+    "fr": "Soit N = {dados-calculo.base}^{dados-calculo.n}. En écrivant N / {dados-calculo.divisor} comme une puissance de 2, quel est l’exposant ?",
+    "en": "Let N = {dados-calculo.base}^{dados-calculo.n}. Writing N / {dados-calculo.divisor} as a power of 2, what is the exponent?"
+  },
+  "dados-calculo": {
+    "base": "4",
+    "n": "20",
+    "divisor": "128",
+    "total": "33"
+  }
+}

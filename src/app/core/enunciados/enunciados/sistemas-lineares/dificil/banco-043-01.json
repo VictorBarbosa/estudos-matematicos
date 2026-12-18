@@ -1,0 +1,14 @@
+{
+  "enunciado": {
+    "br": "Em uma manhã foram vendidos {dados-calculo.qa} litros de açaí a R$ {dados-calculo.pa},00 o litro e {dados-calculo.qb} litros de um segundo tipo a R$ {dados-calculo.pb},00 o litro. Quanto se arrecadou?",
+    "fr": "En une matinée on a vendu {dados-calculo.qa} litres d’açaí à {dados-calculo.pa} reais le litre et {dados-calculo.qb} litres d’un second type à {dados-calculo.pb} reais le litre. Quelle a été la recette ?",
+    "en": "In one morning {dados-calculo.qa} litres of açaí were sold at {dados-calculo.pa} reais a litre and {dados-calculo.qb} litres of a second kind at {dados-calculo.pb} reais a litre. What was taken in?"
+  },
+  "dados-calculo": {
+    "qa": "33",
+    "pa": "19",
+    "qb": "30",
+    "pb": "25",
+    "total": "1377"
+  }
+}
